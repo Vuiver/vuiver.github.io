@@ -1,0 +1,267 @@
+/* =====================================================================
+   ĐẦU TRANG + MENU DÙNG CHUNG CỦA CÁC TRANG CON – gochoctap.vn (23/12/2026)
+   Dùng cho /lop-1…5, /tieng-viet, /tieng-viet-lop-1…5, /de-thi, /ikmc, /phieu-bai-tap, /de-cuong-on-tap,
+   /tien-ich và mọi công cụ trong /tien-ich. Đi cùng menu-dt.js (dựng nút, bảng thả, menu điện thoại).
+
+   KIỂU DÁNG LẤY THEO THANH MENU TRANG CHỦ (giao-dien-2.css, khối .g2-nav): dải trời có mây và đồi cỏ, logo
+   trong viên trắng chữ xanh, nút viên trắng chữ Baloo 2, mục đang mở nền xanh, bảng thả Học tập / Luyện thi,
+   điện thoại bấm ☰ mở bảng chuyên mục. Sửa menu trang chủ thì sửa cả tệp này cho khớp (và ngược lại).
+   Tên lớp ở đây ứng với trang chủ như sau:
+     .mdt-dau = .g2-nav          .mdt-logo = .g2-logo         .mdt-ds = .g2-nav-ds        .mdt-nav-nut = .g2-nav-nut
+     .mdt-nav-ic = .g2-nav-ic    .mdt-nhom = .g2-nav-nhom     .mdt-mo = .g2-nav-mo        .mdt-mui = .g2-nav-mui
+     .mdt-bang = .g2-nav-bang    .mdt-muc = .g2-nav-muc       .mdt-td = .g2-nav-td        .mdt-lop = .g2-nav-lop
+     .mdt-mon = .g2-nav-mon      .mdt-moi = .g2-moi           .mdt-nut = .g2-menu-nut     .mdt-nen = .g2-menu-nen
+
+   KHÁC TRANG CHỦ, CÓ CHỦ Ý:
+   1. Đầu trang dính trên cùng (sticky) như trước nay ở trang con, vì các thanh dính bên dưới của từng trang
+      (mục lục Tiếng Việt, thanh làm bài của Kho đề, tab Đề cương…) đặt sẵn khoảng cách theo đầu trang cao ~62 px.
+   2. Từ 761 đến 1279 px menu vẫn nằm MỘT hàng (trang chủ xuống hai hàng vì còn nút tìm kiếm và Đăng nhập):
+      dùng cỡ nút một hàng của trang chủ (mức 1280–1365 px), dưới 920 px dùng cỡ nút hàng hai của trang chủ
+      (mức 761–1023 px), dưới 820 px hai nhãn dài rút gọn (Trò chơi, Thư viện). Dưới 1024 px nút Trang chủ chỉ còn
+      hình ngôi nhà (trang chủ ở khoảng này dãy nút nằm hàng riêng nên vẫn đủ chữ “Trang chủ”).
+   3. Mục đang mở trong nhóm: nút nhóm (Học tập / Luyện thi) tô xanh như nút đang chọn của trang chủ; trong
+      bảng thả, trang hiện tại có nền xanh nhạt và vạch xanh bên trái.
+   4. Không có nút tìm kiếm và nút Đăng nhập của trang chủ; từ 1280 px chừa đúng khoảng đó bên phải để các nút
+      menu nằm cùng vị trí với trang chủ. Trang có nút tài khoản (Tiếng Việt lớp 1–5) thì nút nằm ở khoảng này.
+
+   CSS ĐẦU TRANG CŨ trong từng tệp CSS của trang (.lp-top, .dt-top, .pbt-top, .tv-top và -top-in) vẫn còn đó:
+   mấy chỗ có !important ở khối 1 là để đè các quy tắc cũ ấy. Lớp -brand và -nav cũ không còn trong HTML.
+   ===================================================================== */
+
+/* ---------- 1. Dải đầu trang và khung trong ---------- */
+.mdt-dau{
+  --mdt-dam:#0b2a7a;--mdt-mo:#5a6b8f;--mdt-cam:#ff7a00;
+  /* Lề hai bên: cùng công thức với trang chủ (--g2-le, --g2-navw:1380px) nên logo và nút nằm cùng chỗ */
+  --mdt-le:max(10px,min(max((100% - 1500px)/2,clamp(12px,5.6vw,96px)),(100% - 1380px)/2));
+  --mdt-phai:181.2344px;                              /* chỗ của nút tìm kiếm (42) + khe (6) + nút Đăng nhập (133,2344) ở trang chủ */
+  --mdt-nc:44px;--mdt-nco:15.5px;--mdt-ndem:0 15px 0 9px;--mdt-nke:7px;--mdt-nic:25px;--mdt-ncach:8px;   /* nút: cao, cỡ chữ, đệm, khe trong, hình, khe giữa các nút */
+  position:-webkit-sticky!important;position:sticky!important;top:0!important;z-index:45!important;
+  display:block;margin:0;padding:0;border:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+  background:
+    radial-gradient(120px 46px at 3% 100%,#7ed957 0,#58c13d 60%,transparent 62%),
+    radial-gradient(150px 50px at 97% 100%,#7ed957 0,#58c13d 60%,transparent 62%),
+    radial-gradient(90px 30px at 22% 8%,#fff 0,#fff 55%,transparent 60%),
+    radial-gradient(110px 34px at 80% 0,#fff 0,#fff 55%,transparent 60%),
+    linear-gradient(180deg,#bfe4ff,#e3f2ff)!important;
+  font-family:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;font-size:16px;font-weight:400;font-style:normal;line-height:normal;color:#22366b;text-align:left;
+  /* Cách vẽ chữ để mặc định như trang chủ: vài trang (Tiếng Việt lớp 1–5) bật khử răng cưa kiểu mảnh cho cả trang, trên máy Mac chữ menu sẽ mảnh hơn trang chủ */
+  -webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-rendering:auto;font-kerning:auto;font-feature-settings:normal;font-variant:normal;font-stretch:normal;
+  letter-spacing:normal;word-spacing:normal;text-transform:none;text-indent:0;text-shadow:none}
+.mdt-dau *{box-sizing:border-box}
+.mdt-trong{display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(var(--mdt-phai),auto);align-items:center!important;justify-content:normal!important;
+  gap:0 6px!important;max-width:none!important;width:auto;min-height:62px;margin:0!important;padding:8px var(--mdt-le)!important}
+.mdt-trong>.tkn{justify-self:end}
+
+/* ---------- 2. Logo ---------- */
+.mdt-logo{display:flex;align-items:center;gap:6px;flex:none;min-width:0;padding:4px 10px 4px 4px;border-radius:18px;background:rgba(255,255,255,.92);
+  box-shadow:0 3px 10px rgba(20,90,170,.12);font-family:inherit;color:inherit;text-decoration:none;cursor:pointer}
+.mdt-logo svg{display:block;flex:none;width:32px;height:32px}
+.mdt-logo>span{display:flex;flex-direction:column;min-width:0;line-height:1}
+.mdt-logo b{display:block;font:800 19px/1 'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:#1668e3}
+.mdt-logo b i{font-style:normal;color:var(--mdt-cam)}
+.mdt-logo small{display:block;margin-top:3px;font:800 9px/1 'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap;color:var(--mdt-dam)}
+
+/* ---------- 3. Dãy nút ---------- */
+.mdt-ds{display:flex;align-items:center;justify-content:center;justify-content:safe center;gap:var(--mdt-ncach);min-width:0;margin:-4px 0 -6px;padding:4px 0 6px;
+  font-family:inherit;overflow:visible}
+.mdt-nav-nut,.mdt-dau:not(.mdt-san) .mdt-ds>a{display:flex;align-items:center;flex:none;gap:var(--mdt-nke);width:auto;min-width:0;height:var(--mdt-nc);min-height:0;margin:0;padding:var(--mdt-ndem);border:0;border-radius:999px;
+  background:#fff;font:700 var(--mdt-nco)/normal 'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;text-align:left;
+  white-space:nowrap;text-shadow:none;color:var(--mdt-dam);box-shadow:0 2px 0 #cfe2f7,0 4px 10px rgba(20,90,170,.12);cursor:pointer;transition:transform .15s;
+  -webkit-appearance:none;appearance:none}
+.mdt-nav-nut:hover,.mdt-dau:not(.mdt-san) .mdt-ds>a:hover{transform:translateY(-2px)}
+.mdt-nav-ic,.mdt-dau:not(.mdt-san) .mdt-ds>a>i{display:block;flex:none;width:var(--mdt-nic);height:var(--mdt-nic)}
+.mdt-nav-ic svg,.mdt-dau:not(.mdt-san) .mdt-ds>a>i svg{display:block;width:100%;height:100%}
+.mdt-nav-nut.chon,.mdt-dau:not(.mdt-san) .mdt-ds>a.active{background:linear-gradient(180deg,#2f8bff,#1668e3);color:#fff;box-shadow:0 2px 0 #0d4fb8,0 6px 14px rgba(22,104,227,.35)}
+.mdt-nav-nut.chon .mdt-nav-ic{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.mdt-ngan{display:none}
+
+/* ---------- 4. Nhóm có bảng thả (Học tập, Luyện thi) ---------- */
+.mdt-nhom{position:relative;flex:none;display:flex}
+.mdt-mo{cursor:pointer}
+.mdt-mui{display:block;flex:none;width:14px;height:14px;margin:0 -3px 0 -2px;opacity:.55;transition:transform .18s}
+.mdt-nhom.mo>.mdt-mo{background:linear-gradient(180deg,#eef5ff,#dceaff);box-shadow:0 2px 0 #b9d4f7,0 4px 10px rgba(20,90,170,.16)}
+.mdt-nhom.mo>.mdt-mo.chon{background:linear-gradient(180deg,#2f8bff,#1668e3);box-shadow:0 2px 0 #0d4fb8,0 6px 14px rgba(22,104,227,.35)}
+.mdt-nhom.mo .mdt-mui{transform:rotate(180deg)}
+.mdt-bang{position:absolute;z-index:40;top:calc(100% + 10px);left:50%;width:330px;padding:10px;border-radius:20px;background:#fff;text-align:left;
+  font-family:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:normal;color:#22366b;
+  box-shadow:0 0 0 1.5px #dbe8fb,0 18px 40px rgba(15,46,114,.2);opacity:0;visibility:hidden;transform:translate(-50%,-6px);
+  transition:opacity .16s,transform .16s,visibility .16s}
+@media (hover:hover) and (min-width:761px){
+  .mdt-nhom:not(.mo)>.mdt-bang{transition:opacity .16s .25s,transform .16s .25s,visibility 0s .41s}   /* trễ nhẹ khi rê chuột ra, tránh tắt nhầm */
+  .mdt-nhom:not(.mo):hover>.mdt-bang{transition:opacity .16s,transform .16s,visibility 0s}
+}
+.mdt-bang::before{content:'';position:absolute;left:0;right:0;top:-12px;height:12px}
+.mdt-nhom.rong>.mdt-bang{width:400px}
+.mdt-nhom.trai>.mdt-bang{left:0;transform:translate(0,-6px)}
+.mdt-nhom.phai>.mdt-bang{left:auto;right:0;transform:translate(0,-6px)}
+.mdt-nhom.mo>.mdt-bang{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mdt-nhom.trai.mo>.mdt-bang,.mdt-nhom.phai.mo>.mdt-bang{transform:none}
+.mdt-muc{display:flex;align-items:center;gap:12px;margin:0;padding:9px 12px;border:0;border-radius:14px;background:transparent;font-family:inherit;color:var(--mdt-dam);
+  text-decoration:none;transition:background .12s}
+.mdt-muc:hover,.mdt-muc:focus-visible{background:#eef5ff}
+.mdt-muc-ic{display:block;flex:none;width:34px;height:34px}
+.mdt-muc-ic svg{display:block;width:100%;height:100%}
+.mdt-muc>span{flex:1;min-width:0}
+.mdt-muc b{display:block;font:800 16px/1.2 'Baloo 2','Be Vietnam Pro',sans-serif;color:var(--mdt-dam)}
+.mdt-muc small{display:block;margin-top:2px;font:600 12.5px/1.35 'Be Vietnam Pro',sans-serif;white-space:normal;color:var(--mdt-mo)}
+.mdt-muc>svg{flex:none;width:16px;height:16px;color:#9db4d8}
+.mdt-muc-dau{background:linear-gradient(135deg,#f1f7ff,#ecfdf5)}
+.mdt-muc.chon{background:#e3efff;box-shadow:inset 3px 0 0 #1668e3}                                     /* trang đang mở */
+/* Trang chủ khai độ đậm 800 cho hai nhãn dưới nhưng chỉ nạp Be Vietnam Pro tới 700, nên chữ hiện ra là 700; ở đây ghi thẳng 700 cho giống */
+.mdt-td{padding:10px 12px 5px;font:700 11.5px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#7b8db3}
+.mdt-moi{display:inline-flex;align-items:center;flex:none;height:18px;margin-left:6px;padding:0 7px;border-radius:999px;background:linear-gradient(135deg,#f97316,#fb923c);
+  color:#fff;font:700 10.5px/1 'Be Vietnam Pro',sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;vertical-align:3px;box-shadow:0 2px 6px rgba(249,115,22,.3)}
+.mdt-lop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 10px 2px}
+.mdt-lop a{display:flex;align-items:center;justify-content:center;gap:5px;height:38px;border:1.5px solid #dbe8fb;border-radius:12px;background:#f3f7ff;
+  font:800 14px/1 'Baloo 2','Be Vietnam Pro',sans-serif;white-space:nowrap;color:var(--mdt-dam);text-decoration:none;transition:background .12s,border-color .12s}
+.mdt-lop a:hover{background:#e3efff;border-color:#b9d4f7}
+.mdt-lop i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2563eb;font:800 12px/1 'Baloo 2',sans-serif;font-style:normal;color:#fff}
+.mdt-lop .l2 i{background:#10b981}
+.mdt-lop .l3 i{background:#f59e0b}
+.mdt-lop .l4 i{background:#8b5cf6}
+.mdt-lop .l5 i{background:#f43f5e}
+.mdt-lop a.chon{background:linear-gradient(135deg,#1668e3,#2f8bff);border-color:#1668e3;color:#fff}    /* lớp đang mở */
+.mdt-lop a.chon i{background:rgba(255,255,255,.28)}
+.mdt-mon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.mdt-muc.gon{padding:7px 12px;gap:10px}
+.mdt-muc.gon .mdt-muc-ic{width:28px;height:28px}
+.mdt-muc.gon b{font-size:15.5px}
+
+/* Bàn phím: khung chỉ chỗ đang đứng (cùng màu với nút tìm kiếm của trang chủ) */
+.mdt-logo:focus-visible,.mdt-nav-nut:focus-visible,.mdt-muc:focus-visible,.mdt-lop a:focus-visible,.mdt-nut:focus-visible{outline:3px solid #ffb21e;outline-offset:2px}
+
+/* ---------- 5. Máy tính và máy tính bảng (từ 761 px): các mức cỡ nút ---------- */
+.mdt-nut,.mdt-nen{display:none}
+/* Nút Trang chủ: hình ngôi nhà + chữ “Trang chủ” như các nút khác (23/12/2026, theo trang chủ). Dưới 1024 px – và khi
+   dãy nút thiếu chỗ, xem .mdt-hep0 bên dưới – chỉ còn hình ngôi nhà; chữ vẫn đọc được cho trình đọc màn hình */
+@media (min-width:761px) and (max-width:1023px){
+  .mdt-nha{width:var(--mdt-nc);padding:0;gap:0;justify-content:center}
+  .mdt-nha>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* Máy có chuột: rê vào nhóm là mở bảng (bấm thì giữ mở) */
+@media (hover:hover) and (min-width:761px){
+  .mdt-nhom:hover>.mdt-bang{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .mdt-nhom.trai:hover>.mdt-bang,.mdt-nhom.phai:hover>.mdt-bang{transform:none}
+  .mdt-nhom:hover .mdt-mui{transform:rotate(180deg)}
+}
+@media (min-width:1700px){
+  .mdt-dau{--mdt-phai:185.2344px;--mdt-nc:46px;--mdt-nco:16.5px;--mdt-ndem:0 18px 0 11px;--mdt-nic:27px;--mdt-ncach:10px}
+  .mdt-logo small{font-size:10px}
+}
+@media (min-width:761px) and (max-width:1365px){
+  .mdt-dau{--mdt-nco:14.5px;--mdt-ndem:0 12px 0 8px;--mdt-ncach:6px}
+}
+@media (min-width:761px) and (max-width:1279px){
+  .mdt-dau{--mdt-phai:0px}                             /* màn vừa: không chừa chỗ bên phải, dãy nút canh giữa phần còn lại */
+}
+@media (min-width:761px) and (max-width:919px){
+  .mdt-dau{--mdt-nc:40px;--mdt-nco:13.5px;--mdt-ndem:0 9px 0 6px;--mdt-nke:5px;--mdt-nic:20px;--mdt-ncach:4px}
+}
+@media (min-width:761px) and (max-width:819px){
+  .mdt-dai{display:none}
+  .mdt-ngan{display:inline}
+}
+/* Vẫn thiếu chỗ (trang có nút tài khoản, tên dài…): menu-dt.js đo rồi gắn thêm từng nấc gọn hơn, lần lượt hep0 → hep6 */
+@media (min-width:761px){
+  .mdt-dau.mdt-hep0 .mdt-nha{width:var(--mdt-nc);padding:0;gap:0;justify-content:center}
+  .mdt-dau.mdt-hep0 .mdt-nha>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .mdt-dau.mdt-hep1{--mdt-phai:0px;--mdt-nc:44px;--mdt-nco:14.5px;--mdt-ndem:0 12px 0 8px;--mdt-nke:7px;--mdt-nic:25px;--mdt-ncach:6px}
+  .mdt-dau.mdt-hep2{--mdt-nc:40px;--mdt-nco:13.5px;--mdt-ndem:0 9px 0 6px;--mdt-nke:5px;--mdt-nic:20px;--mdt-ncach:4px}
+  .mdt-dau.mdt-hep3 .mdt-dai{display:none}
+  .mdt-dau.mdt-hep3 .mdt-ngan{display:inline}
+  .mdt-dau.mdt-hep4{--mdt-ndem:0 10px}
+  .mdt-dau.mdt-hep4 .mdt-nav-nut:not(.mdt-nha) .mdt-nav-ic{display:none}
+  .mdt-dau.mdt-hep5{--mdt-ndem:0 8px;--mdt-ncach:3px}
+  .mdt-dau.mdt-hep5 .mdt-logo b{font-size:17px}
+  .mdt-dau.mdt-hep6 .mdt-logo{padding-right:4px}
+  .mdt-dau.mdt-hep6 .mdt-logo>span{display:none}
+}
+
+/* ---------- 6. Điện thoại (đến 760 px): logo + nút ☰, bấm mở bảng chuyên mục ---------- */
+@media (max-width:760px){
+  .mdt-trong{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:8px!important;min-height:60px;padding:8px 12px!important}
+  .mdt-logo{gap:10px;margin-right:auto;padding:4px 12px 4px 4px;border-radius:16px}
+  .mdt-logo svg{width:36px;height:36px}
+  .mdt-logo b{font-size:20px}
+  .mdt-logo small{font-size:8.5px}
+  .mdt-nut{display:grid;place-content:center;gap:4px;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:14px;background:#fff;
+    box-shadow:0 0 0 1.5px #dbe8fb inset,0 3px 10px rgba(20,90,170,.14);cursor:pointer;-webkit-appearance:none;appearance:none}
+  .mdt-nut i{display:block;width:20px;height:2.5px;border-radius:2px;background:#1668e3;transition:transform .2s,opacity .2s}
+  .mdt-dau.mo .mdt-nut{background:#1668e3}
+  .mdt-dau.mo .mdt-nut i{background:#fff}
+  .mdt-dau.mo .mdt-nut i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .mdt-dau.mo .mdt-nut i:nth-child(2){opacity:0}
+  .mdt-dau.mo .mdt-nut i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .mdt-ds{position:absolute;z-index:20;left:auto;right:10px;top:calc(100% + 2px);width:min(420px,calc(100% - 20px));flex-direction:column;align-items:stretch;justify-content:flex-start;
+    gap:4px;margin:0;padding:10px;border-radius:20px;background:#fff;box-shadow:0 0 0 1.5px #e3eefb,0 18px 40px rgba(15,46,114,.22);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .18s,visibility .18s;
+    max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+  .mdt-dau.mo .mdt-ds{opacity:1;visibility:visible;transform:none}
+  .mdt-ds .mdt-nav-nut{position:relative;width:100%;height:52px;justify-content:flex-start;gap:12px;padding:0 14px;border-radius:14px;font-size:16.5px;background:transparent;
+    box-shadow:none;transform:none}
+  .mdt-ds .mdt-nav-nut::after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-5px;border-right:2.5px solid #9db4d8;border-top:2.5px solid #9db4d8;
+    transform:rotate(45deg)}
+  .mdt-ds .mdt-nav-nut:active{background:#eef5ff}
+  .mdt-ds .mdt-nav-nut.chon{background:linear-gradient(180deg,#2f8bff,#1668e3);color:#fff}
+  .mdt-ds .mdt-nav-nut.chon::after{border-color:#fff}
+  .mdt-ds .mdt-nav-ic{width:30px;height:30px}
+  /* Nhóm mở tại chỗ trong bảng menu */
+  .mdt-nhom{display:block;width:100%}
+  .mdt-ds .mdt-nhom>.mdt-mo::after{display:none}
+  .mdt-nhom .mdt-mui{width:20px;height:20px;margin:0 0 0 auto;opacity:1;color:#9db4d8}
+  .mdt-nhom .mdt-mo.chon .mdt-mui{color:#fff}
+  .mdt-ds .mdt-nhom.mo>.mdt-mo{background:#eef5ff;box-shadow:none}
+  .mdt-ds .mdt-nhom.mo>.mdt-mo.chon{background:linear-gradient(180deg,#2f8bff,#1668e3)}
+  .mdt-bang,.mdt-nhom.rong>.mdt-bang{display:none;position:static;width:auto;margin:2px 0 6px 14px;padding:2px 0 2px 8px;border-radius:0;border-left:2px solid #dbe8fb;
+    background:none;box-shadow:none;opacity:1;visibility:visible;transform:none!important;transition:none}
+  .mdt-bang::before{display:none}
+  .mdt-nhom.mo>.mdt-bang{display:block}
+  .mdt-lop{padding:0 4px 2px}
+  .mdt-lop i{display:none}
+  .mdt-lop a{height:42px}
+  .mdt-muc,.mdt-muc.gon{padding:9px 10px}
+  .mdt-nen{display:block;position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:rgba(10,30,70,.28);opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+  .mdt-dau.mo .mdt-nen{opacity:1;visibility:visible}
+  .mdt-dau.mo{z-index:70!important}
+  /* Nút tài khoản (trang Tiếng Việt lớp 1–5) co lại khi thiếu chỗ – tên bé rút gọn bằng dấu “…” – để nút ☰ luôn sát lề phải */
+  .mdt-trong>.tkn{flex:0 1 auto!important}
+}
+@media (max-width:380px){
+  .mdt-trong{gap:6px!important;padding:8px 10px!important}
+  .mdt-logo{gap:7px;padding:4px 10px 4px 4px}
+  .mdt-logo svg{width:32px;height:32px}
+  .mdt-logo b{font-size:17px}
+  .mdt-nut{width:40px;height:40px}
+}
+@media (max-width:360px){
+  .mdt-logo small{display:none}
+  .mdt-mon{grid-template-columns:1fr}
+}
+@media (max-width:340px){
+  .mdt-logo b{font-size:15.5px}
+  .mdt-logo svg{width:30px;height:30px}
+  .mdt-trong>.tkn .tkn-mui{display:none}
+}
+
+/* ---------- 7. Trước khi menu-dt.js chạy ----------
+   Danh sách liên kết viết sẵn trong HTML được giữ chỗ nhưng chưa hiện, để không nháy từ danh sách cũ sang menu mới.
+   Quá 4 giây mà menu-dt.js vẫn chưa dựng xong (mạng lỗi, tắt JavaScript) thì hiện danh sách ấy thành một hàng nút cuộn ngang. */
+.mdt-dau:not(.mdt-san) .mdt-ds{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;visibility:hidden;animation:mdt-cho 0s linear 4s forwards}
+.mdt-dau:not(.mdt-san) .mdt-ds::-webkit-scrollbar{display:none}
+@keyframes mdt-cho{to{visibility:visible}}
+@media (max-width:760px){
+  .mdt-dau:not(.mdt-san) .mdt-ds{left:10px;right:10px;width:auto;flex-direction:row;align-items:center;gap:6px;padding:8px;border-radius:16px;overflow-x:auto;overflow-y:hidden;animation-name:mdt-cho-dt}
+  .mdt-dau:not(.mdt-san) .mdt-ds>a{height:40px;padding:0 12px 0 8px;font-size:14px;box-shadow:0 0 0 1.5px #dbe8fb inset}
+  @keyframes mdt-cho-dt{to{visibility:visible;opacity:1;transform:none}}
+}
+
+/* ---------- 8. Giảm chuyển động, in ấn ---------- */
+@media (prefers-reduced-motion:reduce){
+  .mdt-nav-nut,.mdt-ds,.mdt-ds>a,.mdt-mui,.mdt-bang,.mdt-muc,.mdt-lop a,.mdt-nut i,.mdt-nen{transition:none!important}
+  .mdt-nav-nut:hover,.mdt-ds>a:hover{transform:none}
+}
+/* In: trang nào trước nay ẩn đầu trang khi in (CSS của trang đó) thì vẫn ẩn; ở đây chỉ ẩn các phần bật mở */
+@media print{
+  .mdt-bang,.mdt-nen,.mdt-nut{display:none!important}
+}
