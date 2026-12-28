@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đi chợ tính tiền – Trò chơi tiền Việt Nam cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Đi chợ tính tiền miễn phí: chọn tờ tiền trả đủ giá, tính tổng tiền mua hàng, tính tiền thối lại bằng tiền Việt Nam. 3 cấp độ theo Toán lớp 2–5.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đi chợ tính tiền – Trò chơi tiền Việt Nam cho bé | Góc Học Tập">
+<meta property="og:description" content="Trả tiền, tính tổng và tính tiền thối lại bằng tờ tiền Việt Nam: luyện toán ứng dụng cho học sinh tiểu học.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.dc { width: min(100%, 600px); margin: 0 auto; }
+.dc-hoi { margin: 2px 0 10px; text-align: center; font: 800 21px/1.35 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.dc-hoi small { display: block; font: 600 13.5px/1.4 'Be Vietnam Pro', sans-serif; color: #94a3b8; }
+.dc-quay { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 14px; border-radius: 22px;
+  background: linear-gradient(180deg, #fff7ed, #ffedd5); box-shadow: inset 0 0 0 3px #fdba74, 0 12px 26px rgba(0, 0, 0, .3); }
+.dc-hang { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 104px; padding: 10px 10px 8px; border-radius: 16px; background: #fff;
+  box-shadow: 0 3px 0 #fed7aa; }
+.dc-hang i { font-style: normal; font-size: 38px; line-height: 1.1; }
+.dc-hang span { font-weight: 700; font-size: 13.5px; color: #7c2d12; text-align: center; }
+.dc-hang b { padding: 2px 10px; border-radius: 999px; background: #dc2626; color: #fff; font: 800 15px/1.4 'Baloo 2', sans-serif; }
+.dc-dua { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font-weight: 700; color: #7c2d12; }
+.dc-tien { display: block; }
+.dc-vi { display: grid; grid-template-columns: repeat(var(--cot, 4), minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.dc-vi button { padding: 0; border-radius: 10px; transition: transform .1s; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+.dc-vi button:active { transform: translateY(2px) scale(.97); }
+.dc-khay { min-height: 72px; margin-top: 12px; padding: 10px; border-radius: 16px; background: rgba(15, 23, 42, .6); border: 1.5px dashed rgba(148, 163, 184, .4);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dc-khay:empty::before { content: 'Chạm vào tờ tiền ở trên để lấy ra trả. Chạm vào tờ tiền ở đây để cất lại.'; color: #94a3b8; font-size: 13.5px; }
+.dc-khay button { width: 84px; padding: 0; border-radius: 8px; }
+.dc-khay button.moi { animation: dcVao .2s ease; }
+@keyframes dcVao { from { transform: translateY(-12px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.dc-tong { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-weight: 700; color: #cbd5e1; }
+.dc-tong b { font: 800 24px/1.2 'Baloo 2', sans-serif; color: #fde047; }
+.dc-ds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.dc-ds button { height: 62px; border-radius: 18px; font: 800 24px/1 'Baloo 2', sans-serif; color: #0f172a;
+  background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 6px 0 #94a3b8, 0 10px 20px rgba(0, 0, 0, .28); transition: transform .1s, opacity .25s; }
+.dc-ds button small { font: 700 13px/1 'Be Vietnam Pro', sans-serif; color: #64748b; }
+.dc-ds button:active { transform: translateY(3px); }
+.dc-ds button.dung { background: linear-gradient(180deg, #bbf7d0, #4ade80); box-shadow: 0 6px 0 #15803d, 0 0 22px rgba(74, 222, 128, .45); }
+.dc-ds button.sai { background: linear-gradient(180deg, #fecaca, #f87171); box-shadow: 0 6px 0 #b91c1c; }
+.dc-ds button.mo { opacity: .35; }
+.dc-ds button.loai { opacity: .15; pointer-events: none; text-decoration: line-through; }
+.dc-gt { margin-top: 14px; padding: 12px 14px; border-radius: 16px; font-size: 15px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.dc-gt b.ok { color: #4ade80; } .dc-gt b.no { color: #fca5a5; }
+.dc-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .dc-vi { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dc-hang { min-width: 92px; padding: 8px 6px 6px; } .dc-hang i { font-size: 32px; }
+  .dc-khay button { width: 72px; } .dc-ds button { height: 56px; font-size: 21px; } .dc-hoi { font-size: 19px; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/di-cho-tinh-tien">
+  <meta property="og:url" content="https://gochoctap.vn/di-cho-tinh-tien">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Đi chợ tính tiền", "description": "Chơi Đi chợ tính tiền miễn phí: chọn tờ tiền trả đủ giá, tính tổng tiền mua hàng, tính tiền thối lại bằng tiền Việt Nam. 3 cấp độ theo Toán lớp 2–5.", "url": "https://gochoctap.vn/di-cho-tinh-tien", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Đi chợ tính tiền", "item": "https://gochoctap.vn/di-cho-tinh-tien"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Đi chợ tính tiền">
+  <span class="game-seo-guide__badge">Toán học · Lớp 2–5</span>
+  <h1>Đi chợ tính tiền – Trò chơi làm quen tiền Việt Nam cho học sinh</h1>
+  <p><strong>Đi chợ tính tiền</strong> giúp bé luyện các bài toán về <strong>tiền Việt Nam</strong> trong sách Toán lớp 2 và lớp 3 qua những tình huống mua bán quen thuộc: lấy tiền trả đủ giá món hàng, tính tổng số tiền khi mua nhiều món và tính số tiền người bán phải trả lại. Các tờ tiền trong trò chơi được vẽ đơn giản, đúng mệnh giá và màu chủ đạo để bé dễ nhận ra khi đi mua sắm thật.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn cấp độ: <strong>Dễ</strong> (lớp 2, tờ 1.000 đến 10.000 đồng), <strong>Vừa</strong> (lớp 3, đến 50.000 đồng), <strong>Khó</strong> (lớp 4–5, đến 500.000 đồng). Mỗi lượt có 10 câu.</li>
+    <li><strong>Trả đủ tiền:</strong> chạm vào tờ tiền để lấy ra khay, chạm vào tờ trong khay để cất lại, đủ đúng số tiền thì bấm <em>Trả tiền</em>.</li>
+    <li><strong>Tính tổng</strong> và <strong>Tiền thối lại:</strong> tính nhẩm rồi chọn một trong bốn đáp án.</li>
+    <li>Sau mỗi câu có lời giải bằng phép tính để bé kiểm tra lại.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Lấy tờ tiền lớn nhất không vượt quá số tiền cần trả trước, rồi lấy tiếp các tờ nhỏ hơn: vừa nhanh vừa ít tờ.</li>
+    <li>Tiền thối lại = số tiền đưa cho người bán − giá món hàng.</li>
+    <li>Cộng các số tròn nghìn: chỉ cần cộng phần nghìn rồi thêm “nghìn đồng”, ví dụ 15.000 + 8.000 = 23 nghìn đồng.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Bé nhận biết mệnh giá các tờ tiền, luyện cộng trừ trong phạm vi lớn với số tròn nghìn và hiểu giá trị của đồng tiền qua tình huống mua bán gần gũi, chuẩn bị cho việc tự đi mua đồ dùng học tập.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Tờ tiền trong trò chơi có giống tiền thật không?</strong> Tờ tiền được vẽ đơn giản, chỉ giữ mệnh giá và màu chủ đạo để bé dễ nhận biết, không sao chép hình ảnh in trên tiền thật.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tinh-ra-24">Tính ra 24</a>
+    <a href="/can-bang-toan">Cân bằng toán học</a>
+    <a href="/o-so-ma-thuat">Ô số ma thuật</a>
+    <a href="/ghep-so-2048">Ghép số 2048</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var SO_CAU = 10;
+  /* Mệnh giá và màu chủ đạo của tờ tiền (vẽ đơn giản, không chép hình in trên tiền thật) */
+  var TIEN = {
+    1000: ['#cdb98a', '#7a6232'], 2000: ['#c19a6b', '#6b4a24'], 5000: ['#8fa9c9', '#334d73'], 10000: ['#e0b450', '#7a5512'],
+    20000: ['#5b8fd6', '#173f80'], 50000: ['#d27aa6', '#7a1f4f'], 100000: ['#6fae6a', '#1f5a22'], 200000: ['#d06a52', '#7a2414'], 500000: ['#4fb6c6', '#0f5a66']
+  };
+  var CAP = {
+    de: { ten: 'Dễ', to: [1000, 2000, 5000, 10000], buoc: 1000, hang: 'de' },
+    vua: { ten: 'Vừa', to: [1000, 2000, 5000, 10000, 20000, 50000], buoc: 1000, hang: 'vua' },
+    kho: { ten: 'Khó', to: [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000], buoc: 1000, hang: 'kho' }
+  };
+  /* Món hàng: [biểu tượng, tên, giá thấp, giá cao] theo cấp */
+  var HANG = {
+    de: [['✏️', 'Bút chì', 2000, 5000], ['📏', 'Thước kẻ', 3000, 6000], ['🧽', 'Cục tẩy', 2000, 4000], ['📒', 'Quyển vở', 5000, 9000],
+      ['🍬', 'Gói kẹo', 4000, 9000], ['🥚', 'Quả trứng', 3000, 4000], ['🧃', 'Hộp sữa', 6000, 9000], ['🎈', 'Bóng bay', 3000, 8000], ['🥖', 'Bánh mì', 8000, 15000], ['🍌', 'Nải chuối', 10000, 18000]],
+    vua: [['🍎', 'Túi táo', 30000, 49000], ['📕', 'Truyện tranh', 18000, 35000], ['🍦', 'Que kem', 8000, 15000], ['🖍️', 'Hộp bút màu', 25000, 45000],
+      ['🧸', 'Gấu bông', 50000, 90000], ['🥛', 'Chai sữa', 12000, 28000], ['🍉', 'Quả dưa hấu', 20000, 40000], ['🧁', 'Bánh ngọt', 9000, 18000], ['📒', 'Lốc vở', 30000, 60000], ['🪀', 'Đồ chơi', 15000, 35000]],
+    kho: [['🎒', 'Cặp sách', 150000, 320000], ['👟', 'Đôi giày', 180000, 450000], ['⚽', 'Quả bóng', 90000, 200000], ['🎨', 'Bộ màu vẽ', 60000, 130000],
+      ['📚', 'Bộ sách', 80000, 220000], ['🧥', 'Áo khoác', 120000, 350000], ['🪁', 'Con diều', 25000, 60000], ['🍱', 'Hộp cơm', 35000, 70000], ['🧩', 'Bộ xếp hình', 70000, 160000], ['⌚', 'Đồng hồ', 150000, 400000]]
+  };
+  function nn(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function chon(ds) { return ds[Math.floor(Math.random() * ds.length)]; }
+  function dong(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function gia(h, cap) { var buoc = cap.buoc * (h[3] >= 100000 ? 5 : 1); return Math.round(nn(h[2], h[3]) / buoc) * buoc; }
+  function veTien(v, nho) {
+    var m = TIEN[v], s = dong(v);
+    return '<svg class="dc-tien" viewBox="0 0 120 60" role="img" aria-label="Tờ ' + s + ' đồng">'
+      + '<rect x="1" y="1" width="118" height="58" rx="7" fill="' + m[0] + '" stroke="' + m[1] + '" stroke-width="2"/>'
+      + '<rect x="6" y="6" width="108" height="48" rx="5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>'
+      + '<circle cx="22" cy="30" r="11" fill="rgba(255,255,255,.35)" stroke="' + m[1] + '" stroke-width="1.2"/>'
+      + '<circle cx="22" cy="30" r="5.5" fill="none" stroke="' + m[1] + '" stroke-width="1" stroke-dasharray="2 2"/>'
+      + '<text x="' + (s.length > 6 ? 78 : 76) + '" y="35" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="' + (s.length > 6 ? 18 : s.length > 5 ? 20.5 : 22) + '" fill="' + m[1] + '">' + s + '</text>'
+      + '<text x="78" y="48" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.5" fill="' + m[1] + '">ĐỒNG</text>'
+      + '<text x="111" y="15" text-anchor="end" font-family="Baloo 2,sans-serif" font-weight="800" font-size="8" fill="' + m[1] + '" opacity=".8">' + s + '</text></svg>';
+  }
+  function hangHtml(h, g) { return '<div class="dc-hang"><i aria-hidden="true">' + h[0] + '</i><span>' + h[1] + '</span><b>' + dong(g) + 'đ</b></div>'; }
+  function luaChon(dung, buoc) {
+    var lua = [dung], thu = [buoc, -buoc, 2 * buoc, -2 * buoc, 10 * buoc, -10 * buoc, 5 * buoc, -5 * buoc];
+    KTC.tron(thu).forEach(function (d) { if (lua.length < 4 && dung + d > 0 && lua.indexOf(dung + d) < 0) lua.push(dung + d); });
+    return KTC.tron(lua);
+  }
+  /* ---------- Ba dạng câu ---------- */
+  function cauTra(cap) {
+    var h = chon(HANG[cap.hang]), g = gia(h, cap);
+    return { loai: 'tra', hoi: 'Lấy đủ tiền để mua ' + h[1].toLowerCase(), phu: 'Chạm tờ tiền để lấy ra, tổng phải đúng bằng giá', quay: hangHtml(h, g), dung: g,
+      giai: 'Cách lấy nhanh: chọn tờ lớn nhất không quá số tiền còn thiếu, cứ thế đến khi đủ ' + dong(g) + ' đồng. Ví dụ: ' + cachTra(g, cap).map(dong).join(' + ') + ' = ' + dong(g) + ' đồng.' };
+  }
+  function cachTra(g, cap) {
+    var con = g, ds = [], to = cap.to.slice().sort(function (a, b) { return b - a; });
+    to.forEach(function (v) { while (con >= v) { ds.push(v); con -= v; } });
+    return ds;
+  }
+  function cauTong(cap) {
+    var so = cap === CAP.de ? 2 : nn(2, 3), ds = KTC.tron(HANG[cap.hang].slice()).slice(0, so), gs = ds.map(function (h) { return gia(h, cap); });
+    var tong = gs.reduce(function (a, b) { return a + b; }, 0);
+    return { loai: 'tong', hoi: 'Mua tất cả hết bao nhiêu tiền?', phu: 'Cộng giá các món hàng', quay: ds.map(function (h, i) { return hangHtml(h, gs[i]); }).join(''), dung: tong,
+      lua: luaChon(tong, cap.buoc * (tong >= 100000 ? 5 : 1)), giai: gs.map(dong).join(' + ') + ' = <b>' + dong(tong) + '</b> đồng.' };
+  }
+  function cauThoi(cap) {
+    var h = chon(HANG[cap.hang]), g = gia(h, cap), to = cap.to.filter(function (v) { return v > g; });
+    var dua = to.length ? to[0] : null;
+    if (!dua || dua - g < cap.buoc) { dua = cap.to[cap.to.length - 1] * (g >= cap.to[cap.to.length - 1] ? 2 : 1); }
+    if (dua <= g) dua = g + cap.to[cap.to.length - 1];
+    var thoi = dua - g;
+    return { loai: 'thoi', hoi: 'Người bán trả lại bao nhiêu tiền?', phu: 'Mua ' + h[1].toLowerCase() + ', đưa người bán số tiền bên dưới', quay: hangHtml(h, g)
+      + '<div class="dc-dua" style="flex-basis:100%">Đưa: <span style="width:110px;display:inline-block">' + veTien(dua > 500000 ? 500000 : dua) + '</span>' + (dua > 500000 ? ' × ' + dua / 500000 : '') + '</div>',
+      dung: thoi, lua: luaChon(thoi, cap.buoc * (thoi >= 100000 ? 5 : 1)), giai: dong(dua) + ' − ' + dong(g) + ' = <b>' + dong(thoi) + '</b> đồng.' };
+  }
+  function taoCau(capMa, loai) { var cap = CAP[capMa]; return loai === 'tra' ? cauTra(cap) : loai === 'tong' ? cauTong(cap) : cauThoi(cap); }
+
+  var T = KTC.tao({
+    ma: 'di-cho-tinh-tien', ten: 'Đi chợ tính tiền', bieu: '🛒', mau: ['#fb923c', '#16a34a'],
+    huongDan: {
+      mucTieu: 'Trả đúng số tiền, tính đúng tổng tiền và tiền thối lại khi mua hàng.',
+      cachChoi: '<b>Trả đủ tiền:</b> chạm tờ tiền để lấy ra khay, chạm tờ trong khay để cất lại, đủ thì bấm Trả tiền. <b>Tính tổng</b>, <b>Tiền thối:</b> chọn một trong bốn đáp án.',
+      meo: 'Lấy tờ lớn nhất không quá số tiền cần trả trước. Tiền thối = tiền đưa − giá hàng.'
+    }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null;
+  function moBatDau() {
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0);
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_CAU + ' câu: trả đủ tiền, tính tổng và tính tiền thối lại.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · lớp 2 · đến 10.000đ'], ['vua', 'Vừa · lớp 3 · đến 50.000đ'], ['kho', 'Khó · lớp 4–5 · đến 500.000đ']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': ' + k + '/' + SO_CAU + ' câu đúng' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    var ds = KTC.tron(['tra', 'tra', 'tra', 'tra', 'tong', 'tong', 'tong', 'thoi', 'thoi', 'thoi']);
+    st = { cap: cap, ds: ds, so: 0, dung: 0, chuoi: 0, chuoiMax: 0 };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    moCau();
+  }
+  function moCau() {
+    var c = st.cau = taoCau(st.cap, st.ds[st.so]), cap = CAP[st.cap]; st.daTra = false;
+    T.dat('cau', (st.so + 1) + '/' + SO_CAU); T.tien(st.so / SO_CAU);
+    var html = '<div class="dc"><div class="dc-hoi">' + c.hoi + '<small>' + c.phu + '</small></div><div class="dc-quay">' + c.quay + '</div>';
+    if (c.loai === 'tra') {
+      html += '<div class="dc-vi" id="dcVi" style="--cot:' + Math.min(cap.to.length, 5) + '">' + cap.to.map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="Lấy tờ ' + dong(v) + ' đồng">' + veTien(v) + '</button>'; }).join('') + '</div>'
+        + '<div class="dc-khay" id="dcKhay" aria-label="Tiền đã lấy"></div><div class="dc-tong"><span>Đã lấy:</span><b id="dcTong">0 đồng</b></div>';
+    } else html += '<div class="dc-ds" id="dcDs">' + c.lua.map(function (v) { return '<button type="button" data-v="' + v + '">' + dong(v) + ' <small>đồng</small></button>'; }).join('') + '</div>';
+    html += '<div id="dcGt"></div><div class="dc-dk">' + (c.loai === 'tra' ? '<button type="button" class="ktc-nut xanh" id="dcTra">✔ Trả tiền</button>' : '')
+      + '<button type="button" class="ktc-nut cam" id="dcGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="dcTiep" hidden>' + (st.so + 1 < SO_CAU ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    T.san.innerHTML = html;
+    if (c.loai === 'tra') {
+      c.khay = [];
+      document.getElementById('dcVi').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-v]'); if (!b || st.daTra) return;
+        if (c.khay.length >= 20) { T.bao('Khay đầy rồi, hãy dùng tờ tiền lớn hơn'); return; }
+        c.khay.push(Number(b.getAttribute('data-v'))); T.am('cham'); veKhay(true);
+      });
+      document.getElementById('dcKhay').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-i]'); if (!b || st.daTra) return;
+        c.khay.splice(Number(b.getAttribute('data-i')), 1); T.am('cham'); veKhay();
+      });
+      document.getElementById('dcTra').onclick = function () {
+        if (st.daTra) return;
+        var tong = c.khay.reduce(function (a, b) { return a + b; }, 0);
+        if (!tong) { T.bao('Hãy lấy tiền ra khay trước nhé!'); return; }
+        var dung = tong === c.dung;
+        ketCau(dung, dung ? 'Bé đã trả đúng ' + dong(c.dung) + ' đồng bằng ' + c.khay.length + ' tờ tiền.' + (c.khay.length > cachTra(c.dung, cap).length ? ' ' + c.giai : '')
+          : (tong < c.dung ? 'Còn thiếu ' + dong(c.dung - tong) + ' đồng. ' : 'Thừa ' + dong(tong - c.dung) + ' đồng. ') + c.giai, document.getElementById('dcKhay'));
+      };
+    } else {
+      document.getElementById('dcDs').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-v]'); if (!b || st.daTra) return;
+        var dung = Number(b.getAttribute('data-v')) === c.dung;
+        document.querySelectorAll('#dcDs button').forEach(function (x) { if (Number(x.getAttribute('data-v')) === c.dung) x.classList.add('dung'); else if (x !== b) x.classList.add('mo'); });
+        if (!dung) b.classList.add('sai');
+        ketCau(dung, c.giai, b);
+      });
+    }
+    document.getElementById('dcTiep').onclick = function () { st.so++; if (st.so >= SO_CAU) ketThuc(); else moCau(); };
+    T.ganGoiY(document.getElementById('dcGoiY'), function () {
+      if (st.daTra) return false;
+      if (c.loai === 'tra') {
+        var con = c.dung - c.khay.reduce(function (a, b) { return a + b; }, 0);
+        if (con < 0) { T.bao('Đang thừa ' + dong(-con) + ' đồng, hãy cất bớt tiền lại'); return false; }
+        if (!con) { T.bao('Đủ rồi, bấm Trả tiền nhé!'); return false; }
+        var v = cachTra(con, cap)[0]; c.khay.push(v); veKhay(true); T.bao('Đã lấy giúp tờ ' + dong(v) + ' đồng'); return true;
+      }
+      var sai = Array.prototype.filter.call(document.querySelectorAll('#dcDs button:not(.loai)'), function (b) { return Number(b.getAttribute('data-v')) !== c.dung; });
+      if (sai.length <= 1) { T.bao('Chỉ còn hai đáp án, bé chọn nhé!'); return false; }
+      sai[Math.floor(Math.random() * sai.length)].classList.add('loai'); return true;
+    });
+  }
+  /* Vẽ lại khay; chỉ tờ vừa lấy mới có hiệu ứng rơi vào */
+  function veKhay(moi) {
+    var c = st.cau, tong = c.khay.reduce(function (a, b) { return a + b; }, 0), n = c.khay.length;
+    document.getElementById('dcKhay').innerHTML = c.khay.map(function (v, i) { return '<button type="button" data-i="' + i + '"' + (moi && i === n - 1 ? ' class="moi"' : '') + ' aria-label="Cất tờ ' + dong(v) + ' đồng">' + veTien(v, true) + '</button>'; }).join('');
+    var t = document.getElementById('dcTong'); t.textContent = dong(tong) + ' đồng';
+    t.style.color = tong === c.dung ? '#4ade80' : tong > c.dung ? '#fca5a5' : '#fde047';
+  }
+  function ketCau(dung, giai, nut) {
+    st.daTra = true;
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); if (nut) { var r = nut.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 10); } }
+    else { st.chuoi = 0; T.am('sai'); if (nut) T.rung(nut); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    document.getElementById('dcGt').innerHTML = '<div class="dc-gt">' + (dung ? '<b class="ok">✔ Chính xác!</b> ' : '<b class="no">✘ Chưa đúng.</b> ') + giai + '</div>';
+    ['dcGoiY', 'dcTra'].forEach(function (id) { var x = document.getElementById(id); if (x) x.hidden = true; });
+    var t = document.getElementById('dcTiep'); t.hidden = false; t.focus();
+  }
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.dung >= 9 ? 3 : st.dung >= 7 ? 2 : st.dung >= 5 ? 1 : 0;
+    var kl = T.doc('kyLuc', {}), k = kl[st.cap], moi = '';
+    if (st.dung > (k || 0)) { if (k) moi = 'Kỷ lục mới!'; kl[st.cap] = st.dung; T.luu('kyLuc', kl); }
+    var cap = st.cap;
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Nhà buôn nhí giỏi quá!' : sao ? 'Hoàn thành lượt mua sắm!' : 'Cố gắng thêm nhé!',
+      dong: ['Đúng <b>' + st.dung + '/' + SO_CAU + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>', sao < 3 ? 'Đúng từ 9 câu trở lên để được 3 sao.' : 'Tính tiền nhanh và chính xác!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

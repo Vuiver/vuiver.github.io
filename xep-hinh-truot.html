@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Xếp hình trượt – Xếp ô số và tranh 3×3 đến 5×5 | Góc Học Tập</title>
+<meta name="description" content="Chơi Xếp hình trượt miễn phí: trượt các ô số hoặc mảnh tranh về đúng chỗ trên bảng 3×3, 4×4, 5×5. Luôn giải được, có gợi ý nước đi và chấm sao.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Xếp hình trượt – Xếp ô số và tranh 3×3 đến 5×5 | Góc Học Tập">
+<meta property="og:description" content="Trượt các ô số hoặc mảnh tranh về đúng chỗ: bảng 3×3, 4×4, 5×5, luôn giải được.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.xh { width: min(100%, 470px); margin: 0 auto; text-align: center; }
+.xh-tren { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; color: #cbd5e1; font-size: 14px; }
+.xh-mau { width: 74px; height: 74px; border-radius: 10px; overflow: hidden; flex: none; box-shadow: 0 0 0 2px rgba(148, 163, 184, .45), 0 6px 14px rgba(0, 0, 0, .35); }
+.xh-mau svg { display: block; width: 100%; height: 100%; }
+.xh-tren p { margin: 0; text-align: left; line-height: 1.45; } .xh-tren b { color: #fde68a; }
+.xh-ban { position: relative; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; padding: 0; border-radius: 18px; overflow: hidden; touch-action: none;
+  background: #0b1530; box-shadow: inset 0 0 0 3px rgba(148, 163, 184, .3), 0 14px 30px rgba(0, 0, 0, .4); }
+.xh-o { position: absolute; left: 0; top: 0; width: calc(100% / var(--n)); height: calc(100% / var(--n)); padding: 3px; border: 0; background: none; color: inherit;
+  transition: transform .13s ease-out; cursor: pointer; }
+.xh-o > span { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 12px; overflow: hidden;
+  font: 800 calc(var(--co) * .42) / 1 'Baloo 2', sans-serif; color: #fff; text-shadow: 0 2px 3px rgba(0, 0, 0, .3); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22), 0 3px 6px rgba(0, 0, 0, .35); }
+.xh-o svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xh-o small { position: absolute; left: 4px; top: 3px; padding: 0 4px; border-radius: 6px; font: 800 calc(var(--co) * .16) / 1.25 'Baloo 2', sans-serif; color: #0f172a; background: rgba(255, 255, 255, .78); text-shadow: none; }
+.xh-o.dung-cho > span { box-shadow: inset 0 0 0 3px rgba(74, 222, 128, .9), inset 0 -4px 0 rgba(0, 0, 0, .22), 0 3px 6px rgba(0, 0, 0, .35); }
+.xh-o.goi-y > span { animation: xhNhay .7s ease-in-out 3; }
+@keyframes xhNhay { 50% { box-shadow: 0 0 0 4px #fbbf24, 0 0 22px rgba(251, 191, 36, .8); transform: scale(.94); } }
+.xh-ban.xong .xh-o { padding: 0; } .xh-ban.xong .xh-o > span { border-radius: 0; box-shadow: none; }
+.xh-ban.xong .xh-o small { opacity: 0; }
+.xh-o.cuoi { cursor: default; } .xh-o.cuoi > span { animation: xhHien .7s ease; }
+@keyframes xhHien { from { opacity: 0; } to { opacity: 1; } }
+.xh-ban.xong::after { content: ''; position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 0 0 4px #4ade80, 0 0 30px rgba(74, 222, 128, .5); pointer-events: none; }
+.xh-phu { position: absolute; inset: 0; z-index: 3; border-radius: 18px; overflow: hidden; animation: ktcHien .2s ease; pointer-events: none; }
+.xh-phu svg { width: 100%; height: 100%; display: block; }
+.xh-tb { min-height: 44px; margin-top: 12px; padding: 9px 12px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.45; color: #e2e8f0;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .2); }
+.xh-tb b { color: #fde68a; }
+.xh-dk { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 520px) { .xh-mau { width: 62px; height: 62px; } .xh-tren { font-size: 13px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/xep-hinh-truot">
+  <meta property="og:url" content="https://gochoctap.vn/xep-hinh-truot">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Xếp hình trượt", "description": "Chơi Xếp hình trượt miễn phí: trượt các ô số hoặc mảnh tranh về đúng chỗ trên bảng 3×3, 4×4, 5×5. Luôn giải được, có gợi ý nước đi và chấm sao.", "url": "https://gochoctap.vn/xep-hinh-truot", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Xếp hình trượt", "item": "https://gochoctap.vn/xep-hinh-truot"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Xếp hình trượt">
+  <span class="game-seo-guide__badge">Không gian · 6–12 tuổi</span>
+  <h1>Xếp hình trượt – Trượt ô số và mảnh tranh về đúng chỗ</h1>
+  <p><strong>Xếp hình trượt</strong> là trò chơi bảng ô vuông có một ô trống. Bé trượt các ô kề ô trống để đưa các số về đúng thứ tự từ 1 trở đi, hoặc ghép lại bức tranh bị xáo trộn. Bảng có ba cỡ: 3×3 cho bé mới chơi, 4×4 và 5×5 cho bé thích thử thách. Mỗi bàn được xáo bằng các nước trượt thật nên luôn giải được.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chạm vào một ô cùng hàng hoặc cùng cột với ô trống để trượt ô đó (và các ô ở giữa) về phía ô trống. Trên điện thoại có thể vuốt; trên máy tính dùng phím mũi tên.</li>
+    <li>Chế độ <strong>Ô số</strong>: xếp các số theo thứ tự từ trái sang phải, từ trên xuống dưới, ô trống ở góc dưới bên phải. Chế độ <strong>Tranh</strong>: ghép lại bức tranh giống tranh mẫu, mỗi mảnh có số nhỏ ở góc để bé đối chiếu.</li>
+    <li>Ô đã nằm đúng chỗ có viền xanh. Hoàn thành càng ít bước thì càng nhiều sao.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Xếp lần lượt hàng trên cùng trước, rồi cột bên trái, bảng sẽ thu nhỏ dần thành một bảng dễ hơn.</li>
+    <li>Hai ô cuối của một hàng nên đưa vào cùng lúc: đặt ô cuối vào chỗ trước, rồi xoay cả hai vào đúng vị trí.</li>
+    <li>Khi bí, bấm Gợi ý để biết ô nên trượt tiếp theo.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng hình dung không gian, lập kế hoạch nhiều bước và tính kiên nhẫn. Bé cũng luyện nhận biết thứ tự số và quan sát từng phần của một bức tranh.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có bàn nào không giải được không?</strong> Không. Bàn được tạo bằng cách trượt ngẫu nhiên từ bàn đã xếp xong, nên luôn có cách đưa về như cũ.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tangram">Tangram</a>
+    <a href="/gap-giay-duc-lo">Gấp giấy đục lỗ</a>
+    <a href="/xoay-hinh-doi-xung">Xoay và đối xứng</a>
+    <a href="/ghep-so-2048">Ghép số 2048</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* ---------- Bàn trượt: o[i] là số ô ở vị trí i (0 = ô trống); đích: 1..N-1 rồi ô trống ở cuối ---------- */
+  var CAP = {
+    de: { ten: 'Dễ', n: 3, xao: 40, toiThieu: 14, w: 1 },
+    vua: { ten: 'Vừa', n: 4, xao: 100, toiThieu: 0, w: 2.5 },
+    kho: { ten: 'Khó', n: 5, xao: 160, toiThieu: 0, w: 5 }
+  };
+  var GIOI_HAN = { 3: 200000, 4: 60000, 5: 100000 };
+  function banDich(n) { var o = []; for (var i = 1; i < n * n; i++) o.push(i); o.push(0); return o; }
+  function keGap(g, n) { var r = Math.floor(g / n), c = g % n, ds = []; if (r > 0) ds.push(g - n); if (r < n - 1) ds.push(g + n); if (c > 0) ds.push(g - 1); if (c < n - 1) ds.push(g + 1); return ds; }
+  /* Xáo bằng nước trượt ngẫu nhiên (không quay lại ngay nước vừa đi) nên bàn luôn giải được */
+  function xaoBan(n, buoc, r) {
+    var o = banDich(n), g = n * n - 1, truoc = -1;
+    for (var k = 0; k < buoc; k++) {
+      var ds = keGap(g, n).filter(function (x) { return x !== truoc; }), m = ds[Math.floor(r() * ds.length)];
+      o[g] = o[m]; o[m] = 0; truoc = g; g = m;
+    }
+    return o;
+  }
+  function daXong(o) { for (var i = 0; i < o.length - 1; i++) if (o[i] !== i + 1) return false; return true; }
+  /* Ước lượng khoảng cách: Manhattan (+ xung đột hàng, cột khi tìm nhanh với trọng số > 1) */
+  function uocLuong(o, n, xungDot) {
+    var s = 0, i, j;
+    for (i = 0; i < o.length; i++) { var v = o[i]; if (v) s += Math.abs(Math.floor((v - 1) / n) - Math.floor(i / n)) + Math.abs((v - 1) % n - i % n); }
+    if (!xungDot) return s;
+    for (var r = 0; r < n; r++) for (i = 0; i < n; i++) {
+      var a = o[r * n + i]; if (!a || Math.floor((a - 1) / n) !== r) continue;
+      for (j = i + 1; j < n; j++) { var b = o[r * n + j]; if (b && Math.floor((b - 1) / n) === r && (b - 1) % n < (a - 1) % n) s += 2; }
+    }
+    for (var c = 0; c < n; c++) for (i = 0; i < n; i++) {
+      var a2 = o[i * n + c]; if (!a2 || (a2 - 1) % n !== c) continue;
+      for (j = i + 1; j < n; j++) { var b2 = o[j * n + c]; if (b2 && (b2 - 1) % n === c && Math.floor((b2 - 1) / n) < Math.floor((a2 - 1) / n)) s += 2; }
+    }
+    return s;
+  }
+  /* A* (trọng số w): w = 1 với Manhattan cho lời giải ngắn nhất ở bàn 3×3; bàn lớn dùng w > 1 để tìm nhanh một lời giải tốt.
+     Trả về dãy số ô cần trượt, hoặc null khi vượt giới hạn số nút. */
+  function giai(o0, n, w, gioiHan) {
+    var heap = [], thay = new Map(), dem = 0, xd = w > 1;
+    function day(x) { heap.push(x); var i = heap.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (heap[p].f <= x.f) break; heap[i] = heap[p]; i = p; } heap[i] = x; }
+    function lay() {
+      var top = heap[0], x = heap.pop();
+      if (heap.length) { var i = 0, L = heap.length; for (;;) { var a = 2 * i + 1, b = a + 1, m = i, fm = x.f; if (a < L && heap[a].f < fm) { m = a; fm = heap[a].f; } if (b < L && heap[b].f < fm) m = b; if (m === i) break; heap[i] = heap[m]; i = m; } heap[i] = x; }
+      return top;
+    }
+    var h0 = uocLuong(o0, n, xd);
+    day({ s: o0.slice(), g: 0, f: w * h0, h: h0, gap: o0.indexOf(0), cha: null, mv: 0 });
+    thay.set(o0.join(','), 0);
+    while (heap.length) {
+      var x = lay();
+      if (x.h === 0) { var duong = []; while (x.cha) { duong.push(x.mv); x = x.cha; } return duong.reverse(); }
+      if (++dem > gioiHan) return null;
+      var ke = keGap(x.gap, n);
+      for (var k = 0; k < ke.length; k++) {
+        var m = ke[k], s = x.s.slice(); s[x.gap] = s[m]; s[m] = 0;
+        var key = s.join(','), g = x.g + 1, cu = thay.get(key);
+        if (cu !== undefined && cu <= g) continue;
+        thay.set(key, g);
+        var hh = uocLuong(s, n, xd);
+        day({ s: s, g: g, f: g + w * hh, h: hh, gap: m, cha: x, mv: x.s[m] });
+      }
+    }
+    return null;
+  }
+  function taoBan(C, r) {
+    for (var lan = 0; lan < 30; lan++) {
+      var o = xaoBan(C.n, C.xao, r);
+      if (daXong(o)) continue;
+      var duong = giai(o, C.n, C.w, GIOI_HAN[C.n]);
+      if (duong && duong.length >= C.toiThieu) return { o: o, L: duong.length };
+      if (!duong && lan > 3) return { o: o, L: C.xao };
+    }
+    return { o: o, L: C.xao };
+  }
+  function saoTheoBuoc(buoc, L) { return buoc <= 3 * L ? 3 : buoc <= 5 * L ? 2 : 1; }
+
+  /* ---------- Tranh: hai cảnh vẽ bằng SVG, mỗi mảnh là một khung nhìn của cảnh ---------- */
+  var CANH = [
+    '<defs><linearGradient id="xhTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>'
+    + '<rect width="300" height="300" fill="url(#xhTroi)"/>'
+    + '<g fill="none" stroke-width="9" opacity=".85"><path d="M-10 190 A160 160 0 0 1 310 190" stroke="#ef4444"/><path d="M0 190 A150 150 0 0 1 300 190" stroke="#f97316"/><path d="M10 190 A140 140 0 0 1 290 190" stroke="#facc15"/><path d="M20 190 A130 130 0 0 1 280 190" stroke="#22c55e"/><path d="M30 190 A120 120 0 0 1 270 190" stroke="#3b82f6"/><path d="M40 190 A110 110 0 0 1 260 190" stroke="#a855f7"/></g>'
+    + '<g fill="#fde047"><circle cx="252" cy="46" r="24"/></g><g stroke="#fde047" stroke-width="4" stroke-linecap="round"><path d="M252 10v-8M252 90v8M216 46h-8M288 46h8M227 21l-6-6M277 71l6 6M277 21l6-6M227 71l-6 6"/></g>'
+    + '<g fill="#fff"><ellipse cx="58" cy="44" rx="34" ry="14"/><ellipse cx="82" cy="36" rx="22" ry="14"/><ellipse cx="150" cy="70" rx="26" ry="10"/></g>'
+    + '<path d="M120 40l8 5 8-5M140 52l6 4 6-4" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>'
+    + '<path d="M0 200 Q70 150 150 190 T300 175 V300 H0z" fill="#86efac"/><path d="M0 240 Q90 200 170 235 T300 225 V300 H0z" fill="#22c55e"/>'
+    + '<rect x="168" y="168" width="78" height="56" fill="#fef3c7" stroke="#92400e" stroke-width="3"/><path d="M160 170 L207 132 L254 170z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>'
+    + '<rect x="198" y="190" width="18" height="34" fill="#92400e"/><rect x="176" y="182" width="16" height="16" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/><rect x="224" y="182" width="16" height="16" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>'
+    + '<rect x="56" y="196" width="12" height="44" fill="#78350f"/><circle cx="62" cy="184" r="26" fill="#15803d"/><circle cx="44" cy="198" r="16" fill="#166534"/><circle cx="80" cy="198" r="16" fill="#166534"/><circle cx="54" cy="178" r="4" fill="#ef4444"/><circle cx="70" cy="190" r="4" fill="#ef4444"/>'
+    + '<path d="M207 224 Q190 260 120 300 H160 Q215 262 216 224z" fill="#fde68a"/>'
+    + '<g><circle cx="30" cy="272" r="6" fill="#f472b6"/><circle cx="60" cy="285" r="6" fill="#facc15"/><circle cx="96" cy="268" r="6" fill="#a855f7"/><circle cx="250" cy="270" r="6" fill="#f472b6"/><circle cx="276" cy="288" r="6" fill="#facc15"/><circle cx="232" cy="292" r="5" fill="#fff"/></g>'
+    + '<path d="M0 248h110M0 262h110" stroke="#a16207" stroke-width="3"/><path d="M12 240v30M36 240v30M60 240v30M84 240v30M108 240v30" stroke="#a16207" stroke-width="4"/>',
+    '<defs><linearGradient id="xhBien" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>'
+    + '<rect width="300" height="300" fill="url(#xhBien)"/>'
+    + '<g fill="#fff" opacity=".18"><path d="M40 0h30L20 300H0z"/><path d="M140 0h24l-40 300h-26z"/><path d="M240 0h28l-60 300h-20z"/></g>'
+    + '<path d="M0 250 Q40 236 80 248 T160 246 T240 244 T300 240 V300 H0z" fill="#fde68a"/>'
+    + '<g fill="none" stroke-width="7" stroke-linecap="round"><path d="M30 252 Q18 220 32 196 T30 140" stroke="#16a34a"/><path d="M46 254 Q60 222 46 192 T52 150" stroke="#22c55e"/><path d="M270 246 Q284 214 270 186 T276 120" stroke="#15803d"/></g>'
+    + '<g fill="#fb7185"><path d="M200 250 q-4-26 6-34 q-10 10-14 0 q4 18-4 34z"/><path d="M222 248 q0-24 12-30 q-6 14 4 22z"/></g><circle cx="120" cy="270" r="9" fill="#f97316"/>'
+    + '<path d="M150 268 l7 -14 7 14 -14 -9h14z" fill="#f59e0b"/>'
+    + '<g><ellipse cx="96" cy="86" rx="30" ry="16" fill="#facc15"/><path d="M124 86 l20 -14v28z" fill="#facc15"/><circle cx="80" cy="82" r="4" fill="#0f172a"/><path d="M92 74v24M104 74v24" stroke="#1e293b" stroke-width="3"/></g>'
+    + '<g><ellipse cx="214" cy="140" rx="26" ry="13" fill="#f472b6"/><path d="M190 140 l-18 -12v24z" fill="#f472b6"/><circle cx="228" cy="136" r="4" fill="#0f172a"/></g>'
+    + '<g><ellipse cx="128" cy="190" rx="20" ry="10" fill="#a3e635"/><path d="M146 190 l14 -10v20z" fill="#a3e635"/><circle cx="117" cy="187" r="3" fill="#0f172a"/></g>'
+    + '<g><ellipse cx="240" cy="60" rx="18" ry="9" fill="#fb923c"/><path d="M222 60 l-12 -8v16z" fill="#fb923c"/><circle cx="250" cy="57" r="3" fill="#0f172a"/></g>'
+    + '<g fill="none" stroke="#e0f2fe" stroke-width="2"><circle cx="60" cy="40" r="6"/><circle cx="70" cy="22" r="4"/><circle cx="180" cy="100" r="5"/><circle cx="186" cy="84" r="3"/><circle cx="150" cy="30" r="5"/></g>'
+    + '<g><ellipse cx="60" cy="150" rx="22" ry="17" fill="#65a30d" stroke="#365314" stroke-width="3"/><circle cx="86" cy="146" r="8" fill="#84cc16"/><path d="M48 136l-8-6M72 136l6-8M48 166l-8 6M72 166l6 8" stroke="#84cc16" stroke-width="5" stroke-linecap="round"/></g>'
+  ];
+  var MAU_HANG = [['#f472b6', '#db2777'], ['#fb923c', '#ea580c'], ['#facc15', '#ca8a04'], ['#4ade80', '#16a34a'], ['#38bdf8', '#0284c7']];
+
+  var T = KTC.tao({
+    ma: 'xep-hinh-truot', ten: 'Xếp hình trượt', bieu: '🧩', mau: ['#38bdf8', '#a855f7'],
+    huongDan: {
+      mucTieu: 'Trượt các ô về đúng chỗ: số theo thứ tự 1, 2, 3… (ô trống ở góc dưới phải), hoặc ghép lại bức tranh giống tranh mẫu.',
+      cachChoi: 'Chạm một ô cùng hàng hoặc cùng cột với ô trống để trượt về phía ô trống. Điện thoại có thể vuốt, máy tính dùng phím mũi tên. Ô đã đúng chỗ có viền xanh.',
+      meo: 'Xếp xong hàng trên cùng rồi tới cột bên trái, bảng sẽ nhỏ dần. Hai ô cuối của một hàng nên đưa vào cùng lúc.'
+    },
+    khiThoat: function () { dungLai(); }
+  });
+  T.datSo([['buoc', 'Bước', '0'], ['gio', 'Thời gian', '0:00'], ['muc', '3 sao khi', '–']]);
+  var st = null, dongHo = 0;
+  function dungLai() { clearInterval(dongHo); dongHo = 0; if (st) st.xong = true; }
+  function moBatDau() {
+    dungLai(); st = null; T.san.innerHTML = ''; T.tien(0);
+    T.dat('buoc', '0'); T.dat('gio', '0:00'); T.dat('muc', '–');
+    T.batDau({
+      moTa: 'Trượt các ô về đúng chỗ để xếp lại dãy số hoặc bức tranh. Bàn luôn giải được.',
+      mac: { cap: 'de', kieu: 'so' },
+      luaChon: [
+        { ma: 'cap', nhan: 'Cỡ bảng', cac: [['de', 'Dễ · 3×3'], ['vua', 'Vừa · 4×4'], ['kho', 'Khó · 5×5']] },
+        { ma: 'kieu', nhan: 'Kiểu ô', cac: [['so', '🔢 Ô số'], ['tranh', '🖼️ Tranh']] }
+      ],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap + '-' + c.kieu]; return k ? '🏆 Ít bước nhất: ' + k.buoc + ' bước · nhanh nhất ' + doiGio(k.giay) : 'Chưa chơi bảng này'; },
+      khiBatDau: function (c) { batDauVan(c.cap, c.kieu); }
+    });
+  }
+  function doiGio(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function batDauVan(cap, kieu) {
+    dungLai();
+    var C = CAP[cap], b = taoBan(C, Math.random);
+    st = { cap: cap, kieu: kieu, C: C, n: C.n, o: b.o, L: b.L, buoc: 0, giay: 0, chay: false, xong: false, canh: Math.floor(Math.random() * CANH.length), duong: null, goiY: 0 };
+    T.dat('buoc', '0'); T.dat('gio', '0:00'); T.dat('muc', '≤ ' + 3 * st.L + ' bước'); T.tien(0);
+    var cs = st.canh, mau = kieu === 'tranh' ? '<svg viewBox="0 0 300 300" aria-hidden="true">' + CANH[cs] + '</svg>' : '';
+    T.san.innerHTML = '<div class="xh">'
+      + '<div class="xh-tren">' + (mau ? '<div class="xh-mau" title="Tranh mẫu">' + mau + '</div>' : '')
+      + '<p>Bảng <b>' + C.n + '×' + C.n + '</b> · ' + (kieu === 'tranh' ? 'ghép lại bức tranh giống tranh mẫu' : 'xếp số từ <b>1</b> đến <b>' + (C.n * C.n - 1) + '</b>') + '.<br>3 sao khi xong trong <b>' + 3 * st.L + '</b> bước.</p></div>'
+      + '<div class="xh-ban" id="xhBan" style="--n:' + C.n + '" role="grid" aria-label="Bảng xếp hình trượt"></div>'
+      + '<div class="xh-tb" id="xhTb" aria-live="polite">Chạm một ô cạnh ô trống để trượt.</div>'
+      + '<div class="xh-dk"><button type="button" class="ktc-nut" id="xhXao">↺ Bàn mới</button><button type="button" class="ktc-nut cam" id="xhGoiY">💡 Gợi ý</button></div></div>';
+    var ban = document.getElementById('xhBan');
+    veO();
+    ban.addEventListener('click', function (e) { if (st.vuot) { st.vuot = false; return; } var t = e.target.closest('.xh-o'); if (t) cham(Number(t.getAttribute('data-v'))); });
+    ban.addEventListener('pointerdown', function (e) { st.vuot = false; st.p0 = { x: e.clientX, y: e.clientY }; });
+    ban.addEventListener('pointerup', function (e) {
+      if (!st.p0) return; var dx = e.clientX - st.p0.x, dy = e.clientY - st.p0.y; st.p0 = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return;
+      st.vuot = true; truotHuong(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'phai' : 'trai') : (dy > 0 ? 'xuong' : 'len'));
+    });
+    document.getElementById('xhXao').onclick = function () { batDauVan(cap, kieu); };
+    T.ganGoiY(document.getElementById('xhGoiY'), goiY);
+    var dc = window.ResizeObserver ? new ResizeObserver(function () { capCo(); }) : null; if (dc) dc.observe(ban);
+    capCo();
+  }
+  function capCo() { var ban = document.getElementById('xhBan'); if (ban) ban.style.setProperty('--co', (ban.clientWidth / st.n) + 'px'); }
+  /* Vẽ các ô (mỗi giá trị một nút cố định, chỉ đổi vị trí khi trượt) */
+  function veO() {
+    var ban = document.getElementById('xhBan'), n = st.n, h = '', kich = 300 / n;
+    for (var v = 1; v < n * n; v++) {
+      var r0 = Math.floor((v - 1) / n), c0 = (v - 1) % n, mau = MAU_HANG[r0 % MAU_HANG.length];
+      var noi = st.kieu === 'tranh' ? manhTranh(v) + '<small>' + v + '</small>' : v;
+      h += '<button type="button" class="xh-o" data-v="' + v + '" aria-label="Ô ' + v + '"><span style="background:linear-gradient(160deg,' + mau[0] + ',' + mau[1] + ')">' + noi + '</span></button>';
+    }
+    ban.innerHTML = h;
+    datViTri();
+  }
+  /* Mảnh tranh thứ v: khung nhìn ô tương ứng của cảnh; đổi id gradient để mỗi mảnh dùng bản riêng */
+  function manhTranh(v) {
+    var n = st.n, kich = 300 / n, r0 = Math.floor((v - 1) / n), c0 = (v - 1) % n;
+    return '<svg viewBox="' + (c0 * kich) + ' ' + (r0 * kich) + ' ' + kich + ' ' + kich + '" preserveAspectRatio="none" aria-hidden="true">'
+      + CANH[st.canh].replace(/id="(xh\w+)"/g, 'id="$1' + v + '"').replace(/url\(#(xh\w+)\)/g, 'url(#$1' + v + ')') + '</svg>';
+  }
+  function datViTri() {
+    var n = st.n;
+    st.o.forEach(function (v, i) {
+      if (!v) return;
+      var el = document.querySelector('#xhBan .xh-o[data-v="' + v + '"]');
+      el.style.transform = 'translate(' + (i % n * 100) + '%,' + (Math.floor(i / n) * 100) + '%)';
+      el.classList.toggle('dung-cho', i === v - 1);
+      el.classList.remove('goi-y');
+    });
+  }
+  /* Chạm ô v: nếu cùng hàng/cột với ô trống thì trượt cả dãy ô ở giữa */
+  function cham(v) {
+    if (!st || st.xong) return;
+    var n = st.n, i = st.o.indexOf(v), g = st.o.indexOf(0), ri = Math.floor(i / n), ci = i % n, rg = Math.floor(g / n), cg = g % n, buoc;
+    if (ri === rg) buoc = ci < cg ? -1 : 1; else if (ci === cg) buoc = ri < rg ? -n : n; else { T.rung(document.querySelector('#xhBan .xh-o[data-v="' + v + '"]')); return; }
+    var dem = 0;
+    while (g !== i) { var m = g + buoc; st.o[g] = st.o[m]; st.o[m] = 0; g = m; dem++; }
+    diXong(dem);
+  }
+  /* Vuốt / phím mũi tên: ô ở phía ngược hướng của ô trống trượt theo hướng đó */
+  function truotHuong(h) {
+    if (!st || st.xong) return;
+    var n = st.n, g = st.o.indexOf(0), r = Math.floor(g / n), c = g % n, m = -1;
+    if (h === 'trai' && c < n - 1) m = g + 1; else if (h === 'phai' && c > 0) m = g - 1; else if (h === 'len' && r < n - 1) m = g + n; else if (h === 'xuong' && r > 0) m = g - n;
+    if (m < 0) return;
+    st.o[g] = st.o[m]; st.o[m] = 0; diXong(1);
+  }
+  function diXong(dem) {
+    if (!dem) return;
+    if (!st.chay) { st.chay = true; dongHo = setInterval(function () { if (!st || st.xong) return; if (!T.dangXemHd() && !document.hidden) { st.giay++; T.dat('gio', doiGio(st.giay)); } }, 1000); }
+    st.buoc += dem; T.dat('buoc', String(st.buoc)); T.am('cham');
+    datViTri();
+    var dung = st.o.filter(function (v, i) { return v && v === i + 1; }).length; T.tien(dung / (st.n * st.n - 1));
+    if (daXong(st.o)) { thang(); return; }
+    document.getElementById('xhTb').innerHTML = 'Đã đúng chỗ <b>' + dung + '/' + (st.n * st.n - 1) + '</b> ô.';
+  }
+  function goiY() {
+    if (!st || st.xong) return false;
+    var tb = document.getElementById('xhTb');
+    /* dùng lại lời giải đã tìm nếu bé đang đi đúng theo nó */
+    if (!st.duong || !st.duong.length || st.duongKhoa !== st.o.join(',')) {
+      st.duong = giai(st.o, st.n, st.C.w, GIOI_HAN[st.n]);
+    }
+    if (!st.duong || !st.duong.length) {
+      tb.innerHTML = '💡 Bàn đang khá rối. Xem lại thứ tự đúng trong 2 giây nhé.';
+      var ban = document.getElementById('xhBan'), phu = document.createElement('div');
+      phu.className = 'xh-phu';
+      phu.innerHTML = st.kieu === 'tranh' ? '<svg viewBox="0 0 300 300">' + CANH[st.canh] + '</svg>' : '';
+      if (st.kieu === 'tranh') { ban.appendChild(phu); setTimeout(function () { phu.remove(); }, 2000); }
+      return true;
+    }
+    var v = st.duong[0], el = document.querySelector('#xhBan .xh-o[data-v="' + v + '"]');
+    el.classList.remove('goi-y'); void el.offsetWidth; el.classList.add('goi-y');
+    var s = st.o.slice(), a = s.indexOf(v), g = s.indexOf(0); s[g] = v; s[a] = 0;
+    st.duong = st.duong.slice(1); st.duongKhoa = s.join(',');
+    st.goiY++;
+    tb.innerHTML = '💡 Trượt ô <b>' + v + '</b> đang nhấp nháy vào ô trống. Còn khoảng <b>' + (st.duong.length + 1) + '</b> bước nữa là xong.';
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || st.xong || e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('ktcPhu').hidden || !document.getElementById('xhBan')) return;
+    var h = { ArrowLeft: 'trai', ArrowRight: 'phai', ArrowUp: 'len', ArrowDown: 'xuong' }[e.key];
+    if (h) { e.preventDefault(); truotHuong(h); }
+  });
+  function thang() {
+    st.xong = true; clearInterval(dongHo); dongHo = 0; T.tien(1);
+    var ban = document.getElementById('xhBan'), n = st.n;
+    ban.classList.add('xong');
+    if (st.kieu === 'tranh') {
+      var cuoi = document.createElement('div'); cuoi.className = 'xh-o cuoi';
+      cuoi.style.transform = 'translate(' + ((n - 1) * 100) + '%,' + ((n - 1) * 100) + '%)';
+      cuoi.innerHTML = '<span>' + manhTranh(n * n) + '</span>'; ban.appendChild(cuoi);
+    }
+    document.getElementById('xhTb').innerHTML = '🎉 Xếp xong sau <b>' + st.buoc + '</b> bước!';
+    T.am('thang');
+    var sao = saoTheoBuoc(st.buoc, st.L), k = st.cap + '-' + st.kieu, kl = T.doc('kyLuc', {}), cu = kl[k], moi = '';
+    if (!cu || st.buoc < cu.buoc || st.giay < cu.giay) {
+      if (cu) moi = 'Kỷ lục mới!';
+      kl[k] = { buoc: cu ? Math.min(cu.buoc, st.buoc) : st.buoc, giay: cu ? Math.min(cu.giay, st.giay) : st.giay }; T.luu('kyLuc', kl);
+    }
+    var cap = st.cap, kieu = st.kieu;
+    setTimeout(function () {
+      T.ketQua({
+        sao: sao, thang: true, tieuDe: sao === 3 ? 'Xếp hình siêu đỉnh!' : 'Hoàn thành!',
+        dong: ['Bảng ' + st.n + '×' + st.n + ' · <b>' + st.buoc + '</b> bước · ' + doiGio(st.giay) + (st.goiY ? ' · ' + st.goiY + ' gợi ý' : ''),
+          sao === 3 ? 'Rất ít bước, giỏi lắm!' : '3 sao khi xong trong ' + 3 * st.L + ' bước, 2 sao khi trong ' + 5 * st.L + ' bước.'],
+        moi: moi,
+        nut: [{ chu: '⚙ Đổi bảng', ham: moBatDau }, { chu: '↻ Bàn mới', chinh: true, ham: function () { batDauVan(cap, kieu); } }]
+      });
+    }, 900);
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

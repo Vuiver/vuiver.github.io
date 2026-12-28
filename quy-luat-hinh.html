@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tìm Quy Luật Hình – 45 câu IQ Matrix | Góc Học Tập</title>
+<meta name="description" content="Chơi Tìm Quy Luật Hình miễn phí: 45 câu IQ Matrix chia 3 cấp Cơ bản 2x2, Nâng cao 3x3 và Chuyên gia. Chọn đáp án A–D, có giải thích quy luật chi tiết.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tìm Quy Luật Hình Online – 45 câu ma trận IQ Matrix cho bé | Góc Học Tập">
+<meta property="og:description" content="Luyện tư duy logic trừu tượng qua 45 câu ma trận hình học 2x2 và 3x3 có giải thích quy luật cho trẻ em.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+:root {
+  --sky1: #060d24; --sky2: #0e2354; --ink: #ffffff; --muted: #9eb9e8;
+  --blue1: #3d8bff; --blue2: #1a56d0; --blue3: #0c3285;
+  --yel1: #ffe15a; --yel2: #f6b512; --yel3: #c27e00;
+  --green1: #2fb45a; --green2: #1c883e;
+  --red1: #ff4d61; --red2: #d41e33;
+  --org1: #ff8a34; --org2: #d95b05;
+  --pur1: #a769ff; --pur2: #7230d4;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; height: auto; margin: 0; }
+body {
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(90% 70% at 50% 30%, var(--sky2), var(--sky1) 85%) fixed;
+  background-color: var(--sky1);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+  overflow-x: hidden;
+}
+.scene { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.scene::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(61,139,255,.08) 0%, transparent 70%),
+              linear-gradient(115deg, transparent 40%, rgba(120,180,255,.05) 40% 52%, transparent 52%);
+}
+.wrap {
+  position: relative; z-index: 1; max-width: 540px; margin: 0 auto;
+  padding: 12px 14px 28px; min-height: 100%; display: flex; flex-direction: column; align-items: center;
+}
+.disp { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+button { font: inherit; cursor: pointer; color: inherit; border: none; background: none; padding: 0; }
+button:focus-visible { outline: 3px solid var(--yel1); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+/* Nút 3D */
+.g3 {
+  border: 2px solid rgba(255,255,255,.32); background: linear-gradient(180deg, var(--blue1), var(--blue2));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.2),
+              0 5px 0 var(--blue3), 0 10px 18px -6px rgba(0,0,0,.6);
+  color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.25); transition: transform .08s, box-shadow .08s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.g3:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.2),
+              0 1px 0 var(--blue3), 0 4px 8px -4px rgba(0,0,0,.6);
+}
+.g3.yel {
+  background: linear-gradient(180deg, var(--yel1), var(--yel2)); color: #0f2e72;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 5px 0 var(--yel3), 0 10px 18px -6px rgba(0,0,0,.6);
+}
+.g3.yel:not(:disabled):active { box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 1px 0 var(--yel3); }
+.g3.green {
+  background: linear-gradient(180deg, #3bd96c, #25a850);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 5px 0 #156d32, 0 10px 18px -6px rgba(0,0,0,.6);
+}
+.g3.green:not(:disabled):active { box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 1px 0 #156d32; }
+
+.title-txt {
+  color: #fff; -webkit-text-stroke: 1.5px #0d2a6b; paint-order: stroke fill;
+  text-shadow: 0 3px 0 #0d2a6b, 0 6px 14px rgba(0,0,0,.45);
+}
+
+/* Top bar */
+.top-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.btn-tron { width: 44px; height: 44px; border-radius: 50%; font-size: 20px; flex: none; }
+.btn-tron svg { width: 22px; height: 22px; fill: currentColor; }
+.thong-tin-dau { text-align: center; flex: 1; min-width: 0; }
+.thong-tin-dau h1 { font-size: clamp(19px, 5vw, 26px); margin: 0; line-height: 1.1; }
+
+/* Tabs Cấp Độ */
+.thanh-cap-do {
+  display: flex; gap: 6px; background: rgba(8,20,55,.75); padding: 4px; border-radius: 20px;
+  border: 1.5px solid rgba(110,165,255,.25); box-shadow: 0 6px 16px rgba(0,0,0,.4);
+  margin-bottom: 14px; width: 100%; justify-content: space-between;
+}
+.btn-cd {
+  flex: 1; padding: 7px 4px; border-radius: 16px; font-size: 13px; font-weight: 800; color: var(--muted);
+  text-align: center; white-space: nowrap; transition: all .15s;
+}
+.btn-cd.dang-chon {
+  background: linear-gradient(180deg, var(--yel1), var(--yel2)); color: #0b2052;
+  box-shadow: 0 4px 12px rgba(246,181,18,.45);
+}
+/* Màn hẹp: 3 nút cấp độ không tràn ngang */
+@media (max-width: 420px) { .btn-cd { min-width: 0; padding: 7px 2px; font-size: 12px; } }
+@media (max-width: 360px) { .btn-cd { white-space: normal; line-height: 1.25; } }
+
+/* Thanh tiến độ câu hỏi */
+.thanh-tien-do-cau {
+  display: flex; width: 100%; justify-content: space-between; align-items: center;
+  background: rgba(12, 28, 68, 0.75); border: 1.5px solid rgba(110,165,255,.3); border-radius: 14px;
+  padding: 8px 14px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.3);
+}
+.tri-cau { font-family: "Baloo 2", sans-serif; font-size: 18px; font-weight: 800; color: #ffd600; }
+.tri-diem { font-family: "Baloo 2", sans-serif; font-size: 18px; font-weight: 800; color: #00e676; }
+
+/* Khung Ma Trận Quy Luật */
+.khung-ma-tran {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-radius: 24px;
+  border: 3px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(56, 189, 248, 0.15);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+.o-ma-tran {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+}
+.o-ma-tran svg { width: 85%; height: 85%; }
+.o-ma-tran.o-dau-hoi {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(217, 119, 6, 0.1) 100%) !important;
+  border: 2.5px dashed #fbbf24 !important;
+  color: #fef08a !important;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  animation: pulseQ 1.5s infinite ease-in-out;
+}
+@keyframes pulseQ {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(251, 191, 36, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 22px rgba(251, 191, 36, 0.8); }
+}
+.tieu-de-chon {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.luoi-dap-an {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto 12px;
+  justify-items: center;
+  box-sizing: border-box;
+}
+.the-dap-an {
+  width: 100%;
+  max-width: 80px;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  padding: 6px;
+  box-sizing: border-box;
+}
+.the-dap-an:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.4);
+}
+.the-dap-an:active { transform: scale(0.92); }
+.the-dap-an svg { width: 100%; height: 100%; pointer-events: none; }
+.the-dap-an.dung {
+  border-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.3) !important;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.8) !important;
+}
+.the-dap-an.sai {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.3) !important;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.8) !important;
+}
+
+/* Hộp giải thích */
+.hop-giai-thich {
+  background: rgba(10, 24, 60, 0.7); border: 1.5px solid rgba(110, 165, 255, 0.3);
+  border-radius: 14px; padding: 10px 14px; width: 100%; max-width: 420px;
+  font-size: 13px; line-height: 1.5; color: #fff; text-align: left;
+}
+
+/* Popup Kết Thúc */
+.popup-overlay {
+  position: fixed; inset: 0; background: rgba(4, 9, 25, 0.85); backdrop-filter: blur(8px);
+  z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.popup-box {
+  background: linear-gradient(180deg, #142a5c, #0a1738); border: 2.5px solid rgba(255, 214, 0, 0.6);
+  border-radius: 24px; padding: 24px 20px; width: 100%; max-width: 360px; text-align: center;
+  box-shadow: 0 12px 36px rgba(0,0,0,.7), 0 0 24px rgba(255, 214, 0, 0.25);
+}
+.popup-sao { font-size: 40px; margin-bottom: 6px; }
+
+#fireworksCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+
+/* Tinh chỉnh ma trận IQ sắc nét & thẻ đáp án */
+.top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.matrix-cell {
+  border-radius: 14px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35) !important;
+}
+@media (max-width: 480px) {
+  .khung-ma-tran {
+    max-width: min(86vw, 300px);
+    padding: 8px;
+    gap: 6px;
+    border-radius: 18px;
+  }
+  .luoi-dap-an {
+    gap: 6px;
+    max-width: 330px;
+  }
+  .the-dap-an {
+    max-width: 68px;
+    border-radius: 10px;
+    padding: 4px;
+  }
+}
+.o-hoi-cham {
+  animation: questionPulse 1.8s ease-in-out infinite alternate !important;
+}
+@keyframes questionPulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 4px #c084fc); }
+  100% { transform: scale(1.1); filter: drop-shadow(0 0 16px #e879f9); }
+}
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/quy-luat-hinh">
+  <meta property="og:url" content="https://gochoctap.vn/quy-luat-hinh">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tìm quy luật dãy hình", "description": "Chơi Tìm Quy Luật Hình miễn phí: 45 câu IQ Matrix chia 3 cấp Cơ bản 2x2, Nâng cao 3x3 và Chuyên gia. Chọn đáp án A–D, có giải thích quy luật chi tiết.", "url": "https://gochoctap.vn/quy-luat-hinh", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tìm quy luật dãy hình", "item": "https://gochoctap.vn/quy-luat-hinh"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="scene"></div>
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="wrap">
+  <!-- Top bar -->
+  <div class="top-bar">
+    <button id="btnQuayLai" class="btn-tron g3" title="Quay lại">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <div class="thong-tin-dau">
+      <h1 class="disp title-txt">Quy Luật Dãy Hình</h1>
+    
+    <button id="btnMoHuongDan" class="btn-huong-dan-chung" title="Hướng dẫn cách chơi" aria-label="Hướng dẫn cách chơi">
+  <svg class="icon-help" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+  <span class="btn-text-hd">Luật chơi</span>
+</button>
+  </div>
+    <button id="btnAmThanh" class="btn-tron g3" title="Bật/Tắt âm thanh">
+      <svg id="iconLoa" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </button>
+  </div>
+
+  <!-- Tabs Cấp Độ -->
+  <div class="thanh-cap-do">
+    <button class="btn-cd dang-chon" data-capdo="1">🟢 Cơ bản (2×2)</button>
+    <button class="btn-cd" data-capdo="2">🟡 Nâng cao (3×3)</button>
+    <button class="btn-cd" data-capdo="3">🟠 Chuyên gia</button>
+  </div>
+
+  <!-- Thanh Tiến Độ -->
+  <div class="thanh-tien-do-cau">
+    <div class="tri-cau" id="txtCauHoi">Câu 1 / 10</div>
+    <div class="tri-diem" id="txtDiemSo">Đúng: 0</div>
+  </div>
+
+  <!-- Khung Ma Trận Quy Luật -->
+  <div class="khung-ma-tran" id="khungMaTran"></div>
+
+  <!-- 4 Đáp Án -->
+  <div class="tieu-de-chon">Chọn hình thích hợp vào dấu hỏi (?):</div>
+  <div class="luoi-dap-an" id="luoiDapAn"></div>
+
+  <!-- Giải thích -->
+  <div class="hop-giai-thich hidden" id="hopGiaiThich">
+    💡 <b>Quy luật:</b> <span id="txtGiaiThich"></span>
+  </div>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tìm Quy Luật Hình">
+  <span class="game-seo-guide__badge">Ma trận Logic IQ · Học sinh Tiểu học (7–12 tuổi)</span>
+  <h2>Tìm Quy Luật Hình (IQ Matrix) – 45 câu suy luận ma trận hình học</h2>
+  <p>Tìm Quy Luật Hình (Pattern Matrix) rèn khả năng tư duy trừu tượng tương tự các bài kiểm tra IQ Raven chuẩn quốc tế. Với 45 câu hỏi hình ảnh trực quan chia 3 cấp độ, trò chơi giúp học sinh lớp 2 đến lớp 5 phát hiện quy luật biến đổi của hình khối mà không cần chữ dài dòng.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Mỗi câu hiển thị một bảng ma trận chứa các ô hình có quy luật liên hệ chặt chẽ theo hàng ngang hoặc cột dọc và còn trống một ô dấu hỏi. Bé quan sát để chọn đúng 1 trong 4 phương án <code>A, B, C, D</code> điền vào chỗ trống.</p>
+  <ul>
+    <li><strong>45 câu chia 3 cấp độ:</strong> Gồm <strong>Cơ bản (2×2 — 10 câu)</strong> làm quen quy luật đơn, <strong>Nâng cao (3×3 — 18 câu)</strong> kết hợp biến đổi theo hàng/cột và <strong>Chuyên gia (17 câu)</strong> với quy luật lồng ghép nhiều thuộc tính cùng lúc.</li>
+    <li><strong>Thao tác &amp; giải thích:</strong> Chạm trực tiếp vào đáp án <code>A, B, C, D</code> bên dưới ma trận; sau khi chọn, khung <strong>💡 Quy luật</strong> hiển thị lời giải thích chi tiết giúp bé hiểu rõ bản chất quy luật thay vì đoán mò.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Khi gặp ma trận 3×3 hóc búa, đừng nhìn gộp cả hình lớn mà hãy tách riêng từng yếu tố để kiểm tra theo hàng ngang rồi đối chiếu lại theo cột dọc: (1) góc xoay 45° hay 90° theo chiều kim đồng hồ; (2) phép cộng – trừ – XOR các nét vẽ giữa ô 1 và ô 2 để ra ô 3; (3) số lượng chấm, cạnh hoặc sự hoán đổi màu sắc tuần hoàn.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Nâng cao năng lực tư duy logic phi ngôn ngữ (non-verbal reasoning), khả năng khái quát hóa quy luật toán học và là bước tập dượt rất tốt cho bài kiểm tra IQ chuẩn.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Học sinh lớp 2 mới chơi nên chọn cấp nào trước?</strong> Hãy bắt đầu ở tab <strong>Cơ bản (2×2)</strong> gồm 10 câu nhẹ nhàng để nắm cách đọc quy luật rồi chuyển sang Nâng cao 3×3.</p>
+  <p><strong>Làm sai câu hỏi có biết được đáp án đúng vì sao lại đúng không?</strong> Có; hệ thống tự động mở mục <strong>💡 Quy luật</strong> giải thích lý do ngay bên dưới ma trận sau mỗi câu.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/kiem-tra-iq">Kiểm Tra IQ</a>
+    <a href="/nonogram">Giải Mã Nonogram</a>
+    <a href="/sudoku">Sudoku Thiếu Nhi</a>
+    <a href="/o-so-ma-thuat">Ma Phương Kỳ Diệu</a>
+  </div>
+</section>
+
+<!-- Popup Hoàn Thành -->
+<div id="popupKetThuc" class="popup-overlay hidden">
+  <div class="popup-box">
+    <div class="popup-sao" id="popSao">⭐⭐⭐</div>
+    <h2 class="disp title-txt" style="font-size: 26px; margin: 0 0 8px;">HOÀN THÀNH!</h2>
+    <p id="popMoTa" style="font-size: 14px; color: var(--muted); margin: 0 0 16px;"></p>
+    <button id="btnChoiLaiPopup" class="g3 green" style="width: 100%; padding: 14px; border-radius: 16px; font-weight: 800;">
+      Tiếp tục cấp độ khác ➔
+    </button>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [{"id": 1, "capDo": 1, "type": "2x2", "cells": ["<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff4d61\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff4d61\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#3d8bff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#3d8bff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff4d61\"/>", "<polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>"], "correct": 0, "explain": "Hàng trên là màu Đỏ, hàng dưới là màu Xanh. Cột 1 là Hình tròn, cột 2 là Hình vuông."}, {"id": 2, "capDo": 1, "type": "2x2", "cells": ["<circle cx=\"30\" cy=\"30\" r=\"8\" fill=\"#ffd600\"/>", "<circle cx=\"20\" cy=\"30\" r=\"8\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"30\" r=\"8\" fill=\"#ffd600\"/>", "<circle cx=\"16\" cy=\"30\" r=\"7\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"30\" r=\"7\" fill=\"#ffd600\"/><circle cx=\"44\" cy=\"30\" r=\"7\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"30\" cy=\"30\" r=\"12\" fill=\"#ffd600\"/>", "<circle cx=\"20\" cy=\"20\" r=\"6\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"20\" r=\"6\" fill=\"#ffd600\"/><circle cx=\"20\" cy=\"40\" r=\"6\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"40\" r=\"6\" fill=\"#ffd600\"/>", "<circle cx=\"16\" cy=\"30\" r=\"7\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"30\" r=\"7\" fill=\"#ffd600\"/><circle cx=\"44\" cy=\"30\" r=\"7\" fill=\"#ffd600\"/>", "<rect x=\"18\" y=\"18\" width=\"24\" height=\"24\" rx=\"4\" fill=\"#ffd600\"/>"], "correct": 1, "explain": "Số lượng chấm tròn vàng tăng dần theo thứ tự: 1 ➔ 2 ➔ 3 ➔ 4 chấm."}, {"id": 3, "capDo": 1, "type": "2x2", "cells": ["<path d=\"M30 46 L30 18 M20 28 L30 16 L40 28\" stroke=\"#00e676\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<path d=\"M14 30 L42 30 M32 20 L44 30 L32 40\" stroke=\"#00e676\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<path d=\"M46 30 L18 30 M28 20 L16 30 L28 40\" stroke=\"#00e676\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", null], "options": ["<path d=\"M30 14 L30 42 M20 32 L30 44 L40 32\" stroke=\"#00e676\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<path d=\"M30 46 L30 18 M20 28 L30 16 L40 28\" stroke=\"#00e676\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "<circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<path d=\"M14 30 L42 30 M32 20 L44 30 L32 40\" stroke=\"#00e676\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"], "correct": 0, "explain": "Mũi tên đối xứng theo hàng: hàng trên là Lên và Phải; hàng dưới đối xứng là Trái và Xuống."}, {"id": 4, "capDo": 1, "type": "2x2", "cells": ["<circle cx=\"30\" cy=\"30\" r=\"22\" fill=\"none\" stroke=\"#ff8a34\" stroke-width=\"3\"/><polygon points=\"30,16 42,38 18,38\" fill=\"#ff8a34\"/>", "<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"4\" fill=\"none\" stroke=\"#ff8a34\" stroke-width=\"3\"/><polygon points=\"30,16 42,38 18,38\" fill=\"#ff8a34\"/>", "<circle cx=\"30\" cy=\"30\" r=\"22\" fill=\"none\" stroke=\"#3d8bff\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"10\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"4\" fill=\"none\" stroke=\"#3d8bff\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"10\" fill=\"#3d8bff\"/>", "<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"4\" fill=\"none\" stroke=\"#ff8a34\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"10\" fill=\"#ff8a34\"/>", "<circle cx=\"30\" cy=\"30\" r=\"22\" fill=\"#3d8bff\"/>", "<polygon points=\"30,10 50,48 10,48\" fill=\"none\" stroke=\"#3d8bff\" stroke-width=\"3\"/>"], "correct": 0, "explain": "Cột 1 hình ngoài là Hình tròn, cột 2 hình ngoài là Hình vuông. Hàng 1 màu Cam ruột Tam giác, hàng 2 màu Xanh ruột Tròn."}, {"id": 5, "capDo": 1, "type": "2x2", "cells": ["<polygon points=\"30,12 48,46 12,46\" fill=\"#c054ff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"2\" fill=\"#c054ff\"/>", "<polygon points=\"30,10 50,25 42,48 18,48 10,25\" fill=\"#c054ff\"/>", null], "options": ["<polygon points=\"30,10 48,20 48,40 30,50 12,40 12,20\" fill=\"#c054ff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"#c054ff\"/>", "<polygon points=\"30,12 48,46 12,46\" fill=\"#c054ff\"/>", "<rect x=\"14\" y=\"24\" width=\"32\" height=\"12\" fill=\"#c054ff\"/>"], "correct": 0, "explain": "Số cạnh đa giác tăng dần: Tam giác (3) ➔ Tứ giác (4) ➔ Ngũ giác (5) ➔ Lục giác (6 cạnh)."}, {"id": 6, "capDo": 1, "type": "2x2", "cells": ["<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M30 30 L30 10 A20 20 0 0 1 50 30 Z\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M30 30 L30 10 A20 20 0 0 1 50 30 A20 20 0 0 1 30 50 Z\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M30 30 L30 10 A20 20 0 0 1 50 30 A20 20 0 0 1 30 50 A20 20 0 0 1 10 30 Z\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"#ffd600\" stroke=\"#fff\" stroke-width=\"2\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"30\" r=\"8\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M30 30 L30 10 A20 20 0 0 1 50 30 Z\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"#ff4d61\"/>"], "correct": 0, "explain": "Góc tô màu vàng tăng dần thêm 1/4 hình tròn mỗi bước: 1/4 ➔ 1/2 ➔ 3/4 ➔ 4/4 (nguyên hình tròn)."}, {"id": 7, "capDo": 1, "type": "2x2", "cells": ["<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#0c204c\" stroke=\"#3d8bff\" stroke-width=\"2\"/><line x1=\"10\" y1=\"22\" x2=\"50\" y2=\"22\" stroke=\"#3d8bff\" stroke-width=\"3\"/><line x1=\"10\" y1=\"38\" x2=\"50\" y2=\"38\" stroke=\"#3d8bff\" stroke-width=\"3\"/>", "<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#0c204c\" stroke=\"#3d8bff\" stroke-width=\"2\"/><line x1=\"22\" y1=\"10\" x2=\"22\" y2=\"50\" stroke=\"#3d8bff\" stroke-width=\"3\"/><line x1=\"38\" y1=\"10\" x2=\"38\" y2=\"50\" stroke=\"#3d8bff\" stroke-width=\"3\"/>", "<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#0c204c\" stroke=\"#ff4d61\" stroke-width=\"2\"/><line x1=\"10\" y1=\"22\" x2=\"50\" y2=\"22\" stroke=\"#ff4d61\" stroke-width=\"3\"/><line x1=\"10\" y1=\"38\" x2=\"50\" y2=\"38\" stroke=\"#ff4d61\" stroke-width=\"3\"/>", null], "options": ["<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#0c204c\" stroke=\"#ff4d61\" stroke-width=\"2\"/><line x1=\"22\" y1=\"10\" x2=\"22\" y2=\"50\" stroke=\"#ff4d61\" stroke-width=\"3\"/><line x1=\"38\" y1=\"10\" x2=\"38\" y2=\"50\" stroke=\"#ff4d61\" stroke-width=\"3\"/>", "<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#0c204c\" stroke=\"#3d8bff\" stroke-width=\"2\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff4d61\"/>", "<rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ff4d61\"/>"], "correct": 0, "explain": "Cột 1 sọc ngang, cột 2 sọc dọc. Hàng 1 màu xanh, hàng 2 màu đỏ."}, {"id": 8, "capDo": 1, "type": "2x2", "cells": ["<rect x=\"24\" y=\"24\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#00e5ff\"/>", "<rect x=\"18\" y=\"18\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#00e5ff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"6\" fill=\"#ff7043\"/>", null], "options": ["<circle cx=\"30\" cy=\"30\" r=\"12\" fill=\"#ff7043\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"#00e5ff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#ff7043\"/>", "<circle cx=\"30\" cy=\"30\" r=\"6\" fill=\"#00e5ff\"/>"], "correct": 0, "explain": "Hàng trên là hình vuông kích thước tăng từ nhỏ sang vừa. Hàng dưới là hình tròn cam kích thước cũng tăng tương ứng."}, {"id": 9, "capDo": 1, "type": "2x2", "cells": ["<path d=\"M30 10 A20 20 0 0 1 30 50 Z\" fill=\"#ffd600\"/>", "<path d=\"M30 10 A20 20 0 0 0 30 50 Z\" fill=\"#ffd600\"/>", "<path d=\"M10 30 A20 20 0 0 1 50 30 Z\" fill=\"#2fb45a\"/>", null], "options": ["<path d=\"M10 30 A20 20 0 0 0 50 30 Z\" fill=\"#2fb45a\"/>", "<circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"#2fb45a\"/>", "<path d=\"M30 10 A20 20 0 0 1 30 50 Z\" fill=\"#2fb45a\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" fill=\"#ffd600\"/>"], "correct": 0, "explain": "Cột 2 là hình lật đối xứng gương của cột 1. Hàng dưới nửa vầng trăng ngửa lên sẽ lật úp xuống."}, {"id": 10, "capDo": 1, "type": "2x2", "cells": ["<line x1=\"30\" y1=\"12\" x2=\"30\" y2=\"48\" stroke=\"#ff4081\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"12\" y1=\"30\" x2=\"48\" y2=\"30\" stroke=\"#ff4081\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "<line x1=\"16\" y1=\"16\" x2=\"44\" y2=\"44\" stroke=\"#ff4081\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"44\" y1=\"16\" x2=\"16\" y2=\"44\" stroke=\"#ff4081\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "<line x1=\"30\" y1=\"12\" x2=\"30\" y2=\"48\" stroke=\"#3d8bff\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"12\" y1=\"30\" x2=\"48\" y2=\"30\" stroke=\"#3d8bff\" stroke-width=\"6\" stroke-linecap=\"round\"/>", null], "options": ["<line x1=\"16\" y1=\"16\" x2=\"44\" y2=\"44\" stroke=\"#3d8bff\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"44\" y1=\"16\" x2=\"16\" y2=\"44\" stroke=\"#3d8bff\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "<circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<line x1=\"30\" y1=\"12\" x2=\"30\" y2=\"48\" stroke=\"#ff4081\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "<rect x=\"14\" y=\"14\" width=\"32\" height=\"32\" fill=\"#3d8bff\"/>"], "correct": 0, "explain": "Cột 1 là dấu cộng (+), cột 2 xoay 45 độ thành dấu nhân (x). Hàng dưới màu xanh."}, {"id": 11, "capDo": 2, "type": "3x3", "cells": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ffd600\"/>", "<circle cx=\"20\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/>", "<rect x=\"18\" y=\"18\" width=\"24\" height=\"24\" fill=\"#ffd600\"/>"], "correct": 0, "explain": "Quy luật số lượng chấm = hàng + cột + 1. Ô cuối cùng ở hàng 3 cột 3 có đúng 5 chấm vàng."}, {"id": 12, "capDo": 2, "type": "3x3", "cells": ["<g transform=\"rotate(0 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(45 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(90 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(135 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(180 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(225 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(270 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(315 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", null], "options": ["<g transform=\"rotate(360 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(450 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/></g>", "<circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"#ff3b5c\"/>", "<line x1=\"12\" y1=\"30\" x2=\"48\" y2=\"30\" stroke=\"#00e5ff\" stroke-width=\"5\"/>"], "correct": 0, "explain": "Kim xoay đều một góc 45 độ theo chiều kim đồng hồ qua từng ô liên tiếp."}, {"id": 13, "capDo": 2, "type": "3x3", "cells": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ffd600\"/>", "<circle cx=\"20\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/>", "<rect x=\"18\" y=\"18\" width=\"24\" height=\"24\" fill=\"#ffd600\"/>"], "correct": 0, "explain": "Quy luật số lượng chấm = hàng + cột + 1. Ô cuối cùng ở hàng 3 cột 3 có đúng 5 chấm vàng."}, {"id": 14, "capDo": 2, "type": "3x3", "cells": ["<g transform=\"rotate(0 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(45 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(90 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(135 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(180 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(225 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(270 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(315 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", null], "options": ["<g transform=\"rotate(360 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(450 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/></g>", "<circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"#ff3b5c\"/>", "<line x1=\"12\" y1=\"30\" x2=\"48\" y2=\"30\" stroke=\"#00e5ff\" stroke-width=\"5\"/>"], "correct": 0, "explain": "Kim xoay đều một góc 45 độ theo chiều kim đồng hồ qua từng ô liên tiếp."}, {"id": 15, "capDo": 2, "type": "3x3", "cells": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ffd600\"/>", "<circle cx=\"20\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/>", "<rect x=\"18\" y=\"18\" width=\"24\" height=\"24\" fill=\"#ffd600\"/>"], "correct": 0, "explain": "Quy luật số lượng chấm = hàng + cột + 1. Ô cuối cùng ở hàng 3 cột 3 có đúng 5 chấm vàng."}, {"id": 16, "capDo": 2, "type": "3x3", "cells": ["<g transform=\"rotate(0 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(45 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(90 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(135 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(180 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(225 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(270 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(315 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", null], "options": ["<g transform=\"rotate(360 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(450 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/></g>", "<circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"#ff3b5c\"/>", "<line x1=\"12\" y1=\"30\" x2=\"48\" y2=\"30\" stroke=\"#00e5ff\" stroke-width=\"5\"/>"], "correct": 0, "explain": "Kim xoay đều một góc 45 độ theo chiều kim đồng hồ qua từng ô liên tiếp."}, {"id": 17, "capDo": 2, "type": "3x3", "cells": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ffd600\"/>", "<circle cx=\"20\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/>", "<rect x=\"18\" y=\"18\" width=\"24\" height=\"24\" fill=\"#ffd600\"/>"], "correct": 0, "explain": "Quy luật số lượng chấm = hàng + cột + 1. Ô cuối cùng ở hàng 3 cột 3 có đúng 5 chấm vàng."}, {"id": 18, "capDo": 2, "type": "3x3", "cells": ["<g transform=\"rotate(0 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(45 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(90 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(135 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(180 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(225 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(270 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(315 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", null], "options": ["<g transform=\"rotate(360 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(450 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/></g>", "<circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"#ff3b5c\"/>", "<line x1=\"12\" y1=\"30\" x2=\"48\" y2=\"30\" stroke=\"#00e5ff\" stroke-width=\"5\"/>"], "correct": 0, "explain": "Kim xoay đều một góc 45 độ theo chiều kim đồng hồ qua từng ô liên tiếp."}, {"id": 19, "capDo": 2, "type": "3x3", "cells": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"45\" cy=\"20\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"15\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"30\" cy=\"38\" r=\"5\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ffd600\"/>", "<circle cx=\"20\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/><circle cx=\"40\" cy=\"30\" r=\"5\" fill=\"#ffd600\"/>", "<rect x=\"18\" y=\"18\" width=\"24\" height=\"24\" fill=\"#ffd600\"/>"], "correct": 0, "explain": "Quy luật số lượng chấm = hàng + cột + 1. Ô cuối cùng ở hàng 3 cột 3 có đúng 5 chấm vàng."}, {"id": 20, "capDo": 2, "type": "3x3", "cells": ["<g transform=\"rotate(0 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(45 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(90 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(135 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(180 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(225 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(270 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(315 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", null], "options": ["<g transform=\"rotate(360 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#fff\"/></g>", "<g transform=\"rotate(450 30 30)\"><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"12\" stroke=\"#00e5ff\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"12\" r=\"5\" fill=\"#ff3b5c\"/></g>", "<circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"#ff3b5c\"/>", "<line x1=\"12\" y1=\"30\" x2=\"48\" y2=\"30\" stroke=\"#00e5ff\" stroke-width=\"5\"/>"], "correct": 0, "explain": "Kim xoay đều một góc 45 độ theo chiều kim đồng hồ qua từng ô liên tiếp."}, {"id": 21, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 22, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 23, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 24, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 25, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 26, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 27, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 28, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 29, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."}, {"id": 30, "capDo": 3, "type": "3x3", "cells": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#3d8bff\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#3d8bff\"/>", null], "options": ["<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"30\" r=\"16\" fill=\"#00e676\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"16\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#ff4081\"/>", "<rect x=\"6\" y=\"6\" width=\"48\" height=\"48\" rx=\"8\" fill=\"none\" stroke=\"#688cc9\" stroke-width=\"1.5\"/><polygon points=\"30,12 48,46 12,46\" fill=\"#ff4081\"/>"], "correct": 0, "explain": "Quy luật trừu tượng: Hàng 1 là Hình tròn, Hàng 2 là Hình vuông, Hàng 3 là Tam giác. Cột 1 màu Hồng, Cột 2 màu Lam, Cột 3 màu Lục."},
+{"id": 31, "capDo": 2, "type": "2x2", "cells": ["<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff4d61\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#ff4d61\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#3d8bff\"/>", null], "options": ["<polygon points=\"30,10 50,50 10,50\" fill=\"#3d8bff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#3d8bff\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#ff4d61\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff4d61\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 32, "capDo": 2, "type": "2x2", "cells": ["<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#3d8bff\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#3d8bff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#00e676\"/>", null], "options": ["<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#00e676\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#00e676\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#3d8bff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#3d8bff\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 33, "capDo": 2, "type": "2x2", "cells": ["<polygon points=\"30,10 50,50 10,50\" fill=\"#00e676\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#00e676\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#ffd600\"/>", null], "options": ["<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ffd600\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#ffd600\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#00e676\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#00e676\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 34, "capDo": 2, "type": "2x2", "cells": ["<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ffd600\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#c054ff\"/>", null], "options": ["<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#c054ff\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#c054ff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ffd600\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ffd600\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 35, "capDo": 2, "type": "2x2", "cells": ["<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#c054ff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#c054ff\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ff7043\"/>", null], "options": ["<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff7043\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ff7043\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#c054ff\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#c054ff\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 36, "capDo": 2, "type": "2x2", "cells": ["<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff7043\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#ff7043\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff4d61\"/>", null], "options": ["<polygon points=\"30,10 50,50 10,50\" fill=\"#ff4d61\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff4d61\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#ff7043\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff7043\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 37, "capDo": 2, "type": "2x2", "cells": ["<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff4d61\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ff4d61\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#3d8bff\"/>", null], "options": ["<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#3d8bff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#3d8bff\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ff4d61\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff4d61\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 38, "capDo": 2, "type": "2x2", "cells": ["<polygon points=\"30,10 50,50 10,50\" fill=\"#3d8bff\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#3d8bff\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#00e676\"/>", null], "options": ["<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#00e676\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#00e676\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#3d8bff\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#3d8bff\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 39, "capDo": 3, "type": "2x2", "cells": ["<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#00e676\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#00e676\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ffd600\"/>", null], "options": ["<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ffd600\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ffd600\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#00e676\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#00e676\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 40, "capDo": 3, "type": "2x2", "cells": ["<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ffd600\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ffd600\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#c054ff\"/>", null], "options": ["<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#c054ff\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#c054ff\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ffd600\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ffd600\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 41, "capDo": 3, "type": "2x2", "cells": ["<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#c054ff\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#c054ff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff7043\"/>", null], "options": ["<polygon points=\"30,10 50,50 10,50\" fill=\"#ff7043\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#ff7043\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#c054ff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#c054ff\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 42, "capDo": 3, "type": "2x2", "cells": ["<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff7043\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ff7043\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff4d61\"/>", null], "options": ["<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ff4d61\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff4d61\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#ff7043\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ff7043\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 43, "capDo": 3, "type": "2x2", "cells": ["<polygon points=\"30,10 50,50 10,50\" fill=\"#ff4d61\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ff4d61\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#3d8bff\"/>", null], "options": ["<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#3d8bff\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#3d8bff\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ff4d61\"/>", "<polygon points=\"30,10 50,50 10,50\" fill=\"#ff4d61\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 44, "capDo": 3, "type": "2x2", "cells": ["<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#3d8bff\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#3d8bff\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#00e676\"/>", null], "options": ["<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#00e676\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#00e676\"/>", "<circle cx=\"30\" cy=\"30\" r=\"18\" fill=\"#3d8bff\"/>", "<polygon points=\"30,8 37,24 54,24 40,35 45,52 30,42 15,52 20,35 6,24 23,24\" fill=\"#3d8bff\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."},
+{"id": 45, "capDo": 3, "type": "2x2", "cells": ["<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#00e676\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#00e676\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ffd600\"/>", null], "options": ["<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#ffd600\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#ffd600\"/>", "<rect x=\"12\" y=\"12\" width=\"36\" height=\"36\" rx=\"6\" fill=\"#00e676\"/>", "<polygon points=\"30,10 50,30 30,50 10,30\" fill=\"#00e676\"/>"], "correct": 0, "giaiThich": "Quy luật xen kẽ giữa các hình khối và hệ màu sắc tương ứng."}];
+
+// Web Audio
+class SoundController {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+  }
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+  playCorrect() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+      notes.forEach((freq, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const t = this.ctx.currentTime + i * 0.08;
+        gain.gain.setValueAtTime(0.18, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.22);
+      });
+    } catch(e) {}
+  }
+  playWrong() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(150, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.14, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.18);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.2);
+    } catch(e) {}
+  }
+  playWin() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const t = this.ctx.currentTime + i * 0.08;
+        gain.gain.setValueAtTime(0.2, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.55);
+      });
+    } catch(e) {}
+  }
+}
+const sound = new SoundController();
+
+// Pháo hoa Canvas
+class Firework {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.particles = [];
+    const colors = ["#ffd600", "#ff3b5c", "#00e676", "#0091ff", "#c054ff", "#ffffff"];
+    for (let i = 0; i < 40; i++) {
+      const angle = (Math.PI * 2 / 40) * i + Math.random() * 0.2;
+      const speed = 2 + Math.random() * 5;
+      this.particles.push({
+        x: x, y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        decay: 0.015 + Math.random() * 0.02
+      });
+    }
+  }
+  update() {
+    this.particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.06; p.alpha -= p.decay;
+    });
+    this.particles = this.particles.filter(p => p.alpha > 0);
+  }
+  draw(ctx) {
+    this.particles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+}
+
+let fireworksList = [];
+let fwCanvas, fwCtx, fwAnimId = null;
+
+function initFireworks() {
+  fwCanvas = document.getElementById("fireworksCanvas");
+  fwCtx = fwCanvas.getContext("2d");
+  resizeFw();
+  window.addEventListener("resize", resizeFw);
+}
+function resizeFw() {
+  if (!fwCanvas) return;
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+}
+function triggerWinFireworks() {
+  fireworksList = [];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight * 0.4;
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => {
+      const rx = cx + (Math.random() - 0.5) * 260;
+      const ry = cy + (Math.random() - 0.5) * 160;
+      fireworksList.push(new Firework(rx, ry));
+    }, i * 250);
+  }
+  if (!fwAnimId) loopFireworks();
+}
+function loopFireworks() {
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  fireworksList.forEach(fw => {
+    fw.update();
+    fw.draw(fwCtx);
+  });
+  fireworksList = fireworksList.filter(fw => fw.particles.length > 0);
+  if (fireworksList.length > 0) {
+    fwAnimId = requestAnimationFrame(loopFireworks);
+  } else {
+    fwAnimId = null;
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  }
+}
+
+// Quản lý Trò Chơi Quy Luật
+class PatternGame {
+  constructor() {
+    this.capDo = 1;
+    this.currentQuestions = [];
+    this.currentIndex = 0;
+    this.score = 0;
+    this.answered = false;
+
+    this.initElements();
+    this.bindEvents();
+    this.startLevel(1);
+  }
+
+  initElements() {
+    this.btnQuayLai = document.getElementById("btnQuayLai");
+    this.btnAmThanh = document.getElementById("btnAmThanh");
+    this.iconLoa = document.getElementById("iconLoa");
+    this.txtCauHoi = document.getElementById("txtCauHoi");
+    this.txtDiemSo = document.getElementById("txtDiemSo");
+    this.khungMaTran = document.getElementById("khungMaTran");
+    this.luoiDapAn = document.getElementById("luoiDapAn");
+    this.hopGiaiThich = document.getElementById("hopGiaiThich");
+    this.txtGiaiThich = document.getElementById("txtGiaiThich");
+    this.popupKetThuc = document.getElementById("popupKetThuc");
+    this.btnChoiLaiPopup = document.getElementById("btnChoiLaiPopup");
+  }
+
+  bindEvents() {
+    this.btnQuayLai.addEventListener("click", () => {
+      try { if (window.parent && window.parent !== window) { window.parent.postMessage({ hanhDong: 'veLai' }, '*'); return; } } catch (e) {} window.location.href = '/';
+    });
+
+    this.btnAmThanh.addEventListener("click", () => {
+      sound.enabled = !sound.enabled;
+      this.iconLoa.style.opacity = sound.enabled ? "1" : "0.35";
+    });
+
+    document.querySelectorAll(".btn-cd").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-cd").forEach(b => b.classList.remove("dang-chon"));
+        btn.classList.add("dang-chon");
+        const cd = parseInt(btn.dataset.capdo);
+        this.startLevel(cd);
+      });
+    });
+
+    this.btnChoiLaiPopup.addEventListener("click", () => {
+      this.popupKetThuc.classList.add("hidden");
+      const nextCd = (this.capDo % 3) + 1;
+      document.querySelectorAll(".btn-cd").forEach(b => {
+        b.classList.toggle("dang-chon", parseInt(b.dataset.capdo) === nextCd);
+      });
+      this.startLevel(nextCd);
+    });
+  }
+
+  startLevel(capDo) {
+    this.capDo = capDo;
+    this.currentQuestions = ALL_QUESTIONS.filter(q => q.capDo === capDo);
+    this.currentIndex = 0;
+    this.score = 0;
+    this.popupKetThuc.classList.add("hidden");
+    this.loadQuestion();
+  }
+
+  loadQuestion() {
+    this.answered = false;
+    this.hopGiaiThich.classList.add("hidden");
+
+    const q = this.currentQuestions[this.currentIndex];
+    this.txtCauHoi.innerText = `Câu ${this.currentIndex + 1} / ${this.currentQuestions.length}`;
+    this.txtDiemSo.innerText = `Đúng: ${this.score}`;
+
+    // Dựng ma trận
+    this.khungMaTran.innerHTML = "";
+    const dim = q.type === "2x2" ? 2 : 3;
+    this.khungMaTran.style.gridTemplateColumns = `repeat(${dim}, 1fr)`;
+    this.khungMaTran.style.gridTemplateRows = `repeat(${dim}, 1fr)`;
+
+    q.cells.forEach(cellSvg => {
+      const cellEl = document.createElement("div");
+      cellEl.className = "o-ma-tran";
+      if (cellSvg === null) {
+        cellEl.classList.add("o-dau-hoi");
+        cellEl.innerText = "?";
+      } else {
+        cellEl.innerHTML = `<svg viewBox="0 0 60 60">${cellSvg}</svg>`;
+      }
+      this.khungMaTran.appendChild(cellEl);
+    });
+
+    // Dựng 4 đáp án trắc nghiệm
+    this.luoiDapAn.innerHTML = "";
+    q.options.forEach((optSvg, idx) => {
+      const btn = document.createElement("div");
+      btn.className = "the-dap-an";
+      btn.innerHTML = `<svg viewBox="0 0 60 60">${optSvg}</svg>`;
+      btn.addEventListener("click", () => this.handleAnswer(idx, btn));
+      this.luoiDapAn.appendChild(btn);
+    });
+  }
+
+  handleAnswer(chosenIdx, btnEl) {
+    if (this.answered) return;
+    this.answered = true;
+
+    const q = this.currentQuestions[this.currentIndex];
+    const isCorrect = (chosenIdx === q.correct);
+
+    if (isCorrect) {
+      btnEl.classList.add("dung");
+      this.score++;
+      sound.playCorrect();
+    } else {
+      btnEl.classList.add("sai");
+      // Hiện đáp án đúng
+      const correctBtn = this.luoiDapAn.children[q.correct];
+      if (correctBtn) correctBtn.classList.add("dung");
+      sound.playWrong();
+    }
+
+    this.txtDiemSo.innerText = `Đúng: ${this.score}`;
+
+    // Hiện giải thích
+    this.txtGiaiThich.innerText = q.explain;
+    this.hopGiaiThich.classList.remove("hidden");
+
+    // Chuyển câu tiếp sau 1.8s
+    setTimeout(() => {
+      this.currentIndex++;
+      if (this.currentIndex < this.currentQuestions.length) {
+        this.loadQuestion();
+      } else {
+        this.showResult();
+      }
+    }, 1800);
+  }
+
+  showResult() {
+    sound.playWin();
+    triggerWinFireworks();
+
+    const total = this.currentQuestions.length;
+    let stars = "⭐☆☆";
+    if (this.score === total) stars = "⭐⭐⭐";
+    else if (this.score >= total * 0.7) stars = "⭐⭐☆";
+
+    document.getElementById("popSao").innerText = stars;
+    document.getElementById("popMoTa").innerText = `Bạn đã trả lời đúng ${this.score}/${total} câu hỏi tư duy logic!`;
+    this.popupKetThuc.classList.remove("hidden");
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  initFireworks();
+  window.gameApp = new PatternGame();
+});
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">💡</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Tư duy logic trừu tượng</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Quy Luật Dãy Hình (IQ Matrix)</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Quan sát sự biến đổi tuần hoàn của các hình mẫu trong ma trận (theo hàng ngang và cột dọc) để chọn mảnh ghép còn thiếu.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Xem kỹ bảng ma trận và chạm chọn 1 trong 4 đáp án A, B, C, D ở bên dưới.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Phân tích quy luật theo 3 yếu tố: 1. Góc xoay (theo chiều kim đồng hồ 45°, 90°); 2. Phép biến đổi hình học (cộng hình, trừ hình, phép XOR); 3. Số lượng đường nét hoặc chấm chấm.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

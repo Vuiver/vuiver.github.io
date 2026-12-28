@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đoán mã màu – Trò chơi suy luận phá mã bí mật | Góc Học Tập</title>
+<meta name="description" content="Chơi Đoán mã màu miễn phí: đoán dãy màu bí mật dựa vào gợi ý đúng màu đúng chỗ, đúng màu sai chỗ. 3 cấp độ, rèn suy luận loại trừ cho học sinh.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đoán mã màu – Trò chơi suy luận phá mã bí mật | Góc Học Tập">
+<meta property="og:description" content="Phá mã màu bí mật bằng suy luận: mỗi lượt đoán nhận gợi ý đúng màu đúng chỗ và đúng màu sai chỗ.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.mm { width: min(100%, 460px); margin: 0 auto; }
+.mm-ma { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px; margin-bottom: 10px; border-radius: 18px;
+  background: rgba(15, 23, 42, .6); border: 1px dashed rgba(148, 163, 184, .35); }
+.mm-ma > span { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; margin-right: 4px; }
+.mm-bang { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 20px; background: linear-gradient(180deg, #1a2440, #121a30);
+  border: 1px solid rgba(148, 163, 184, .2); }
+.mm-hang { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 14px; transition: background .2s; }
+.mm-hang.dang { background: rgba(56, 189, 248, .12); box-shadow: inset 0 0 0 2px rgba(56, 189, 248, .45); }
+.mm-hang.cho { opacity: .38; }
+.mm-stt { font: 800 14px/1 'Baloo 2', sans-serif; color: #64748b; text-align: center; }
+.mm-hang.dang .mm-stt { color: #7dd3fc; }
+.mm-cac { display: flex; gap: 8px; }
+.mm-o { position: relative; width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, #1e293b, #0f172a); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .6), 0 0 0 1.5px rgba(148, 163, 184, .2); }
+.mm-o.co { background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .55) 0 12%, var(--c) 46%, var(--c2) 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4), inset 0 -3px 5px rgba(0, 0, 0, .25); }
+.mm-o svg { width: 46%; height: 46%; fill: rgba(255, 255, 255, .85); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
+.mm-hang.dang .mm-o.tro { box-shadow: 0 0 0 3px #facc15, inset 0 2px 5px rgba(0, 0, 0, .6); }
+.mm-o.an { background: linear-gradient(180deg, #334155, #1e293b); box-shadow: inset 0 0 0 2px rgba(148, 163, 184, .3); color: #94a3b8;
+  font: 800 18px/1 'Baloo 2', sans-serif; }
+.mm-o.hien { animation: mmLat .5s ease both; }
+@keyframes mmLat { 0% { transform: rotateY(90deg); } 100% { transform: none; } }
+.mm-o.khoa::after { content: ''; position: absolute; right: -2px; bottom: -2px; width: 14px; height: 14px; border-radius: 50%;
+  background: #38bdf8 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/80% no-repeat; }
+.mm-nx { display: grid; grid-template-columns: repeat(2, 12px); gap: 4px; }
+.mm-nx.n3 { grid-template-columns: repeat(3, 12px); }
+.mm-nx i { width: 12px; height: 12px; border-radius: 50%; background: rgba(148, 163, 184, .18); }
+.mm-nx i.d { background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, .7); }
+.mm-nx i.v { background: #facc15; box-shadow: 0 0 6px rgba(250, 204, 21, .6); }
+.mm-chu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 10px 0 2px; font-size: 13px; color: #cbd5e1; }
+.mm-chu i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.mm-mau { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.mm-mau button { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; transition: transform .12s, opacity .2s;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .55) 0 12%, var(--c) 46%, var(--c2) 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .45), inset 0 -3px 6px rgba(0, 0, 0, .25); }
+.mm-mau button svg { width: 44%; height: 44%; fill: rgba(255, 255, 255, .88); }
+.mm-mau button:active { transform: scale(.9); }
+.mm-mau button:disabled { opacity: .22; cursor: not-allowed; }
+.mm-dk { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .mm-ma { padding: 8px 10px; margin-bottom: 8px; } .mm-ma .mm-o { width: 32px; height: 32px; }
+  .mm-bang { gap: 4px; padding: 8px; }
+  .mm-hang { gap: 8px; padding: 4px 8px; }
+  .mm-o { width: 34px; height: 34px; } .mm-cac { gap: 7px; }
+  .mm-mau { gap: 8px; margin-top: 10px; } .mm-mau button { width: 46px; height: 46px; }
+  .mm-chu { margin-top: 8px; font-size: 12.5px; }
+  .mm-dk { margin-top: 10px; } .mm-dk .ktc-nut { padding: 0 13px; font-size: 14px; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/doan-ma-mau">
+  <meta property="og:url" content="https://gochoctap.vn/doan-ma-mau">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Đoán mã màu", "description": "Chơi Đoán mã màu miễn phí: đoán dãy màu bí mật dựa vào gợi ý đúng màu đúng chỗ, đúng màu sai chỗ. 3 cấp độ, rèn suy luận loại trừ cho học sinh.", "url": "https://gochoctap.vn/doan-ma-mau", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Đoán mã màu", "item": "https://gochoctap.vn/doan-ma-mau"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Đoán mã màu">
+  <span class="game-seo-guide__badge">Tư duy logic · Lớp 2–5</span>
+  <h1>Đoán mã màu – Trò chơi suy luận phá mã bí mật cho học sinh</h1>
+  <p><strong>Đoán mã màu</strong> là trò chơi phá mã: máy giấu một dãy màu bí mật, bé đoán thử và nhận gợi ý sau mỗi lượt để suy ra mã đúng. Mỗi màu có thêm một hình nhỏ (tròn, vuông, tam giác, ngôi sao, trái tim, kim cương) để dễ phân biệt. Trò chơi có 3 cấp độ, từ mã 3 màu cho bé mới làm quen đến mã 4 màu có thể lặp lại cho học sinh lớn.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn màu ở bảng màu phía dưới để điền vào hàng đang đoán (hàng có viền xanh). Chạm vào một ô trong hàng để chọn ô cần điền hoặc sửa.</li>
+    <li>Điền đủ các ô rồi bấm <strong>Kiểm tra</strong>. Bên phải hàng hiện các chấm gợi ý: <strong>chấm xanh lá</strong> là một màu đúng và đúng chỗ, <strong>chấm vàng</strong> là một màu có trong mã nhưng đặt sai chỗ.</li>
+    <li>Các chấm không cho biết ô nào đúng, bé cần so sánh các lượt đoán để suy ra.</li>
+    <li>Đoán đúng cả mã trước khi hết lượt là thắng. Càng ít lượt càng được nhiều sao.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Lượt đầu nên dùng nhiều màu khác nhau để biết nhanh màu nào có trong mã.</li>
+    <li>Nếu một hàng không có chấm nào, mọi màu trong hàng đó đều không có trong mã: loại bỏ chúng ngay.</li>
+    <li>Đổi chỗ hai màu giữa hai lượt rồi so số chấm xanh để biết vị trí đúng.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn tư duy suy luận loại trừ, kiểm tra giả thuyết và ghi nhớ thông tin qua nhiều bước, giống cách các nhà khoa học làm thí nghiệm: đặt giả thuyết, thử, quan sát kết quả rồi điều chỉnh.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có được dùng một màu hai lần không?</strong> Ở cấp Dễ và Vừa, mã không có màu lặp lại. Ở cấp Khó, một màu có thể xuất hiện nhiều lần trong mã.</p>
+  <p><strong>Nút gợi ý làm gì?</strong> Gợi ý cho biết chính xác màu của một ô trong mã và điền sẵn ô đó vào hàng đang đoán.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tat-den">Tắt đèn</a>
+    <a href="/lap-trinh-robot">Lập trình rô-bốt</a>
+    <a href="/qua-song">Qua sông</a>
+    <a href="/kiem-tra-iq">Kiểm tra IQ</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var HINH = {
+    tron: '<circle cx="12" cy="12" r="8"/>',
+    vuong: '<rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/>',
+    tamGiac: '<path d="M12 3.5 21 19.5H3z"/>',
+    sao: '<path d="m12 2.5 2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z"/>',
+    tim: '<path d="M12 20.5 4.3 13a4.8 4.8 0 0 1 7.7-5.6A4.8 4.8 0 0 1 19.7 13z"/>',
+    kimCuong: '<path d="M12 2.5 20.5 12 12 21.5 3.5 12z"/>'
+  };
+  var MAU = [
+    { ten: 'Đỏ', c: '#f87171', c2: '#b91c1c', h: 'tron' },
+    { ten: 'Xanh dương', c: '#60a5fa', c2: '#1d4ed8', h: 'vuong' },
+    { ten: 'Vàng', c: '#fde047', c2: '#ca8a04', h: 'sao' },
+    { ten: 'Xanh lá', c: '#4ade80', c2: '#15803d', h: 'tamGiac' },
+    { ten: 'Tím', c: '#c084fc', c2: '#7e22ce', h: 'kimCuong' },
+    { ten: 'Cam', c: '#fb923c', c2: '#c2410c', h: 'tim' }
+  ];
+  var CAP = {
+    de: { o: 3, mau: 4, lap: false, luot: 8, sao: [4, 6], ten: 'Dễ' },
+    vua: { o: 4, mau: 5, lap: false, luot: 10, sao: [5, 7], ten: 'Vừa' },
+    kho: { o: 4, mau: 6, lap: true, luot: 10, sao: [6, 8], ten: 'Khó' }
+  };
+  var T = KTC.tao({
+    ma: 'doan-ma-mau', ten: 'Đoán mã màu', bieu: '🔐', mau: ['#a78bfa', '#6d28d9'],
+    huongDan: {
+      mucTieu: 'Đoán đúng dãy màu bí mật trước khi hết lượt.',
+      cachChoi: 'Chọn màu để điền vào hàng đang đoán rồi bấm Kiểm tra. <b style="color:#4ade80">Chấm xanh lá</b>: một màu đúng và đúng chỗ. <b style="color:#fde047">Chấm vàng</b>: một màu có trong mã nhưng sai chỗ.',
+      meo: 'Hàng không có chấm nào nghĩa là cả hàng đó không có màu nào trong mã. Đổi chỗ từng cặp màu rồi so số chấm xanh để tìm vị trí đúng.'
+    }
+  });
+  T.datSo([['cap', 'Cấp độ', '–'], ['luot', 'Lượt đoán', '–'], ['thang', 'Đã thắng', '0']]);
+  function svg(m) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + HINH[m.h] + '</svg>'; }
+  function oMau(chiSo, lop) {
+    if (chiSo == null) return '<span class="mm-o ' + (lop || '') + '"></span>';
+    var m = MAU[chiSo];
+    return '<span class="mm-o co ' + (lop || '') + '" style="--c:' + m.c + ';--c2:' + m.c2 + '" aria-label="' + m.ten + '">' + svg(m) + '</span>';
+  }
+  var st = null;
+  function moBatDau() {
+    T.batDau({
+      moTa: 'Máy giấu một dãy màu bí mật. Đoán thử, xem chấm gợi ý rồi suy luận để phá mã.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 3 ô · 4 màu'], ['vua', 'Vừa · 4 ô · 5 màu'], ['kho', 'Khó · 4 ô · 6 màu, có lặp']] }],
+      kyLuc: function (c) {
+        var k = T.doc('kyLuc', {})[c.cap];
+        return k ? '🏆 Đã thắng ' + k.thang + ' ván · ít lượt nhất: ' + k.it + ' lượt' : 'Chưa thắng ván nào ở cấp này';
+      },
+      khiBatDau: function (c) { choi(c.cap); }
+    });
+  }
+  function choi(ma) {
+    var cap = CAP[ma], ma_ = [], i;
+    var tui = KTC.tron(Array.from({ length: cap.mau }, function (_, i) { return i; }));
+    for (i = 0; i < cap.o; i++) ma_.push(cap.lap ? Math.floor(Math.random() * cap.mau) : tui[i]);
+    st = { ma: ma, cap: cap, bi: ma_, hang: 0, ds: [], dang: new Array(cap.o).fill(null), tro: 0, xong: false, daLo: [] };
+    var k = T.doc('kyLuc', {})[ma];
+    T.dat('cap', cap.ten); T.dat('luot', '1/' + cap.luot); T.dat('thang', String(k ? k.thang : 0)); T.tien(0);
+    T.san.innerHTML = '<div class="mm">'
+      + '<div class="mm-ma" id="mmMa"><span>Mã bí mật</span>' + ma_.map(function () { return '<span class="mm-o an">?</span>'; }).join('') + '</div>'
+      + '<div class="mm-bang" id="mmBang"></div>'
+      + '<div class="mm-chu"><span><i style="background:#22c55e"></i>Đúng màu, đúng chỗ</span><span><i style="background:#facc15"></i>Đúng màu, sai chỗ</span></div>'
+      + '<div class="mm-mau" id="mmMau">' + MAU.slice(0, cap.mau).map(function (m, i) {
+        return '<button type="button" data-m="' + i + '" style="--c:' + m.c + ';--c2:' + m.c2 + '" aria-label="' + m.ten + '" title="' + m.ten + '">' + svg(m) + '</button>';
+      }).join('') + '</div>'
+      + '<div class="mm-dk"><button type="button" class="ktc-nut" id="mmXoa">⌫ Xoá</button>'
+      + '<button type="button" class="ktc-nut cam" id="mmGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut xanh" id="mmKiem" disabled>✔ Kiểm tra</button></div>'
+      + '<div class="mm-dk"><button type="button" class="ktc-nut" id="mmMoi">↻ Ván mới</button><button type="button" class="ktc-nut" id="mmDoi">⚙ Đổi cấp độ</button></div></div>';
+    document.getElementById('mmMau').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-m]'); if (!b || b.disabled || st.xong) return;
+      st.dang[st.tro] = Number(b.getAttribute('data-m')); T.am('cham');
+      var tiep = -1;
+      for (var j = 1; j <= cap.o; j++) { var x = (st.tro + j) % cap.o; if (st.dang[x] == null) { tiep = x; break; } }
+      if (tiep >= 0) st.tro = tiep; else if (st.tro < cap.o - 1) st.tro++;
+      ve();
+    });
+    document.getElementById('mmBang').addEventListener('click', function (e) {
+      var o = e.target.closest('.mm-hang.dang [data-vt]'); if (!o || st.xong) return;
+      var vt = Number(o.getAttribute('data-vt'));
+      if (st.daLo.indexOf(vt) >= 0) { T.bao('Ô này đã được gợi ý đúng màu'); return; }
+      st.tro = vt; T.am('cham'); ve();
+    });
+    document.getElementById('mmBang').addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-vt]')) { e.preventDefault(); e.target.click(); }
+    });
+    document.getElementById('mmXoa').onclick = function () {
+      if (st.xong) return;
+      if (st.dang[st.tro] == null || st.daLo.indexOf(st.tro) >= 0) {
+        for (var j = cap.o - 1; j >= 0; j--) if (st.dang[j] != null && st.daLo.indexOf(j) < 0) { st.tro = j; break; }
+      }
+      if (st.daLo.indexOf(st.tro) < 0) st.dang[st.tro] = null;
+      ve();
+    };
+    document.getElementById('mmKiem').onclick = kiemTra;
+    document.getElementById('mmMoi').onclick = function () { choi(ma); };
+    document.getElementById('mmDoi').onclick = moBatDau;
+    T.ganGoiY(document.getElementById('mmGoiY'), function () {
+      if (st.xong) return false;
+      var con = []; for (var j = 0; j < cap.o; j++) if (st.daLo.indexOf(j) < 0) con.push(j);
+      if (con.length <= 1) { T.bao('Chỉ còn một ô, bé tự đoán nhé!'); return false; }
+      var vt = con[Math.floor(Math.random() * con.length)];
+      st.daLo.push(vt); st.dang[vt] = st.bi[vt];
+      if (!cap.lap) for (var x = 0; x < cap.o; x++) if (x !== vt && st.dang[x] === st.bi[vt]) st.dang[x] = null;
+      T.bao('Ô thứ ' + (vt + 1) + ' là màu ' + MAU[st.bi[vt]].ten.toLowerCase());
+      if (st.tro === vt) for (var y = 0; y < cap.o; y++) if (st.dang[y] == null) { st.tro = y; break; }
+      ve(); return true;
+    });
+    ve();
+  }
+  function ve() {
+    var cap = st.cap, html = '';
+    for (var h = 0; h < cap.luot; h++) {
+      var daDoan = st.ds[h], dang = h === st.hang && !st.xong;
+      html += '<div class="mm-hang ' + (dang ? 'dang' : daDoan ? '' : 'cho') + '"><span class="mm-stt">' + (h + 1) + '</span><span class="mm-cac">';
+      for (var i = 0; i < cap.o; i++) {
+        if (daDoan) html += oMau(daDoan.d[i]);
+        else if (dang) html += '<span data-vt="' + i + '" role="button" tabindex="0" aria-label="Ô ' + (i + 1) + '">'
+          + oMau(st.dang[i], (i === st.tro ? 'tro ' : '') + (st.daLo.indexOf(i) >= 0 ? 'khoa' : '')) + '</span>';
+        else html += oMau(null);
+      }
+      html += '</span><span class="mm-nx' + (cap.o === 3 ? ' n3' : '') + '" aria-label="' + (daDoan ? daDoan.dung + ' đúng chỗ, ' + daDoan.vang + ' sai chỗ' : '') + '">';
+      for (var k = 0; k < cap.o; k++) html += '<i class="' + (daDoan ? (k < daDoan.dung ? 'd' : k < daDoan.dung + daDoan.vang ? 'v' : '') : '') + '"></i>';
+      html += '</span></div>';
+    }
+    document.getElementById('mmBang').innerHTML = html;
+    var du = st.dang.every(function (x) { return x != null; });
+    document.getElementById('mmKiem').disabled = !du || st.xong;
+    document.querySelectorAll('#mmMau button').forEach(function (b) {
+      var m = Number(b.getAttribute('data-m'));
+      b.disabled = st.xong || st.daLo.indexOf(st.tro) >= 0 || (!cap.lap && st.dang.some(function (x, i) { return x === m && i !== st.tro; }));
+    });
+  }
+  function kiemTra() {
+    var cap = st.cap, d = st.dang.slice(), dung = 0, vang = 0, i;
+    var conBi = {}, conDoan = {};
+    for (i = 0; i < cap.o; i++) {
+      if (d[i] === st.bi[i]) dung++;
+      else { conBi[st.bi[i]] = (conBi[st.bi[i]] || 0) + 1; conDoan[d[i]] = (conDoan[d[i]] || 0) + 1; }
+    }
+    for (var m in conDoan) vang += Math.min(conDoan[m], conBi[m] || 0);
+    st.ds.push({ d: d, dung: dung, vang: vang });
+    st.hang++; T.tien(st.hang / cap.luot);
+    if (dung === cap.o) return ketThuc(true);
+    if (st.hang >= cap.luot) return ketThuc(false);
+    T.am(dung || vang ? 'dung' : 'cham');
+    st.dang = new Array(cap.o).fill(null);
+    st.daLo.forEach(function (vt) { st.dang[vt] = st.bi[vt]; });
+    st.tro = 0; while (st.tro < cap.o - 1 && st.dang[st.tro] != null) st.tro++;
+    T.dat('luot', (st.hang + 1) + '/' + cap.luot);
+    ve();
+  }
+  function ketThuc(thang) {
+    st.xong = true; ve();
+    var cap = st.cap;
+    var ma = document.getElementById('mmMa');
+    ma.innerHTML = '<span>Mã bí mật</span>' + st.bi.map(function (m) { return oMau(m, 'hien'); }).join('');
+    var sao = 0, moi = '';
+    var hangMa = '<span style="display:inline-flex;gap:8px;padding:6px 10px;border-radius:14px;background:rgba(15,23,42,.6)" aria-label="Mã bí mật">'
+      + st.bi.map(function (m) { return oMau(m); }).join('') + '</span>';
+    if (thang) {
+      sao = st.hang <= cap.sao[0] ? 3 : st.hang <= cap.sao[1] ? 2 : 1;
+      var kl = T.doc('kyLuc', {}), k = kl[st.ma] || { thang: 0, it: 99 };
+      if (k.thang && st.hang < k.it) moi = 'Kỷ lục mới: ' + st.hang + ' lượt';
+      k.thang++; k.it = Math.min(k.it, st.hang); kl[st.ma] = k; T.luu('kyLuc', kl);
+      T.dat('thang', String(k.thang));
+    }
+    setTimeout(function () {
+      T.ketQua({
+        sao: sao, thang: thang,
+        tieuDe: thang ? (sao === 3 ? 'Phá mã siêu tốc!' : 'Phá mã thành công!') : 'Hết lượt rồi!',
+        dong: [hangMa].concat(thang ? ['Bé đoán đúng mã sau <b>' + st.hang + ' lượt</b>.', sao < 3 ? 'Đoán trong ' + cap.sao[0] + ' lượt để được 3 sao.' : 'Tuyệt vời, suy luận rất chặt chẽ!']
+          : ['Đây là mã đúng. Đừng nản, thử ván mới nhé!']),
+        moi: moi,
+        nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Ván mới', chinh: true, ham: function () { choi(st.ma); } }]
+      });
+    }, thang ? 700 : 900);
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

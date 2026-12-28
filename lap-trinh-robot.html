@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lập trình rô-bốt – Trò chơi lập trình cho trẻ em | Góc Học Tập</title>
+<meta name="description" content="Chơi Lập trình rô-bốt miễn phí: ghép lệnh Đi tới, Rẽ trái, Rẽ phải, Lặp lại để rô-bốt nhặt sao về đích. 30 màn làm quen lập trình cho học sinh tiểu học.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Lập trình rô-bốt – Trò chơi lập trình cho trẻ em | Góc Học Tập">
+<meta property="og:description" content="Ghép các khối lệnh để rô-bốt đi đúng đường, nhặt sao và về đích. Làm quen câu lệnh, trình tự và vòng lặp.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.rb { display: grid; gap: 14px; align-items: start; }
+@media (min-width: 760px) { .rb { grid-template-columns: minmax(0, 1fr) 300px; } }
+.rb-tieu { margin: 0 0 8px; text-align: center; font-weight: 800; color: #e2e8f0; font-size: 15px; }
+.rb-tieu small { display: block; color: #94a3b8; font-weight: 600; font-size: 12.5px; margin-top: 2px; }
+.rb-ban { --w: 6; --h: 6; position: relative; width: min(100%, 440px); margin: 0 auto; aspect-ratio: var(--w) / var(--h);
+  width: min(100%, 440px, max(250px, calc((100vh - 440px) * var(--w) / var(--h))));
+  border-radius: 18px; overflow: hidden; border: 3px solid #14532d; box-shadow: 0 16px 36px rgba(0, 0, 0, .4); background: #3f8f4f; }
+.rb-luoi { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--w), 1fr); grid-template-rows: repeat(var(--h), 1fr); }
+.rb-o { position: relative; background: #4a9d5b; }
+.rb-o.le { background: #43925a; }
+.rb-o svg, .rb-vat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rb-o.nuoc { background: #2f8fd8; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .08); }
+.rb-vat { position: absolute; width: calc(100% / var(--w)); height: calc(100% / var(--h)); pointer-events: none;
+  transition: left .3s ease, top .3s ease, transform .3s ease, opacity .3s; }
+.rb-vat.sao.nhat { transform: scale(1.7) translateY(-12%); opacity: 0; }
+.rb-vat.sao svg { animation: rbSao 1.8s ease-in-out infinite; transform-origin: 50% 55%; }
+@keyframes rbSao { 50% { transform: scale(1.1) rotate(8deg); } }
+.rb-robot { z-index: 3; transition: left var(--toc, .32s) ease, top var(--toc, .32s) ease; }
+.rb-robot .xoay { position: absolute; inset: 4%; transition: transform var(--toc-xoay, .24s) ease; }
+.rb-robot.dam .xoay { animation: rbDam .36s ease; }
+@keyframes rbDam { 30% { translate: 0 -12%; } 60% { translate: 0 6%; } }
+.rb-robot.vui .xoay svg { animation: rbVui .5s ease 2; }
+@keyframes rbVui { 50% { transform: translateY(-14%) scale(1.06); } }
+.rb-cham { position: absolute; width: calc(100% / var(--w)); height: calc(100% / var(--h)); display: grid; place-items: center; z-index: 2; pointer-events: none; }
+.rb-cham i { width: 34%; height: 34%; border-radius: 50%; background: #fde047; box-shadow: 0 0 0 3px rgba(255, 255, 255, .7), 0 0 12px rgba(253, 224, 71, .9);
+  font: 800 10px/1 'Be Vietnam Pro', sans-serif; color: #713f12; display: grid; place-items: center; animation: rbCham .3s ease both; }
+@keyframes rbCham { from { transform: scale(0); } to { transform: none; } }
+.rb-cham.mo { opacity: 0; transition: opacity .6s; }
+.rb-thong { min-height: 24px; margin: 8px 0 0; text-align: center; font-weight: 700; font-size: 14px; color: #cbd5e1; }
+.rb-thong.sai { color: #fca5a5; }
+.rb-thong.dung { color: #86efac; }
+
+.rb-ct { display: flex; flex-direction: column; padding: 12px; border-radius: 18px; background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .22); }
+.rb-ct-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.rb-ct-dau b { font: 800 16px/1.2 'Baloo 2', sans-serif; color: #fff; }
+.rb-ct-dau span { padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: rgba(148, 163, 184, .16); color: #e2e8f0; }
+.rb-ct-dau span.vuot { background: rgba(239, 68, 68, .25); color: #fecaca; }
+.rb-ds { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; min-height: 104px; max-height: 260px; overflow-y: auto; padding: 8px; border-radius: 14px;
+  background: rgba(2, 6, 23, .45); border: 1px dashed rgba(148, 163, 184, .3); }
+.rb-ds.trong::before { content: 'Bấm các nút lệnh bên dưới để ghép chương trình cho rô-bốt.'; color: #64748b; font-size: 13px; line-height: 1.45; padding: 4px; }
+.rb-l { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 11px; color: #fff;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); transition: transform .12s, box-shadow .12s; }
+.rb-l svg { width: 24px; height: 24px; }
+.rb-l.F { background: #2563eb; } .rb-l.L { background: #9333ea; } .rb-l.R { background: #db2777; }
+.rb-l.dang { transform: translateY(-3px) scale(1.08); box-shadow: 0 0 0 3px #facc15, 0 6px 14px rgba(250, 204, 21, .45); }
+.rb-l.loi { box-shadow: 0 0 0 3px #ef4444; }
+.rb-vong { display: inline-flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 13px; background: rgba(245, 158, 11, .16);
+  border: 2px solid rgba(245, 158, 11, .55); max-width: 100%; }
+.rb-vong.cho { border-style: dashed; border-color: #facc15; background: rgba(250, 204, 21, .14); }
+.rb-vong-dau { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; color: #fde68a; }
+.rb-vong-dau .rb-n { min-width: 40px; height: 28px; padding: 0 8px; border-radius: 9px; background: #f59e0b; color: #451a03; font: 800 15px/28px 'Baloo 2', sans-serif; }
+.rb-vong-dau .rb-xong, .rb-vong-dau .rb-bo { height: 28px; padding: 0 8px; border-radius: 9px; font-size: 12px; font-weight: 800;
+  background: rgba(148, 163, 184, .2); color: #f8fafc; }
+.rb-vong-dau .rb-lan { color: #facc15; font-size: 12px; }
+.rb-vong-than { display: flex; flex-wrap: wrap; gap: 6px; min-height: 42px; min-width: 120px; padding: 2px; border-radius: 10px; }
+.rb-vong-than:empty::before { content: 'Thêm lệnh vào vòng lặp'; color: #fbbf24; font-size: 12px; align-self: center; padding: 0 6px; opacity: .8; }
+.rb-vong.dang { box-shadow: 0 0 0 3px rgba(250, 204, 21, .5); }
+.rb-bang { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.rb-bang button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; border-radius: 14px;
+  color: #fff; font-weight: 800; font-size: 12.5px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .25); transition: transform .1s, opacity .2s; }
+.rb-bang button svg { width: 24px; height: 24px; }
+.rb-bang button:active { transform: translateY(2px); }
+.rb-bang button:disabled { opacity: .35; cursor: not-allowed; }
+.rb-bang .F { background: #2563eb; } .rb-bang .L { background: #9333ea; } .rb-bang .R { background: #db2777; }
+.rb-bang .P { background: #d97706; } .rb-bang .X { background: #475569; }
+.rb-chay { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.rb-chay .ktc-nut { padding: 0 10px; min-width: 0; }
+.rb-chay .phu { min-height: 40px; font-size: 14px; }
+@media (max-width: 759px) {
+  /* Điện thoại: nút lệnh và nút Chạy lên trước danh sách lệnh để luôn nằm trong màn hình đầu tiên */
+  .rb-ds { order: 3; margin-top: 10px; min-height: 56px; max-height: 170px; }
+  .rb-bang { margin-top: 0; }
+  .rb-bang { grid-template-columns: repeat(var(--so-nut, 5), minmax(0, 1fr)); gap: 6px; }
+  .rb-bang button { min-height: 52px; font-size: 11px; border-radius: 12px; }
+  .rb-bang button svg { width: 22px; height: 22px; }
+  /* Một hàng: Chạy rộng hơn, ba nút phụ chỉ còn biểu tượng */
+  .rb-chay { grid-template-columns: 1.7fr 1fr 1fr 1fr; }
+  .rb-chay .phu { min-height: 44px; font-size: 18px; padding: 0; }
+  .rb-chay .phu .nhan { display: none; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/lap-trinh-robot">
+  <meta property="og:url" content="https://gochoctap.vn/lap-trinh-robot">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Lập trình rô-bốt", "description": "Chơi Lập trình rô-bốt miễn phí: ghép lệnh Đi tới, Rẽ trái, Rẽ phải, Lặp lại để rô-bốt nhặt sao về đích. 30 màn làm quen lập trình cho học sinh tiểu học.", "url": "https://gochoctap.vn/lap-trinh-robot", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Lập trình rô-bốt", "item": "https://gochoctap.vn/lap-trinh-robot"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Lập trình rô-bốt">
+  <span class="game-seo-guide__badge">Tư duy logic · Lớp 1–5</span>
+  <h1>Lập trình rô-bốt – Trò chơi làm quen tư duy lập trình cho trẻ em</h1>
+  <p><strong>Lập trình rô-bốt</strong> giúp bé làm quen với lập trình mà không cần gõ chữ: bé ghép các khối lệnh thành một <strong>chương trình</strong>, bấm Chạy và xem rô-bốt làm đúng từng lệnh. Trò chơi có <strong>30 màn</strong> chia ba chặng: làm quen câu lệnh, nhặt sao và vòng lặp.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li><strong>Đi tới</strong>: rô-bốt tiến một ô theo hướng đang nhìn. <strong>Rẽ trái</strong>, <strong>Rẽ phải</strong>: rô-bốt quay tại chỗ, không di chuyển.</li>
+    <li>Ghép lệnh rồi bấm <strong>Chạy</strong>. Rô-bốt cần tới lá cờ; từ màn 11 phải nhặt hết các ngôi sao trước khi tới cờ.</li>
+    <li>Rô-bốt không đi được vào đá, cây, hồ nước và không ra ngoài bảng. Nếu đâm vào, chương trình dừng lại để bé sửa.</li>
+    <li>Chặng 3 có khối <strong>Lặp lại</strong>: các lệnh đặt trong khối được làm nhiều lần (bấm số ×2 để đổi số lần). Mỗi màn có giới hạn số khối lệnh nên bé phải tìm phần lặp lại trên đường đi.</li>
+    <li>Chạm vào một lệnh trong chương trình để xoá lệnh đó. Trên máy tính có thể dùng phím mũi tên ↑ ← → để thêm lệnh, Backspace để xoá, Enter để chạy.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Tưởng tượng mình là rô-bốt: “trái” và “phải” tính theo hướng rô-bốt đang nhìn, không phải theo màn hình.</li>
+    <li>Đếm số ô trước khi ghép lệnh Đi tới. Chương trình càng ngắn càng được nhiều sao.</li>
+    <li>Với vòng lặp, hãy tìm đoạn đường giống nhau lặp lại, như các bậc thang hay các cạnh của hình vuông.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn tư duy tuần tự, phân biệt trái – phải theo góc nhìn khác, lập kế hoạch trước khi hành động và tìm lỗi trong chương trình (gỡ lỗi). Đây là nền tảng của môn Tin học tiểu học, giúp bé tự tin khi học lập trình kéo thả sau này.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Bé chưa biết chữ có chơi được không?</strong> Được. Các lệnh có biểu tượng mũi tên dễ hiểu, phụ huynh có thể hướng dẫn bé vài màn đầu.</p>
+  <p><strong>Tiến độ có được lưu không?</strong> Số sao từng màn được lưu trên trình duyệt của máy đang dùng; màn sau mở khi qua màn trước.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/me-cung">Mê cung</a>
+    <a href="/tat-den">Tắt đèn</a>
+    <a href="/sokoban">Đẩy thùng vào kho</a>
+    <a href="/nho-duong-di">Nhớ đường đi</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* 30 màn: 1–10 làm quen lệnh, 11–20 nhặt sao, 21–30 vòng lặp (có giới hạn khối lệnh và chương trình mẫu).
+     Ký hiệu bản đồ: . cỏ, # đá, ~ nước, T cây, * sao, G cờ đích, ^ > v < rô-bốt và hướng nhìn. */
+  var MAN = [{"t":"Tiến lên","m":[".....",".....",">..G.",".....","....."]},{"t":"Rẽ phải","m":[".....","...G.","..#..",".^#..","....."]},{"t":"Rẽ trái","m":[".....",".G...","..T..","..T^.","....."]},{"t":"Vòng qua bức tường","m":["..#..",">.#.G",".....",".....","....."]},{"t":"Khu vườn nhỏ","m":[".....","G.#..",".....","#..<.","...~."]},{"t":"Bên hồ nước","m":[">....",".~...","T..~.",".G...","....."]},{"t":"Đường quanh co","m":[".~.~.#","....#.","....#.","..#.G.",".^.#.~","#....."]},{"t":"Lối mòn","m":["....T.","~G....",".~T.#.","......","#...~.",".^~~.."]},{"t":"Mê cung nhỏ","m":["..~..#",".~G~..","...#.v","...#..",".....~","..~.#."]},{"t":"Về đích","m":["..G..#","~~#...","...#..","....#.","..>...",".~...#"]},{"t":"Ngôi sao đầu tiên","m":["#.T~.~","......",".G...*","#.~...","..T#..","..#..^"]},{"t":"Sao bên hồ","m":["....#.","~TG.*.","..~...",".#.#.~",".#>...",".....T"]},{"t":"Hai ngôi sao","m":["..#.~.",".*..*.",".^.~..","...~..",".....#","#T.#G~"]},{"t":"Sao ở ngõ cụt","m":["..T#.T",".....*","...#.G",".>*...","..#...","#~~#.."]},{"t":"Đường sao","m":["~..~v.","#.##..","~.*.*.","...#..",".....G",".....~"]},{"t":"Ba ngôi sao","m":[".#.*.<","#...~.","......","..~.~.","~.**.T",".TG.~."]},{"t":"Vườn sao","m":["#v~.#.","**....","..#G#.","...*.~",".~~...","...#.."]},{"t":"Săn sao","m":[">.*..~","......",".T..~.","~**.T.","G.##..","...##."]},{"t":"Chòm sao","m":["*....~","..T.^.","*.*#..","##G...","#.....","...#.#"]},{"t":"Bốn ngôi sao","m":[".#.##.","T.....","T.*.*.",".T^.*.","~#....","..G..*"]},{"t":"Đường thẳng dài","m":[".......","T.~~..T",".......",">*****G",".......","T..~~.T","......."],"mau":[{"k":"P","n":6,"ds":[{"k":"F"}]}],"toiDa":3},{"t":"Chữ L","m":["*..*..G","..T.~.T","..~~...","*..T..~","..~...~","...T...","^.~~..T"],"mau":[{"k":"P","n":6,"ds":[{"k":"F"}]},{"k":"R"},{"k":"P","n":6,"ds":[{"k":"F"}]}],"toiDa":7},{"t":"Chữ U","m":[".......",".>..*..",".~~~..T",".~T~...",".G..*..","T....~.","......."],"mau":[{"k":"P","n":3,"ds":[{"k":"F"},{"k":"F"},{"k":"F"},{"k":"R"}]}],"toiDa":7},{"t":"Vòng quanh hồ","m":["T.....T",".>...*.",".G~~~..","..~~~..","..~~~..",".*...*.","T.....T"],"mau":[{"k":"P","n":4,"ds":[{"k":"F"},{"k":"F"},{"k":"F"},{"k":"F"},{"k":"R"}]}],"toiDa":8},{"t":"Đi rồi về","m":["T.~~..T",".......",".T..T..","G******",".......","..T..T.","T.~~..T"],"mau":[{"k":"P","n":6,"ds":[{"k":"F"}]},{"k":"L"},{"k":"L"},{"k":"P","n":6,"ds":[{"k":"F"}]}],"toiDa":8,"r":[3,0,1]},{"t":"Bậc thang nhỏ","m":[".......",".T..~~.","....G..",".~.*T..","..*T...",".*T..~.","^T....T"],"mau":[{"k":"P","n":4,"ds":[{"k":"F"},{"k":"R"},{"k":"F"},{"k":"L"}]}],"toiDa":7},{"t":"Bậc thang chéo","m":[">.....T","T*..~..",".T*....","..~*...","~..T*..","....~*.","T.~...G"],"mau":[{"k":"P","n":6,"ds":[{"k":"F"},{"k":"R"},{"k":"F"},{"k":"L"}]}],"toiDa":7},{"t":"Bậc thang lớn","m":["T..~*.G","..T..~.","..*..T.",".~.T...","*..T~..",".T.~..T","^....~."],"mau":[{"k":"P","n":3,"ds":[{"k":"F"},{"k":"F"},{"k":"R"},{"k":"F"},{"k":"F"},{"k":"L"}]}],"toiDa":9},{"t":"Leo thang rồi rẽ","m":[".......",".T..~..","....*.G",".~.*T..","..*T..~",".*T....","^T..~.."],"mau":[{"k":"P","n":4,"ds":[{"k":"F"},{"k":"R"},{"k":"F"},{"k":"L"}]},{"k":"R"},{"k":"P","n":2,"ds":[{"k":"F"}]}],"toiDa":10},{"t":"Vòng vuông về đích","m":["TG..~.T",".>..*..","..~~...","~.~~.T.",".*..*..","..T..~.","T..~..T"],"mau":[{"k":"P","n":4,"ds":[{"k":"F"},{"k":"F"},{"k":"F"},{"k":"R"}]},{"k":"L"},{"k":"F"}],"toiDa":9}];
+  var TONG = MAN.length, HUONG = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+  var IC = {
+    F: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg>',
+    L: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 20v-7a5 5 0 0 0-5-5H5"/><path d="m9 4-4 4 4 4"/></svg>',
+    R: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20v-7a5 5 0 0 1 5-5h7"/><path d="m15 4 4 4-4 4"/></svg>',
+    P: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5"/><path d="M20 3.5v5h-5"/><path d="M20 12a8 8 0 0 1-13.6 5.7L4 15.5"/><path d="M4 20.5v-5h5"/></svg>',
+    X: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m17 9-6 6M11 9l6 6"/></svg>',
+    XX: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+  };
+  var TEN_LENH = { F: 'Đi tới', L: 'Rẽ trái', R: 'Rẽ phải' };
+  var HINH = {
+    da: '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="31" rx="14" ry="4" fill="rgba(0,0,0,.22)"/><path d="M7 29c-1-7 3-14 10-16 5-2 11 0 14 5 2 4 2 8 0 11z" fill="#94a3b8"/><path d="M11 21c3-4 8-6 12-5" stroke="#e2e8f0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M7 29h24" stroke="#64748b" stroke-width="2"/></svg>',
+    cay: '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="33" rx="11" ry="3.5" fill="rgba(0,0,0,.22)"/><rect x="17.5" y="24" width="5" height="9" rx="2" fill="#92400e"/><circle cx="20" cy="17" r="11" fill="#166534"/><circle cx="15" cy="15" r="6" fill="#22c55e"/><circle cx="24" cy="12" r="5" fill="#4ade80"/><circle cx="25" cy="21" r="5" fill="#16a34a"/></svg>',
+    nuoc: '<svg viewBox="0 0 40 40"><path d="M6 15q4-3 8 0t8 0 8 0 6 0M4 26q4-3 8 0t8 0 8 0 8 0" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+    sao: '<svg viewBox="0 0 40 40"><path d="m20 5 4.4 9.6 10.4 1.1-7.8 7 2.2 10.3L20 27.8 10.8 33l2.2-10.3-7.8-7 10.4-1.1z" fill="#facc15" stroke="#a16207" stroke-width="1.6" stroke-linejoin="round"/><path d="m20 11 2 4.6" stroke="#fef9c3" stroke-width="2" stroke-linecap="round"/></svg>',
+    co: '<svg viewBox="0 0 40 40"><ellipse cx="14" cy="35" rx="8" ry="2.5" fill="rgba(0,0,0,.25)"/><rect x="12.5" y="5" width="3" height="30" rx="1.5" fill="#f8fafc"/><path d="M15.5 6h17l-5 6 5 6h-17z" fill="#ef4444"/><path d="M15.5 6h17l-5 6" fill="#f87171"/><circle cx="14" cy="5" r="2.4" fill="#facc15"/></svg>',
+    /* Rô-bốt nhìn từ trên xuống, mặc định quay lên trên: mũi tên vàng và hai mắt chỉ hướng đi */
+    robot: '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="37" rx="11" ry="2.4" fill="rgba(0,0,0,.25)"/>'
+      + '<rect x="4.5" y="15" width="5" height="15" rx="2.5" fill="#334155"/><rect x="30.5" y="15" width="5" height="15" rx="2.5" fill="#334155"/>'
+      + '<rect x="8" y="10" width="24" height="25" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>'
+      + '<rect x="11.5" y="13" width="17" height="10" rx="4.5" fill="#0f172a"/><circle cx="16.5" cy="17.5" r="2.4" fill="#38bdf8"/><circle cx="23.5" cy="17.5" r="2.4" fill="#38bdf8"/>'
+      + '<path d="M15 29h10" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>'
+      + '<path d="M20 1.5 25.5 8.5h-11z" fill="#facc15" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+  };
+  var T = KTC.tao({
+    ma: 'lap-trinh-robot', ten: 'Lập trình rô-bốt', bieu: '🤖', mau: ['#38bdf8', '#4f46e5'],
+    huongDan: {
+      mucTieu: 'Ghép lệnh thành chương trình để rô-bốt tới lá cờ. Từ màn 11, nhặt hết ngôi sao trước khi tới cờ.',
+      cachChoi: '<b>Đi tới</b>: tiến một ô. <b>Rẽ trái / Rẽ phải</b>: quay tại chỗ. Bấm <b>Chạy</b> để rô-bốt làm theo. Chạm một lệnh trong chương trình để xoá. Chặng 3 có <b>Lặp lại</b>: lệnh trong khối được làm nhiều lần.',
+      meo: 'Trái, phải tính theo hướng rô-bốt đang nhìn (hướng có hai mắt). Đếm số ô trước khi ghép. Với vòng lặp, tìm đoạn đường giống nhau lặp lại.'
+    },
+    khiThoat: function () { if (st) st.huy = true; }
+  });
+  T.datSo([['man', 'Màn', '–'], ['khoi', 'Khối lệnh', '0'], ['muc', '3 sao khi', '–']]);
+
+  /* ---------- Dữ liệu màn ---------- */
+  function docMan(so) {
+    var d = MAN[so - 1], h = d.m.length, w = d.m[0].length, o = [], sao = [], bd = null, dich = null;
+    for (var r = 0; r < h; r++) for (var c = 0; c < w; c++) {
+      var ch = d.m[r].charAt(c), k = '^>v<'.indexOf(ch);
+      if (k >= 0) { bd = [r, c, k]; ch = '.'; }
+      if (ch === 'G') dich = [r, c];
+      if (ch === '*') sao.push([r, c]);
+      o.push(ch);
+    }
+    if (d.r) bd = d.r.slice();
+    return { so: so, d: d, w: w, h: h, o: o, sao: sao, bd: bd, dich: dich, vong: so > 20 };
+  }
+  function chan(m, r, c) { return r < 0 || c < 0 || r >= m.h || c >= m.w || '#~T'.indexOf(m.o[r * m.w + c]) >= 0; }
+  /* Đường ngắn nhất (theo số lệnh) qua mọi ngôi sao rồi tới cờ: duyệt theo chiều rộng trên (ô, hướng, sao đã nhặt) */
+  function ngan(m) {
+    var du = (1 << m.sao.length) - 1, cs = {};
+    m.sao.forEach(function (s, i) { cs[s[0] * m.w + s[1]] = i; });
+    var bd = [m.bd[0], m.bd[1], m.bd[2], 0], hang = [bd], truoc = {}, khoa = function (s) { return s.join(','); };
+    truoc[khoa(bd)] = null;
+    while (hang.length) {
+      var s = hang.shift();
+      if (s[0] === m.dich[0] && s[1] === m.dich[1] && s[3] === du) {
+        var ds = [], k = khoa(s);
+        while (truoc[k]) { ds.unshift(truoc[k][1]); k = truoc[k][0]; }
+        return ds;
+      }
+      ['F', 'L', 'R'].forEach(function (l) {
+        var n;
+        if (l === 'L') n = [s[0], s[1], (s[2] + 3) % 4, s[3]];
+        else if (l === 'R') n = [s[0], s[1], (s[2] + 1) % 4, s[3]];
+        else {
+          var r = s[0] + HUONG[s[2]][0], c = s[1] + HUONG[s[2]][1];
+          if (chan(m, r, c)) return;
+          var i = cs[r * m.w + c];
+          n = [r, c, s[2], i === undefined ? s[3] : s[3] | (1 << i)];
+        }
+        var kn = khoa(n);
+        if (!(kn in truoc)) { truoc[kn] = [khoa(s), l]; hang.push(n); }
+      });
+    }
+    return null;
+  }
+  function soKhoi(ct) { return ct.reduce(function (a, x) { return a + (x.k === 'P' ? 1 + soKhoi(x.ds) : 1); }, 0); }
+  /* Trải phẳng chương trình thành từng bước, kèm vị trí khối để tô sáng khi chạy */
+  function trai(ct) {
+    var ra = [];
+    ct.forEach(function (x, i) {
+      if (x.k === 'P') { for (var n = 0; n < x.n; n++) x.ds.forEach(function (y, j) { ra.push({ k: y.k, p: i + '.' + j, v: i, lan: n + 1, n: x.n }); }); }
+      else ra.push({ k: x.k, p: String(i), v: -1 });
+    });
+    return ra;
+  }
+
+  /* ---------- Trạng thái ---------- */
+  var st = null;
+  function choiMan(so) {
+    var m = docMan(so), toiDa = m.d.toiDa || 30;
+    var mau = m.vong ? m.d.mau : ngan(m);
+    var muc = m.vong ? soKhoi(m.d.mau) : mau.length;
+    if (st) st.huy = true;
+    st = { m: m, so: so, ct: [], tro: -1, toiDa: toiDa, muc: muc, mau: mau, chay: false, xong: false, huy: false };
+    T.dat('man', so + '/' + TONG); T.dat('muc', '≤ ' + muc + ' khối'); T.tien((so - 1) / TONG);
+    var chang = so <= 10 ? 'Chặng 1 · Làm quen câu lệnh' : so <= 20 ? 'Chặng 2 · Nhặt hết sao rồi về cờ' : 'Chặng 3 · Vòng lặp (tối đa ' + toiDa + ' khối)';
+    var luoi = '';
+    for (var i = 0; i < m.o.length; i++) {
+      var ch = m.o[i], r = (i / m.w) | 0, c = i % m.w, lop = 'rb-o' + ((r + c) % 2 ? ' le' : '');
+      if (ch === '~') luoi += '<div class="' + lop + ' nuoc">' + HINH.nuoc + '</div>';
+      else luoi += '<div class="' + lop + '">' + (ch === '#' ? HINH.da : ch === 'T' ? HINH.cay : '') + '</div>';
+    }
+    T.san.innerHTML = '<div class="rb"><div>'
+      + '<p class="rb-tieu">Màn ' + so + ': ' + m.d.t + '<small>' + chang + '</small></p>'
+      + '<div class="rb-ban" id="rbBan" style="--w:' + m.w + ';--h:' + m.h + '" role="img" aria-label="Bản đồ màn ' + so + '"><div class="rb-luoi">' + luoi + '</div>'
+      + m.sao.map(function (s, i) { return '<div class="rb-vat sao" data-s="' + i + '" style="' + viTri(m, s[0], s[1]) + '">' + HINH.sao + '</div>'; }).join('')
+      + '<div class="rb-vat" style="' + viTri(m, m.dich[0], m.dich[1]) + '">' + HINH.co + '</div>'
+      + '<div class="rb-vat rb-robot" id="rbRobot"><div class="xoay">' + HINH.robot + '</div></div></div>'
+      + '<p class="rb-thong" id="rbThong" role="status"></p></div>'
+      + '<div class="rb-ct"><div class="rb-ct-dau"><b>Chương trình</b><span id="rbDem">0 khối</span></div>'
+      + '<div class="rb-ds trong" id="rbDs" aria-label="Chương trình"></div>'
+      + '<div class="rb-bang" id="rbBang" style="--so-nut:' + (m.vong ? 6 : 5) + '">'
+      + ['F', 'L', 'R'].map(function (k) { return '<button type="button" class="' + k + '" data-l="' + k + '">' + IC[k] + TEN_LENH[k] + '</button>'; }).join('')
+      + (m.vong ? '<button type="button" class="P" data-l="P">' + IC.P + 'Lặp lại</button>' : '')
+      + '<button type="button" class="X" data-l="X">' + IC.X + 'Xoá</button>'
+      + '<button type="button" class="X" data-l="XX">' + IC.XX + 'Xoá hết</button></div>'
+      + '<div class="rb-chay"><button type="button" class="ktc-nut xanh" id="rbChay">▶ Chạy</button>'
+      + '<button type="button" class="ktc-nut phu" id="rbDat" aria-label="Đặt lại rô-bốt" title="Đặt lại rô-bốt">↺<span class="nhan"> Đặt lại</span></button>'
+      + '<button type="button" class="ktc-nut cam phu" id="rbGoiY">💡<span class="nhan"> Gợi ý</span></button>'
+      + '<button type="button" class="ktc-nut phu" id="rbMan" aria-label="Chọn màn" title="Chọn màn">☰<span class="nhan"> Chọn màn</span></button></div>'
+      + '</div></div>';
+    datRobot(m.bd[0], m.bd[1], m.bd[2], true);
+    document.getElementById('rbBang').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-l]'); if (!b || st.chay) return;
+      lenh(b.getAttribute('data-l'));
+    });
+    document.getElementById('rbDs').addEventListener('click', function (e) {
+      if (st.chay) return;
+      var n = e.target.closest('[data-hanh]'); if (!n) return;
+      var h = n.getAttribute('data-hanh'), p = n.getAttribute('data-p');
+      if (h === 'xoa') xoaTai(p);
+      else if (h === 'so') { var v = st.ct[Number(p)]; v.n = v.n >= 9 ? 2 : v.n + 1; T.am('cham'); }
+      else if (h === 'vao') { st.tro = Number(p); T.am('cham'); }
+      else if (h === 'ra') { st.tro = -1; T.am('cham'); }
+      else if (h === 'bo') { st.ct.splice(Number(p), 1); st.tro = -1; T.am('cham'); }
+      veCt(); datLai();
+    });
+    document.getElementById('rbChay').onclick = function () { if (st.chay) st.huy = true; else chay(); };
+    document.getElementById('rbDat').onclick = function () { if (!st.chay) { datLai(); thong(''); } };
+    document.getElementById('rbMan').onclick = function () { if (st.chay) st.huy = true; moChonMan(); };
+    T.ganGoiY(document.getElementById('rbGoiY'), goiY);
+    veCt();
+    thong(so === 1 ? 'Bấm “Đi tới” 3 lần rồi bấm Chạy nhé!' : so === 2 ? 'Rô-bốt đang nhìn lên trên. Rẽ phải để quay sang phải.' : so === 21 ? 'Mới: khối Lặp lại! Đặt lệnh vào trong khối, bấm ×2 để đổi số lần.' : '');
+  }
+  function viTri(m, r, c) { return 'left:' + (c * 100 / m.w) + '%;top:' + (r * 100 / m.h) + '%'; }
+  function datRobot(r, c, huong, ngay) {
+    var el = document.getElementById('rbRobot'); if (!el) return;
+    if (ngay) { el.style.transition = 'none'; el.firstChild.style.transition = 'none'; st.goc = huong * 90; }
+    else {
+      el.style.transition = '';
+      var d = huong * 90 - (st.goc % 360 + 360) % 360;
+      if (d > 180) d -= 360; if (d < -180) d += 360;
+      st.goc += d;
+    }
+    st.r = r; st.c = c; st.huong = huong;
+    el.style.left = (c * 100 / st.m.w) + '%'; el.style.top = (r * 100 / st.m.h) + '%';
+    el.firstChild.style.transform = 'rotate(' + st.goc + 'deg)';
+    if (ngay) { void el.offsetWidth; el.style.transition = ''; el.firstChild.style.transition = ''; }
+  }
+  /* Điện thoại: bảng và chương trình xếp dọc, khi chạy hoặc xem gợi ý thì cuộn để thấy cả bảng */
+  function xemBan() {
+    var b = document.getElementById('rbBan'); if (!b) return;
+    var r = b.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) b.scrollIntoView({ behavior: 'smooth', block: r.height + 60 < window.innerHeight ? 'center' : 'start' });
+  }
+  function thong(chu, loai) { var e = document.getElementById('rbThong'); if (e) { e.textContent = chu; e.className = 'rb-thong' + (loai ? ' ' + loai : ''); } }
+
+  /* ---------- Soạn chương trình ---------- */
+  function lenh(k) {
+    if (st.xong) return;
+    if (k === 'X') {
+      var noi = st.tro >= 0 ? st.ct[st.tro].ds : st.ct;
+      if (noi.length) noi.pop();
+      else if (st.tro >= 0) { st.ct.splice(st.tro, 1); st.tro = -1; }
+      T.am('cham'); veCt(); datLai(); return;
+    }
+    if (k === 'XX') {
+      if (!st.ct.length) return;
+      if (!st.xacNhanXoa) { st.xacNhanXoa = true; T.bao('Bấm “Xoá hết” lần nữa để xoá cả chương trình'); setTimeout(function () { if (st) st.xacNhanXoa = false; }, 2500); return; }
+      st.xacNhanXoa = false; st.ct = []; st.tro = -1; T.am('cham'); veCt(); datLai(); return;
+    }
+    if (soKhoi(st.ct) >= st.toiDa) { T.am('sai'); T.bao(st.m.vong ? 'Màn này chỉ dùng tối đa ' + st.toiDa + ' khối lệnh. Thử dùng Lặp lại!' : 'Chương trình dài quá rồi!', 'sai', 2400); return; }
+    if (k === 'P') {
+      if (st.tro >= 0) { T.bao('Không đặt vòng lặp trong vòng lặp. Bấm “Xong” để ra ngoài trước.'); return; }
+      st.ct.push({ k: 'P', n: 2, ds: [] }); st.tro = st.ct.length - 1;
+    } else (st.tro >= 0 ? st.ct[st.tro].ds : st.ct).push({ k: k });
+    T.am('cham'); veCt(); datLai();
+    var ds = document.getElementById('rbDs'); ds.scrollTop = ds.scrollHeight;
+  }
+  function xoaTai(p) {
+    var a = p.split('.').map(Number);
+    if (a.length === 1) { st.ct.splice(a[0], 1); if (st.tro === a[0]) st.tro = -1; else if (st.tro > a[0]) st.tro--; }
+    else st.ct[a[0]].ds.splice(a[1], 1);
+    T.am('cham');
+  }
+  function chip(x, p) {
+    return '<button type="button" class="rb-l ' + x.k + '" data-hanh="xoa" data-p="' + p + '" aria-label="' + TEN_LENH[x.k] + ' (chạm để xoá)" title="' + TEN_LENH[x.k] + ' – chạm để xoá">' + IC[x.k] + '</button>';
+  }
+  function veCt() {
+    var ds = document.getElementById('rbDs');
+    ds.innerHTML = st.ct.map(function (x, i) {
+      if (x.k !== 'P') return chip(x, String(i));
+      var dang = st.tro === i;
+      return '<div class="rb-vong' + (dang ? ' cho' : '') + '" data-v="' + i + '"><div class="rb-vong-dau">'
+        + '<span aria-hidden="true">🔁</span><button type="button" class="rb-n" data-hanh="so" data-p="' + i + '" aria-label="Số lần lặp ' + x.n + ', chạm để đổi">×' + x.n + '</button>'
+        + '<span class="rb-lan"></span>'
+        + (dang ? '<button type="button" class="rb-xong" data-hanh="ra">✓ Xong</button>' : '<button type="button" class="rb-xong" data-hanh="vao" data-p="' + i + '">＋ Thêm</button>')
+        + '<button type="button" class="rb-bo" data-hanh="bo" data-p="' + i + '" aria-label="Xoá vòng lặp">✕</button></div>'
+        + '<div class="rb-vong-than">' + x.ds.map(function (y, j) { return chip(y, i + '.' + j); }).join('') + '</div></div>';
+    }).join('');
+    ds.classList.toggle('trong', !st.ct.length);
+    var n = soKhoi(st.ct), dem = document.getElementById('rbDem');
+    dem.textContent = n + (st.m.vong ? '/' + st.toiDa : '') + ' khối';
+    dem.classList.toggle('vuot', st.m.vong && n >= st.toiDa);
+    T.dat('khoi', String(n));
+    document.querySelectorAll('#rbBang button').forEach(function (b) {
+      var l = b.getAttribute('data-l');
+      b.disabled = st.chay || (l === 'P' && st.tro >= 0);
+    });
+  }
+
+  /* ---------- Chạy chương trình ---------- */
+  function cho(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function datLai() {
+    if (!st || st.chay) return;
+    datRobot(st.m.bd[0], st.m.bd[1], st.m.bd[2], true);
+    document.querySelectorAll('.rb-vat.sao').forEach(function (s) { s.classList.remove('nhat'); });
+    document.querySelectorAll('.rb-l.dang, .rb-l.loi, .rb-vong.dang').forEach(function (x) { x.classList.remove('dang', 'loi'); });
+    document.querySelectorAll('.rb-lan').forEach(function (x) { x.textContent = ''; });
+    var rb = document.getElementById('rbRobot'); if (rb) rb.classList.remove('dam', 'vui');
+  }
+  function toSang(b) {
+    document.querySelectorAll('.rb-l.dang, .rb-vong.dang').forEach(function (x) { x.classList.remove('dang'); });
+    var el = document.querySelector('.rb-l[data-p="' + b.p + '"]'); if (el) el.classList.add('dang');
+    if (b.v >= 0) {
+      var v = document.querySelector('.rb-vong[data-v="' + b.v + '"]');
+      if (v) { v.classList.add('dang'); v.querySelector('.rb-lan').textContent = 'lần ' + b.lan + '/' + b.n; }
+    }
+    return el;
+  }
+  async function chay() {
+    if (!st.ct.length) { T.bao('Chương trình đang trống. Hãy ghép lệnh trước nhé!'); return; }
+    var rong = st.ct.filter(function (x) { return x.k === 'P' && !x.ds.length; });
+    if (rong.length) { T.bao('Có vòng lặp chưa có lệnh bên trong', 'sai'); return; }
+    var phien = st;
+    st.tro = -1; datLai(); st.chay = true; st.huy = false; veCt();
+    var nut = document.getElementById('rbChay'); nut.textContent = '■ Dừng'; nut.classList.remove('xanh'); nut.classList.add('cam');
+    thong('Rô-bốt đang chạy…'); xemBan();
+    var m = st.m, buoc = trai(st.ct), con = m.sao.map(function (_, i) { return i; }), ketQua = 'chua';
+    for (var i = 0; i < buoc.length && i < 400; i++) {
+      if (st !== phien || st.huy) { ketQua = 'dung'; break; }
+      var b = buoc[i], el = toSang(b);
+      if (b.k === 'F') {
+        var r = st.r + HUONG[st.huong][0], c = st.c + HUONG[st.huong][1];
+        if (chan(m, r, c)) {
+          var rb = document.getElementById('rbRobot'); rb.classList.remove('dam'); void rb.offsetWidth; rb.classList.add('dam');
+          if (el) el.classList.add('loi');
+          ketQua = r < 0 || c < 0 || r >= m.h || c >= m.w ? 'ngoai' : m.o[r * m.w + c]; T.am('sai'); break;
+        }
+        datRobot(r, c, st.huong); T.am('cham');
+        await cho(330);
+        for (var k = con.length - 1; k >= 0; k--) {
+          var s = m.sao[con[k]];
+          if (s[0] === r && s[1] === c) {
+            document.querySelector('.rb-vat.sao[data-s="' + con[k] + '"]').classList.add('nhat');
+            con.splice(k, 1); T.am('dung');
+          }
+        }
+        if (r === m.dich[0] && c === m.dich[1] && !con.length) { ketQua = 'thang'; break; }
+      } else {
+        datRobot(st.r, st.c, (st.huong + (b.k === 'L' ? 3 : 1)) % 4); T.am('cham');
+        await cho(260);
+      }
+    }
+    if (st !== phien) return;
+    st.chay = false;
+    nut.textContent = '▶ Chạy'; nut.classList.remove('cam'); nut.classList.add('xanh');
+    veCt();
+    if (ketQua === 'thang') return thang();
+    var tb = {
+      dung: 'Đã dừng chương trình.',
+      ngoai: 'Ối! Rô-bốt suýt đi ra ngoài bảng. Sửa lệnh được tô đỏ nhé.',
+      '#': 'Ối! Rô-bốt đâm vào tảng đá. Sửa lệnh được tô đỏ nhé.',
+      'T': 'Ối! Rô-bốt đâm vào cái cây. Sửa lệnh được tô đỏ nhé.',
+      '~': 'Ối! Phía trước là hồ nước, rô-bốt không bơi được.',
+      chua: st.r === m.dich[0] && st.c === m.dich[1] && con.length ? 'Tới cờ rồi nhưng còn ' + con.length + ' ngôi sao chưa nhặt.' : con.length ? 'Hết lệnh rồi mà rô-bốt chưa nhặt hết sao và chưa tới cờ.' : 'Hết lệnh rồi mà rô-bốt chưa tới cờ. Thêm lệnh nhé!'
+    }[ketQua];
+    thong(tb, ketQua === 'dung' ? '' : 'sai');
+    if (ketQua !== 'dung') T.rung(document.getElementById('rbBan'));
+  }
+  function thang() {
+    st.xong = true;
+    var n = soKhoi(st.ct), so = st.so;
+    var sao = n <= st.muc ? 3 : n <= st.muc + (st.m.vong ? 1 : 2) ? 2 : 1;
+    var cu = T.man.sao(so); T.man.ghi(so, sao); T.tien(so / TONG);
+    document.getElementById('rbRobot').classList.add('vui');
+    thong('Tuyệt vời! Rô-bốt đã tới đích.', 'dung');
+    setTimeout(function () {
+      T.ketQua({
+        sao: sao, tieuDe: so === TONG ? 'Hoàn thành cả 30 màn!' : sao === 3 ? 'Lập trình viên nhí!' : 'Qua màn ' + so + '!',
+        dong: ['Chương trình dùng <b>' + n + '</b> khối lệnh.', sao < 3 ? 'Viết gọn trong ' + st.muc + ' khối để được 3 sao.' : 'Chương trình ngắn gọn nhất!'],
+        moi: sao > cu && cu ? 'Cải thiện: ' + cu + ' → ' + sao + ' sao' : '',
+        nut: [{ chu: '☰ Chọn màn', ham: moChonMan }, { chu: '↺ Chơi lại', ham: function () { choiMan(so); } }]
+          .concat(so < TONG ? [{ chu: 'Màn ' + (so + 1) + ' ▶', chinh: true, ham: function () { choiMan(so + 1); } }] : [])
+      });
+    }, 900);
+  }
+
+  /* ---------- Gợi ý: hiện đường đi mẫu bằng các chấm vàng đánh số ---------- */
+  function goiY() {
+    if (st.chay || st.xong) return false;
+    datLai(); thong('');
+    var m = st.m, r = m.bd[0], c = m.bd[1], h = m.bd[2], o = [], ban = document.getElementById('rbBan');
+    trai(m.vong ? m.d.mau : st.mau.map(function (k) { return { k: k }; })).some(function (b) {
+      if (b.k === 'F') { r += HUONG[h][0]; c += HUONG[h][1]; o.push([r, c]); if (r === m.dich[0] && c === m.dich[1] && o.length) { var het = m.sao.every(function (s) { return o.some(function (x) { return x[0] === s[0] && x[1] === s[1]; }); }); if (het) return true; } }
+      else h = (h + (b.k === 'L' ? 3 : 1)) % 4;
+    });
+    ban.querySelectorAll('.rb-cham').forEach(function (x) { x.remove(); });
+    o.forEach(function (p, i) {
+      var d = document.createElement('div'); d.className = 'rb-cham'; d.setAttribute('style', viTri(m, p[0], p[1]));
+      d.innerHTML = '<i style="animation-delay:' + (i * 0.12) + 's">' + (i + 1) + '</i>'; ban.appendChild(d);
+    });
+    setTimeout(function () { ban.querySelectorAll('.rb-cham').forEach(function (x) { x.classList.add('mo'); setTimeout(function () { x.remove(); }, 700); }); }, 4200 + o.length * 120);
+    xemBan();
+    thong(m.vong ? 'Đây là đường đi mẫu. Tìm đoạn giống nhau lặp lại để dùng khối Lặp lại!' : 'Đây là đường đi ngắn nhất. Đếm số ô và chỗ rẽ rồi ghép lệnh nhé!');
+    return true;
+  }
+  function moChonMan() {
+    T.chonMan({
+      tieuDe: 'Lập trình rô-bốt', moTa: 'Đã có <b>' + T.man.tongSao() + '/' + (TONG * 3) + '</b> sao.',
+      nhom: [[1, 10, 'Chặng 1 · Làm quen câu lệnh'], [11, 20, 'Chặng 2 · Nhặt sao'], [21, 30, 'Chặng 3 · Vòng lặp']],
+      saoCua: T.man.sao, mo: T.man.mo, khiChon: choiMan
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || st.chay || !document.getElementById('rbBang') || !document.getElementById('ktcPhu').hidden || !document.getElementById('ktcHd').hidden) return;
+    if (/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || '')) return;
+    var k = { ArrowUp: 'F', ArrowLeft: 'L', ArrowRight: 'R', Backspace: 'X' }[e.key];
+    if (k) { e.preventDefault(); lenh(k); }
+    else if (e.key === 'Enter' && e.target === document.body) { e.preventDefault(); chay(); }
+  });
+  choiMan(T.man.dauTien(TONG));
+  moChonMan();
+})();
+</script>
+</body>
+</html>

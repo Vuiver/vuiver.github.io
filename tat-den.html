@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tắt đèn – Trò chơi logic bật tắt bóng đèn 30 màn | Góc Học Tập</title>
+<meta name="description" content="Chơi Tắt đèn miễn phí: chạm một bóng thì nó và các bóng bên cạnh đổi trạng thái, tắt hết đèn với ít lượt nhất. 30 màn từ 3×3 đến 5×5, có gợi ý.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tắt đèn – Trò chơi logic bật tắt bóng đèn 30 màn | Góc Học Tập">
+<meta property="og:description" content="Chạm bóng đèn để đổi trạng thái chính nó và các bóng bên cạnh. Tắt hết đèn với ít lượt bấm nhất qua 30 màn.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.td-bang { --n: 3; width: min(100%, 460px); margin: 6px auto 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 10px; padding: 14px; border-radius: 26px; background: linear-gradient(180deg, #1a2440, #111a30);
+  border: 1px solid rgba(148, 163, 184, .2); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .04), 0 18px 40px rgba(0, 0, 0, .35); }
+.td-o { position: relative; aspect-ratio: 1; border-radius: 50%; display: block;
+  background: radial-gradient(circle at 50% 42%, #334155 0 42%, #1e293b 70%);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, .55), 0 0 0 2px rgba(148, 163, 184, .16); transition: background .22s, box-shadow .22s, transform .1s; }
+.td-o::after { content: ''; position: absolute; inset: 24%; border-radius: 50%; background: rgba(148, 163, 184, .1); transition: background .22s; }
+.td-o.bat { background: radial-gradient(circle at 50% 40%, #fffbeb 0 18%, #fde047 42%, #f59e0b 78%);
+  box-shadow: 0 0 22px rgba(250, 204, 21, .75), 0 0 44px rgba(245, 158, 11, .35), inset 0 -4px 8px rgba(180, 83, 9, .45); }
+.td-o.bat::after { background: rgba(255, 255, 255, .35); inset: 18% 30% 58% 30%; }
+.td-o:active { transform: scale(.93); }
+.td-o.goi-y::before { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 4px solid #38bdf8; animation: tdNhay 1s ease-in-out infinite; }
+@keyframes tdNhay { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: .55; } }
+.td-dk { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.td-mo-ta { text-align: center; margin: 0 0 6px; color: #cbd5e1; font-size: 14px; }
+.td-mo-ta b { color: #fde047; }
+@media (max-width: 520px) { .td-bang { gap: 8px; padding: 10px; border-radius: 20px; } .td-dk .ktc-nut { padding: 0 12px; font-size: 14px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/tat-den">
+  <meta property="og:url" content="https://gochoctap.vn/tat-den">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tắt đèn", "description": "Chơi Tắt đèn miễn phí: chạm một bóng thì nó và các bóng bên cạnh đổi trạng thái, tắt hết đèn với ít lượt nhất. 30 màn từ 3×3 đến 5×5, có gợi ý.", "url": "https://gochoctap.vn/tat-den", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tắt đèn", "item": "https://gochoctap.vn/tat-den"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tắt đèn">
+  <span class="game-seo-guide__badge">Tư duy logic · Lớp 2–5</span>
+  <h1>Tắt đèn – Trò chơi logic bật tắt bóng đèn rèn suy luận</h1>
+  <p><strong>Tắt đèn</strong> là trò chơi trí tuệ trên một bảng bóng đèn. Mỗi lần chạm một bóng, bóng đó và các bóng ngay bên trên, bên dưới, bên trái, bên phải sẽ đổi trạng thái: đang sáng thì tắt, đang tắt thì sáng. Nhiệm vụ của bé là <strong>tắt hết tất cả bóng đèn</strong> với số lượt bấm ít nhất. Trò chơi có <strong>30 màn</strong> chia ba chặng: bảng 3×3, 4×4 và 5×5.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chạm vào một bóng: bóng đó cùng tối đa 4 bóng kề cạnh đổi trạng thái (bóng ở góc chỉ có 2 bóng kề, bóng ở mép có 3 bóng kề).</li>
+    <li>Tắt hết đèn là qua màn. Ô <strong>Ít nhất</strong> cho biết số lượt bấm tối thiểu có thể giải màn đó.</li>
+    <li>Bấm bằng đúng số lượt tối thiểu được 3 sao, nhiều hơn tối đa 2 lượt được 2 sao, còn lại được 1 sao.</li>
+    <li>Có nút Hoàn tác, Làm lại và Gợi ý (bóng cần bấm tiếp theo sẽ nhấp nháy viền xanh).</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Bấm cùng một bóng hai lần thì bảng trở lại như cũ, vì vậy mỗi bóng chỉ cần bấm nhiều nhất một lần.</li>
+    <li>Thứ tự bấm không làm thay đổi kết quả cuối cùng, hãy tìm đúng <strong>tập hợp</strong> các bóng cần bấm.</li>
+    <li>Cách “đuổi đèn xuống”: tắt hết hàng trên bằng cách bấm các bóng ngay dưới bóng đang sáng, làm lần lượt từng hàng, cuối cùng chỉ còn hàng dưới cùng cần xử lý.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng dự đoán hệ quả của một hành động, suy luận nhiều bước và lập kế hoạch trước khi làm. Bé cũng làm quen với ý tưởng “làm hai lần thì như chưa làm”, một ý tưởng quan trọng trong toán học và tin học.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Màn nào cũng giải được chứ?</strong> Có. Mỗi màn được tạo bằng cách bấm ngẫu nhiên vào một bảng đã tắt hết, nên luôn có cách đưa bảng về trạng thái tắt.</p>
+  <p><strong>Tiến độ có được lưu không?</strong> Số sao từng màn được lưu trên trình duyệt của máy đang dùng; màn sau mở khi qua màn trước.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/doan-ma-mau">Đoán mã màu</a>
+    <a href="/lap-trinh-robot">Lập trình rô-bốt</a>
+    <a href="/thap-ha-noi">Tháp Hà Nội</a>
+    <a href="/sokoban">Đẩy thùng vào kho</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var TONG = 30;
+  var BAM = [1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9];
+  var T = KTC.tao({
+    ma: 'tat-den', ten: 'Tắt đèn', bieu: '💡', mau: ['#facc15', '#d97706'],
+    huongDan: {
+      mucTieu: 'Tắt hết tất cả bóng đèn trên bảng với ít lượt bấm nhất.',
+      cachChoi: 'Chạm một bóng: bóng đó và các bóng ngay trên, dưới, trái, phải đổi trạng thái (sáng thành tắt, tắt thành sáng).',
+      meo: 'Mỗi bóng chỉ cần bấm nhiều nhất một lần, thứ tự bấm không quan trọng. Thử tắt từng hàng từ trên xuống bằng cách bấm bóng ngay bên dưới bóng đang sáng.'
+    }
+  });
+  T.datSo([['man', 'Màn', '–'], ['luot', 'Lượt bấm', '0'], ['min', 'Ít nhất', '–']]);
+
+  /* ---------- Giải bằng phép khử Gauss trên GF(2), chọn lời giải ít lượt bấm nhất ---------- */
+  function giai(n, bat) {
+    var N = n * n, A = [], i, j, r, c;
+    for (i = 0; i < N; i++) {
+      var hang = new Array(N + 1).fill(0), x = i % n, y = (i / n) | 0;
+      [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var xx = x + d[0], yy = y + d[1]; if (xx >= 0 && yy >= 0 && xx < n && yy < n) hang[yy * n + xx] = 1;
+      });
+      hang[N] = bat[i] ? 1 : 0; A.push(hang);
+    }
+    var cotTru = [], hangT = 0;
+    for (c = 0; c < N && hangT < N; c++) {
+      var p = -1; for (r = hangT; r < N; r++) if (A[r][c]) { p = r; break; }
+      if (p < 0) continue;
+      var t = A[p]; A[p] = A[hangT]; A[hangT] = t;
+      for (r = 0; r < N; r++) if (r !== hangT && A[r][c]) for (j = c; j <= N; j++) A[r][j] ^= A[hangT][j];
+      cotTru.push(c); hangT++;
+    }
+    for (r = hangT; r < N; r++) if (A[r][N]) return null;
+    var tuDo = []; for (c = 0; c < N; c++) if (cotTru.indexOf(c) < 0) tuDo.push(c);
+    var tot = null;
+    for (var m = 0; m < (1 << tuDo.length); m++) {
+      var x0 = new Array(N).fill(0);
+      tuDo.forEach(function (f, k) { x0[f] = (m >> k) & 1; });
+      cotTru.forEach(function (pc, k) {
+        var v = A[k][N]; tuDo.forEach(function (f) { if (A[k][f]) v ^= x0[f]; }); x0[pc] = v;
+      });
+      var w = x0.reduce(function (a, b) { return a + b; }, 0);
+      if (!tot || w < tot.w) tot = { w: w, x: x0 };
+    }
+    return tot;
+  }
+  function bam(n, bat, i) {
+    var x = i % n, y = (i / n) | 0;
+    [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+      var xx = x + d[0], yy = y + d[1]; if (xx >= 0 && yy >= 0 && xx < n && yy < n) bat[yy * n + xx] = !bat[yy * n + xx];
+    });
+  }
+  /* Màn cố định: cùng hạt giống thì cùng đề; bấm ngẫu nhiên vào bảng đã tắt nên luôn giải được */
+  var deCache = {};
+  function deMan(so) {
+    if (deCache[so]) return deCache[so];
+    /* Bảng 4×4, 5×5 có nhiều cách giải: thử lại đến khi số lượt ít nhất đúng bằng số lượt định cho màn */
+    var n = so <= 10 ? 3 : so <= 20 ? 4 : 5, r = KTC.ngauNhien(7919 * so + 17), tot = null;
+    for (var lan = 0; lan < 300; lan++) {
+      var bat = new Array(n * n).fill(false);
+      KTC.tron(Array.from({ length: n * n }, function (_, i) { return i; }), r).slice(0, BAM[so - 1]).forEach(function (i) { bam(n, bat, i); });
+      var kq = giai(n, bat);
+      if (kq.w && (!tot || kq.w > tot.min)) tot = { n: n, bat: bat, min: kq.w };
+      if (kq.w === BAM[so - 1]) break;
+    }
+    return (deCache[so] = tot);
+  }
+
+  var st = null;
+  function choiMan(so) {
+    var de = deMan(so), n = de.n;
+    st = { so: so, n: n, bat: de.bat.slice(), luot: 0, lichSu: [], min: de.min, xong: false };
+    T.dat('man', so + '/' + TONG); T.dat('luot', '0'); T.dat('min', String(de.min)); T.tien((so - 1) / TONG);
+    T.san.innerHTML = '<p class="td-mo-ta">Chặng ' + (so <= 10 ? '1 · bảng 3×3' : so <= 20 ? '2 · bảng 4×4' : '3 · bảng 5×5') + ' — tắt hết đèn trong <b>' + de.min + ' lượt</b> để được 3 sao</p>'
+      + '<div class="td-bang" id="tdBang" style="--n:' + n + '" role="grid" aria-label="Bảng đèn ' + n + ' nhân ' + n + '">'
+      + st.bat.map(function (_, i) { return '<button type="button" class="td-o" data-i="' + i + '" aria-label="Bóng hàng ' + (((i / n) | 0) + 1) + ' cột ' + (i % n + 1) + '"></button>'; }).join('')
+      + '</div><div class="td-dk">'
+      + '<button type="button" class="ktc-nut" id="tdHoan">↶ Hoàn tác</button>'
+      + '<button type="button" class="ktc-nut" id="tdLai">↺ Làm lại</button>'
+      + '<button type="button" class="ktc-nut cam" id="tdGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut" id="tdMan">☰ Chọn màn</button></div>';
+    ve();
+    document.getElementById('tdBang').addEventListener('click', function (e) {
+      var o = e.target.closest('.td-o'); if (!o || st.xong) return;
+      var i = Number(o.getAttribute('data-i'));
+      boGoiY(); st.lichSu.push(i); bam(n, st.bat, i); st.luot++;
+      T.am('cham'); T.dat('luot', String(st.luot)); ve();
+      if (st.bat.every(function (b) { return !b; })) thang();
+    });
+    document.getElementById('tdHoan').onclick = function () {
+      if (!st.lichSu.length || st.xong) return;
+      boGoiY(); bam(n, st.bat, st.lichSu.pop()); st.luot++; T.dat('luot', String(st.luot)); T.am('cham'); ve();
+    };
+    document.getElementById('tdLai').onclick = function () { if (!st.xong) choiMan(so); };
+    document.getElementById('tdMan').onclick = moChonMan;
+    T.ganGoiY(document.getElementById('tdGoiY'), function () {
+      if (st.xong) return false;
+      var kq = giai(n, st.bat); if (!kq || !kq.w) return false;
+      var i = kq.x.indexOf(1); boGoiY();
+      var o = document.querySelector('.td-o[data-i="' + i + '"]'); o.classList.add('goi-y');
+      T.bao('Thử bấm bóng có viền xanh nhấp nháy');
+      return true;
+    });
+  }
+  function boGoiY() { document.querySelectorAll('.td-o.goi-y').forEach(function (o) { o.classList.remove('goi-y'); }); }
+  function ve() {
+    document.querySelectorAll('.td-o').forEach(function (o, i) {
+      o.classList.toggle('bat', st.bat[i]);
+      o.setAttribute('aria-pressed', String(st.bat[i]));
+    });
+  }
+  function thang() {
+    st.xong = true;
+    var sao = st.luot <= st.min ? 3 : st.luot <= st.min + 2 ? 2 : 1, so = st.so;
+    var cu = T.man.sao(so); T.man.ghi(so, sao); T.tien(so / TONG);
+    setTimeout(function () {
+      T.ketQua({
+        sao: sao, tieuDe: so === TONG ? 'Hoàn thành cả 30 màn!' : sao === 3 ? 'Tuyệt vời!' : 'Qua màn ' + so + '!',
+        dong: ['Số lượt bấm: <b>' + st.luot + '</b> · ít nhất: <b>' + st.min + '</b>',
+          sao < 3 ? 'Thử lại với ' + st.min + ' lượt để được 3 sao nhé.' : 'Bấm đúng số lượt ít nhất!'],
+        moi: sao > cu && cu ? 'Cải thiện: ' + cu + ' → ' + sao + ' sao' : '',
+        nut: [{ chu: '☰ Chọn màn', ham: moChonMan }, { chu: '↺ Chơi lại', ham: function () { choiMan(so); } }]
+          .concat(so < TONG ? [{ chu: 'Màn ' + (so + 1) + ' ▶', chinh: true, ham: function () { choiMan(so + 1); } }] : [])
+      });
+    }, 450);
+  }
+  function moChonMan() {
+    T.chonMan({
+      tieuDe: 'Tắt đèn', moTa: 'Tắt hết các bóng đèn. Đã có <b>' + T.man.tongSao() + '/' + (TONG * 3) + '</b> sao.',
+      nhom: [[1, 10, 'Chặng 1 · Bảng 3×3'], [11, 20, 'Chặng 2 · Bảng 4×4'], [21, 30, 'Chặng 3 · Bảng 5×5']],
+      saoCua: T.man.sao, mo: T.man.mo, khiChon: choiMan
+    });
+  }
+  choiMan(T.man.dauTien(TONG));
+  moChonMan();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Máy tính phân số có lời giải từng bước | Góc Học Tập</title>
+<meta name="description" content="Máy tính phân số online: cộng, trừ, nhân, chia phân số và hỗn số, rút gọn, quy đồng mẫu số, so sánh phân số, có lời giải từng bước và hình vẽ minh họa.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/may-tinh-phan-so">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Máy tính phân số có lời giải từng bước | Góc Học Tập">
+<meta property="og:description" content="Máy tính phân số online: cộng, trừ, nhân, chia phân số và hỗn số, rút gọn, quy đồng mẫu số, so sánh phân số, có lời giải từng bước và hình vẽ minh họa.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/may-tinh-phan-so">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/may-tinh-phan-so#app", "name": "Máy tính phân số có lời giải từng bước", "url": "https://gochoctap.vn/tien-ich/may-tinh-phan-so", "description": "Máy tính phân số online: cộng, trừ, nhân, chia phân số và hỗn số, rút gọn, quy đồng mẫu số, so sánh phân số, có lời giải từng bước và hình vẽ minh họa.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "máy tính phân số, rút gọn phân số, quy đồng mẫu số", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Máy tính phân số", "item": "https://gochoctap.vn/tien-ich/may-tinh-phan-so"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Máy tính có tính được hỗn số không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Gõ phần nguyên vào ô nhỏ bên trái phân số; trang tự đổi hỗn số ra phân số ở bước đầu tiên của lời giải và đổi kết quả về hỗn số nếu tử số lớn hơn mẫu số."}}, {"@type": "Question", "name": "Mẫu số chung được chọn thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Trang chọn mẫu số chung là bội chung nhỏ nhất (BCNN) của các mẫu số, rồi tính thừa số phụ cho từng phân số. Đây là cách cho mẫu số chung nhỏ nhất."}}, {"@type": "Question", "name": "Có nhập được phân số âm không?", "acceptedAnswer": {"@type": "Answer", "text": "Có, hãy gõ dấu trừ ở tử số. Với hỗn số âm, đặt dấu trừ ở phần nguyên, tử số và mẫu số để dương."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="ti-hero"><div class="ti-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/may-tinh-phan-so">Máy tính phân số</a></nav><span class="ti-hero-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1.5 9L14 3l12.5 6L14 15z" fill="#1e3a8a"/><path d="M7 11.6v5c0 1.9 3.1 3.4 7 3.4s7-1.5 7-3.4v-5L14 15z" fill="#1e40af"/><path d="M24.6 9.8v6.4" stroke="#f5b400" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.6" cy="17.4" r="1.7" fill="#f5b400"/></svg>Học sinh</span><h1>Máy tính phân số có lời giải từng bước</h1><p>Nhập phân số hoặc hỗn số, chọn phép tính hay rút gọn, quy đồng, so sánh; trang cho kết quả tối giản, hỗn số, số thập phân kèm lời giải từng bước theo cách trình bày trong sách Toán và hình thanh minh họa độ lớn phân số.</p></div><div class="ti-hero-hinh" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Minh họa Máy tính phân số" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cchsMan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#e1edff"/></linearGradient><linearGradient id="cchsVo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset="1" stop-color="#1d3fb8"/></linearGradient><linearGradient id="cchsDe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cf7"/><stop offset="1" stop-color="#2346c2"/></linearGradient><linearGradient id="cchsNhan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b8cff"/><stop offset="1" stop-color="#1f5fd9"/></linearGradient><linearGradient id="cchsCoc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><filter id="cchsBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1e3a8a" flood-opacity=".18"/></filter></defs><circle cx="300" cy="140" r="128" fill="#e6f1ff" opacity=".85"/><circle cx="120" cy="190" r="70" fill="#e9f3ff" opacity=".9"/><ellipse cx="270" cy="288" rx="236" ry="12" fill="#c6dcfb" opacity=".75"/><g transform="translate(108 238) rotate(-118)"><path d="M0 0C21.0 -23.520000000000003 63.0 -23.520000000000003 84 0C63.0 23.520000000000003 21.0 23.520000000000003 0 0Z" fill="#34d399"/><path d="M0 0C33.6 -3.36 58.8 -3.36 79.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(112 240) rotate(-92)"><path d="M0 0C24.0 -26.880000000000003 72.0 -26.880000000000003 96 0C72.0 26.880000000000003 24.0 26.880000000000003 0 0Z" fill="#34d399"/><path d="M0 0C38.400000000000006 -3.84 67.19999999999999 -3.84 91.19999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(116 240) rotate(-62)"><path d="M0 0C20.0 -22.400000000000002 60.0 -22.400000000000002 80 0C60.0 22.400000000000002 20.0 22.400000000000002 0 0Z" fill="#34d399"/><path d="M0 0C32.0 -3.2 56.0 -3.2 76.0 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 242) rotate(-150)"><path d="M0 0C16.0 -17.92 48.0 -17.92 64 0C48.0 17.92 16.0 17.92 0 0Z" fill="#34d399"/><path d="M0 0C25.6 -2.56 44.8 -2.56 60.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="34" y="250" width="160" height="28" rx="9" fill="#fbbf24"/><rect x="42" y="256" width="140" height="16" rx="5" fill="#fff7e0"/><rect x="48" y="220" width="150" height="30" rx="9" fill="#3b82f6"/><rect x="56" y="226" width="132" height="17" rx="5" fill="#eaf2ff"/><rect x="160" y="58" width="250" height="178" rx="18" fill="url(#cchsVo)"/><rect x="172" y="70" width="226" height="154" rx="11" fill="url(#cchsMan)"/><path d="M142 238h286l-14 22H156z" fill="url(#cchsDe)"/><rect x="252" y="238" width="66" height="6" rx="3" fill="#1b3596"/><rect x="186" y="84" width="104" height="104" rx="22" fill="#fff" filter="url(#cchsBong)"/><rect x="186" y="84" width="104" height="104" rx="22" fill="none" stroke="#e6f0ff" stroke-width="3"/><text x="238" y="152" text-anchor="middle" font-size="60" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">➗</text><rect x="304" y="90" width="80" height="16" rx="8" fill="url(#cchsNhan)"/><rect x="304" y="116" width="72" height="10" rx="5" fill="#c9d9f2"/><rect x="304" y="134" width="56" height="10" rx="5" fill="#dbe6f6"/><rect x="304" y="158" width="36" height="28" rx="8" fill="#e6f0ff"/><rect x="346" y="158" width="38" height="28" rx="8" fill="#eef3fb"/><rect x="186" y="200" width="198" height="12" rx="6" fill="#e3ecf9"/><rect x="186" y="200" width="120" height="12" rx="6" fill="url(#cchsNhan)"/><g transform="translate(466 246) rotate(-70)"><path d="M0 0C18.5 -20.720000000000002 55.5 -20.720000000000002 74 0C55.5 20.720000000000002 18.5 20.720000000000002 0 0Z" fill="#34d399"/><path d="M0 0C29.6 -2.96 51.8 -2.96 70.3 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(470 248) rotate(-40)"><path d="M0 0C20.5 -22.96 61.5 -22.96 82 0C61.5 22.96 20.5 22.96 0 0Z" fill="#34d399"/><path d="M0 0C32.800000000000004 -3.2800000000000002 57.4 -3.2800000000000002 77.89999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(462 250) rotate(-105)"><path d="M0 0C14.5 -16.240000000000002 43.5 -16.240000000000002 58 0C43.5 16.240000000000002 14.5 16.240000000000002 0 0Z" fill="#34d399"/><path d="M0 0C23.200000000000003 -2.32 40.599999999999994 -2.32 55.099999999999994 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="420" y="180" width="9" height="72" rx="3" fill="#ef4444" transform="rotate(-12 424 216)"/><path d="M412 176l9-17 8 19z" fill="#fde68a" transform="rotate(-12 424 216)"/><rect x="438" y="172" width="9" height="78" rx="3" fill="#f59e0b"/><path d="M438 172l4.5-17 4.5 17z" fill="#fde68a"/><rect x="454" y="180" width="9" height="72" rx="3" fill="#22c55e" transform="rotate(12 458 216)"/><path d="M454 180l4.5-17 4.5 17z" fill="#fde68a" transform="rotate(12 458 216)"/><path d="M410 216h68l-6 64h-56z" fill="url(#cchsCoc)"/><rect x="408" y="210" width="72" height="12" rx="6" fill="#60a5fa"/><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M142 74l8 12M128 98l14 3M152 56l2 13"/></g><path d="M430 58C433.36 66.64 433.36 66.64 442 70C433.36 73.36 433.36 73.36 430 82C426.64 73.36 426.64 73.36 418 70C426.64 66.64 426.64 66.64 430 58Z" fill="#fbbf24"/><path d="M470 123C471.96 128.04 471.96 128.04 477 130C471.96 131.96 471.96 131.96 470 137C468.04 131.96 468.04 131.96 463 130C468.04 128.04 468.04 128.04 470 123Z" fill="#93c5fd"/><path d="M120 134C121.68 138.32 121.68 138.32 126 140C121.68 141.68 121.68 141.68 120 146C118.32 141.68 118.32 141.68 114 140C118.32 138.32 118.32 138.32 120 134Z" fill="#93c5fd"/><path d="M496 34C497.68 38.32 497.68 38.32 502 40C497.68 41.68 497.68 41.68 496 46C494.32 41.68 494.32 41.68 490 40C494.32 38.32 494.32 38.32 496 34Z" fill="#fbbf24"/></svg></div></div>
+<style>
+.ps-tab{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:#eef5ff;margin-bottom:16px;width:max-content;max-width:100%}
+.ps-tab button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;font:700 15px 'Be Vietnam Pro',sans-serif;color:#41557a;cursor:pointer}
+.ps-tab button[aria-selected=true]{background:#fff;color:#1b62e8;box-shadow:0 2px 8px rgba(22,70,160,.14)}
+.ps-pane[hidden]{display:none}
+.ps-nhap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;padding:18px;border-radius:24px;background:radial-gradient(110% 90% at 50% 0%,#fff,#eef5ff);border:1.5px solid #dbe7f6}
+.ps-o{display:flex;align-items:center;gap:6px}
+.ps-o .nguyen{width:58px;height:58px;text-align:center;font:800 24px 'Baloo 2',sans-serif;border-radius:14px}
+.ps-o .phan{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ps-o .phan input{width:84px;height:50px;text-align:center;font:800 24px 'Baloo 2',sans-serif;border-radius:14px}
+.ps-o .phan i{display:block;width:92px;height:4px;border-radius:2px;background:#10326b}
+.ps-dau{width:64px;height:58px;text-align:center;font:800 28px 'Baloo 2',sans-serif;border-radius:14px;padding:0!important;text-align-last:center;background-image:none!important;cursor:pointer}
+.ps-bang{font:800 34px 'Baloo 2',sans-serif;color:#10326b}
+.ps-them{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.ps-kq{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.ps-kq{grid-template-columns:1fr}}
+.ps-buoc{margin:0;padding:16px 18px 16px 40px;border-radius:20px;background:#fff;border:1.5px solid #dbe7f6;display:grid;gap:10px}
+.ps-buoc li{font-size:16px;line-height:1.5;color:#1f2937}
+.ps-buoc li b{color:#10326b}
+.ps-hop{padding:18px;border-radius:22px;text-align:center;background:linear-gradient(160deg,#fff7ed,#fff);border:1.5px solid #fed7aa}
+.ps-hop small{display:block;font-weight:800;color:#c2410c;letter-spacing:.04em}
+.ps-hop .lon{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0;font:800 40px 'Baloo 2',sans-serif;color:#10326b}
+.ps-hop .lon .ps{font-size:40px}
+.ps-hop p{margin:4px 0;font-weight:600;color:#475569}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-weight:700}
+.ps>span:first-child{padding:0 4px;border-bottom:2px solid currentColor}
+.ps>span:last-child{padding:0 4px}
+.ps-hs{display:inline-flex;align-items:center;vertical-align:middle;font-weight:700}
+.ps-thanh{margin-top:14px;display:grid;gap:8px;text-align:left}
+.ps-thanh div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px;font-weight:700;color:#475569}
+.ps-thanh svg{width:100%;height:26px}
+.ps-loi{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff1f2;border:1.5px solid #fecdd3;color:#be123c;font-weight:600}
+.ps-loi[hidden]{display:none}
+</style>
+<section class="ti-tool" id="psTool" aria-labelledby="tdPs">
+  <div class="ti-tool-dau"><div class="ti-tool-trai"><span class="ti-tool-ic" aria-hidden="true">➗</span><h2 id="tdPs">Máy tính phân số</h2></div><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div>
+  <div class="ps-tab" role="tablist">
+    <button type="button" role="tab" data-tab="tinh" aria-selected="true">➕ Tính</button>
+    <button type="button" role="tab" data-tab="rut" aria-selected="false">✂️ Rút gọn</button>
+    <button type="button" role="tab" data-tab="quy" aria-selected="false">🔁 Quy đồng</button>
+    <button type="button" role="tab" data-tab="ss" aria-selected="false">⚖️ So sánh</button>
+  </div>
+  <div class="ps-pane" data-pane="tinh"><div class="ps-nhap"><div class="ps-o"><input class="ti-o nguyen" id="psAN" inputmode="numeric" placeholder="" aria-label="Phần nguyên (hỗn số, có thể để trống)"><div class="phan"><input class="ti-o" id="psAT" inputmode="numeric" value="2" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psAM" inputmode="numeric" value="3" aria-label="Mẫu số"></div></div><select class="ti-o ps-dau" id="psPhep" aria-label="Phép tính"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">:</option></select><div class="ps-o"><input class="ti-o nguyen" id="psBN" inputmode="numeric" placeholder="" aria-label="Phần nguyên (hỗn số, có thể để trống)"><div class="phan"><input class="ti-o" id="psBT" inputmode="numeric" value="3" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psBM" inputmode="numeric" value="4" aria-label="Mẫu số"></div></div><span class="ps-bang">=</span></div>
+    <p class="ti-ghi-chu" style="text-align:center;margin:8px 0 0">Ô bên trái mỗi phân số là phần nguyên nếu là hỗn số (để trống nếu không có). Tử số có thể âm.</p></div>
+  <div class="ps-pane" data-pane="rut" hidden><div class="ps-nhap"><div class="ps-o"><div class="phan"><input class="ti-o" id="psRT" inputmode="numeric" value="36" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psRM" inputmode="numeric" value="48" aria-label="Mẫu số"></div></div><span class="ps-bang">=</span></div></div>
+  <div class="ps-pane" data-pane="quy" hidden><div class="ps-nhap" id="psQuy"><div class="ps-o"><div class="phan"><input class="ti-o" id="psQ1T" inputmode="numeric" value="1" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psQ1M" inputmode="numeric" value="6" aria-label="Mẫu số"></div></div><div class="ps-o"><div class="phan"><input class="ti-o" id="psQ2T" inputmode="numeric" value="3" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psQ2M" inputmode="numeric" value="4" aria-label="Mẫu số"></div></div><div class="ps-o"><div class="phan"><input class="ti-o" id="psQ3T" inputmode="numeric" value="5" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psQ3M" inputmode="numeric" value="9" aria-label="Mẫu số"></div></div><div class="ps-o"><div class="phan"><input class="ti-o" id="psQ4T" inputmode="numeric" value="" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psQ4M" inputmode="numeric" value="" aria-label="Mẫu số"></div></div></div>
+    <p class="ti-ghi-chu" style="text-align:center;margin:8px 0 0">Nhập từ 2 đến 4 phân số; ô để trống sẽ được bỏ qua.</p></div>
+  <div class="ps-pane" data-pane="ss" hidden><div class="ps-nhap"><div class="ps-o"><div class="phan"><input class="ti-o" id="psS1T" inputmode="numeric" value="5" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psS1M" inputmode="numeric" value="8" aria-label="Mẫu số"></div></div><span class="ps-bang">?</span><div class="ps-o"><div class="phan"><input class="ti-o" id="psS2T" inputmode="numeric" value="7" aria-label="Tử số"><i aria-hidden="true"></i><input class="ti-o" id="psS2M" inputmode="numeric" value="12" aria-label="Mẫu số"></div></div></div></div>
+  <div class="ps-loi" id="psLoi" hidden></div>
+  <div class="ps-kq" id="psKq">
+    <ol class="ps-buoc" id="psBuoc" aria-live="polite"></ol>
+    <div class="ps-hop"><small>KẾT QUẢ</small><div class="lon" id="psLon"></div><p id="psPhu"></p><div class="ps-thanh" id="psThanh" aria-hidden="true"></div></div>
+  </div>
+</section>
+<section class="ti-tool tin" data-ten="Máy tính phân số" data-duong="gochoctap.vn/tien-ich/may-tinh-phan-so" id="ppIn" aria-labelledby="ppInTd">
+  <div class="tin-dau"><span class="ti-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg></span><div><h2 id="ppInTd">Tải và in phiếu luyện phân số</h2><p>Phiếu bài tập phân số ngẫu nhiên gồm rút gọn, quy đồng và bốn phép tính, kèm trang đáp án.</p></div></div>
+  <div class="tin-khung">
+    <div>
+      <p class="tin-buoc"><i>1</i>Chọn mẫu</p>
+      <div class="tin-mau" role="radiogroup" aria-label="Mẫu in"><button type="button" role="radio" aria-checked="false" data-mau="phieu"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Phiếu luyện phân số</b><small>Đề + đáp án</small></button><button type="button" role="radio" aria-checked="false" data-mau="to-mau"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Phiếu tô màu phân số</b><small>Hình tròn, hình chữ nhật chia phần</small></button></div>
+      <p class="tin-buoc"><i>2</i>Tùy chỉnh</p>
+      <div class="tin-tc"><div class="tin-dong" data-cho="phieu"><span>Mức độ</span><div><div class="tin-phan" id="ppMuc" role="group"><button type="button" data-v="de" aria-pressed="true">Mẫu số đến 12</button><button type="button" data-v="vua" aria-pressed="false">Mẫu số đến 30</button><button type="button" data-v="kho" aria-pressed="false">Có hỗn số</button></div></div></div><div class="tin-dong"><span>Đổi đề</span><div><button type="button" class="ti-btn nho" id="ppDoiDe">🔄 Đổi đề khác</button></div></div><div class="tin-dong"><span>Thông tin phiếu</span><div><div class="tin-hs"><input type="text" id="ppHsTen" maxlength="40" placeholder="Họ và tên (không bắt buộc)" autocomplete="off" aria-label="Họ và tên"><input type="text" id="ppHsLop" maxlength="12" placeholder="Lớp" autocomplete="off" aria-label="Lớp"><input type="date" id="ppHsNgay" aria-label="Ngày in trên phiếu"></div></div></div><p class="tin-ghi" id="ppGhiMau"></p></div>
+    </div>
+    <div class="tin-xem">
+      <div class="tin-xem-dau"><p class="tin-buoc" style="margin:0"><i>3</i>Xem trước và in</p>
+        <span class="tin-trang"><button type="button" id="ppTruoc" aria-label="Trang trước">‹</button><span id="ppSo">Trang 1/1</span><button type="button" id="ppSau" aria-label="Trang sau">›</button></span></div>
+      <div class="tin-giay"><canvas id="ppXem" width="840" height="1188" role="img" aria-label="Xem trước trang in"></canvas></div>
+      <div class="tin-nut"><button type="button" class="chinh" id="ppInNgay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg>In ngay</button><button type="button" class="phu" id="ppPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải PDF</button><button type="button" class="phu" id="ppPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải ảnh PNG</button></div>
+      <p class="tin-ghi" style="margin-top:10px">Khi in: chọn khổ A4, tỉ lệ 100% (kích thước thực), tắt mục “Đầu trang và chân trang” của trình duyệt. Ảnh PNG tải trang đang xem.</p>
+    </div>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-in.js?v=5"></script>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Cách tính phân số và rút gọn, quy đồng đúng chuẩn</h2><p>Phân số là phần kiến thức học sinh gặp từ lớp 4 và dùng suốt cấp THCS. Máy tính phân số không chỉ cho đáp số mà trình bày lời giải từng bước: đổi hỗn số ra phân số, tìm mẫu số chung bằng BCNN, quy đồng, cộng trừ tử số, rút gọn bằng ƯCLN rồi đổi ra hỗn số, giống cách thầy cô trình bày trên bảng.</p><p>Ngoài bốn phép tính, trang có ba chức năng riêng: rút gọn phân số kèm phân tích thừa số nguyên tố, quy đồng mẫu số cho hai đến bốn phân số và so sánh hai phân số. Thanh màu bên cạnh kết quả giúp học sinh nhỏ hình dung độ lớn của phân số.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Chọn chức năng:</b> Tính, Rút gọn, Quy đồng hoặc So sánh ở thanh phía trên.</li><li><b>Nhập phân số:</b> gõ tử số ở ô trên, mẫu số ở ô dưới; với hỗn số, gõ phần nguyên vào ô bên trái. Kết quả và lời giải cập nhật ngay khi gõ.</li><li><b>Đọc lời giải:</b> làm theo từng bước ở khung bên trái để hiểu cách làm; dùng khối Tải và in để in phiếu luyện có đáp án.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Trước khi quy đồng, hãy rút gọn các phân số để mẫu số chung nhỏ hơn và tính toán nhẹ hơn.</li><li>Mẫu số chung nên chọn là BCNN của các mẫu; nhân các mẫu với nhau vẫn đúng nhưng số sẽ lớn.</li><li>Khi nhân hai phân số, có thể rút gọn chéo tử của phân số này với mẫu của phân số kia trước khi nhân.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Máy tính có tính được hỗn số không?</summary><p>Có. Gõ phần nguyên vào ô nhỏ bên trái phân số; trang tự đổi hỗn số ra phân số ở bước đầu tiên của lời giải và đổi kết quả về hỗn số nếu tử số lớn hơn mẫu số.</p></details><details><summary>Mẫu số chung được chọn thế nào?</summary><p>Trang chọn mẫu số chung là bội chung nhỏ nhất (BCNN) của các mẫu số, rồi tính thừa số phụ cho từng phân số. Đây là cách cho mẫu số chung nhỏ nhất.</p></details><details><summary>Có nhập được phân số âm không?</summary><p>Có, hãy gõ dấu trừ ở tử số. Với hỗn số âm, đặt dấu trừ ở phần nguyên, tử số và mẫu số để dương.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/may-tinh-giai-toan"><span class="bieu" aria-hidden="true">🧮</span><span><b>Máy tính giải toán &amp; hình học</b><small>Giải phương trình bậc 1, 2, ƯCLN – BCNN, rút gọn phân số; chu vi, diện tích, thể tích có hình vẽ.</small></span></a><a class="ti-lq" href="/tien-ich/tao-phieu-toan"><span class="bieu" aria-hidden="true">➕</span><span><b>Tạo phiếu toán tự động</b><small>Chọn dạng bài, phạm vi số, số câu: tạo phiếu tính nhẩm, đặt tính, điền số, so sánh; mỗi lần một đề mới có đáp án.</small></span></a><a class="ti-lq" href="/tien-ich/ve-do-thi-ham-so"><span class="bieu" aria-hidden="true">📈</span><span><b>Vẽ đồ thị hàm số</b><small>Vẽ đồ thị hàm số bậc nhất, bậc hai; tìm giao điểm với trục, đỉnh parabol, trục đối xứng và bảng giá trị.</small></span></a><a class="ti-lq" href="/phieu-bai-tap"><span class="bieu" aria-hidden="true">🖨️</span><span><b>Phiếu bài tập in A4</b><small>Tạo và in phiếu tính nhẩm, Tiếng Việt, bảng cửu chương, từ vựng Tiếng Anh lớp 1–5 có đáp án.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function ucln(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function bcnn(a, b) { return Math.abs(a / ucln(a, b) * b); }
+  function rut(t, m) { if (m < 0) { t = -t; m = -m; } var g = ucln(t, m); return [t / g, m / g]; }
+  function thuaSo(n) { n = Math.abs(n); var ds = [], p = 2; while (n > 1 && p * p <= n) { while (n % p === 0) { ds.push(p); n /= p; } p++; } if (n > 1) ds.push(n); return ds; }
+  function luyThua(n) { var ds = thuaSo(n), dem = {}; ds.forEach(function (p) { dem[p] = (dem[p] || 0) + 1; }); var k = Object.keys(dem); return k.length ? k.map(function (p) { return p + (dem[p] > 1 ? '<sup>' + dem[p] + '</sup>' : ''); }).join(' · ') : '1'; }
+  function so(x) { return String(x).replace('-', '−'); }
+  function ps(t, m) { return m === 1 ? '<b>' + so(t) + '</b>' : '<span class="ps"><span>' + so(t) + '</span><span>' + m + '</span></span>'; }
+  function hs(t, m) {   /* hỗn số nếu |t| > m */
+    if (m === 1 || Math.abs(t) < m) return ps(t, m);
+    var n = Math.trunc(t / m), r = Math.abs(t % m);
+    return r ? '<span class="ps-hs">' + so(n) + ps(r, m) + '</span>' : '<b>' + so(n) + '</b>';
+  }
+  function tp(t, m) { var x = t / m, s = Math.abs(x - Math.round(x * 1e4) / 1e4) < 1e-12 ? String(Math.round(x * 1e4) / 1e4) : (Math.round(x * 1e4) / 1e4) + '…'; return s.replace('.', ',').replace('-', '−'); }
+  function docSo(id) { var v = ($(id) ? $(id).value : '').trim().replace('−', '-'); if (v === '') return null; if (!/^-?\d{1,7}$/.test(v)) return NaN; return +v; }
+  function docPs(id, coNguyen) {
+    var n = coNguyen ? docSo(id + 'N') : null, t = docSo(id + 'T'), m = docSo(id + 'M');
+    if (t === null && m === null && n === null) return null;
+    if (t === null || m === null || isNaN(t) || isNaN(m) || (n !== null && isNaN(n))) return { loi: 'Hãy nhập đủ tử số và mẫu số là số nguyên.' };
+    if (m === 0) return { loi: 'Mẫu số phải khác 0.' };
+    if (n !== null && (t < 0 || m < 0)) return { loi: 'Với hỗn số, tử số và mẫu số phải là số dương; dấu âm đặt ở phần nguyên.' };
+    if (n !== null && n !== 0) { var am = n < 0; return { n: n, t0: t, m0: m, t: (Math.abs(n) * m + t) * (am ? -1 : 1), m: m }; }
+    return { t: t, m: m };
+  }
+  var tab = 'tinh', buoc = [];
+  function B(s) { buoc.push(s); }
+  function loi(s) { $('psLoi').hidden = !s; $('psLoi').textContent = s || ''; $('psKq').hidden = !!s; }
+  function chuan(p) { if (p.m < 0) { p.t = -p.t; p.m = -p.m; } return p; }
+  function rutBuoc(t, m) {
+    var g = ucln(t, m);
+    if (g > 1) { B('Rút gọn: ƯCLN(' + Math.abs(t) + ', ' + m + ') = ' + g + ', chia cả tử và mẫu cho ' + g + ': ' + ps(t, m) + ' = ' + ps(t / g, m / g) + '.'); return [t / g, m / g]; }
+    if (Math.abs(t) > 0) B(ps(t, m) + ' là phân số tối giản vì ƯCLN(' + Math.abs(t) + ', ' + m + ') = 1.');
+    return [t, m];
+  }
+  function ketQua(t, m, phu) {
+    $('psLon').innerHTML = ps(t, m) + (Math.abs(t) > m && m > 1 ? ' = ' + hs(t, m) : '');
+    $('psPhu').innerHTML = phu || ('Số thập phân: ' + tp(t, m));
+    veThanh([[t, m]]);
+  }
+  function veThanh(ds) {
+    $('psThanh').innerHTML = ds.filter(function (p) { return p[1] > 0 && p[1] <= 40 && p[0] >= 0 && p[0] / p[1] <= 3; }).map(function (p, k) {
+      var t = p[0], m = p[1], so = Math.max(1, Math.ceil(t / m)), w = 300 / so, h = '';
+      for (var o = 0; o < so; o++) for (var i = 0; i < m; i++) {
+        var x = o * w + i * w / m, to = o * m + i < t;
+        h += '<rect x="' + (x + .5) + '" y="1" width="' + (w / m - 1) + '" height="24" rx="2" fill="' + (to ? ['#f2711c', '#1b62e8', '#16a34a', '#8b5cf6'][k % 4] : '#e7eef9') + '"/>';
+      }
+      return '<div><span>' + p[0] + '/' + p[1] + '</span><svg viewBox="0 0 300 26" preserveAspectRatio="none">' + h + '</svg></div>';
+    }).join('');
+  }
+  function tinh() {
+    buoc = []; var A = docPs('psA', true), B2 = docPs('psB', true), ph = $('psPhep').value;
+    if (!A || !B2) return loi('Hãy nhập đủ hai phân số.');
+    if (A.loi || B2.loi) return loi(A.loi || B2.loi);
+    chuan(A); chuan(B2);
+    [['thứ nhất', A], ['thứ hai', B2]].forEach(function (x) { var p = x[1]; if (p.n) B('Đổi hỗn số ' + x[0] + ' ra phân số: ' + so(p.n) + ps(p.t0, p.m0) + ' = ' + ps(p.t, p.m) + ' (lấy ' + Math.abs(p.n) + ' × ' + p.m + ' + ' + p.t0 + ').'); });
+    var t, m;
+    if (ph === '+' || ph === '-') {
+      var dau = ph === '+' ? '+' : '−';
+      if (A.m === B2.m) { m = A.m; t = ph === '+' ? A.t + B2.t : A.t - B2.t; B('Hai phân số cùng mẫu ' + m + ', ' + (ph === '+' ? 'cộng' : 'trừ') + ' hai tử số và giữ nguyên mẫu: ' + ps(A.t, m) + ' ' + dau + ' ' + ps(B2.t, m) + ' = ' + ps(t, m) + '.'); }
+      else {
+        m = bcnn(A.m, B2.m); var k1 = m / A.m, k2 = m / B2.m;
+        B('Quy đồng mẫu số: mẫu số chung là BCNN(' + A.m + ', ' + B2.m + ') = ' + m + '.');
+        B(ps(A.t, A.m) + ' = ' + ps(A.t + ' × ' + k1, A.m + ' × ' + k1) + ' = ' + ps(A.t * k1, m) + ';  ' + ps(B2.t, B2.m) + ' = ' + ps(B2.t + ' × ' + k2, B2.m + ' × ' + k2) + ' = ' + ps(B2.t * k2, m) + '.');
+        t = ph === '+' ? A.t * k1 + B2.t * k2 : A.t * k1 - B2.t * k2;
+        B((ph === '+' ? 'Cộng' : 'Trừ') + ' hai tử số, giữ nguyên mẫu chung: ' + ps(A.t * k1, m) + ' ' + dau + ' ' + ps(B2.t * k2, m) + ' = ' + ps(t, m) + '.');
+      }
+    } else if (ph === '*') {
+      t = A.t * B2.t; m = A.m * B2.m;
+      B('Nhân tử với tử, mẫu với mẫu: ' + ps(A.t, A.m) + ' × ' + ps(B2.t, B2.m) + ' = ' + ps(A.t + ' × ' + B2.t, A.m + ' × ' + B2.m) + ' = ' + ps(t, m) + '.');
+    } else {
+      if (B2.t === 0) return loi('Không chia được cho 0 (phân số thứ hai bằng 0).');
+      var dt = B2.m, dm = B2.t; if (dm < 0) { dt = -dt; dm = -dm; }
+      B('Chia cho một phân số là nhân với phân số đảo ngược: ' + ps(A.t, A.m) + ' : ' + ps(B2.t, B2.m) + ' = ' + ps(A.t, A.m) + ' × ' + ps(dt, dm) + '.');
+      t = A.t * dt; m = A.m * dm;
+      B('Nhân tử với tử, mẫu với mẫu: ' + ps(A.t + ' × ' + dt, A.m + ' × ' + dm) + ' = ' + ps(t, m) + '.');
+    }
+    var r = rutBuoc(t, m);
+    if (Math.abs(r[0]) > r[1] && r[1] > 1) B('Đổi ra hỗn số: ' + ps(r[0], r[1]) + ' = ' + hs(r[0], r[1]) + '.');
+    loi(''); $('psBuoc').innerHTML = buoc.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    ketQua(r[0], r[1]); veThanh([[A.t, A.m], [B2.t, B2.m], r]);
+  }
+  function rutGon() {
+    buoc = []; var p = docPs('psR', false); if (!p) return loi('Hãy nhập phân số.'); if (p.loi) return loi(p.loi); chuan(p);
+    if (p.t === 0) { B('Tử số bằng 0 nên phân số bằng 0.'); loi(''); $('psBuoc').innerHTML = '<li>' + buoc[0] + '</li>'; return ketQua(0, 1, 'Số thập phân: 0'); }
+    B('Phân tích ra thừa số nguyên tố: ' + Math.abs(p.t) + ' = ' + luyThua(p.t) + ';  ' + p.m + ' = ' + luyThua(p.m) + '.');
+    var g = ucln(p.t, p.m);
+    B('ƯCLN(' + Math.abs(p.t) + ', ' + p.m + ') = ' + g + '.');
+    var r = rutBuoc(p.t, p.m);
+    loi(''); $('psBuoc').innerHTML = buoc.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    ketQua(r[0], r[1]);
+  }
+  function quyDong() {
+    buoc = []; var ds = [];
+    for (var i = 1; i <= 4; i++) { var p = docPs('psQ' + i, false); if (!p) continue; if (p.loi) return loi('Phân số thứ ' + i + ': ' + p.loi); ds.push(chuan(p)); }
+    if (ds.length < 2) return loi('Cần ít nhất 2 phân số để quy đồng.');
+    var rg = ds.map(function (p) { return rut(p.t, p.m); });
+    if (rg.some(function (r, i) { return r[1] !== ds[i].m; })) B('Rút gọn trước cho gọn: ' + ds.map(function (p, i) { return ps(p.t, p.m) + (rg[i][1] !== p.m ? ' = ' + ps(rg[i][0], rg[i][1]) : ''); }).join(';  ') + '.');
+    var msc = rg.reduce(function (a, r) { return bcnn(a, r[1]); }, 1);
+    B('Mẫu số chung là BCNN(' + rg.map(function (r) { return r[1]; }).join(', ') + ') = ' + msc + '.');
+    B('Tìm thừa số phụ: ' + rg.map(function (r) { return msc + ' : ' + r[1] + ' = ' + msc / r[1]; }).join(';  ') + '.');
+    var kq = rg.map(function (r) { return [r[0] * msc / r[1], msc]; });
+    B('Nhân cả tử và mẫu với thừa số phụ: ' + rg.map(function (r, i) { var k = msc / r[1]; return ps(r[0], r[1]) + ' = ' + ps(r[0] + ' × ' + k, r[1] + ' × ' + k) + ' = ' + ps(kq[i][0], msc); }).join(';  ') + '.');
+    loi(''); $('psBuoc').innerHTML = buoc.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    $('psLon').innerHTML = kq.map(function (k) { return ps(k[0], k[1]); }).join('<span style="font-size:24px">;</span>');
+    $('psPhu').textContent = 'Mẫu số chung: ' + msc; veThanh(kq);
+  }
+  function soSanh() {
+    buoc = []; var a = docPs('psS1', false), b = docPs('psS2', false);
+    if (!a || !b) return loi('Hãy nhập đủ hai phân số.'); if (a.loi || b.loi) return loi(a.loi || b.loi); chuan(a); chuan(b);
+    var msc = bcnn(a.m, b.m), t1 = a.t * msc / a.m, t2 = b.t * msc / b.m, d = t1 > t2 ? '>' : t1 < t2 ? '<' : '=';
+    if (a.m === b.m) B('Hai phân số cùng mẫu ' + a.m + ', so sánh hai tử số: ' + so(a.t) + ' ' + d + ' ' + so(b.t) + '.');
+    else {
+      B('Quy đồng mẫu số với mẫu số chung BCNN(' + a.m + ', ' + b.m + ') = ' + msc + ': ' + ps(a.t, a.m) + ' = ' + ps(t1, msc) + ';  ' + ps(b.t, b.m) + ' = ' + ps(t2, msc) + '.');
+      B('So sánh hai tử số: ' + so(t1) + ' ' + d + ' ' + so(t2) + ', nên ' + ps(a.t, a.m) + ' ' + d + ' ' + ps(b.t, b.m) + '.');
+    }
+    loi(''); $('psBuoc').innerHTML = buoc.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    $('psLon').innerHTML = ps(a.t, a.m) + ' <span style="color:#f2711c">' + d + '</span> ' + ps(b.t, b.m);
+    $('psPhu').textContent = tp(a.t, a.m) + ' ' + d + ' ' + tp(b.t, b.m); veThanh([[a.t, a.m], [b.t, b.m]]);
+  }
+  var LAM = { tinh: tinh, rut: rutGon, quy: quyDong, ss: soSanh };
+  function chay() { LAM[tab](); }
+  $('psTool').addEventListener('input', function (e) { if (e.target.matches('input,select')) chay(); });
+  $('psTool').addEventListener('change', function (e) { if (e.target.matches('select')) chay(); });
+  document.querySelectorAll('.ps-tab [data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tab = b.dataset.tab; document.querySelectorAll('.ps-tab [data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      document.querySelectorAll('.ps-pane').forEach(function (p) { p.hidden = p.dataset.pane !== tab; }); chay();
+    });
+  });
+  chay();
+  window.PS_TEST = { tinh: function (a, b, phep) { $('psAN').value = ''; $('psBN').value = ''; $('psAT').value = a[0]; $('psAM').value = a[1]; $('psBT').value = b[0]; $('psBM').value = b[1]; $('psPhep').value = phep; tinh(); return $('psLon').textContent; } };
+
+  /* ---------- Phiếu in ---------- */
+  var hat = 1;
+  function ng() { hat = (hat * 1103515245 + 12345) % 2147483648; return hat / 2147483648; }
+  function n(a, b) { return a + Math.floor(ng() * (b - a + 1)); }
+  function deIn(o) {
+    hat = o.hat; var mx = o.muc === 'de' ? 12 : 30, de = { rut: [], quy: [], tinh: [] };
+    function toiGian(m, lon) { for (var k = 0; k < 50; k++) { var t = n(1, lon ? m * 2 - 1 : m - 1); if (t % m && ucln(t, m) === 1) return t; } return 1; }
+    for (var i = 0; i < 8; i++) { var m = n(2, Math.min(mx, 12)), t = toiGian(m), k = n(2, o.muc === 'de' ? 5 : 9); de.rut.push([t * k, m * k]); }
+    for (var j = 0; j < 4; j++) { var a = n(2, mx / 2 | 0), b = n(2, mx / 2 | 0); if (a === b) b++; de.quy.push([[toiGian(a), a], [toiGian(b), b]]); }
+    var PH = ['+', '−', '×', ':'];
+    for (var q = 0; q < 8; q++) {
+      var m1 = n(2, mx / 2 | 0), m2 = n(2, mx / 2 | 0), p = PH[q % 4], A = [toiGian(m1, o.muc === 'kho'), m1], Bq = [toiGian(m2), m2], lan = 0;
+      while (A[0] * Bq[1] === Bq[0] * A[1] && lan++ < 20) { m2 = n(2, mx / 2 | 0); Bq = [toiGian(m2), m2]; }
+      if (p === '−' && A[0] / A[1] < Bq[0] / Bq[1]) { var tmp = A; A = Bq; Bq = tmp; }
+      de.tinh.push([A, p, Bq]);
+    }
+    de.ss = [];   /* Bài 4 (10/12): 4 cặp phân số để điền dấu >, <, = */
+    for (var r2 = 0; r2 < 4; r2++) {
+      var ma = n(2, Math.min(mx, 12)), mb = r2 % 2 ? ma : n(2, Math.min(mx, 12)), ta = toiGian(ma), tb = toiGian(mb), lan2 = 0;
+      while (r2 !== 3 && ta * mb === tb * ma && lan2++ < 20) { tb = toiGian(mb); }
+      de.ss.push([[ta, ma], [tb, mb]]);
+    }
+    return de;
+  }
+  function dauSs(c) { var l = c[0][0] * c[1][1], r = c[1][0] * c[0][1]; return l > r ? '>' : l < r ? '<' : '='; }
+  function kqTinh(c) {
+    var A = c[0], B3 = c[2], t, m;
+    if (c[1] === '+' || c[1] === '−') { m = bcnn(A[1], B3[1]); t = A[0] * m / A[1] + (c[1] === '+' ? 1 : -1) * B3[0] * m / B3[1]; }
+    else if (c[1] === '×') { t = A[0] * B3[0]; m = A[1] * B3[1]; } else { t = A[0] * B3[1]; m = A[1] * B3[0]; }
+    return rut(t, m);
+  }
+  function vePs(K, t, m, x, y, cs, mau) {   /* vẽ phân số dọc, trả về bề rộng */
+    var w = Math.max(K.rong(String(t), cs), K.rong(String(m), cs)) + 2;
+    if (m === 1) { K.T(t, x, y, cs * 1.1, { c: mau || '#0f172a' }); return K.rong(String(t), cs * 1.1); }
+    K.T(t, x + w / 2, y - cs * .55, cs, { c: mau || '#0f172a', a: 'center' }); K.duong(x, y - cs * .35, x + w, y - cs * .35, mau || '#0f172a', .35); K.T(m, x + w / 2, y + cs * .75, cs, { c: mau || '#0f172a', a: 'center' });
+    return w;
+  }
+  function phieu(K, t, o) {
+    var de = deIn(o), dap = t.dapAn, cs = 4.4; K.nen();
+    var y = K.dauTrang(dap ? 'ĐÁP ÁN – LUYỆN PHÂN SỐ' : 'PHIẾU LUYỆN PHÂN SỐ', { de: 'Mẫu số đến 12', vua: 'Mẫu số đến 30', kho: 'Có phân số lớn hơn 1' }[o.muc], { co: 12, m1: '#a77bff', m2: '#6f42e3' });
+    if (!dap) { K.oTen(14, y + 2, o.hs, { den: o.den }); y += 9; }
+    function muc(tieu) { K.hop(14, y, 182, 8, 2.4, '#f3eeff'); K.T(tieu, 18, y + 5.6, 4, { c: '#6f42e3' }); y += 14; }
+    muc('Bài 1. Rút gọn các phân số sau:');
+    de.rut.forEach(function (p, i) {
+      var x = 18 + (i % 4) * 46, yy = y + Math.floor(i / 4) * 19; K.T(String.fromCharCode(97 + i) + ')', x, yy, 3.6, { c: '#64748b' });
+      var w = vePs(K, p[0], p[1], x + 6, yy, cs); K.T('=', x + 8 + w, yy + .4, cs, { c: '#0f172a' });
+      if (dap) { var r = rut(p[0], p[1]); vePs(K, r[0], r[1], x + 14 + w, yy, cs, '#dc2626'); } else K.duong(x + 14 + w, yy + 1, x + 34 + w, yy + 1, '#94a3b8', .3, [.7, .8]);
+    });
+    y += 34;
+    muc('Bài 2. Quy đồng mẫu số các phân số:');
+    de.quy.forEach(function (q, i) {
+      var x = 18 + (i % 2) * 92, yy = y + Math.floor(i / 2) * 19; K.T(String.fromCharCode(97 + i) + ')', x, yy, 3.6, { c: '#64748b' });
+      var w = vePs(K, q[0][0], q[0][1], x + 6, yy, cs); K.T('và', x + 9 + w, yy + .4, 3.6, { w: 600, f: 'v', c: '#334155' }); var w2 = vePs(K, q[1][0], q[1][1], x + 16 + w, yy, cs);
+      var xs = x + 22 + w + w2;
+      if (dap) { var a = rut(q[0][0], q[0][1]), b = rut(q[1][0], q[1][1]), msc = bcnn(a[1], b[1]); K.T('→', xs, yy + .4, cs, { c: '#dc2626' }); var w3 = vePs(K, a[0] * msc / a[1], msc, xs + 6, yy, cs, '#dc2626'); K.T(';', xs + 7 + w3, yy + .4, cs, { c: '#dc2626' }); vePs(K, b[0] * msc / b[1], msc, xs + 11 + w3, yy, cs, '#dc2626'); }
+      else K.duong(xs, yy + 1, x + 86, yy + 1, '#94a3b8', .3, [.7, .8]);
+    });
+    y += 34;
+    muc('Bài 3. Tính rồi rút gọn kết quả:');
+    de.tinh.forEach(function (c, i) {
+      var x = 18 + (i % 2) * 92, yy = y + Math.floor(i / 2) * 21; K.T(String.fromCharCode(97 + i) + ')', x, yy, 3.6, { c: '#64748b' });
+      var w = vePs(K, c[0][0], c[0][1], x + 6, yy, cs); K.T(c[1], x + 9 + w, yy + .4, cs, { c: '#0f172a' }); var w2 = vePs(K, c[2][0], c[2][1], x + 15 + w, yy, cs);
+      var xs = x + 19 + w + w2; K.T('=', xs, yy + .4, cs, { c: '#0f172a' });
+      if (dap) { var r = kqTinh(c); vePs(K, r[0], r[1], xs + 6, yy, cs, '#dc2626'); } else K.duong(xs + 6, yy + 1, x + 86, yy + 1, '#94a3b8', .3, [.7, .8]);
+    });
+    y += 86;
+    muc('Bài 4. Điền dấu >, <, = vào ô trống:');
+    de.ss.forEach(function (c, i) {
+      var x = 18 + i * 46, yy = y; K.T(String.fromCharCode(97 + i) + ')', x, yy, 3.6, { c: '#64748b' });
+      var w = vePs(K, c[0][0], c[0][1], x + 6, yy, cs); K.hop(x + 9 + w, yy - 3.4, 6.5, 6.5, 1.2, '#fff', '#6f42e3', .35);
+      if (dap) K.T(dauSs(c), x + 12.2 + w, yy + .6, cs, { c: '#dc2626', a: 'center' });
+      vePs(K, c[1][0], c[1][1], x + 18 + w, yy, cs);
+    });
+    K.chan();
+  }
+  /* ---------- Phiếu tô màu phân số (10/12) ---------- */
+  function deToMau(o) {
+    hat = o.hat + 31; var ds = [];
+    for (var i = 0; i < 12; i++) {
+      var m = [2, 3, 4, 5, 6, 8, 8, 10, 12][n(0, 8)], t = n(1, m - 1), hinh = m <= 6 ? (ng() < .5 ? 'tron' : 'cn') : (ng() < .35 ? 'tron' : 'cn');
+      ds.push({ t: t, m: m, hinh: hinh, viet: i < 6 });   /* 6 câu đầu: nhìn hình viết phân số; 6 câu sau: tô màu theo phân số */
+    }
+    return ds;
+  }
+  function veHinh(K, d, x, y, w, h, to, mau) {   /* vẽ hình chia d.m phần, tô d.t phần nếu to */
+    var c = K.c, vien = '#1f5fd9';
+    if (d.hinh === 'tron') {
+      var r = Math.min(w, h) / 2 - 1, cx = x + w / 2, cy = y + h / 2;
+      for (var i = 0; i < d.m; i++) {
+        var a0 = -Math.PI / 2 + i * 2 * Math.PI / d.m, a1 = a0 + 2 * Math.PI / d.m;
+        c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, r, a0, a1); c.closePath();
+        c.fillStyle = to && i < d.t ? mau : '#fff'; c.fill(); c.lineWidth = .4; c.strokeStyle = vien; c.stroke();
+      }
+    } else {
+      var hang = d.m > 6 ? 2 : 1, cot = d.m / hang, cw = w / cot, ch = h / hang;
+      for (var k = 0; k < d.m; k++) {
+        var cx2 = x + (k % cot) * cw, cy2 = y + Math.floor(k / cot) * ch;
+        c.fillStyle = to && k < d.t ? mau : '#fff'; c.fillRect(cx2, cy2, cw, ch); c.lineWidth = .4; c.strokeStyle = vien; c.strokeRect(cx2, cy2, cw, ch);
+      }
+    }
+  }
+  function toMau(K, t, o) {
+    var de = deToMau(o), dap = t.dapAn, cs = 4.4; K.nen();
+    var y = K.dauTrang(dap ? 'ĐÁP ÁN – TÔ MÀU PHÂN SỐ' : 'PHIẾU TÔ MÀU PHÂN SỐ', 'Nhìn hình viết phân số · Tô màu theo phân số', { co: 12, m1: '#2fcf93', m2: '#0c9a6c' });
+    if (!dap) { K.oTen(14, y + 2, o.hs, { den: o.den }); y += 9; }
+    function muc(tieu) { K.hop(14, y, 182, 8, 2.4, '#e8faf2'); K.T(tieu, 18, y + 5.6, 4, { c: '#0c9a6c' }); y += 12; }
+    var MAU = ['#fbbf24', '#60a5fa', '#f87171', '#34d399', '#a78bfa', '#fb923c'], cw = 182 / 3, ch = 44;
+    muc('Bài 1. Viết phân số chỉ phần đã tô màu của mỗi hình:');
+    de.slice(0, 6).forEach(function (d, i) {
+      var x = 14 + (i % 3) * cw, yy = y + Math.floor(i / 3) * ch, mau = MAU[i % 6];
+      K.T(String.fromCharCode(97 + i) + ')', x, yy + 6, 3.6, { c: '#64748b' });
+      veHinh(K, d, x + 6, yy, 30, 30, true, mau);
+      var xs = x + 42; K.duong(xs, yy + 14.5, xs + 12, yy + 14.5, '#0f172a', .4);
+      if (dap) { K.T(d.t, xs + 6, yy + 12.5, cs, { c: '#dc2626', a: 'center' }); K.T(d.m, xs + 6, yy + 20, cs, { c: '#dc2626', a: 'center' }); }
+    });
+    y += 2 * ch + 2;
+    muc('Bài 2. Tô màu vào hình để được phân số đã cho:');
+    de.slice(6).forEach(function (d, i) {
+      var x = 14 + (i % 3) * cw, yy = y + Math.floor(i / 3) * ch, mau = MAU[(i + 3) % 6];
+      K.T(String.fromCharCode(97 + i) + ')', x, yy + 6, 3.6, { c: '#64748b' });
+      veHinh(K, d, x + 6, yy, 30, 30, dap, mau);
+      var xs = x + 42; K.T(d.t, xs + 6, yy + 12.5, cs, { c: '#0f172a', a: 'center' }); K.duong(xs, yy + 14.5, xs + 12, yy + 14.5, '#0f172a', .4); K.T(d.m, xs + 6, yy + 20, cs, { c: '#0f172a', a: 'center' });
+    });
+    y += 2 * ch + 2;
+    if (!dap) K.ghiChu(14, y, 182, Math.max(18, 279 - y), 'Nhận xét của thầy cô / phụ huynh');
+    K.chan();
+  }
+  var DK = { hat: Math.floor(Math.random() * 2e9) + 1 };
+  var dk = TIIN.tao({
+    ma: 'pp', mau: [{ id: 'phieu', trang: function () { return [{}, { dapAn: true }]; }, ve: phieu, ghi: 'Trang 1 là đề, trang 2 là đáp án đã rút gọn tối giản.' },
+      { id: 'to-mau', trang: function () { return [{}, { dapAn: true }]; }, ve: toMau, ghi: 'Phần 1 nhìn hình viết phân số, phần 2 tô màu theo phân số cho trước; hợp với lớp 2 – 4.' }],
+    doc: function () { return { muc: TIIN.gt('ppMuc'), hs: TIIN.hs('pp'), hat: DK.hat }; },
+    tenTep: function (o, m) { return m === 'to-mau' ? 'phieu-to-mau-phan-so' : 'phieu-luyen-phan-so'; }
+  });
+  $('ppDoiDe').addEventListener('click', function () { DK.hat = Math.floor(Math.random() * 2e9) + 1; dk.ve(); TI.am.click(); });
+  window.PP_TEST = { deIn: deIn, kqTinh: kqTinh };
+})();
+
+</script>
+</body>
+</html>

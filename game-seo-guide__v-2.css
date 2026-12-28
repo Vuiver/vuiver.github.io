@@ -1,0 +1,188 @@
+/* Khối bài viết hướng dẫn SEO dùng chung dưới khung game — Góc Học Tập */
+.game-seo-guide {
+  width: min(880px, calc(100% - 24px));
+  max-width: 880px;
+  margin: 24px auto 40px;
+  padding: 24px 26px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+  color: #334155;
+  font-family: 'Be Vietnam Pro', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+  text-align: left;
+  user-select: text;
+  -webkit-user-select: text;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.game-seo-guide *,
+.game-seo-guide *::before,
+.game-seo-guide *::after {
+  box-sizing: border-box;
+}
+
+.game-seo-guide__badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.game-seo-guide h2 {
+  margin: 0 0 10px;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.game-seo-guide h3 {
+  margin: 20px 0 8px;
+  color: #1e293b;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.game-seo-guide p {
+  margin: 0 0 12px;
+}
+
+.game-seo-guide ul,
+.game-seo-guide ol {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.game-seo-guide li {
+  margin-bottom: 6px;
+}
+
+.game-seo-guide strong {
+  color: #0f172a;
+}
+
+.game-seo-guide__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.game-seo-guide__card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.game-seo-guide__card h4 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.game-seo-guide__card p {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.game-seo-guide__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.game-seo-guide__links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #0369a1;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.game-seo-guide__links a:hover {
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+
+/* Giữ an toàn trên các trang game dùng layout flex/min-height:100vh:
+   chỉ cuộn xuống dưới khung game, không ép hay đẩy khung game bị nhỏ */
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 640px) {
+  .game-seo-guide {
+    width: calc(100% - 16px);
+    margin: 16px auto 28px;
+    padding: 18px 16px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .game-seo-guide h2 {
+    font-size: 18px;
+  }
+
+  .game-seo-guide h3 {
+    font-size: 15.5px;
+  }
+}
+/* ---- Nút ⓘ "Giới thiệu trò chơi" (game-seo-guide.js, 13/12/2026): bài giới thiệu nằm trong hộp, bấm nút mới mở ---- */
+.gsg-nut { display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; max-width: calc(100% - 24px);
+  margin: 16px auto 26px; padding: 7px 15px 7px 7px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, .38);
+  background: rgba(15, 23, 42, .42); color: rgba(241, 245, 249, .92); font: 600 13.5px/1.2 'Be Vietnam Pro', 'Nunito', system-ui, sans-serif;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, border-color .15s, transform .15s; flex-shrink: 0; position: relative; z-index: 1; }
+.gsg-nut:hover { background: rgba(30, 58, 138, .55); border-color: rgba(147, 197, 253, .6); }
+.gsg-nut:active { transform: scale(.97); }
+.gsg-nut--sang { background: #fff; border-color: #cbd5e1; color: #1e3a8a; box-shadow: 0 2px 10px rgba(15, 23, 42, .08); }
+.gsg-nut--sang:hover { background: #eff6ff; border-color: #93c5fd; }
+.gsg-nut:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.gsg-nut__i, .gsg-dau__i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; flex: none;
+  background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff; font: italic 700 15px/1 Georgia, 'Times New Roman', serif; box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset; }
+.gsg-phu { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(15, 23, 42, 0); transition: background .18s ease; }
+.gsg-phu[hidden] { display: none; }
+.gsg-phu.gsg-hien { background: rgba(15, 23, 42, .58); }
+.gsg-hop { display: flex; flex-direction: column; width: min(760px, 100%); max-height: min(86vh, 900px); border-radius: 20px; overflow: hidden; outline: none;
+  background: #fff; box-shadow: 0 24px 60px rgba(2, 6, 23, .45); opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .18s ease, transform .18s ease; }
+.gsg-hien .gsg-hop { opacity: 1; transform: none; }
+.gsg-dau { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px 18px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; flex: none; }
+.gsg-dau b { flex: 1; font: 800 15.5px/1.3 'Be Vietnam Pro', 'Nunito', system-ui, sans-serif; color: #0f172a; }
+.gsg-dong { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #e2e8f0; color: #334155; font: 700 16px/1 system-ui, sans-serif; cursor: pointer; }
+.gsg-dong:hover { background: #cbd5e1; }
+.gsg-dong:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.gsg-than { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.gsg-than:focus { outline: none; }
+.gsg-than .game-seo-guide { width: auto; max-width: none; margin: 0; padding: 18px 22px 24px; border: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 640px) {
+  .gsg-phu { align-items: flex-end; padding: 0; }
+  .gsg-hop { width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; transform: translateY(40px); padding-bottom: env(safe-area-inset-bottom); }
+  .gsg-than .game-seo-guide { padding: 14px 16px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .gsg-phu, .gsg-hop { transition: none; } }
+@media print { .gsg-nut, .gsg-phu { display: none !important; } }

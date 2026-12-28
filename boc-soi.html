@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bốc sỏi – Trò chơi đấu trí tìm số an toàn với máy | Góc Học Tập</title>
+<meta name="description" content="Chơi Bốc sỏi miễn phí: mỗi lượt lấy 1 đến 3 viên sỏi, đấu trí với máy để giành viên cuối cùng. Tìm ra con số an toàn, 3 cấp độ cho học sinh tiểu học.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bốc sỏi – Trò chơi đấu trí tìm số an toàn với máy | Góc Học Tập">
+<meta property="og:description" content="Mỗi lượt lấy 1 đến 3 viên sỏi: tìm ra con số an toàn để luôn thắng máy!">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.bs { width: min(100%, 600px); margin: 0 auto; text-align: center; }
+.bs-luat { margin: 0 0 10px; padding: 9px 12px; border-radius: 14px; font-size: 15px; line-height: 1.5; color: #e2e8f0; background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .22); }
+.bs-luat b { color: #fde68a; }
+.bs-ben { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 16px; color: #e2e8f0;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .22); transition: box-shadow .2s, border-color .2s; }
+.bs-ben.luot { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, .35); }
+.bs-ben b { font: 800 16px/1.2 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.bs-ben .dong { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; max-width: 60%; }
+.bs-ben .dong i { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #a8a29e 55%, #57534e); }
+.bs-khay { position: relative; margin: 10px 0; padding: 16px 12px; min-height: 150px; border-radius: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px;
+  background: radial-gradient(ellipse at 50% 30%, #3f6212, #1a2e05 80%); box-shadow: inset 0 0 0 3px #365314, inset 0 8px 24px rgba(0, 0, 0, .45), 0 12px 26px rgba(0, 0, 0, .35); }
+.bs-da { width: 38px; height: 34px; border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%; background: radial-gradient(circle at 35% 28%, #fafaf9, #d6d3d1 35%, #a8a29e 62%, #57534e);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, .45); transition: transform .45s cubic-bezier(.5, -0.2, .6, 1), opacity .45s; }
+.bs-da.chon { box-shadow: 0 0 0 3px #fbbf24, 0 3px 4px rgba(0, 0, 0, .45); }
+.bs-da.di-len { transform: translateY(-120px) scale(.4); opacity: 0; }
+.bs-da.di-xuong { transform: translateY(120px) scale(.4); opacity: 0; }
+.bs-con { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; white-space: nowrap;
+  font: 800 17px/1.2 'Baloo 2', sans-serif; color: #1a2e05; background: #d9f99d; box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+.bs-tb { min-height: 48px; margin-top: 22px; padding: 9px 12px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.45; color: #e2e8f0;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .2); }
+.bs-tb b { color: #fde68a; }
+.bs-nut { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.bs-nut .lay { min-width: 96px; min-height: 58px; border-radius: 18px; font: 800 20px/1.1 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #1a2e05;
+  background: linear-gradient(180deg, #bef264, #65a30d); box-shadow: 0 5px 0 #3f6212, 0 10px 18px rgba(0, 0, 0, .3); }
+.bs-nut .lay small { display: block; font: 700 12px 'Be Vietnam Pro', sans-serif; }
+.bs-nut .lay:disabled { opacity: .4; box-shadow: none; }
+.bs-nut .lay.goi-y { box-shadow: 0 0 0 4px #fbbf24, 0 5px 0 #3f6212; }
+.bs-ls { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 10px; min-height: 26px; }
+.bs-ls span { padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.bs-ls .b { background: rgba(132, 204, 22, .2); color: #d9f99d; } .bs-ls .m { background: rgba(248, 113, 113, .18); color: #fecaca; }
+.bs-dk { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 520px) { .bs-da { width: 32px; height: 29px; } .bs-khay { gap: 6px; padding: 14px 8px; } .bs-nut .lay { min-width: 84px; min-height: 54px; font-size: 18px; } .bs-luat { font-size: 14px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/boc-soi">
+  <meta property="og:url" content="https://gochoctap.vn/boc-soi">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Bốc sỏi", "description": "Chơi Bốc sỏi miễn phí: mỗi lượt lấy 1 đến 3 viên sỏi, đấu trí với máy để giành viên cuối cùng. Tìm ra con số an toàn, 3 cấp độ cho học sinh tiểu học.", "url": "https://gochoctap.vn/boc-soi", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Bốc sỏi", "item": "https://gochoctap.vn/boc-soi"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Bốc sỏi">
+  <span class="game-seo-guide__badge">Logic · 7–12 tuổi</span>
+  <h1>Bốc sỏi – Trò chơi đấu trí tìm con số an toàn</h1>
+  <p><strong>Bốc sỏi</strong> là trò chơi hai người rất đơn giản nhưng có một bí quyết toán học bên trong. Trên bàn có một đống sỏi, hai bên lần lượt bốc một vài viên. Bé đấu với máy: cấp Dễ và Vừa ai bốc được viên cuối cùng thì thắng, cấp Khó thì ngược lại, ai phải bốc viên cuối cùng là thua. Bé luôn được đi trước và luôn có cách thắng nếu tìm ra con số an toàn.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Cấp Dễ: mỗi lượt lấy 1 hoặc 2 viên. Cấp Vừa và Khó: mỗi lượt lấy 1, 2 hoặc 3 viên.</li>
+    <li>Bấm nút <strong>Lấy 1</strong>, <strong>Lấy 2</strong>, <strong>Lấy 3</strong> (máy tính: phím 1, 2, 3). Không được bỏ lượt.</li>
+    <li>Mỗi lượt có 5 ván với số sỏi khác nhau. Thắng cả 5 ván để được 3 sao.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Hãy chơi ngược từ cuối: nếu đến lượt máy mà trên bàn còn đúng 4 viên (khi mỗi lượt lấy 1–3 viên), máy lấy bao nhiêu thì bé cũng lấy được phần còn lại.</li>
+    <li>Thử đếm xem những số nào là “số an toàn” để để lại cho máy, rồi tìm quy luật của chúng.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi tập cho bé suy nghĩ trước nhiều bước, tìm quy luật từ các ván thắng thua và làm quen với phép chia có dư một cách tự nhiên. Đây là dạng bài suy luận thường gặp trong các đề toán tư duy.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có phải bé luôn thắng được máy không?</strong> Có. Số sỏi mỗi ván được chọn sao cho người đi trước luôn có cách thắng. Ở cấp Khó máy không sơ ý, chỉ cần bé đi sai một nước là máy sẽ giữ phần thắng.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/o-an-quan">Ô ăn quan</a>
+    <a href="/caro">Cờ caro</a>
+    <a href="/thap-ha-noi">Tháp Hà Nội</a>
+    <a href="/tinh-ra-24">Tính ra 24</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* toi: số viên lấy nhiều nhất mỗi lượt; cuoi: 'thang' = ai lấy viên cuối thắng, 'thua' = ai lấy viên cuối thua.
+     ds: số sỏi đầu ván, chọn sao cho người đi trước (bé) luôn có cách thắng. may: độ giỏi của máy (xác suất đi nước chắc thắng). */
+  var CAP = {
+    de: { ten: 'Dễ', toi: 2, cuoi: 'thang', ds: [7, 8, 10, 11, 13, 14], gioi: .3 },
+    vua: { ten: 'Vừa', toi: 3, cuoi: 'thang', ds: [10, 11, 13, 14, 15, 17, 18, 19, 21], gioi: .65 },
+    kho: { ten: 'Khó', toi: 3, cuoi: 'thua', ds: [14, 15, 16, 18, 19, 20, 22, 23, 24], gioi: 1 }
+  };
+  var SO_VAN = 5;
+  /* Thế thua cho người sắp đi: còn số viên chia hết cho (toi+1) khi lấy viên cuối thắng; chia (toi+1) dư 1 khi lấy viên cuối thua */
+  function theThua(con, C) { var m = C.toi + 1; return C.cuoi === 'thang' ? con % m === 0 : con % m === 1; }
+  /* Số viên nên lấy để để lại thế thua cho đối thủ; 0 nếu không có nước chắc thắng */
+  function nuocChac(n, C) {
+    for (var k = 1; k <= Math.min(C.toi, n); k++) if (theThua(n - k, C)) return k;
+    return 0;
+  }
+  function nuocMay(n, C, r) {
+    var k = nuocChac(n, C), toi = Math.min(C.toi, n);
+    if (k && r() < C.gioi) return k;
+    /* đi ngẫu nhiên; khi lấy viên cuối là thua thì tránh tự lấy hết nếu còn cách khác */
+    var ds = [];
+    for (var j = 1; j <= toi; j++) if (!(C.cuoi === 'thua' && j === n && n > 1)) ds.push(j);
+    return ds[Math.floor(r() * ds.length)];
+  }
+  function soAnToan(C) { var m = C.toi + 1, r = []; for (var x = C.cuoi === 'thang' ? m : 1; x <= 30; x += m) r.push(x); return r; }
+
+  var T = KTC.tao({
+    ma: 'boc-soi', ten: 'Bốc sỏi', bieu: '⚪', mau: ['#a3e635', '#65a30d'],
+    huongDan: {
+      mucTieu: 'Thắng máy trong các ván bốc sỏi. Cấp Dễ, Vừa: ai lấy được viên cuối cùng thì thắng. Cấp Khó: ai phải lấy viên cuối cùng thì thua.',
+      cachChoi: 'Bé đi trước. Mỗi lượt bấm Lấy 1, Lấy 2 (cấp Vừa, Khó có thêm Lấy 3); máy tính dùng phím 1, 2, 3. Không được bỏ lượt. Mỗi lượt chơi có 5 ván.',
+      meo: 'Chơi ngược từ cuối: tìm những số sỏi mà nếu để lại cho máy thì máy lấy bao nhiêu bé cũng đáp lại được. Đó là các số an toàn.'
+    },
+    khiThoat: function () { dungLai(); }
+  });
+  T.datSo([['van', 'Ván', '–'], ['thang', 'Thắng', '0'], ['thua', 'Thua', '0']]);
+  var st = null, hen = 0;
+  function dungLai() { clearTimeout(hen); hen = 0; if (st) st.ban = true; }
+  function moBatDau() {
+    dungLai(); st = null; T.san.innerHTML = ''; T.tien(0);
+    T.dat('van', '–'); T.dat('thang', '0'); T.dat('thua', '0');
+    T.batDau({
+      moTa: 'Hai bên lần lượt bốc sỏi. Tìm ra con số an toàn để luôn thắng máy! Mỗi lượt chơi gồm ' + SO_VAN + ' ván.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · lấy 1–2 viên'], ['vua', 'Vừa · lấy 1–3 viên'], ['kho', 'Khó · lấy viên cuối là thua']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': thắng ' + k + '/' + SO_VAN + ' ván' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    dungLai();
+    var C = CAP[cap];
+    st = { cap: cap, C: C, ds: KTC.tron(C.ds.slice()).slice(0, SO_VAN), van: 0, thang: 0, thua: 0, goiY: 0, ban: false };
+    T.dat('thang', '0'); T.dat('thua', '0');
+    batDauVan();
+  }
+  function luatHtml(C) {
+    return 'Mỗi lượt lấy <b>1 đến ' + C.toi + ' viên</b>. Ai lấy viên cuối cùng thì <b>' + (C.cuoi === 'thang' ? 'thắng' : 'thua') + '</b>.';
+  }
+  function batDauVan() {
+    var C = st.C;
+    st.n = st.ds[st.van]; st.luotBe = true; st.ban = false; st.lich = [];
+    T.dat('van', (st.van + 1) + '/' + SO_VAN); T.tien(st.van / SO_VAN);
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    var nut = '';
+    for (var k = 1; k <= C.toi; k++) nut += '<button type="button" class="lay" data-k="' + k + '">Lấy ' + k + '<small>viên</small></button>';
+    T.san.innerHTML = '<div class="bs"><p class="bs-luat">' + luatHtml(C) + '</p>'
+      + '<div class="bs-ben" id="bsMay"><b>🤖 Máy</b><span class="dong" id="bsDongMay"></span></div>'
+      + '<div class="bs-khay" id="bsKhay" aria-live="polite"></div>'
+      + '<div class="bs-ben" id="bsBe"><b>🧒 Bé</b><span class="dong" id="bsDongBe"></span></div>'
+      + '<div class="bs-tb" id="bsTb"></div>'
+      + '<div class="bs-nut" id="bsNut">' + nut + '</div>'
+      + '<div class="bs-ls" id="bsLs" aria-label="Các lượt đã đi"></div>'
+      + '<div class="bs-dk"><button type="button" class="ktc-nut cam" id="bsGoiY">💡 Gợi ý</button></div></div>';
+    document.getElementById('bsNut').onclick = function (e) { var b = e.target.closest('.lay'); if (b && !b.disabled) beLay(Number(b.getAttribute('data-k'))); };
+    T.ganGoiY(document.getElementById('bsGoiY'), goiY);
+    veKhay(); capNhat('Ván ' + (st.van + 1) + ': trên bàn có <b>' + st.n + '</b> viên sỏi. Bé đi trước, bé lấy mấy viên?');
+  }
+  function veKhay() {
+    var h = '';
+    for (var i = 0; i < st.n; i++) h += '<i class="bs-da" style="transform:rotate(' + ((i * 47) % 40 - 20) + 'deg)"></i>';
+    document.getElementById('bsKhay').innerHTML = h + '<span class="bs-con" id="bsCon">Còn ' + st.n + ' viên</span>';
+  }
+  function capNhat(tb) {
+    document.getElementById('bsTb').innerHTML = tb;
+    document.querySelectorAll('#bsNut .lay').forEach(function (b) { var k = Number(b.getAttribute('data-k')); b.disabled = !st.luotBe || st.ban || k > st.n; b.classList.remove('goi-y'); });
+    document.getElementById('bsBe').classList.toggle('luot', st.luotBe && !st.ban);
+    document.getElementById('bsMay').classList.toggle('luot', !st.luotBe && !st.ban);
+    document.getElementById('bsGoiY').disabled = !st.luotBe || st.ban;
+  }
+  /* Lấy k viên: các viên cuối bay về phía người lấy */
+  function layDa(k, laBe, xong) {
+    var da = document.querySelectorAll('#bsKhay .bs-da'), dong = document.getElementById(laBe ? 'bsDongBe' : 'bsDongMay');
+    for (var i = 0; i < k; i++) { var el = da[da.length - 1 - i]; if (el) el.classList.add(laBe ? 'di-xuong' : 'di-len'); }
+    st.lich.push((laBe ? 'b' : 'm') + k);
+    document.getElementById('bsLs').innerHTML = st.lich.map(function (x) { return '<span class="' + x[0] + '">' + (x[0] === 'b' ? 'Bé' : 'Máy') + ' −' + x.slice(1) + '</span>'; }).join('');
+    T.am('cham');
+    hen = setTimeout(function () {
+      if (!st) return;
+      st.n -= k; veKhay();
+      for (var j = 0; j < k; j++) dong.insertAdjacentHTML('beforeend', '<i></i>');
+      xong();
+    }, 480);
+  }
+  function beLay(k) {
+    if (!st || st.ban || !st.luotBe || k < 1 || k > Math.min(st.C.toi, st.n)) return;
+    st.luotBe = false; st.ban = true; capNhat('Bé lấy <b>' + k + '</b> viên.');
+    layDa(k, true, function () {
+      st.ban = false;
+      if (st.n === 0) { ketThucVan(true); return; }
+      mayDi();
+    });
+  }
+  function mayDi() {
+    st.ban = true; capNhat('🤖 Còn <b>' + st.n + '</b> viên. Máy đang nghĩ…');
+    hen = setTimeout(function () {
+      if (!st) return;
+      var k = nuocMay(st.n, st.C, Math.random);
+      capNhat('🤖 Máy lấy <b>' + k + '</b> viên.');
+      layDa(k, false, function () {
+        st.ban = false;
+        if (st.n === 0) { ketThucVan(false); return; }
+        st.luotBe = true;
+        capNhat('Còn <b>' + st.n + '</b> viên. Đến lượt bé, bé lấy mấy viên?');
+      });
+    }, 750);
+  }
+  /* laBe: người vừa lấy viên cuối cùng là bé */
+  function ketThucVan(laBe) {
+    var C = st.C, beThang = C.cuoi === 'thang' ? laBe : !laBe;
+    if (beThang) { st.thang++; T.am('dung'); } else { st.thua++; T.am('sai'); }
+    T.dat('thang', String(st.thang)); T.dat('thua', String(st.thua));
+    st.ban = true; st.luotBe = false;
+    var cuoiVan = st.van + 1 >= SO_VAN;
+    capNhat((beThang ? '🎉 <b>Bé thắng ván ' + (st.van + 1) + '!</b> ' : '😅 <b>Máy thắng ván ' + (st.van + 1) + '.</b> ')
+      + (laBe ? 'Bé' : 'Máy') + ' lấy viên cuối cùng.' + (beThang ? '' : ' Bé thử tìm con số an toàn nhé.'));
+    var dk = document.querySelector('.bs-dk');
+    dk.innerHTML = '<button type="button" class="ktc-nut xanh" id="bsTiep">' + (cuoiVan ? '🏁 Xem kết quả' : 'Ván tiếp ▶') + '</button>';
+    var b = document.getElementById('bsTiep');
+    b.onclick = function () { if (cuoiVan) ketThuc(); else { st.van++; batDauVan(); } };
+    b.focus({ preventScroll: true });
+  }
+  function goiY() {
+    if (!st || st.ban || !st.luotBe) return false;
+    var C = st.C, k = nuocChac(st.n, C);
+    if (!k) {
+      capNhat('💡 Với <b>' + st.n + '</b> viên, không có nước nào chắc thắng ngay. Lấy 1 viên rồi chờ máy sơ ý nhé.');
+      var b1 = document.querySelector('#bsNut .lay[data-k="1"]'); if (b1) b1.classList.add('goi-y');
+      return true;
+    }
+    capNhat('💡 Lấy <b>' + k + '</b> viên để còn lại <b>' + (st.n - k) + '</b> viên cho máy. ' + (C.cuoi === 'thang' ? 'Đó là số chia hết cho ' + (C.toi + 1) : 'Đó là số chia cho ' + (C.toi + 1) + ' dư 1') + ', con số an toàn.');
+    var b = document.querySelector('#bsNut .lay[data-k="' + k + '"]'); if (b) b.classList.add('goi-y');
+    st.goiY++;
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('ktcPhu').hidden || !document.getElementById('bsNut')) return;
+    if (/^[1-3]$/.test(e.key)) { e.preventDefault(); beLay(Number(e.key)); }
+  });
+  function ketThuc() {
+    dungLai(); T.tien(1);
+    var C = st.C, sao = st.thang >= 5 ? 3 : st.thang === 4 ? 2 : st.thang === 3 ? 1 : 0, kl = T.doc('kyLuc', {}), moi = '', cap = st.cap;
+    if (kl[cap] == null || st.thang > kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = st.thang; T.luu('kyLuc', kl); }
+    var bq = C.cuoi === 'thang'
+      ? 'Bí quyết: luôn để lại cho máy số viên chia hết cho ' + (C.toi + 1) + ' (' + soAnToan(C).slice(0, 4).join(', ') + '…).'
+      : 'Bí quyết: luôn để lại cho máy số viên chia cho ' + (C.toi + 1) + ' dư 1 (' + soAnToan(C).slice(0, 4).join(', ') + '…), cuối cùng máy phải lấy viên sỏi cuối.';
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Bậc thầy bốc sỏi!' : sao ? 'Hoàn thành!' : 'Thử lại nhé!',
+      dong: ['Cấp ' + C.ten + ' · thắng <b>' + st.thang + '/' + SO_VAN + '</b> ván', sao === 3 ? bq : 'Thắng cả 5 ván để được 3 sao. ' + (st.thang >= 3 ? bq : 'Dùng 💡 Gợi ý để tìm ra bí quyết nhé.')],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Chơi lại', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

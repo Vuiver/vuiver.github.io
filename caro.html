@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Cờ Caro 5 Ô – Đấu máy AI &amp; 2 người | Góc Học Tập</title>
+<meta name="description" content="Chơi Cờ Caro (Gomoku) miễn phí, đấu máy 3 mức Dễ – Trung bình – Khó hoặc 2 người. Bàn 15x15, 19x19, 3x3, luật chặn 2 đầu, có Hoàn tác và Gợi ý.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Cờ Caro 5 Ô (Gomoku) Online – Đấu Máy AI &amp; 2 người | Góc Học Tập">
+<meta property="og:description" content="Game Cờ Caro Gomoku 15x15, 19x19 với AI thông minh và luật Chặn 2 đầu cho học sinh luyện tư duy chiến thuật.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+/* ====== Clean Modern Tactical / Dark Slate ====== */
+:root{--nen:#0f172a;--ban:#1e293b;--chu:#e2e8f0;--mo:#94a3b8;--vien:rgba(148,163,184,.16);--x:#38bdf8;--o:#fb7185;--vang:#fbbf24;--so:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;height:auto}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);overflow-x:hidden;overflow-y:auto;user-select:none;-webkit-user-select:none;overscroll-behavior:none;
+  background:radial-gradient(100% 70% at 50% 0%,#1e293b 0%,var(--nen) 55%,#070b16 100%);background-color:var(--nen)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.trang{position:relative;height:100vh;height:100dvh;min-height:540px;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.dau{display:flex;align-items:center;gap:6px}
+.nut-tron{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#334155,#1e293b);border:1px solid var(--vien);box-shadow:0 3px 0 #050814;transition:transform .1s,opacity .2s}
+.nut-tron:active{transform:translateY(2px)}.nut-tron svg{width:20px;height:20px}.nut-tron.tat{opacity:.45}
+.tieu-de{flex:1;min-width:0;text-align:center;font:800 clamp(17px,5vw,22px) "Baloo 2";letter-spacing:1px;white-space:nowrap}
+.tieu-de i{font-style:normal;color:var(--x);text-shadow:0 0 12px rgba(56,189,248,.6)}.tieu-de u{text-decoration:none;color:var(--o);text-shadow:0 0 12px rgba(251,113,133,.6)}
+/* thẻ người chơi */
+.doi{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.the{position:relative;border-radius:16px;padding:7px 10px;display:flex;align-items:center;gap:9px;background:rgba(30,41,59,.65);border:1px solid var(--vien);overflow:hidden;isolation:isolate;transition:opacity .25s,transform .25s}
+.the.cho{opacity:.6;transform:scale(.97)}
+.the.gap small{color:#fca5a5;animation:nguy .5s ease infinite}
+.the .ic-go{display:none}body.go .the .ic-go{display:block;width:28px;height:28px;flex:none}body.go .the .ic-neon{display:none}
+.the.luot::before{content:"";position:absolute;inset:-60%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 60%,var(--m) 75%,transparent 90%);animation:quay 2.4s linear infinite}
+.the.luot::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:14px;background:linear-gradient(180deg,#1e293b,#172033)}
+.the.luot{border-color:transparent;box-shadow:0 0 18px color-mix(in srgb,var(--m) 35%,transparent)}
+@keyframes quay{to{transform:rotate(360deg)}}
+.the svg{width:30px;height:30px;flex:none}
+.the .ten{min-width:0;flex:1}.the b{display:block;font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.the small{display:block;font:700 12px var(--so);color:var(--mo)}
+.the .thang{font:800 22px var(--so);color:#f1f5f9}
+.vs{font:800 13px var(--so);color:var(--mo)}
+.trang-thai{min-height:30px;display:flex;align-items:center;justify-content:center;white-space:pre-wrap;border-radius:12px;padding:4px 10px;font-weight:700;font-size:13.5px;background:rgba(15,23,42,.6);border:1px solid var(--vien);text-align:center}
+.trang-thai.nguy{border-color:rgba(251,191,36,.55);background:rgba(120,53,15,.35);color:#fde68a;animation:nguy .5s ease 2}
+@keyframes nguy{50%{transform:scale(1.03)}}
+.cham-nghi{margin-left:6px}.cham-nghi i{display:inline-block;width:5px;height:5px;margin:0 1px;border-radius:50%;background:currentColor;animation:cham 1s infinite}.cham-nghi i:nth-child(2){animation-delay:.15s}.cham-nghi i:nth-child(3){animation-delay:.3s}
+@keyframes cham{50%{opacity:.2}}
+/* bàn cờ */
+.vung{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.cua-so{position:relative;width:var(--w,320px);height:var(--w,320px);border-radius:16px;overflow:hidden;background:var(--ban);border:1px solid rgba(148,163,184,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),0 20px 44px rgba(0,0,0,.5);touch-action:none}
+.boc{position:absolute;left:0;top:0;width:var(--w,320px);height:var(--w,320px);transform-origin:0 0;will-change:transform}
+.boc.muot{transition:transform .25s ease}
+.ban{width:100%;height:100%;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);
+  background:linear-gradient(160deg,#243247,#1e293b 60%,#1a2436)}
+.o{position:relative;aspect-ratio:1/1;min-width:0;border-right:1px solid rgba(148,163,184,.15);border-bottom:1px solid rgba(148,163,184,.15);display:grid;place-items:center;cursor:pointer}
+.o.c-cuoi{border-right:0}.o.h-cuoi{border-bottom:0}
+.o svg{width:78%;height:78%;overflow:visible;pointer-events:none}
+.qx{stroke:var(--x);filter:drop-shadow(0 0 3px rgba(56,189,248,.75))}.qo{stroke:var(--o);filter:drop-shadow(0 0 3px rgba(251,113,133,.75))}
+.qx line{stroke-dasharray:1;stroke-dashoffset:1;animation:ve .08s ease-out forwards}.qx line+line{animation-delay:.07s}.qx{animation:bat .15s ease-out}
+.qo circle{stroke-dasharray:1;stroke-dashoffset:1;animation:ve .15s ease-out forwards}.qo{animation:nay .3s cubic-bezier(.3,1.6,.5,1)}
+.tinh line,.tinh circle{animation:none!important;stroke-dashoffset:0!important}.tinh{animation:none!important}
+@keyframes ve{to{stroke-dashoffset:0}}
+@keyframes nay{0%{transform:scale(.7)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes bat{from{transform:scale(1.4)}}
+.o.gon::before{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid var(--gon,#fbbf24);animation:gon .45s ease-out forwards;pointer-events:none}
+@keyframes gon{from{transform:scale(.5);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.ban.ba .o svg{width:62%;height:62%}.ban.ba .da{width:62%;height:62%}
+/* quân gỗ: đá đen / trắng nổi khối */
+.da{display:block;width:84%;height:84%;border-radius:50%;pointer-events:none;animation:datDa .22s cubic-bezier(.3,1.5,.5,1)}
+.da.den{background:radial-gradient(circle at 34% 30%,#6b7280 0%,#1f2937 38%,#030712 100%);box-shadow:1px 3px 4px rgba(0,0,0,.55),inset -2px -3px 5px rgba(0,0,0,.6)}
+.da.trang{background:radial-gradient(circle at 34% 30%,#fff 0%,#f1f5f9 40%,#cbd5e1 100%);box-shadow:1px 3px 4px rgba(0,0,0,.4),inset -2px -3px 5px rgba(100,116,139,.45)}
+.tinh.da,.da.tinh{animation:none}
+@keyframes datDa{0%{transform:scale(1.35) translateY(-8%);opacity:.4}100%{transform:none;opacity:1}}
+/* bóng mờ xem trước */
+@media (hover:hover) and (pointer:fine){
+  .ban.cho-x .o:empty:hover{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%2338bdf8' stroke-width='13' stroke-linecap='round' opacity='.3'%3E%3Cline x1='24' y1='24' x2='76' y2='76'/%3E%3Cline x1='76' y1='24' x2='24' y2='76'/%3E%3C/g%3E%3C/svg%3E") center/78% no-repeat,rgba(56,189,248,.05)}
+  .ban.cho-o .o:empty:hover{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23fb7185' stroke-width='12' opacity='.3'/%3E%3C/svg%3E") center/78% no-repeat,rgba(251,113,133,.05)}
+  body.go .ban.cho-x .o:empty:hover{background:radial-gradient(circle,rgba(3,7,18,.3) 0 40%,transparent 41%)}
+  body.go .ban.cho-o .o:empty:hover{background:radial-gradient(circle,rgba(255,255,255,.4) 0 40%,transparent 41%)}
+}
+.ban.cho-x .o.xem{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%2338bdf8' stroke-width='13' stroke-linecap='round' opacity='.3'%3E%3Cline x1='24' y1='24' x2='76' y2='76'/%3E%3Cline x1='76' y1='24' x2='24' y2='76'/%3E%3C/g%3E%3C/svg%3E") center/78% no-repeat,rgba(56,189,248,.05);box-shadow:inset 0 0 0 2px rgba(56,189,248,.8)}
+.ban.cho-o .o.xem{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23fb7185' stroke-width='12' opacity='.3'/%3E%3C/svg%3E") center/78% no-repeat,rgba(251,113,133,.05);box-shadow:inset 0 0 0 2px rgba(251,113,133,.8)}
+body.go .ban.cho-x .o.xem{background:radial-gradient(circle,rgba(3,7,18,.3) 0 40%,transparent 41%);box-shadow:inset 0 0 0 2px rgba(120,53,15,.9)}
+body.go .ban.cho-o .o.xem{background:radial-gradient(circle,rgba(255,255,255,.4) 0 40%,transparent 41%);box-shadow:inset 0 0 0 2px rgba(120,53,15,.9)}
+.nut-danh{position:absolute;left:50%;bottom:10px;z-index:4;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:9px 22px;border-radius:14px;font:800 16px "Baloo 2";color:#082f49;background:linear-gradient(180deg,#7dd3fc,#38bdf8);box-shadow:0 4px 0 #0369a1,0 6px 18px rgba(0,0,0,.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.nut-danh.hien{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.o.moi{background:rgba(251,191,36,.07);box-shadow:inset 0 0 0 2px rgba(251,191,36,.45)}
+.o.moi::after{content:"";position:absolute;top:12%;right:12%;width:14%;height:14%;border-radius:50%;background:#fbbf24;box-shadow:0 0 6px #fbbf24}
+.o.goi-y{animation:goiY .45s ease-in-out 6 alternate}
+@keyframes goiY{to{background:rgba(251,191,36,.35);box-shadow:inset 0 0 0 3px #fde68a}}
+.o.thang{animation:haoQuang .8s ease-in-out infinite alternate}
+@keyframes haoQuang{to{background:rgba(253,230,138,.22);box-shadow:inset 0 0 0 2px #fde68a,0 0 14px rgba(253,230,138,.8)}}
+.duong-thang{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.duong-thang line{stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ve .5s cubic-bezier(.6,0,.3,1) forwards,laser 1s .5s ease-in-out infinite alternate}
+.duong-thang .tia{stroke:#fbbf24;opacity:.75;filter:drop-shadow(0 0 4px #fbbf24) drop-shadow(0 0 12px #f59e0b)}.duong-thang .loi{stroke:#fffbeb}
+@keyframes laser{to{opacity:.45}}
+.zoom{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 20px/1 var(--so);background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.zoom button:active{transform:scale(.92)}
+/* thanh công cụ */
+.cong-cu{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nut-cc{height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:13.5px;background:linear-gradient(180deg,#334155,#1e293b);border:1px solid var(--vien);box-shadow:0 3px 0 #050814;transition:transform .1s,opacity .2s}
+.nut-cc:active{transform:translateY(2px)}.nut-cc svg{width:18px;height:18px}.nut-cc:disabled{opacity:.4;cursor:default}
+.nut-cc.chinh{background:linear-gradient(180deg,#0ea5e9,#0369a1);border-color:rgba(56,189,248,.5)}
+/* hộp thoại */
+.hop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.74);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.hop:not(.hien){pointer-events:none}.hop.hien{opacity:1;visibility:visible}
+.hop-khung{width:100%;max-width:400px;max-height:100%;overflow:auto;border-radius:24px;padding:18px 16px 16px;text-align:center;background:linear-gradient(180deg,rgba(30,41,59,.97),rgba(15,23,42,.98));border:1px solid rgba(56,189,248,.28);
+  box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(56,189,248,.1);transform:translate3d(0,30px,0) scale(.96);transition:transform .45s cubic-bezier(.2,1.2,.35,1)}
+.hop.hien .hop-khung{transform:none}
+.hop h2{font:800 26px "Baloo 2";color:#f1f5f9}
+.hop p{font-size:13.5px;color:#cbd5e1;margin:6px 0 10px}
+.nhom{text-align:left;margin:10px 0 0}.nhom>small{display:block;font-size:11px;font-weight:800;color:var(--mo);letter-spacing:.5px;text-transform:uppercase;margin:0 0 5px 2px}
+.chon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;padding:4px;border-radius:13px;background:rgba(15,23,42,.75);border:1px solid var(--vien)}
+.chon button{padding:8px 4px;border-radius:10px;font-weight:800;font-size:13px;color:var(--mo);transition:background .15s,color .15s}
+.chon button small{display:block;font-size:10px;font-weight:700;opacity:.8}
+.chon button.dang{background:linear-gradient(180deg,#0284c7,#0369a1);color:#fff;box-shadow:0 3px 10px rgba(56,189,248,.3)}
+.an{display:none!important}
+.ti-so{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0 14px;padding:10px;border-radius:16px;background:rgba(15,23,42,.7)}
+.ti-so div small{display:block;font-size:11px;color:var(--mo);font-weight:700}.ti-so div b{font:800 30px var(--so)}
+.ti-so span{font:800 12px var(--so);color:var(--mo)}
+.tk2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:-4px 0 6px}.tk2 div{padding:7px 4px;border-radius:12px;background:rgba(15,23,42,.7)}.tk2 small{display:block;font-size:10.5px;color:var(--mo);font-weight:700}.tk2 b{font:800 18px var(--so)}
+.nut-lon{width:100%;height:50px;border-radius:16px;margin-top:14px;font:800 19px "Baloo 2";color:#082f49;background:linear-gradient(180deg,#7dd3fc,#38bdf8);box-shadow:0 5px 0 #0369a1,0 0 22px rgba(56,189,248,.35)}
+.nut-lon:active{transform:translateY(3px);box-shadow:0 2px 0 #0369a1}
+.hang-nut{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nut-phu{height:44px;border-radius:14px;font-weight:800;font-size:14px;background:linear-gradient(180deg,#334155,#1e293b);border:1px solid var(--vien);box-shadow:0 3px 0 #050814;margin-top:8px}
+.bieu{font-size:46px;line-height:1}
+.xoa-ts{margin-top:10px;font-size:12px;color:var(--mo);text-decoration:underline}
+@media (orientation:landscape) and (max-height:560px){
+  .trang{max-width:none;display:grid;grid-template-columns:minmax(240px,320px) 1fr;grid-template-rows:auto auto auto auto 1fr;gap:6px 12px;grid-template-areas:"dau vung" "doi vung" "tt vung" "cc vung" ". vung"}
+  .dau{grid-area:dau}.tieu-de{font-size:15px}.doi{grid-area:doi;grid-template-columns:1fr;gap:5px}.vs{display:none}.trang-thai{grid-area:tt}.cong-cu{grid-area:cc}.vung{grid-area:vung}
+}
+/* ===== giao diện Gỗ truyền thống ===== */
+body.go{background:radial-gradient(100% 70% at 50% 0%,#3f2a1d 0%,#1f150e 60%,#0e0906 100%);background-color:#1f150e}
+body.go .cua-so{border-color:rgba(120,53,15,.8);box-shadow:inset 0 0 0 2px rgba(255,220,170,.12),0 22px 44px rgba(0,0,0,.6)}
+body.go .ban{background:repeating-linear-gradient(92deg,rgba(120,72,30,.0) 0 7px,rgba(120,72,30,.13) 7px 9px,rgba(120,72,30,0) 9px 21px),
+  repeating-linear-gradient(88deg,rgba(255,240,210,.05) 0 3px,transparent 3px 13px),linear-gradient(160deg,#e3b878,#d19f5c 50%,#c08a49)}
+body.go .o{border-color:rgba(70,40,15,.55)}
+body.go .o.moi{background:transparent;box-shadow:none}body.go .o.moi::after{background:#dc2626;box-shadow:0 0 6px #ef4444;top:43%;right:43%;width:14%;height:14%;z-index:2}
+body.go .o.thang{animation:haoQuangGo .8s ease-in-out infinite alternate}
+@keyframes haoQuangGo{to{background:rgba(255,251,235,.35);box-shadow:inset 0 0 0 2px #b45309,0 0 14px rgba(251,191,36,.8)}}
+body.go .o.goi-y{animation:goiYGo .45s ease-in-out 6 alternate}@keyframes goiYGo{to{background:rgba(220,38,38,.25);box-shadow:inset 0 0 0 3px #b91c1c}}
+body.go .the,body.go .trang-thai,body.go .nut-cc,body.go .nut-tron{background:linear-gradient(180deg,#4a3426,#2b1d14);border-color:rgba(255,220,180,.15)}
+body.go .the.luot::after{background:linear-gradient(180deg,#4a3426,#2b1d14)}
+body.go .zoom button{background:rgba(43,29,20,.85)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+<script src="/goi-y-qc.js?v=1"></script>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/caro">
+  <meta property="og:url" content="https://gochoctap.vn/caro">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cờ caro chiến thuật", "description": "Chơi Cờ Caro (Gomoku) miễn phí, đấu máy 3 mức Dễ – Trung bình – Khó hoặc 2 người. Bàn 15x15, 19x19, 3x3, luật chặn 2 đầu, có Hoàn tác và Gợi ý.", "url": "https://gochoctap.vn/caro", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Cờ caro chiến thuật", "item": "https://gochoctap.vn/caro"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="trang">
+  <div class="dau">
+    <button class="nut-tron" id="btnLui" aria-label="Quay lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="tieu-de">CỜ CARO <i>X</i> <u>O</u></div>
+    <button class="nut-tron" id="btnCaiDat" aria-label="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="nut-tron" id="btnAm" aria-label="Tắt âm thanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+    <button class="nut-tron" id="btnMoHuongDan" aria-label="Hướng dẫn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+  </div>
+  <div class="doi">
+    <div class="the" id="theX" style="--m:#38bdf8"><i class="da den tinh ic-go"></i><svg viewBox="0 0 100 100" class="qx tinh ic-neon" fill="none" stroke-width="13" stroke-linecap="round"><line x1="24" y1="24" x2="76" y2="76" pathLength="1"/><line x1="76" y1="24" x2="24" y2="76" pathLength="1"/></svg>
+      <div class="ten"><b id="tenX">Bạn</b><small id="gioX">0:00</small></div><span class="thang" id="tsX">0</span></div>
+    <span class="vs">VS</span>
+    <div class="the" id="theO" style="--m:#fb7185"><i class="da trang tinh ic-go"></i><svg viewBox="0 0 100 100" class="qo tinh ic-neon" fill="none" stroke-width="12"><circle cx="50" cy="50" r="30" pathLength="1"/></svg>
+      <div class="ten"><b id="tenO">Máy · Trung bình</b><small id="gioO">0:00</small></div><span class="thang" id="tsO">0</span></div>
+  </div>
+  <div class="trang-thai" id="trangThai">Lượt của X</div>
+  <div class="vung" id="vung">
+    <div class="cua-so" id="cuaSo"><div class="boc" id="boc"><div class="ban" id="ban"></div><svg class="duong-thang" id="duongThang"></svg></div>
+      <button class="nut-danh" id="btnDanh">✓ Đánh</button><div class="zoom an" id="zoom"><button id="zTang" aria-label="Phóng to">+</button><button id="zGiam" aria-label="Thu nhỏ">−</button></div></div>
+  </div>
+  <div class="cong-cu">
+    <button class="nut-cc" id="btnHoan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Đi lại</button>
+    <button class="nut-cc" id="btnGoiY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Gợi ý</button>
+    <button class="nut-cc" id="btnCheDo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>Chế độ</button>
+    <button class="nut-cc chinh" id="btnMoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ván mới</button>
+  </div>
+</div>
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Cờ Caro 5 Ô">
+  <span class="game-seo-guide__badge">Chiến thuật Đối kháng · Học sinh Tiểu học &amp; Gia đình</span>
+  <h1>Cờ Caro 5 Ô (Gomoku) Online – Đấu với máy AI hoặc 2 người chơi</h1>
+  <p>Cờ Caro 5 Ô (Gomoku) là trò chơi đấu trí đối kháng quen thuộc của học sinh Việt Nam. Phiên bản trực tuyến cho phép bé luyện cờ một mình với Máy AI hoặc chơi đối kháng 2 người ngay trên cùng màn hình máy tính, máy tính bảng và điện thoại.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Hai bên lần lượt đánh quân <strong>X</strong> và <strong>O</strong> vào các ô trống trên bàn cờ; ai tạo được đường thẳng 5 quân liên tiếp theo hàng ngang, cột dọc hoặc hai đường chéo trước sẽ giành chiến thắng.</p>
+  <ul>
+    <li><strong>Tùy chọn bàn &amp; chế độ linh hoạt:</strong> Trong mục <strong>⚙️ Cài đặt / Chế độ</strong>, có thể chọn đấu với <strong>Máy AI (Dễ / Trung bình / Khó)</strong> hoặc <strong>👥 2 người</strong>, chọn 3 cỡ bàn (<strong>15×15</strong> chuẩn, <strong>19×19</strong> rộng hoặc <strong>3×3</strong> Tic-Tac-Toe 3 quân thắng), chọn bộ luật <strong>Chặn 2 đầu</strong> (Caro Việt Nam) hoặc <strong>Tự do</strong> (đủ 5 là thắng), cùng giao diện Neon tối hoặc Gỗ cổ điển.</li>
+    <li><strong>Tiện ích trên bàn cờ:</strong> Hỗ trợ nút <strong>Hoàn tác</strong> nước đi, <strong>Gợi ý</strong> nước đánh tốt, <strong>Ván mới</strong>, đồng hồ tính giờ từng lượt và bảng tỷ số hai bên.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Để đánh thắng Máy mức Trung bình và Khó, bé hãy ưu tiên đánh quanh vùng trung tâm bàn cờ và tạo các <strong>nước đôi (kẹp thế 2 đường 3 mở)</strong> cùng lúc — khi đối phương chỉ chặn được 1 hướng thì hướng kia lập tức thành 4 không chặn để thắng. Luôn để ý chặn ngay hàng 3 hở 2 đầu của đối thủ thay vì chỉ lo tấn công.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Rèn tư duy chiến thuật công – thủ cân bằng, khả năng nhìn trước 2–3 nước đi của đối phương và phát triển tư duy hình học trục chéo.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Luật Chặn 2 đầu khác luật Tự do ở điểm nào?</strong> Theo luật Chặn 2 đầu (Caro Việt Nam), chuỗi 5 quân bị quân đối phương chặn kín cả hai đầu sẽ không được tính thắng; còn luật Tự do chỉ cần đủ 5 quân liền nhau là thắng ngay.</p>
+  <p><strong>Phụ huynh và bé có thể chơi chung trên 1 điện thoại không?</strong> Có, chỉ cần chuyển sang chế độ <strong>👥 2 người</strong> là hai bên đánh luân phiên trực tiếp trên cùng bàn cờ.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/thap-ha-noi">Tháp Hà Nội</a>
+    <a href="/qua-song">Qua Sông Trí Tuệ</a>
+    <a href="/xe-canh-sat">Giải Cứu Xe Cảnh Sát</a>
+    <a href="/sudoku">Sudoku Thiếu Nhi</a>
+  </div>
+</section>
+<div class="hop hien" id="hopCaiDat"><div class="hop-khung">
+  <h2>Cờ Caro</h2><p>5 quân liên tiếp là thắng – chọn cách chơi:</p>
+  <div class="nhom"><small>Chế độ</small><div class="chon" data-k="cheDo"><button data-v="pve">🤖 Đấu với máy</button><button data-v="pvp">👥 2 người</button></div></div>
+  <div class="nhom" id="nhomMuc"><small>Độ khó máy</small><div class="chon" data-k="muc"><button data-v="de">Dễ</button><button data-v="tb">Trung bình</button><button data-v="kho">Khó</button></div></div>
+  <div class="nhom" id="nhomPhe"><small>Bạn cầm</small><div class="chon" data-k="phe"><button data-v="1">X <small>đi trước</small></button><button data-v="2">O <small>máy đi trước</small></button></div></div>
+  <div class="nhom" id="nhomLuat"><small>Luật thắng</small><div class="chon" data-k="luat"><button data-v="vn">Chặn 2 đầu<small>caro Việt Nam</small></button><button data-v="tudo">Tự do<small>đủ 5 là thắng</small></button></div></div>
+  <div class="nhom"><small>Bàn cờ</small><div class="chon" data-k="co"><button data-v="15">15 × 15</button><button data-v="19">19 × 19</button><button data-v="3">3 × 3<small>tic-tac-toe</small></button></div></div>
+  <div class="nhom"><small>Giao diện</small><div class="chon" data-k="giao"><button data-v="neon">✨ Neon tối</button><button data-v="go">🪵 Gỗ cổ điển</button></div></div>
+  <div class="nhom"><small>Giờ mỗi lượt</small><div class="chon" data-k="gio"><button data-v="0">Không giới hạn</button><button data-v="20">20 giây</button><button data-v="40">40 giây</button></div></div>
+  <button class="nut-lon" id="btnBatDau">▶ Bắt đầu ván mới</button>
+  <button class="xoa-ts" id="btnXoaTS">Xoá tỉ số</button>
+</div></div>
+<div class="hop" id="hopKet"><div class="hop-khung">
+  <div class="bieu" id="kBieu">🏆</div><h2 id="kTen">Chiến thắng!</h2><p id="kChu"></p>
+  <div class="ti-so"><div><small id="kTenX">Bạn (X)</small><b id="kX" style="color:var(--x)">0</b></div><span>HOÀ <b id="kHoa">0</b></span><div><small id="kTenO">Máy (O)</small><b id="kO" style="color:var(--o)">0</b></div></div>
+  <div class="tk2"><div><small>Tổng số nước</small><b id="kNuoc">0</b></div><div><small>Thời gian ván</small><b id="kGio">0:00</b></div></div>
+  <div class="hang-nut"><button class="nut-phu" id="btnXem">👁 Xem bàn</button><button class="nut-phu" id="btnKCaiDat">⚙️ Cài đặt</button></div>
+  <button class="nut-lon" id="btnVanMoi">🔄 Ván mới</button>
+</div></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   CỜ CARO – ENGINE (thuần, kiểm thử được) + AI heuristic theo mối đe doạ + giao diện
+   Ô: 0 trống · 1 = X · 2 = O. Bàn mảng phẳng N×N.
+   ===================================================================== */
+const HUONG=[[0,1],[1,0],[1,1],[1,-1]];            // ngang, dọc, chéo \, chéo /
+/* ---- kiểm tra thắng 4 hướng qua nước (r,c) → danh sách toạ độ chuỗi thắng hoặc null ---- */
+function kiemThang(b,N,r,c,luat,K=5){const p=b[r*N+c];if(!p)return null;
+  for(const [dr,dc] of HUONG){const ds=[[r,c]];let rr=r-dr,cc=c-dc;
+    while(rr>=0&&rr<N&&cc>=0&&cc<N&&b[rr*N+cc]===p){ds.unshift([rr,cc]);rr-=dr;cc-=dc}
+    const dau=(rr>=0&&rr<N&&cc>=0&&cc<N)?b[rr*N+cc]:-1;
+    rr=r+dr;cc=c+dc;while(rr>=0&&rr<N&&cc>=0&&cc<N&&b[rr*N+cc]===p){ds.push([rr,cc]);rr+=dr;cc+=dc}
+    const cuoi=(rr>=0&&rr<N&&cc>=0&&cc<N)?b[rr*N+cc]:-1;
+    if(ds.length>=K){const dt=3-p;if(K===5&&luat==='vn'&&dau===dt&&cuoi===dt)continue;   // bị chặn cả hai đầu bởi đối thủ (mép bàn không tính chặn)
+      return ds}}
+  return null}
+/* ---- đánh giá thế cờ của một ô cho người p ---- */
+const MAU_THE=[['011110','T4M'],['11110','T4'],['01111','T4'],['11101','T4'],['11011','T4'],['10111','T4'],
+  ['011100','T3M'],['001110','T3M'],['011010','T3M'],['010110','T3M'],
+  ['11100','T3'],['00111','T3'],['11010','T3'],['01011','T3'],['10110','T3'],['01101','T3'],['10011','T3'],['11001','T3'],['10101','T3'],
+  ['001100','T2M'],['011000','T2M'],['000110','T2M'],['010100','T2M'],['001010','T2M'],['010010','T2M'],
+  ['11000','T2'],['00011','T2'],['10100','T2'],['00101','T2'],['01100','T2'],['00110','T2'],['10010','T2'],['01001','T2'],['10001','T2']];
+const DIEM_THE={NAM:1e6,T4M:60000,T4:6000,T3M:5000,T3:500,T2M:400,T2:60,T1:8,CHET:2};
+function loaiHuong(b,N,r,c,dr,dc,p,luat){
+  let s='';for(let k=-4;k<=4;k++){const rr=r+k*dr,cc=c+k*dc;if(rr<0||rr>=N||cc<0||cc>=N){s+='3';continue}const v=k===0?p:b[rr*N+cc];s+=v===0?'0':v===p?'1':'2'}
+  let l=4,rr2=4;while(l>0&&s[l-1]==='1')l--;while(rr2<8&&s[rr2+1]==='1')rr2++;
+  if(rr2-l+1>=5){if(luat==='vn'&&s[l-1]==='2'&&s[rr2+1]==='2')return 'CHET';return 'NAM'}
+  for(const [m,t] of MAU_THE){for(let i=Math.max(0,5-m.length);i<=4&&i+m.length<=9;i++){if(m[4-i]!=='1')continue;if(s.substr(i,m.length)===m)return t}}
+  return 'T1'}
+function diemO(b,N,r,c,p,luat){let tong=0,t4=0,t3=0;const ds=[];
+  for(const [dr,dc] of HUONG){const t=loaiHuong(b,N,r,c,dr,dc,p,luat);ds.push(t);tong+=DIEM_THE[t];if(t==='T4'||t==='T4M')t4++;if(t==='T3M')t3++}
+  if(t4>=2)tong+=50000;else if(t4&&t3)tong+=40000;else if(t3>=2)tong+=20000;   // song tứ / tứ-tam / song tam
+  return tong}
+function ungVien(b,N){const o=[],co=new Uint8Array(N*N);let coQuan=false;
+  for(let i=0;i<N*N;i++)if(b[i]){coQuan=true;const r=(i/N)|0,c=i%N;for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<N&&cc>=0&&cc<N&&!b[rr*N+cc]&&!co[rr*N+cc]){co[rr*N+cc]=1;o.push(rr*N+cc)}}}
+  if(!coQuan)o.push(((N/2)|0)*N+((N/2)|0));return o}
+/* ---- AI: dễ / trung bình / khó (khó = nhìn trước nước đáp trả tốt nhất của đối thủ) ---- */
+function aiChon(b,N,p,muc,luat){const q=3-p,cv=ungVien(b,N);if(cv.length===1&&!b.some(v=>v))return cv[0];
+  const ds=cv.map(i=>{const r=(i/N)|0,c=i%N;let k=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const rr=r+dr,cc=c+dc;if((dr||dc)&&rr>=0&&rr<N&&cc>=0&&cc<N&&b[rr*N+cc])k++}
+    return {i,a:diemO(b,N,r,c,p,luat)+k*12,d:diemO(b,N,r,c,q,luat)}});
+  const thang=ds.find(x=>x.a>=1e6);if(thang)return thang.i;
+  const chan=ds.filter(x=>x.d>=1e6);if(chan.length&&!(muc==='de'&&Math.random()<.25))return chan[0].i;
+  if(muc==='de'){ds.forEach(x=>x.s=x.a+x.d*.5+Math.random()*900);ds.sort((u,v)=>v.s-u.s);return ds[Math.floor(Math.random()*Math.min(3,ds.length))].i}
+  if(muc==='tb'){ds.forEach(x=>x.s=x.a+x.d*.85+Math.random()*60);ds.sort((u,v)=>v.s-u.s);
+    if(ds[0].a>=40000||ds[0].d>=40000||Math.random()>.4)return ds[0].i;return ds[Math.floor(Math.random()*Math.min(3,ds.length))].i}
+  ds.forEach(x=>x.s=x.a*1.1+x.d+Math.random()*3);ds.sort((u,v)=>v.s-u.s);
+  /* khó: tìm chuỗi "tứ liên tục" (VCF) để thắng cưỡng bức; loại nước để đối thủ có VCF */
+  const t0=performance.now(),cua=vcf(b,N,p,luat,10,t0,20);if(cua)return cua[0];
+  for(const x of ds.slice(0,10)){b[x.i]=p;const nguy=vcf(b,N,q,luat,8,performance.now(),4);b[x.i]=0;if(!nguy)return x.i;if(performance.now()-t0>38)break}
+  return ds[0].i}
+/* ô mà p đặt vào sẽ thành 5 (trên 4 đường qua ô m) */
+function oNam(b,N,m,p,luat){const r=(m/N)|0,c=m%N,o=[];
+  for(const [dr,dc] of HUONG)for(let k=-4;k<=4;k++){if(!k)continue;const rr=r+k*dr,cc=c+k*dc;if(rr<0||rr>=N||cc<0||cc>=N)continue;const i=rr*N+cc;if(b[i]||o.includes(i))continue;
+    b[i]=p;if(kiemThang(b,N,rr,cc,luat))o.push(i);b[i]=0}
+  return o}
+function coNamNgay(b,N,p,luat){for(const i of ungVien(b,N)){if(diemO(b,N,(i/N)|0,i%N,p,luat)>=1e6)return true}return false}
+function vcf(b,N,p,luat,sau,t0,han){if(sau<=0||performance.now()-t0>han)return null;const q=3-p;
+  if(coNamNgay(b,N,q,luat))return null;                                  // đối thủ đang có 5 → tứ của ta không ép được
+  for(const i of ungVien(b,N)){const r=(i/N)|0,c=i%N;let tu=false;
+    for(const [dr,dc] of HUONG){const t=loaiHuong(b,N,r,c,dr,dc,p,luat);if(t==='T4'||t==='T4M'){tu=true;break}}
+    if(!tu)continue;b[i]=p;const nam=oNam(b,N,i,p,luat);
+    if(nam.length>=2){b[i]=0;return [i]}
+    if(nam.length===1){const e=nam[0];b[e]=q;
+      if(!kiemThang(b,N,(e/N)|0,e%N,luat)){const tiep=vcf(b,N,p,luat,sau-1,t0,han);if(tiep){b[e]=0;b[i]=0;return [i].concat(tiep)}}
+      b[e]=0}
+    b[i]=0}
+  return null}
+/* ---- Tic-Tac-Toe 3×3: minimax đầy đủ (bất bại ở mức Khó) ---- */
+const DUONG3=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const thang3=b=>{for(const [a,c,d] of DUONG3)if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return 0};
+function minimax3(b,p,toi){const w=thang3(b);if(w)return w===toi?10:-10;if(b.every(v=>v))return 0;
+  let best=p===toi?-99:99;for(let i=0;i<9;i++)if(!b[i]){b[i]=p;const v=minimax3(b,3-p,toi)*.9;b[i]=0;best=p===toi?Math.max(best,v):Math.min(best,v)}return best}
+function ai3(b,p,muc){const trong=[];for(let i=0;i<9;i++)if(!b[i])trong.push(i);const q=3-p;
+  const thu=(i,x)=>{b[i]=x;const w=thang3(b);b[i]=0;return w===x};
+  const t=trong.find(i=>thu(i,p));if(t!=null&&muc!=='de'||t!=null&&Math.random()<.7)return t;
+  const c=trong.find(i=>thu(i,q));if(c!=null&&(muc!=='de'||Math.random()<.6))return c;
+  if(muc==='de'||(muc==='tb'&&Math.random()<.35))return trong[Math.floor(Math.random()*trong.length)];
+  let bi=trong[0],bv=-1e9;for(const i of trong){b[i]=p;const v=minimax3(b,q,p)+Math.random()*.01;b[i]=0;if(v>bv){bv=v;bi=i}}return bi}
+if(typeof module!=='undefined')module.exports={ai3,minimax3,kiemThang,vcf,diemO,aiChon,ungVien,loaiHuong};
+
+/* ============================ GIAO DIỆN ============================ */
+const $=id=>document.getElementById(id);
+const AM=(function(){let c=null,bat=true;try{bat=localStorage.getItem('caro-am')!=='0'}catch(e){}
+  const ctx=()=>{if(!bat)return null;if(!c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;c=new C()}if(c.state==='suspended')c.resume();return c};
+  const ton=(f,d,{k='sine',to=.08,f2=null,tre=0}={})=>{const a=ctx();if(!a)return;const t=a.currentTime+tre,o=a.createOscillator(),g=a.createGain();o.type=k;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(to,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)};
+  let on=null;const tieng=(f,q,to)=>{const a=ctx();if(!a)return;try{if(!on){on=a.createBuffer(1,Math.floor(a.sampleRate*.08),a.sampleRate);const x=on.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,6)}
+    const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();s.buffer=on;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;g.gain.value=to;s.connect(bp).connect(g).connect(a.destination);s.start()}catch(e){}};
+  return {get bat(){return bat},doi(){bat=!bat;try{localStorage.setItem('caro-am',bat?'1':'0')}catch(e){}return bat},mo(){ctx()},
+    /* X: tiếng "keng" thuỷ tinh · O: tiếng "cạch" gỗ */
+    dat(p){if(p===1){ton(1568,.18,{to:.07});ton(2349,.12,{to:.03,tre:.01});tieng(4200,6,.15)}else{tieng(1100,2,.7);ton(240,.08,{k:'triangle',to:.11,f2:150})}},
+    hiem(){[0,.14,.28].forEach(t=>ton(988,.1,{k:'square',to:.04,tre:t}))},nhe(){ton(740,.12,{k:'triangle',to:.04})},
+    tick(){ton(1200,.04,{k:'square',to:.025})},
+    thang(){[523,659,784,1047,1319].forEach((f,i)=>ton(f,.35,{k:'triangle',to:.07,tre:i*.09}))},
+    thua(){[392,330,262].forEach((f,i)=>ton(f,.32,{k:'sine',to:.07,tre:i*.16}))},
+    goiY(){ton(988,.18,{to:.05});ton(1319,.24,{to:.04,tre:.08})},hoan(){ton(500,.08,{k:'sine',to:.05,f2:320})}};
+})();
+const KHOA='caro-v2';
+const TS0=()=>({pve:{x:0,o:0,hoa:0},pvp:{x:0,o:0,hoa:0}});
+let LUU={cheDo:'pve',muc:'tb',phe:'1',luat:'vn',co:'15',giao:'neon',gio:'0',ts:TS0()};
+try{const s=JSON.parse(localStorage.getItem(KHOA)||'{}');Object.assign(LUU,s);LUU.ts=Object.assign(TS0(),s.ts||{})}catch(e){}
+const ghiLuu=()=>{try{localStorage.setItem(KHOA,JSON.stringify(LUU))}catch(e){}};
+const TEN_MUC={de:'Dễ',tb:'Trung bình',kho:'Khó'};
+const G={N:15,K:5,b:null,luot:1,ls:[],xong:false,thang:null,may:0,dangNghi:false,phien:0,tBat:0,tVan0:0,tVanKet:0,z:1,tx:0,ty:0,cho:-1,tickCuoi:-1};
+const ban=$('ban'),boc=$('boc'),cuaSo=$('cuaSo');
+const laGo=()=>LUU.giao==='go';
+const quan=p=>laGo()?`<i class="da ${p===1?'den':'trang'}"></i>`:p===1
+  ?'<svg viewBox="0 0 100 100" class="qx" fill="none" stroke-width="13" stroke-linecap="round"><line x1="24" y1="24" x2="76" y2="76" pathLength="1"/><line x1="76" y1="24" x2="24" y2="76" pathLength="1"/></svg>'
+  :'<svg viewBox="0 0 100 100" class="qo" fill="none" stroke-width="12"><circle cx="50" cy="50" r="30" pathLength="1" transform="rotate(-90 50 50)"/></svg>';
+const laMay=p=>LUU.cheDo==='pve'&&p===G.may;
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const tenQ=p=>laGo()?(p===1?'Đen':'Trắng'):(p===1?'X':'O');
+const mauQ=p=>laGo()?(p===1?'#e2e8f0':'#fef3c7'):(p===1?'var(--x)':'var(--o)');
+
+function vanMoi(xemTruoc){G.phien++;G.N=+LUU.co;G.K=G.N===3?3:5;G.b=new Int8Array(G.N*G.N);G.luot=1;G.ls=[];G.xong=false;G.thang=null;G.dangNghi=false;G.cho=-1;
+  G.may=LUU.cheDo==='pve'?(LUU.phe==='1'?2:1):0;
+  ban.style.setProperty('--n',G.N);const n=G.N;ban.classList.toggle('ba',n===3);
+  ban.innerHTML=Array.from({length:n*n},(_,i)=>`<div class="o${i%n===n-1?' c-cuoi':''}${i>=n*(n-1)?' h-cuoi':''}" data-i="${i}"></div>`).join('');
+  $('duongThang').innerHTML='';$('duongThang').setAttribute('viewBox',`0 0 ${n} ${n}`);
+  $('hopKet').classList.remove('hien');$('hopCaiDat').classList.remove('hien');$('btnDanh').classList.remove('hien');
+  coKhung(true);G.tBat=performance.now();G.tVan0=0;G.tVanKet=0;capThe();capTrangThai();
+  if(!xemTruoc&&laMay(G.luot))henMay()}
+function capThe(){const pve=LUU.cheDo==='pve',ts=LUU.ts[LUU.cheDo];
+  $('tenX').textContent=(pve?(G.may===1?'Máy · '+TEN_MUC[LUU.muc]:'Bạn'):'Người 1');$('tenO').textContent=(pve?(G.may===2?'Máy · '+TEN_MUC[LUU.muc]:'Bạn'):'Người 2');
+  $('tsX').textContent=ts.x;$('tsO').textContent=ts.o;
+  $('theX').classList.toggle('luot',!G.xong&&G.luot===1);$('theO').classList.toggle('luot',!G.xong&&G.luot===2);
+  $('theX').classList.toggle('cho',!G.xong&&G.luot!==1);$('theO').classList.toggle('cho',!G.xong&&G.luot!==2);
+  ban.classList.toggle('cho-x',!G.xong&&G.luot===1&&!laMay(1)&&!G.dangNghi);ban.classList.toggle('cho-o',!G.xong&&G.luot===2&&!laMay(2)&&!G.dangNghi);
+  $('btnHoan').disabled=!G.ls.length||G.dangNghi;$('btnGoiY').disabled=G.xong||G.dangNghi||laMay(G.luot)}
+function capTrangThai(chu,nguy){const e=$('trangThai');e.classList.remove('nguy');
+  if(chu){e.innerHTML=chu;if(nguy){void e.offsetWidth;e.classList.add('nguy')}return}
+  if(G.xong)return;const ten=`<b style="color:${mauQ(G.luot)}">${tenQ(G.luot)}</b>`;
+  e.innerHTML=laMay(G.luot)?`🤖 Máy (${ten}) đang nghĩ<span class="cham-nghi"><i></i><i></i><i></i></span>`:(LUU.cheDo==='pve'?`Lượt của bạn (${ten})`:`Lượt của ${ten}`)+(G.cho>=0?' · chạm lần nữa để đánh':'')}
+function boXem(){if(G.cho>=0){const o=ban.children[G.cho];if(o)o.classList.remove('xem')}G.cho=-1;$('btnDanh').classList.remove('hien')}
+function datQuan(i){if(G.xong||G.b[i])return false;boXem();const p=G.luot;G.b[i]=p;G.ls.push(i);if(!G.tVan0)G.tVan0=performance.now();
+  const o=ban.children[i];o.innerHTML=quan(p);ban.querySelectorAll('.o.moi,.o.goi-y,.o.gon').forEach(e=>e.classList.remove('moi','goi-y','gon'));
+  o.classList.add('moi');void o.offsetWidth;o.classList.add('gon');AM.dat(p);
+  const r=(i/G.N)|0,c=i%G.N,ds=kiemThang(G.b,G.N,r,c,LUU.luat,G.K);
+  if(ds){ketThuc(p,ds);return true}
+  if(G.ls.length===G.N*G.N){ketThuc(0,null);return true}
+  let t4=0,t3=0;if(G.N>3)for(const [dr,dc] of HUONG){const t=loaiHuong(G.b,G.N,r,c,dr,dc,p,LUU.luat);if(t==='T4'||t==='T4M')t4++;if(t==='T3M')t3++}
+  G.luot=3-p;G.tBat=performance.now();G.tickCuoi=-1;capThe();
+  const ten=tenQ(p),xoa=ms=>setTimeout(()=>{if(!G.xong&&G.ls[G.ls.length-1]===i)capTrangThai()},ms);
+  if(t4){AM.hiem();capTrangThai(`⚠️ ${ten} có <b>4 quân</b> – phải chặn ngay!`,true);xoa(1900)}
+  else if(t3){AM.nhe();capTrangThai(`⚠️ ${ten} vừa tạo ${t3>=2?'<b>đôi 3 mở</b>':'<b>3 mở</b>'}!`,true);xoa(1600)}
+  else capTrangThai();
+  if(laMay(G.luot))henMay();return true}
+function chonMay(p,muc){return G.N===3?ai3(G.b,p,muc):aiChon(G.b,G.N,p,muc,LUU.luat)}
+function henMay(){G.dangNghi=true;capThe();capTrangThai();const phien=G.phien;
+  setTimeout(()=>{if(phien!==G.phien||G.xong)return;const t0=performance.now();const i=chonMay(G.luot,LUU.muc);G.tAI=performance.now()-t0;
+    G.dangNghi=false;datQuan(i);capThe();hienO(i)},G.ls.length?240:420)}
+function ketThuc(p,ds,lyDo){G.xong=true;G.thang=p;G.tVanKet=performance.now();boXem();const ts=LUU.ts[LUU.cheDo];if(p===1)ts.x++;else if(p===2)ts.o++;else ts.hoa++;ghiLuu();capThe();
+  if(ds){ds.forEach(([r,c])=>ban.children[r*G.N+c].classList.add('thang'));
+    const [a,b2]=[ds[0],ds[ds.length-1]];$('duongThang').innerHTML=`<line class="tia" x1="${a[1]+.5}" y1="${a[0]+.5}" x2="${b2[1]+.5}" y2="${b2[0]+.5}" stroke-width="${G.N===3?.1:.16}" pathLength="1"/><line class="loi" x1="${a[1]+.5}" y1="${a[0]+.5}" x2="${b2[1]+.5}" y2="${b2[0]+.5}" stroke-width="${G.N===3?.03:.05}" pathLength="1"/>`}
+  const nguoiThang=p&&!laMay(p),vui=nguoiThang||LUU.cheDo==='pvp';
+  if(p)vui?AM.thang():AM.thua();
+  const ten=tenQ(p);
+  capTrangThai(lyDo?`⏰ ${tenQ(3-p)} hết giờ – ${ten} thắng`:p?(LUU.cheDo==='pve'?(nguoiThang?'🎉 Bạn thắng!':'🤖 Máy thắng ván này'):`🏆 ${ten} thắng!`):'🤝 Hoà – bàn cờ đã kín');
+  if(p&&vui&&window.GameFX&&GameFX.confetti)setTimeout(()=>GameFX.confetti(2200),450);
+  const phien=G.phien;setTimeout(()=>{if(phien!==G.phien)return;
+    $('kBieu').textContent=!p?'🤝':vui?'🏆':'🤖';
+    $('kTen').textContent=!p?'Hoà cờ':LUU.cheDo==='pve'?(nguoiThang?'Bạn thắng!':'Máy thắng!'):`${ten} thắng!`;
+    $('kChu').textContent=(lyDo?'Đối thủ hết giờ suy nghĩ · ':ds?`Chuỗi ${ds.length} quân · `:'')+`luật ${G.N===3?'3 ô thẳng hàng':LUU.luat==='vn'?'chặn 2 đầu':'tự do'} · bàn ${G.N}×${G.N}`;
+    $('kNuoc').textContent=G.ls.length;$('kGio').textContent=fmt(G.tVan0?G.tVanKet-G.tVan0:0);
+    const pve=LUU.cheDo==='pve';$('kTenX').textContent=(pve?(G.may===1?'Máy':'Bạn'):'Người 1')+` (${tenQ(1)})`;$('kTenO').textContent=(pve?(G.may===2?'Máy':'Bạn'):'Người 2')+` (${tenQ(2)})`;
+    $('kX').textContent=ts.x;$('kO').textContent=ts.o;$('kHoa').textContent=ts.hoa;$('hopKet').classList.add('hien')},p&&ds?1500:700)}
+function hoanTac(){if(!G.ls.length||G.dangNghi)return;G.phien++;boXem();
+  if(G.xong){const ts=LUU.ts[LUU.cheDo];if(G.thang===1)ts.x--;else if(G.thang===2)ts.o--;else ts.hoa--;ghiLuu()}
+  let n=1;if(LUU.cheDo==='pve'){const cuoi=G.b[G.ls[G.ls.length-1]];n=cuoi===G.may?2:1;if(G.ls.length<n)n=G.ls.length}
+  for(let k=0;k<n;k++){const i=G.ls.pop();G.b[i]=0;ban.children[i].innerHTML=''}
+  ban.querySelectorAll('.o.moi,.o.thang,.o.goi-y,.o.gon').forEach(e=>e.classList.remove('moi','thang','goi-y','gon'));$('duongThang').innerHTML='';
+  if(G.ls.length)ban.children[G.ls[G.ls.length-1]].classList.add('moi');
+  G.luot=G.ls.length%2===0?1:2;G.xong=false;G.thang=null;$('hopKet').classList.remove('hien');G.tBat=performance.now();AM.hoan();capThe();capTrangThai();
+  if(laMay(G.luot))henMay()}
+const GY=window.GoiYQC?window.GoiYQC.khoiTao({ma:'caro',nut:'#btnGoiY'}):null;
+function goiY(){if(G.xong||G.dangNghi||laMay(G.luot))return;if(GY&&!GY.kiemTra())return;const i=chonMay(G.luot,'kho');if(i==null||!ban.children[i])return;if(GY)GY.tru();const o=ban.children[i];
+  ban.querySelectorAll('.o.goi-y').forEach(e=>e.classList.remove('goi-y'));void o.offsetWidth;o.classList.add('goi-y');AM.goiY();hienO(i)}
+/* đồng hồ: đếm thời gian suy nghĩ (hoặc đếm ngược nếu bật giới hạn giờ mỗi lượt) */
+setInterval(()=>{if(!G.b)return;const gh=+LUU.gio*1000,da=performance.now()-G.tBat,the=$(G.luot===1?'theX':'theO');
+  ['gioX','gioO'].forEach((id,k)=>{if(k+1!==G.luot&&!G.xong)$(id).textContent=gh?'⏳ '+fmt(gh):'⏱ —'});
+  if(G.xong)return;
+  if(gh&&!laMay(G.luot)){const con=gh-da;$(G.luot===1?'gioX':'gioO').textContent='⏳ '+fmt(con+999);the.classList.toggle('gap',con<=5000);
+    const giay=Math.ceil(con/1000);if(con<=5000&&con>0&&giay!==G.tickCuoi){G.tickCuoi=giay;AM.tick()}
+    if(con<=0){ketThuc(3-G.luot,null,'het')}}
+  else{$(G.luot===1?'gioX':'gioO').textContent='⏱ '+fmt(da);the.classList.remove('gap')}},200);
+
+/* ---------- kích thước + phóng to/kéo bàn ---------- */
+function coKhung(dau){const v=$('vung'),w=Math.floor(Math.min(v.clientWidth,v.clientHeight,820));document.documentElement.style.setProperty('--w',w+'px');
+  const o=w/G.N;$('zoom').classList.toggle('an',o>=30);if(dau){G.z=o<22?Math.min(2.4,26/o):1;const k=w*(1-G.z)/2;G.tx=k;G.ty=k}apDung(false)}
+function apDung(muot){const w=cuaSo.clientWidth||1,min=w-w*G.z;G.tx=Math.min(0,Math.max(min,G.tx));G.ty=Math.min(0,Math.max(min,G.ty));
+  boc.classList.toggle('muot',!!muot);boc.style.transform=`translate(${G.tx}px,${G.ty}px) scale(${G.z})`}
+function doiZoom(z,cx,cy,muot){const w=cuaSo.clientWidth;if(cx==null){cx=w/2;cy=w/2}z=Math.min(3,Math.max(1,z));
+  const bx=(cx-G.tx)/G.z,by=(cy-G.ty)/G.z;G.z=z;G.tx=cx-bx*z;G.ty=cy-by*z;apDung(muot)}
+function hienO(i){if(G.z<=1.01)return;const w=cuaSo.clientWidth,o=w/G.N,r=(i/G.N)|0,c=i%G.N,x=(c+.5)*o*G.z+G.tx,y=(r+.5)*o*G.z+G.ty;
+  if(x<o*G.z||x>w-o*G.z||y<o*G.z||y>w-o*G.z){G.tx+=w/2-x;G.ty+=w/2-y;apDung(true)}}
+$('zTang').onclick=()=>doiZoom(G.z*1.35,null,null,true);$('zGiam').onclick=()=>doiZoom(G.z/1.35,null,null,true);
+/* ủy quyền sự kiện trên cả bàn: chạm = đánh, kéo = di chuyển, 2 ngón = phóng to */
+const ngon=new Map();let keo=null,chum=null;
+cuaSo.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom,.nut-danh'))return;try{cuaSo.setPointerCapture(e.pointerId)}catch(_){}ngon.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ngon.size===1)keo={x:e.clientX,y:e.clientY,tx:G.tx,ty:G.ty,di:false,muc:e.target.closest('.o'),cham:e.pointerType!=='mouse'};
+  else if(ngon.size===2){const [a,b2]=[...ngon.values()];chum={d:Math.hypot(a.x-b2.x,a.y-b2.y),z:G.z};if(keo)keo.di=true}});
+cuaSo.addEventListener('pointermove',e=>{if(!ngon.has(e.pointerId))return;ngon.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(chum&&ngon.size>=2){const [a,b2]=[...ngon.values()],k=cuaSo.getBoundingClientRect();doiZoom(chum.z*Math.hypot(a.x-b2.x,a.y-b2.y)/chum.d,(a.x+b2.x)/2-k.left,(a.y+b2.y)/2-k.top,false);return}
+  if(!keo)return;const dx=e.clientX-keo.x,dy=e.clientY-keo.y;if(!keo.di&&Math.hypot(dx,dy)>8&&G.z>1.01)keo.di=true;
+  if(keo.di){G.tx=keo.tx+dx;G.ty=keo.ty+dy;apDung(false)}});
+function nhaNgon(e){if(!ngon.has(e.pointerId))return;ngon.delete(e.pointerId);if(ngon.size<2)chum=null;
+  if(ngon.size===0&&keo){const k=keo;keo=null;if(!k.di&&e.type==='pointerup'&&k.muc)bam(+k.muc.dataset.i,k.cham)}}
+cuaSo.addEventListener('pointerup',nhaNgon);cuaSo.addEventListener('pointercancel',nhaNgon);
+cuaSo.addEventListener('wheel',e=>{if(cuaSo.clientWidth/G.N>=30)return;e.preventDefault();const k=cuaSo.getBoundingClientRect();doiZoom(G.z*(e.deltaY<0?1.15:1/1.15),e.clientX-k.left,e.clientY-k.top,false)},{passive:false});
+/* chạm cảm ứng trên ô nhỏ (<36px): chạm 1 = xem trước bóng mờ, chạm 2 (hoặc nút Đánh) = đặt quân */
+function bam(i,cham){if(G.xong||G.dangNghi||laMay(G.luot)||G.b[i])return;AM.mo();
+  const oPx=cuaSo.clientWidth/G.N*G.z;
+  if(cham&&oPx<36&&G.cho!==i){boXem();G.cho=i;ban.children[i].classList.add('xem');$('btnDanh').classList.add('hien');capTrangThai();return}
+  datQuan(i)}
+$('btnDanh').addEventListener('click',e=>{e.stopPropagation();if(G.cho>=0)datQuan(G.cho)});
+
+/* ---------- giao diện Neon / Gỗ ---------- */
+function apGiao(){document.body.classList.toggle('go',laGo());if(!G.b)return;
+  G.b.forEach((p,i)=>{if(p){const o=ban.children[i];o.innerHTML=quan(p);o.firstElementChild.classList.add('tinh')}});capTrangThai()}
+/* ---------- cài đặt ---------- */
+function capCaiDat(){document.querySelectorAll('#hopCaiDat .chon').forEach(c=>{const k=c.dataset.k;c.querySelectorAll('button').forEach(b=>b.classList.toggle('dang',b.dataset.v===String(LUU[k])))});
+  $('nhomMuc').classList.toggle('an',LUU.cheDo!=='pve');$('nhomPhe').classList.toggle('an',LUU.cheDo!=='pve');$('nhomLuat').classList.toggle('an',LUU.co==='3')}
+document.querySelectorAll('#hopCaiDat .chon').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LUU[c.dataset.k]=b.dataset.v;ghiLuu();capCaiDat();if(c.dataset.k==='giao')apGiao()}));
+const moCaiDat=()=>{$('hopKet').classList.remove('hien');capCaiDat();$('hopCaiDat').classList.add('hien')};
+$('btnBatDau').onclick=()=>{AM.mo();vanMoi()};$('btnCaiDat').onclick=$('btnKCaiDat').onclick=$('btnCheDo').onclick=moCaiDat;
+$('btnXoaTS').onclick=()=>{LUU.ts=TS0();ghiLuu();capThe();$('btnXoaTS').textContent='Đã xoá tỉ số ✓'};
+$('hopCaiDat').addEventListener('click',e=>{if(e.target.id==='hopCaiDat'&&G.b)$('hopCaiDat').classList.remove('hien')});
+$('btnMoi').onclick=()=>{AM.mo();vanMoi()};$('btnVanMoi').onclick=()=>vanMoi();$('btnXem').onclick=()=>$('hopKet').classList.remove('hien');
+$('btnHoan').onclick=hoanTac;$('btnGoiY').onclick=goiY;
+$('btnAm').onclick=()=>{const on=AM.doi();$('btnAm').classList.toggle('tat',!on)};$('btnAm').classList.toggle('tat',!AM.bat);
+$('btnLui').onclick=()=>{G.phien++;try{if(window.parent&&window.parent!==window){window.parent.postMessage({ hanhDong: 'veLai' }, '*');return}}catch(e){}if(history.length>1)history.back();else location.href='/'};
+addEventListener('keydown',e=>{const md=$('modalHuongDan');if(md&&md.classList.contains('show'))return;
+  if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();hoanTac()}else if(e.key==='h'||e.key==='H')goiY()});
+let hRs=0;const doiCo=()=>{clearTimeout(hRs);hRs=setTimeout(()=>{if(G.b)coKhung(false)},50)};
+addEventListener('resize',doiCo);if(window.ResizeObserver)new ResizeObserver(doiCo).observe($('vung'));
+apGiao();capCaiDat();vanMoi(true);$('hopCaiDat').classList.add('hien');
+
+</script>
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">❌</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Chiến thuật đối kháng 5 quân</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Cờ Caro (Gomoku)</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Đặt quân vào ô trống, ai xếp được 5 quân liên tiếp (ngang, dọc, chéo \ hoặc chéo /) trước là thắng. Luật Tự do: đủ 5 là thắng. Luật Chặn 2 đầu (caro Việt Nam): hàng 5 bị quân đối phương chặn cả hai đầu thì KHÔNG tính. Bàn 3×3 là cờ tic-tac-toe: 3 quân thẳng hàng là thắng.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chọn trong ⚙️ Cài đặt / nút Chế độ: đấu Máy (Dễ / Trung bình / Khó) hoặc 2 người, bàn 15×15 · 19×19 · 3×3, giao diện Neon tối hoặc Gỗ cổ điển, giới hạn giờ mỗi lượt (hết giờ là thua). Trên điện thoại khi ô nhỏ: chạm 1 lần để xem bóng mờ, chạm lần 2 hoặc nút ✓ Đánh để đặt quân; chụm 2 ngón hoặc nút 🔍 để phóng to, kéo để di chuyển. ↶ Đi lại (đấu máy lùi cả nước của máy), 💡 Gợi ý nháy sáng ô tốt nhất.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Thế mạnh nhất là “tứ mở” (4 quân, hai đầu trống) – đối thủ không chặn kịp. “Đôi 3 mở” hoặc “tứ – tam” cũng gần như chắc thắng. Khi nghe tiếng còi báo, đối thủ vừa có 4 quân: phải chặn ngay! Chấm sáng đánh dấu nước vừa đi để bạn không bỏ sót.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

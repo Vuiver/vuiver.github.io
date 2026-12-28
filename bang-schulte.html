@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bảng Schulte – Luyện tập trung tìm số theo thứ tự | Góc Học Tập</title>
+<meta name="description" content="Chơi Bảng Schulte miễn phí: tìm số theo thứ tự trên lưới 3×3 đến 7×7, chế độ đếm ngược và bảng chữ cái tiếng Việt. Rèn tập trung cho học sinh.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bảng Schulte – Luyện tập trung tìm số theo thứ tự | Góc Học Tập">
+<meta property="og:description" content="Tìm số từ nhỏ đến lớn thật nhanh trên bảng xáo trộn: rèn tập trung, tầm nhìn rộng và tốc độ đọc.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.bs-tim { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2px 0 12px; }
+.bs-tim span { font-weight: 700; color: #cbd5e1; font-size: 15px; }
+.bs-tim b { min-width: 64px; padding: 4px 16px; border-radius: 16px; text-align: center; font: 800 34px/1.1 'Baloo 2', sans-serif; color: #0b1328;
+  background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 6px 18px rgba(245, 158, 11, .35); }
+.bs-bang { --n: 5; width: min(100%, 520px); margin: 0 auto; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px;
+  padding: 8px; border-radius: 20px; background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .2); }
+.bs-o { aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center; color: #fff;
+  font: 800 calc(min(92vw, 520px) / var(--n) * .42)/1 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+  background: linear-gradient(180deg, #334155, #1e293b); border: 1px solid rgba(148, 163, 184, .25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); transition: transform .12s, opacity .25s, background .2s; }
+.bs-o:active { transform: scale(.94); }
+.bs-o.nhieu { background: var(--nen); border-color: transparent; }
+.bs-o.xong { opacity: .22; transform: scale(.9); }
+.bs-o.sai { background: #b91c1c; }
+.bs-bang.cho .bs-o { color: transparent; }
+.bs-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) { .bs-bang { gap: 4px; padding: 6px; } .bs-o { border-radius: 9px; } .bs-tim b { font-size: 30px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/bang-schulte">
+  <meta property="og:url" content="https://gochoctap.vn/bang-schulte">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Bảng Schulte", "description": "Chơi Bảng Schulte miễn phí: tìm số theo thứ tự trên lưới 3×3 đến 7×7, chế độ đếm ngược và bảng chữ cái tiếng Việt. Rèn tập trung cho học sinh.", "url": "https://gochoctap.vn/bang-schulte", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Bảng Schulte", "item": "https://gochoctap.vn/bang-schulte"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Bảng Schulte">
+  <span class="game-seo-guide__badge">Quan sát &amp; Tập trung · Lớp 1–5</span>
+  <h1>Bảng Schulte – Trò chơi tìm số theo thứ tự rèn khả năng tập trung</h1>
+  <p><strong>Bảng Schulte</strong> là một lưới ô vuông chứa các số được xáo trộn. Nhiệm vụ của bé là chạm lần lượt các số từ nhỏ đến lớn thật nhanh. Bài tập này được nhiều giáo viên dùng để rèn <strong>sự tập trung</strong>, <strong>tầm nhìn rộng</strong> (nhìn bao quát cả bảng mà không cần đảo mắt nhiều) và <strong>tốc độ đọc</strong>. Trên Góc Học Tập, bảng có 5 kích thước từ 3×3 cho bé lớp 1 đến 7×7 cho học sinh lớn.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn kích thước bảng (3×3 đến 7×7) và chế độ: <strong>Tăng dần</strong> (1, 2, 3…), <strong>Giảm dần</strong> (từ số lớn nhất về 1) hoặc <strong>Chữ cái</strong> theo bảng chữ cái tiếng Việt (A, Ă, Â, B, C…).</li>
+    <li>Sau khi đếm ngược 3 – 2 – 1, đồng hồ bắt đầu chạy. Ô cần tìm hiện ở phía trên bảng.</li>
+    <li>Chạm đúng ô thì ô mờ đi; chạm nhầm thì ô nháy đỏ và tính một lần nhầm (cộng 1 giây khi xếp sao).</li>
+    <li>Tìm hết các ô là xong lượt. Bảng kết quả cho biết thời gian, số lần nhầm, thời gian trung bình mỗi ô và số sao đạt được.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Nhìn vào ô chính giữa bảng và cố gắng thấy được cả các ô xung quanh bằng khoé mắt, hạn chế đưa mắt chạy khắp bảng.</li>
+    <li>Khi tìm số này, hãy để ý luôn vị trí các số kế tiếp vừa lướt qua.</li>
+    <li>Chế độ <strong>Nhiều màu</strong> làm bảng rối mắt hơn: hãy chỉ chú ý tới con số, bỏ qua màu nền.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Chơi đều đặn vài lượt mỗi ngày giúp bé quen giữ chú ý trong thời gian ngắn, đọc nhanh hơn và bớt bỏ sót khi làm bài. Chế độ chữ cái giúp bé lớp 1 nhớ thứ tự bảng chữ cái tiếng Việt, chế độ giảm dần rèn thêm khả năng đếm lùi.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Bé lớp 1 nên bắt đầu từ bảng nào?</strong> Nên bắt đầu với bảng 3×3 hoặc 4×4, khi bé làm nhanh và ít nhầm thì chuyển lên 5×5.</p>
+  <p><strong>Kết quả có được lưu không?</strong> Kỷ lục của từng kích thước và chế độ được lưu trên trình duyệt của máy đang dùng.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/dem-nhanh">Đếm nhanh số lượng</a>
+    <a href="/tim-hinh-khac">Tìm hình khác biệt</a>
+    <a href="/mau-chu-danh-lua">Màu chữ đánh lừa</a>
+    <a href="/tim-diem-khac">Tìm điểm khác biệt</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var CHU = ['A', 'Ă', 'Â', 'B', 'C', 'D', 'Đ', 'E', 'Ê', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'Ô', 'Ơ', 'P', 'Q', 'R', 'S', 'T', 'U', 'Ư', 'V', 'X', 'Y'];
+  var MAU = ['#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#0891b2', '#2563eb', '#7c3aed', '#c026d3'];
+  var TEN_CD = { tang: 'tăng dần', giam: 'giảm dần', chu: 'chữ cái' };
+  var T = KTC.tao({
+    ma: 'bang-schulte', ten: 'Bảng Schulte', bieu: '🔢', mau: ['#22d3ee', '#2563eb'],
+    huongDan: {
+      mucTieu: 'Chạm lần lượt các ô theo đúng thứ tự, càng nhanh càng tốt.',
+      cachChoi: 'Ô cần tìm hiện phía trên bảng. Chạm đúng thì ô mờ đi, chạm nhầm thì ô nháy đỏ và tính một lần nhầm.',
+      meo: 'Nhìn vào giữa bảng, dùng khoé mắt để thấy cả các ô xung quanh thay vì đảo mắt khắp bảng.'
+    }
+  });
+  T.datSo([['tien', 'Tiến độ', '–'], ['tg', 'Thời gian', '0,0 s'], ['sai', 'Nhầm', '0']]);
+  var st = null;
+  function soGiay(ms) { return (ms / 1000).toFixed(1).replace('.', ','); }
+  function khoa(c) { return c.kt + '-' + c.cd + '-' + c.mau; }
+  function nhanCua(c, i) { return c.cd === 'chu' ? CHU[i] : String(c.cd === 'giam' ? c.kt * c.kt - i : i + 1); }
+
+  function moBatDau() {
+    T.tien(0); T.dat('tien', '–'); T.dat('tg', '0,0 s'); T.dat('sai', '0');
+    T.batDau({
+      moTa: 'Chạm các ô theo đúng thứ tự thật nhanh. Bảng càng lớn càng khó.',
+      mac: { kt: 4, cd: 'tang', mau: 'mot' },
+      luaChon: [
+        { ma: 'kt', nhan: 'Kích thước bảng', cac: [[3, '3×3'], [4, '4×4'], [5, '5×5'], [6, '6×6'], [7, '7×7']] },
+        { ma: 'cd', nhan: 'Chế độ', cac: [['tang', 'Tăng dần'], ['giam', 'Giảm dần'], ['chu', 'Chữ cái A–Y']] },
+        { ma: 'mau', nhan: 'Màu ô', cac: [['mot', 'Một màu'], ['nhieu', 'Nhiều màu (khó)']] }
+      ],
+      tat: function (ma, gt, c) { return (ma === 'cd' && gt === 'chu' && c.kt >= 6) || (ma === 'kt' && Number(gt) >= 6 && c.cd === 'chu'); },
+      khiDoi: function (ma, c) { if (c.cd === 'chu' && c.kt >= 6) c.cd = 'tang'; },
+      kyLuc: function (c) {
+        var k = T.doc('kyLuc', {})[khoa(c)];
+        return k ? '🏆 Kỷ lục ' + c.kt + '×' + c.kt + ' ' + TEN_CD[c.cd] + ': ' + soGiay(k.t) + ' giây' + (k.e ? ' (' + k.e + ' lần nhầm)' : '') : 'Chưa có kỷ lục cho bảng này';
+      },
+      khiBatDau: choi
+    });
+  }
+
+  function choi(c) {
+    var n = c.kt, tong = n * n, thuTu = T.tron(Array.from({ length: tong }, function (_, i) { return i; }));
+    var phien = st = { c: c, can: 0, sai: 0, bd: 0, xong: false, raf: 0 };
+    T.san.innerHTML = '<div class="bs-tim"><span>Tìm:</span><b id="bsTim">' + nhanCua(c, 0) + '</b></div>'
+      + '<div class="bs-bang cho" id="bsBang" style="--n:' + n + '" role="group" aria-label="Bảng Schulte ' + n + ' nhân ' + n + '">'
+      + thuTu.map(function (i) {
+        var nen = c.mau === 'nhieu' ? MAU[Math.floor(Math.random() * MAU.length)] : '';
+        var co = c.mau === 'nhieu' ? 'font-size:calc(min(92vw,520px)/' + n + '*' + (0.34 + Math.random() * 0.16).toFixed(2) + ')' : '';
+        return '<button type="button" class="bs-o' + (nen ? ' nhieu' : '') + '" data-i="' + i + '" style="' + (nen ? '--nen:' + nen + ';' : '') + co + '" aria-label="' + nhanCua(c, i) + '">' + nhanCua(c, i) + '</button>';
+      }).join('') + '</div>'
+      + '<div class="bs-dk"><button type="button" class="ktc-nut" id="bsLai">↻ Chơi lại</button><button type="button" class="ktc-nut" id="bsDoi">⚙ Đổi cấp độ</button></div>';
+    T.dat('tien', '0/' + tong); T.dat('sai', '0'); T.dat('tg', '0,0 s'); T.tien(0);
+    document.getElementById('bsLai').onclick = function () { dung(); choi(c); };
+    document.getElementById('bsDoi').onclick = function () { dung(); moBatDau(); };
+    var bang = document.getElementById('bsBang');
+    bang.addEventListener('click', function (e) {
+      var o = e.target.closest('.bs-o'); if (!o || !st || st.xong || !st.bd || o.classList.contains('xong')) return;
+      var i = Number(o.getAttribute('data-i'));
+      if (i === st.can) {
+        o.classList.add('xong'); T.am('cham');
+        st.can++; T.tien(st.can / tong); T.dat('tien', st.can + '/' + tong);
+        if (st.can === tong) return ketThuc();
+        document.getElementById('bsTim').textContent = nhanCua(c, st.can);
+      } else {
+        st.sai++; T.dat('sai', String(st.sai)); T.am('sai'); o.classList.add('sai'); T.rung(o);
+        setTimeout(function () { o.classList.remove('sai'); }, 380);
+      }
+    });
+    T.dem(function () {
+      if (st !== phien || st.xong) return;
+      bang.classList.remove('cho'); st.bd = st.moc = performance.now();
+      /* Khung hình cách nhau quá 0,25 giây (rời tab) hoặc đang xem Luật chơi thì không tính giờ */
+      (function chay() {
+        if (!st || st.xong) return;
+        var bay = performance.now(), d = bay - st.moc; st.moc = bay;
+        if (d > 250 || T.dangXemHd()) st.bd += d;
+        T.dat('tg', soGiay(bay - st.bd) + ' s'); st.raf = requestAnimationFrame(chay);
+      })();
+    });
+  }
+  function dung() { if (st) { st.xong = true; cancelAnimationFrame(st.raf); } }
+
+  function ketThuc() {
+    var c = st.c, ms = performance.now() - st.bd, tong = c.kt * c.kt;
+    dung(); T.dat('tg', soGiay(ms) + ' s');
+    var moiO = (ms / 1000 + st.sai) / tong * (c.cd === 'chu' ? 0.8 : 1) * (c.mau === 'nhieu' ? 0.85 : 1);
+    var sao = moiO <= 1.4 ? 3 : moiO <= 2.2 ? 2 : 1;
+    var kl = T.doc('kyLuc', {}), k = kl[khoa(c)], moi = !k || ms < k.t;
+    if (moi) { kl[khoa(c)] = { t: Math.round(ms), e: st.sai }; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, tieuDe: sao === 3 ? 'Siêu tập trung!' : sao === 2 ? 'Làm tốt lắm!' : 'Hoàn thành!',
+      dong: ['Thời gian: <b>' + soGiay(ms) + ' giây</b>', 'Nhầm: <b>' + st.sai + ' lần</b>',
+        'Trung bình: <b>' + soGiay(ms / tong) + ' giây/ô</b>'],
+      moi: moi && k ? 'Kỷ lục mới!' : '',
+      nut: [{ chu: 'Đổi cấp độ', ham: moBatDau }, { chu: '↻ Chơi lại', chinh: true, ham: function () { choi(c); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

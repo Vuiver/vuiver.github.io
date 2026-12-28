@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Máy tính giải toán online, chu vi diện tích | Góc Học Tập</title>
+<meta name="description" content="Máy tính giải toán online: phương trình bậc 1, bậc 2, ƯCLN, BCNN, rút gọn phân số; tính chu vi, diện tích, thể tích các hình kèm hình vẽ và từng bước giải.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/may-tinh-giai-toan">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Máy tính giải toán online, chu vi diện tích | Góc Học Tập">
+<meta property="og:description" content="Máy tính giải toán online: phương trình bậc 1, bậc 2, ƯCLN, BCNN, rút gọn phân số; tính chu vi, diện tích, thể tích các hình kèm hình vẽ và từng bước giải.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/may-tinh-giai-toan">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/may-tinh-giai-toan#app", "name": "Máy tính giải toán online và tính chu vi, diện tích, thể tích", "url": "https://gochoctap.vn/tien-ich/may-tinh-giai-toan", "description": "Máy tính giải toán online: phương trình bậc 1, bậc 2, ƯCLN, BCNN, rút gọn phân số; tính chu vi, diện tích, thể tích các hình kèm hình vẽ và từng bước giải.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "máy tính giải toán online, tính diện tích chu vi thể tích", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Máy tính giải toán & hình học", "item": "https://gochoctap.vn/tien-ich/may-tinh-giai-toan"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Máy tính có giải được phương trình bậc hai vô nghiệm không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Khi biệt thức Δ nhỏ hơn 0, công cụ kết luận phương trình vô nghiệm trong tập số thực, đúng như yêu cầu của chương trình Toán trung học cơ sở."}}, {"@type": "Question", "name": "Kết quả được làm tròn như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Kết quả thập phân được làm tròn đến 4 chữ số sau dấu phẩy. Khi nghiệm là số hữu tỉ, công cụ hiện thêm dạng phân số tối giản để em ghi vào bài cho chính xác."}}, {"@type": "Question", "name": "Có nên dùng máy tính này khi làm bài tập về nhà?", "acceptedAnswer": {"@type": "Answer", "text": "Nên dùng để kiểm tra lại sau khi đã tự giải. Đọc từng bước trình bày giúp em hiểu vì sao sai và nhớ cách làm lâu hơn so với chép đáp án."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="gt-trangtri" aria-hidden="true"><svg style="left:-118px;top:360px;width:96px;height:96px" viewBox="0 0 100 100"><path d="M14 22L86 58 30 88z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" opacity=".85"/></svg><svg style="right:-104px;top:268px;width:70px;height:60px" viewBox="0 0 70 60"><text x="35" y="50" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="62" fill="#fff" opacity=".9">π</text></svg><svg style="right:-140px;top:520px;width:120px;height:110px" viewBox="0 0 120 110"><g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" opacity=".85"><path d="M14 36l46-22 46 22-46 22z"/><path d="M14 36v46l46 22V58M106 36v46l-46 22"/></g></svg><svg style="right:-150px;top:380px;width:120px;height:110px" viewBox="0 0 120 110"><path d="M10 100C40 70 80 40 118 10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" opacity=".8"/></svg><svg style="left:-160px;top:250px;width:140px;height:80px" viewBox="0 0 140 80"><path d="M4 74C40 50 90 30 136 8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" opacity=".7"/></svg></div><div class="gt-hero"><div class="gt-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/may-tinh-giai-toan">Máy tính giải toán &amp; hình học</a></nav><span class="gt-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1.5 9L14 3l12.5 6L14 15z" fill="#1e3a8a"/><path d="M7 11.6v5c0 1.9 3.1 3.4 7 3.4s7-1.5 7-3.4v-5L14 15z" fill="#1e40af"/><path d="M24.6 9.8v6.4" stroke="#f5b400" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.6" cy="17.4" r="1.7" fill="#f5b400"/></svg>Học sinh</span><h1>Máy tính giải toán online và tính chu vi, diện tích, thể tích</h1><p>Công cụ giúp giải phương trình, rút gọn phân số và tính chu vi, diện tích, thể tích của các hình học với hình vẽ minh họa trực quan, dễ hiểu.</p></div><div class="gt-hero-hinh"><img class="gt-hinh-be" src="/tien-ich/assets/be-giai-toan.webp?v=1" width="554" height="268" alt="Bạn nhỏ giải toán trên máy tính, bên cạnh bảng công thức chu vi, diện tích" fetchpriority="high" decoding="async"></div></div>
+<style>
+/* ===== Máy tính giải toán – theo ảnh mẫu 09/12 ===== */
+body{background:#d8ebfd;overflow-x:clip}
+.ti-wrap{max-width:1300px;position:relative}.pbt-top-in{max-width:1300px}
+.pbt-nav a{font-family:'Baloo 2','Be Vietnam Pro',sans-serif;font-size:16.5px;font-weight:700}
+html{overflow-x:clip}
+.gt-trangtri{position:absolute;inset:0 0 auto 0;height:100%;pointer-events:none;z-index:0;display:none}
+@media(min-width:1580px){.gt-trangtri{display:block}}
+.gt-trangtri svg{position:absolute}
+.gt-hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,560px);gap:6px;align-items:end;margin:0 0 -12px;padding-left:34px}
+.gt-hero .pbt-crumb{margin:6px 0 10px;font:600 16.5px 'Baloo 2','Be Vietnam Pro',sans-serif}
+.gt-hero .pbt-crumb a{color:#1668e3;text-decoration:none}.gt-hero .pbt-crumb a:hover{text-decoration:underline}
+.gt-hero .pbt-crumb [aria-current]{color:#1668e3;font-weight:600}.gt-hero .pbt-crumb>span[aria-hidden]{color:#64748b}
+.gt-nhom{display:inline-flex;align-items:center;gap:8px;padding:5px 15px 5px 11px;border-radius:12px;background:#eef6ff;color:#0f2557;font:700 16.5px 'Baloo 2','Be Vietnam Pro',sans-serif;box-shadow:0 0 0 1.5px #d4e5fa}
+.gt-nhom svg{width:26px;height:22px}
+.gt-hero h1{margin:8px 0 0;font:800 clamp(28px,2.75vw,41px)/1.05 'Baloo 2','Be Vietnam Pro',sans-serif;color:#0f2557;letter-spacing:-.005em;max-width:640px}
+.gt-hero p{margin:10px 0 26px;max-width:680px;font-size:16px;line-height:1.55;color:#334155}
+.gt-hinh-be{display:block;width:100%;height:auto;aspect-ratio:1108/536}
+#gtTool{position:relative;z-index:2;border:0;border-radius:28px;padding:22px 34px 30px;background:#fff;box-shadow:0 0 0 1.5px #e4edfb,0 18px 40px rgba(22,70,160,.08)}
+.gt-dau{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.gt-dau-trai{display:flex;align-items:center;gap:14px}
+.gt-dau-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#4b8dff,#1b62e8);box-shadow:0 4px 10px rgba(27,98,232,.3)}
+.gt-dau-ic svg{width:28px;height:28px}
+.gt-dau h2{margin:0;font:800 clamp(24px,2.4vw,32px)/1.2 'Baloo 2','Be Vietnam Pro',sans-serif;color:#0f2557}
+#gtTool .ti-nut-tmh{min-height:42px;padding:0 18px;border-radius:12px;border:1.5px solid #d6e3f5;background:#fff;color:#0f2557;font:700 16px 'Baloo 2','Be Vietnam Pro',sans-serif;box-shadow:0 2px 6px rgba(22,70,160,.06)}
+#gtTool .ti-nut-tmh:hover{border-color:#9cc2f7;background:#f5f9ff}#gtTool .ti-nut-tmh svg{width:20px;height:20px}
+.gt-tab{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.gt-tab button{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 24px 0 20px;border-radius:999px;border:0;background:#fff;color:#0f2557;cursor:pointer;
+  font:700 17px 'Baloo 2','Be Vietnam Pro',sans-serif;box-shadow:0 0 0 1.5px #dbe6f5,0 3px 8px rgba(22,70,160,.06)}
+.gt-tab button svg{width:24px;height:24px;color:#1d4ed8}.gt-tab button:hover{box-shadow:0 0 0 1.5px #9cc2f7}
+.gt-tab button[aria-selected="true"]{background:linear-gradient(180deg,#2f80ff,#1b62e8);color:#fff;box-shadow:0 6px 16px rgba(27,98,232,.32)}
+.gt-tab button[aria-selected="true"] svg{color:#fff}
+.gt-luoi{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.gt-o{background:#fff;border:1.5px solid #dbe7f6;border-radius:18px;padding:16px 26px 18px}
+.gt-nhan{display:flex;align-items:center;gap:8px;margin:0 0 5px;font:700 16.5px 'Baloo 2','Be Vietnam Pro',sans-serif;color:#0f2557}
+.gt-nhan svg{width:20px;height:20px;color:#1d4ed8;flex:none}
+.gt-chon{position:relative;margin:0 0 14px 14px}
+.gt-chon select,.gt-o input{width:100%;box-sizing:border-box;height:40px;border-radius:10px;border:1.5px solid #cfdcee;background:#fff;padding:0 16px;font:500 17px 'Be Vietnam Pro',sans-serif;color:#0f172a;outline:none;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
+.gt-chon select{appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+.gt-chon select:focus,.gt-o input:focus{border-color:#1b62e8;box-shadow:0 0 0 3px rgba(27,98,232,.15)}
+.gt-o-luoi{display:grid;gap:14px 36px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gt-tuy{display:grid;gap:14px 36px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px;padding:0 0 14px;border-bottom:1.5px dashed #dbe7f6}.gt-tuy .gt-chon{margin:0}
+.gt-pt span.gt-chu{font:600 17px 'Be Vietnam Pro',sans-serif;color:#334155}
+.gt-goi-y{margin:8px 0 0;font-size:14px;color:#5b6b85}
+.gt-hang-nut{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.gt-tinh{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 44px 0 36px;border-radius:999px;border:0;cursor:pointer;color:#fff;
+  font:700 22px 'Baloo 2','Be Vietnam Pro',sans-serif;background:linear-gradient(180deg,#4a8bff,#1b5fe6);box-shadow:0 8px 18px rgba(27,95,230,.32)}
+.gt-tinh svg{width:26px;height:26px}.gt-tinh:hover{filter:brightness(1.06)}.gt-tinh:active{transform:translateY(1px)}
+.gt-luu-y{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-style:italic;color:#475569}.gt-luu-y svg{width:18px;height:18px;color:#64748b}
+.gt-ve{position:relative;overflow:hidden;border-radius:18px;border:1.5px solid #d6e4f6;min-height:240px;display:grid;place-items:center;padding:10px 16px;
+  background-color:#eaf3ff;background-image:linear-gradient(#d8e7fb 1px,transparent 1px),linear-gradient(90deg,#d8e7fb 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.gt-ve::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none;
+  background:radial-gradient(70px 40px at 40px 70px,#d4e6fd 98%,transparent),radial-gradient(60px 34px at 120px 74px,#d9e9fd 98%,transparent),radial-gradient(90px 48px at calc(100% - 50px) 74px,#d2e5fd 98%,transparent),radial-gradient(60px 36px at calc(100% - 150px) 78px,#dbeafe 98%,transparent)}
+.gt-ve svg.gt-hv{position:relative;z-index:1;width:auto;max-width:100%;height:236px;overflow:visible}
+.gt-tia{position:absolute;z-index:1;width:46px;height:42px}
+.gt-ct-mau{position:relative;z-index:1;text-align:center;font:600 18px/1.9 'Be Vietnam Pro',sans-serif;color:#0f2557}
+.gt-ct-mau b{display:block;font:800 20px 'Baloo 2','Be Vietnam Pro',sans-serif;color:#1b5fe6;margin-bottom:6px}
+.gt-pt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 20px/1.2 'Baloo 2','Be Vietnam Pro',sans-serif;color:#0f2557}
+.gt-pt input{width:92px!important;text-align:center;font-weight:700}
+.gt-dang{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.gt-dang button{height:38px;padding:0 16px;border-radius:999px;border:0;background:#f1f6fd;color:#0f2557;font:700 15.5px 'Baloo 2','Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 0 0 1.5px #dbe6f5}
+.gt-dang button.chon{background:#e3eeff;color:#1b5fe6;box-shadow:0 0 0 2px #1b62e8}
+.gt-kq{position:relative;overflow:hidden;margin-top:20px;padding:18px 26px 18px;border-radius:18px;background:linear-gradient(90deg,#f1fcf5 0%,#e9faf1 60%,#e4f8ec 100%);border:1.5px solid #bfeccf;color:#14532d;min-height:150px}
+.gt-kq-dau{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.gt-kq-dau svg{width:32px;height:32px;flex:none}
+.gt-kq h3{margin:0;font:800 24px/1.2 'Baloo 2','Be Vietnam Pro',sans-serif;color:#166534}
+.gt-kq ol{position:relative;z-index:1;margin:4px 0 0 44px;padding:0 0 0 22px;max-width:calc(100% - 300px)}
+.gt-kq li{margin:3px 0;font:500 18.5px/1.6 'Be Vietnam Pro',sans-serif;color:#1e293b;padding-left:4px}
+.gt-kq li::marker{font-weight:600;color:#1e293b}
+.gt-ten{margin-right:10px}
+.gt-so{display:inline-block;padding:0 9px;border-radius:9px;background:#d5f5df;color:#14532d;font:800 20px/1.5 'Baloo 2','Be Vietnam Pro',sans-serif;margin-left:4px}
+.gt-kq .gt-chu-thich{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:10px 0 0 40px;font-size:14.5px;font-style:italic;color:#475569}
+.gt-kq .gt-chu-thich svg{width:18px;height:18px;flex:none}
+.gt-trang-tri-kq{position:absolute;right:20px;bottom:6px;width:330px;height:auto;pointer-events:none;z-index:0}
+.gt-kq p.gt-van{position:relative;z-index:1;margin:4px 0 0 44px;font-size:17px;line-height:1.6;color:#1e293b;max-width:calc(100% - 300px)}
+.gt-kq.loi{background:#fff1f2;border-color:#fecdd3;color:#9f1239;min-height:0}.gt-kq.loi h3{color:#be123c}.gt-kq.loi .gt-trang-tri-kq{display:none}
+.gt-kq.loi p{margin:4px 0 0 44px;font-size:16.5px}
+@media(max-width:1100px){.gt-kq ol,.gt-kq p.gt-van{max-width:none}.gt-trang-tri-kq{opacity:.35}}
+@media(max-width:900px){.gt-hero{grid-template-columns:1fr;padding-left:0;margin-bottom:0}.gt-hero-hinh{order:-1;max-width:480px;width:100%;margin:0 auto -8px}.gt-hero p{margin-bottom:18px}
+  .gt-luoi{grid-template-columns:1fr}.gt-trangtri{display:none}}
+@media(max-width:600px){#gtTool{padding:16px 14px 20px;border-radius:22px}.gt-o{padding:14px 14px 18px}.gt-chon{margin-left:0}.gt-o-luoi,.gt-tuy{gap:12px 14px}.gt-pt input{width:76px!important}
+  .gt-tab{gap:8px}.gt-tab button{height:44px;padding:0 14px;font-size:15.5px;flex:1 1 auto;justify-content:center}
+  .gt-kq{padding:14px 14px}.gt-kq ol{margin-left:4px}.gt-kq li{font-size:16.5px}.gt-kq .gt-chu-thich{margin-left:0}.gt-trang-tri-kq{display:none}
+  .gt-tinh{flex:1;justify-content:center}.gt-kq.loi p{margin-left:0}}
+</style>
+<section class="ti-tool" id="gtTool" aria-labelledby="tdGt">
+  <div class="gt-dau"><div class="gt-dau-trai"><span class="gt-dau-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.5" y="5.5" width="9" height="3.6" rx="1" fill="currentColor"/><g fill="currentColor"><rect x="7.4" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="10.8" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="14.2" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="7.4" y="15.4" width="2.4" height="2.2" rx=".6"/><rect x="10.8" y="15.4" width="2.4" height="2.2" rx=".6"/><rect x="14.2" y="15.4" width="2.4" height="2.2" rx=".6"/></g></svg></span><h2 id="tdGt">Máy tính giải toán</h2></div><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div>
+  <div class="gt-tab" role="tablist" aria-label="Nhóm bài toán">
+    <button role="tab" aria-selected="false" data-tab="ds" id="tabDs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5V4H6l7 8-7 8h12v-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Đại số &amp; số học</button>
+    <button role="tab" aria-selected="true" data-tab="hh" id="tabHh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L21.5 20h-19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10.5l3.6 6.2H8.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Hình học: chu vi, diện tích, thể tích</button>
+  </div>
+  <div id="gtDs" role="tabpanel" aria-labelledby="tabDs" hidden>
+    <div class="gt-luoi">
+      <div class="gt-o">
+        <p class="gt-nhan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 4.6-9 4.6-9-4.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 12.2l9 4.6 9-4.6M3 16.3l9 4.6 9-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Chọn dạng bài</p>
+        <div class="gt-dang" role="group" aria-label="Dạng bài">
+          <button type="button" class="chon" data-dang="tonghieu">Tổng – hiệu</button>
+          <button type="button" data-dang="tongti">Tổng – tỉ</button>
+          <button type="button" data-dang="hieuti">Hiệu – tỉ</button>
+          <button type="button" data-dang="tbc">Trung bình cộng</button>
+          <button type="button" data-dang="phantram">Tỉ số phần trăm</button>
+          <button type="button" data-dang="bac1">Phương trình bậc nhất</button>
+          <button type="button" data-dang="bac2">Phương trình bậc hai</button>
+          <button type="button" data-dang="ucln">ƯCLN – BCNN</button>
+          <button type="button" data-dang="phanso">Rút gọn phân số</button>
+        </div>
+        <p class="gt-nhan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Nhập số liệu</p>
+        <div data-o="tonghieu" class="gt-pt"><span class="gt-chu">Tổng</span><input id="thT" inputmode="decimal" value="60" aria-label="Tổng hai số"><span class="gt-chu">Hiệu</span><input id="thH" inputmode="decimal" value="12" aria-label="Hiệu hai số"></div>
+        <div data-o="tongti" hidden><div class="gt-pt"><span class="gt-chu">Tổng</span><input id="ttT" inputmode="decimal" value="72" aria-label="Tổng hai số"></div>
+          <div class="gt-pt" style="margin-top:10px"><span class="gt-chu">Số thứ nhất bằng</span><input id="ttM" inputmode="numeric" value="3" aria-label="Tử số của tỉ số"><span>/</span><input id="ttN" inputmode="numeric" value="5" aria-label="Mẫu số của tỉ số"><span class="gt-chu">số thứ hai</span></div></div>
+        <div data-o="hieuti" hidden><div class="gt-pt"><span class="gt-chu">Hiệu</span><input id="htH" inputmode="decimal" value="24" aria-label="Hiệu hai số"></div>
+          <div class="gt-pt" style="margin-top:10px"><span class="gt-chu">Số bé bằng</span><input id="htM" inputmode="numeric" value="2" aria-label="Tử số của tỉ số"><span>/</span><input id="htN" inputmode="numeric" value="5" aria-label="Mẫu số của tỉ số"><span class="gt-chu">số lớn</span></div></div>
+        <div data-o="tbc" hidden><input id="tbcSo" value="12; 15; 18; 23" aria-label="Các số cần tính trung bình cộng"><p class="gt-goi-y">Các số cách nhau bởi dấu chấm phẩy hoặc dấu cách, ví dụ 7,5; 8; 9,25.</p></div>
+        <div data-o="phantram" hidden><div class="gt-chon" style="margin-left:0"><select id="ptLoai" aria-label="Dạng bài tỉ số phần trăm"><option value="1">Tìm a% của số b</option><option value="2">Tìm tỉ số phần trăm của a và b</option><option value="3">Tìm một số, biết a% của số đó là b</option></select></div>
+          <div class="gt-pt"><span class="gt-chu">a =</span><input id="ptA" inputmode="decimal" value="15" aria-label="Số a"><span class="gt-chu">b =</span><input id="ptB" inputmode="decimal" value="320" aria-label="Số b"></div></div>
+        <div data-o="bac1" class="gt-pt" hidden><input id="b1a" inputmode="decimal" value="3" aria-label="Hệ số a"><span>x +</span><input id="b1b" inputmode="decimal" value="-12" aria-label="Hệ số b"><span>= 0</span></div>
+        <div data-o="bac2" class="gt-pt" hidden><input id="b2a" inputmode="decimal" value="1" aria-label="Hệ số a"><span>x² +</span><input id="b2b" inputmode="decimal" value="-5" aria-label="Hệ số b"><span>x +</span><input id="b2c" inputmode="decimal" value="6" aria-label="Hệ số c"><span>= 0</span></div>
+        <div data-o="ucln" hidden><input id="ucSo" value="36, 48, 60" inputmode="numeric" aria-label="Các số nguyên dương, cách nhau bởi dấu phẩy"></div>
+        <div data-o="phanso" class="gt-pt" hidden><input id="psTu" inputmode="numeric" value="84" aria-label="Tử số"><span>/</span><input id="psMau" inputmode="numeric" value="120" aria-label="Mẫu số"></div>
+        <div class="gt-hang-nut"><button type="button" class="gt-tinh" id="gtGiaiDs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.5" y="5.5" width="9" height="3.6" rx="1" fill="currentColor"/><g fill="currentColor"><rect x="7.4" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="10.8" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="14.2" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="7.4" y="15.4" width="2.4" height="2.2" rx=".6"/><rect x="10.8" y="15.4" width="2.4" height="2.2" rx=".6"/><rect x="14.2" y="15.4" width="2.4" height="2.2" rx=".6"/></g></svg>Giải</button><span class="gt-luu-y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>Số thập phân gõ dấu phẩy hoặc dấu chấm đều được.</span></div>
+      </div>
+      <div class="gt-ve" id="dsVe"><svg class="gt-tia" viewBox="0 0 46 42" aria-hidden="true" style="right:26px;top:20px"><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M5 4l4 15M24 9l-9 12M42 31l-19 2"/></g></svg><div class="gt-ct-mau" id="dsCt"></div></div>
+    </div>
+    <div id="gtKqDs" class="gt-kq" aria-live="polite" hidden></div>
+  </div>
+  <div id="gtHh" role="tabpanel" aria-labelledby="tabHh">
+    <div class="gt-luoi">
+      <div class="gt-o">
+        <label class="gt-nhan" for="hhLoai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 4.6-9 4.6-9-4.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 12.2l9 4.6 9-4.6M3 16.3l9 4.6 9-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Chọn hình</label>
+        <div class="gt-chon"><select id="hhLoai"><option value="vuong">Hình vuông</option><option value="chu-nhat" selected>Hình chữ nhật</option><option value="tam-giac">Tam giác (3 cạnh)</option><option value="tam-giac-h">Tam giác (đáy, chiều cao)</option><option value="tron">Hình tròn</option><option value="thang">Hình thang</option><option value="binh-hanh">Hình bình hành</option><option value="thoi">Hình thoi</option><option value="lap-phuong">Hình lập phương</option><option value="hop">Hình hộp chữ nhật</option><option value="tru">Hình trụ</option><option value="non">Hình nón</option><option value="cau">Hình cầu</option><option value="lang-tru-tg">Lăng trụ đứng tam giác</option></select></div>
+        <div class="gt-tuy"><div><label class="gt-nhan" for="hhDv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Đơn vị đo</label><div class="gt-chon"><select id="hhDv"><option value="">Không ghi</option><option>mm</option><option selected>cm</option><option>dm</option><option>m</option><option>km</option></select></div></div>
+          <div><label class="gt-nhan" for="hhPi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>Lấy số π</label><div class="gt-chon"><select id="hhPi"><option value="314">3,14</option><option value="dd">Chính xác</option></select></div></div></div>
+        <div class="gt-o-luoi" id="hhO"></div>
+        <div class="gt-hang-nut"><button type="button" class="gt-tinh" id="gtGiaiHh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7.5" y="5.5" width="9" height="3.6" rx="1" fill="currentColor"/><g fill="currentColor"><rect x="7.4" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="10.8" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="14.2" y="11.4" width="2.4" height="2.2" rx=".6"/><rect x="7.4" y="15.4" width="2.4" height="2.2" rx=".6"/><rect x="10.8" y="15.4" width="2.4" height="2.2" rx=".6"/><rect x="14.2" y="15.4" width="2.4" height="2.2" rx=".6"/></g></svg>Tính</button><span class="gt-luu-y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>Các số đo cùng một đơn vị (cm, m, ...).</span></div>
+      </div>
+      <div class="gt-ve" id="hhVeKhung"><div id="hhVe" style="width:100%;display:grid;place-items:center" aria-label="Hình minh họa"></div></div>
+    </div>
+    <div id="gtKqHh" class="gt-kq" aria-live="polite" hidden></div>
+  </div>
+</section>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Hướng dẫn dùng máy tính giải toán và tính chu vi, diện tích, thể tích</h2><p>Máy tính giải toán này dành cho học sinh từ lớp 4 đến lớp 9 cần kiểm tra lại bài làm. Thay vì chỉ đưa ra con số cuối cùng, mỗi bài đều hiện các bước trình bày giống cách thầy cô hướng dẫn trên lớp: xác định hệ số, tính biệt thức Δ, phân tích ra thừa số nguyên tố hay áp dụng công thức diện tích.</p><p>Phần hình học gồm 14 hình thường gặp trong sách giáo khoa, từ hình vuông, hình thang đến hình nón, hình cầu và lăng trụ đứng, kèm hình vẽ ghi rõ từng kí hiệu cạnh để các em đối chiếu với đề bài.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Chọn nhóm bài:</b> bấm <i>Đại số &amp; số học</i> rồi chọn dạng tổng – hiệu, tổng – tỉ, hiệu – tỉ, trung bình cộng, tỉ số phần trăm, phương trình bậc nhất, bậc hai, ƯCLN – BCNN hoặc rút gọn phân số; hoặc bấm <i>Hình học</i>, chọn hình, đơn vị đo và cách lấy số π.</li><li><b>Nhập số liệu:</b> điền hệ số hoặc số đo vào các ô. Số thập phân có thể gõ dấu phẩy như 2,5 hoặc dấu chấm như 2.5; các số đo hình học cần cùng một đơn vị.</li><li><b>Bấm Giải hoặc Tính:</b> kết quả hiện ngay bên dưới cùng các bước làm. Hãy đối chiếu từng bước với bài của mình để tìm chỗ sai, đừng chỉ chép đáp số.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Với phương trình bậc hai, luôn tính Δ trước rồi mới kết luận số nghiệm; dòng kiểm tra Vi-ét giúp phát hiện nhanh nghiệm tính nhầm.</li><li>Khi tìm ƯCLN và BCNN, phân tích ra thừa số nguyên tố là cách chắc chắn nhất; với hai số a, b luôn có ƯCLN × BCNN = a × b.</li><li>Bài toán hình tròn ở tiểu học thường lấy π = 3,14, còn từ lớp 9 dùng π chính xác hơn; kết quả trên trang hiện cả hai để em chọn đúng theo đề.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Máy tính có giải được phương trình bậc hai vô nghiệm không?</summary><p>Có. Khi biệt thức Δ nhỏ hơn 0, công cụ kết luận phương trình vô nghiệm trong tập số thực, đúng như yêu cầu của chương trình Toán trung học cơ sở.</p></details><details><summary>Kết quả được làm tròn như thế nào?</summary><p>Kết quả thập phân được làm tròn đến 4 chữ số sau dấu phẩy. Khi nghiệm là số hữu tỉ, công cụ hiện thêm dạng phân số tối giản để em ghi vào bài cho chính xác.</p></details><details><summary>Có nên dùng máy tính này khi làm bài tập về nhà?</summary><p>Nên dùng để kiểm tra lại sau khi đã tự giải. Đọc từng bước trình bày giúp em hiểu vì sao sai và nhớ cách làm lâu hơn so với chép đáp án.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/bang-cuu-chuong"><span class="bieu" aria-hidden="true">🔢</span><span><b>Bảng cửu chương tương tác</b><small>Bảng nhân, chia 2–9 bấm nghe đọc, che đáp án; luyện tính nhẩm 60 giây cả cộng, trừ, nhân, chia.</small></span></a><a class="ti-lq" href="/tien-ich/quy-doi-don-vi"><span class="bieu" aria-hidden="true">📏</span><span><b>Quy đổi đơn vị đo lường</b><small>Đổi tức thì độ dài, khối lượng, diện tích, thể tích, nhiệt độ, vận tốc, thời gian.</small></span></a><a class="ti-lq" href="/tien-ich/the-ghi-nho-cong-thuc"><span class="bieu" aria-hidden="true">📐</span><span><b>Thẻ ghi nhớ công thức</b><small>Công thức trọng tâm Toán, Vật lí, Hóa học, Tiếng Anh theo lớp và chương, tìm nhanh, in thẻ.</small></span></a><a class="ti-lq" href="/phieu-bai-tap"><span class="bieu" aria-hidden="true">🖨️</span><span><b>Phiếu bài tập in A4</b><small>Tạo và in phiếu tính nhẩm, Tiếng Việt, bảng cửu chương, từ vựng Tiếng Anh lớp 1–5 có đáp án.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function so(x, n) {   /* số thập phân kiểu Việt Nam: dấu phẩy, tối đa n chữ số lẻ */
+    if (!isFinite(x)) return String(x);
+    var r = Math.round(x * Math.pow(10, n == null ? 4 : n)) / Math.pow(10, n == null ? 4 : n);
+    if (Object.is(r, -0)) r = 0;
+    return String(r).replace('.', ',');
+  }
+  function doc(id) { var v = $(id).value.trim().replace(',', '.'); return v === '' ? NaN : Number(v); }
+  function ucln(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function phanSo(tu, mau) {   /* chuỗi phân số tối giản; tu, mau nguyên */
+    if (mau < 0) { tu = -tu; mau = -mau; }
+    var g = ucln(tu, mau) || 1; tu /= g; mau /= g;
+    return mau === 1 ? String(tu) : tu + '/' + mau;
+  }
+  function laNguyen(x) { return Math.abs(x - Math.round(x)) < 1e-9; }
+  function huuTi(x) {   /* thử viết x thành phân số mẫu ≤ 1000 */
+    for (var m = 1; m <= 1000; m++) { if (laNguyen(x * m)) return phanSo(Math.round(x * m), m); }
+    return null;
+  }
+  function heSo(a) { return a === 1 ? '' : a === -1 ? '−' : so(a); }
+  var IC = {"dung": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#22c55e\"/><path d=\"M7 12.4l3.2 3.2L17 8.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "sai": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#ef4444\"/><path d=\"M12 6.5v7\" stroke=\"#fff\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"17.2\" r=\"1.6\" fill=\"#fff\"/></svg>", "tin": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M12 10.8v6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"7.6\" r=\"1.2\" fill=\"currentColor\"/></svg>", "ngang": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h18M6.5 8.5L3 12l3.5 3.5M17.5 8.5L21 12l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "doc": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v18M8.5 6.5L12 3l3.5 3.5M8.5 17.5L12 21l3.5-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "cheo": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19L19 5M10 5h9v9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "bk": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M12 12h8.5\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\" fill=\"currentColor\"/></svg>"};
+  function hien(id, html, loi) {
+    var el = $(id), m = /^<h3>([\s\S]*?)<\/h3>/.exec(html), tieu = m ? m[1] : (loi ? 'Chưa tính được' : 'Kết quả'), than = m ? html.slice(m[0].length) : html;
+    if (!/^\s*<(ol|p)\b/.test(than)) than = '<p class="gt-van">' + than + '</p>';
+    el.hidden = false; el.classList.toggle('loi', !!loi);
+    el.innerHTML = '<div class="gt-kq-dau">' + (loi ? IC.sai : IC.dung) + '<h3>' + tieu + '</h3></div>' + than
+      + (loi ? '' : '<img class="gt-trang-tri-kq" src="/tien-ich/assets/trang-tri-ket-qua.webp?v=1" alt="" width="330" height="150" loading="lazy" decoding="async">');
+  }
+  function dsBuoc(ds) { return '<ol>' + ds.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ol>'; }
+  function tsnt(n) { var ds = [], p = 2; while (n > 1 && p * p <= n) { while (n % p === 0) { ds.push(p); n /= p; } p++; } if (n > 1) ds.push(n); return ds; }
+  function viet(ds) { var dem = {}; ds.forEach(function (p) { dem[p] = (dem[p] || 0) + 1; }); return Object.keys(dem).map(function (p) { return dem[p] > 1 ? p + '<sup>' + dem[p] + '</sup>' : p; }).join(' · ') || '1'; }
+
+  /* ---- Tab ---- */
+  document.querySelectorAll('#gtTool [role=tab]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('#gtTool [role=tab]').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      $('gtDs').hidden = t.dataset.tab !== 'ds'; $('gtHh').hidden = t.dataset.tab !== 'hh';
+    });
+  });
+  var dang = 'tonghieu';
+  document.querySelectorAll('[data-dang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      dang = b.dataset.dang;
+      document.querySelectorAll('[data-dang]').forEach(function (x) { x.classList.toggle('chon', x === b); });
+      document.querySelectorAll('[data-o]').forEach(function (x) { x.hidden = x.dataset.o !== dang; });
+      $('gtKqDs').hidden = true; ctMau();
+    });
+  });
+
+  var CT = {
+    tonghieu: ['Tìm hai số khi biết tổng và hiệu', 'Số lớn = (Tổng + Hiệu) : 2', 'Số bé = (Tổng − Hiệu) : 2'],
+    tongti: ['Tìm hai số khi biết tổng và tỉ', 'Tổng số phần = m + n', 'Một phần = Tổng : (m + n)', 'Số thứ nhất = Một phần × m'],
+    hieuti: ['Tìm hai số khi biết hiệu và tỉ', 'Hiệu số phần = n − m', 'Một phần = Hiệu : (n − m)', 'Số bé = Một phần × m'],
+    tbc: ['Trung bình cộng', 'TBC = Tổng các số : Số các số'],
+    phantram: ['Tỉ số phần trăm', 'a% của b = b × a : 100', 'Tỉ số % của a và b = a : b × 100', 'Số có a% là b: b : a × 100'],
+    bac1: ['Phương trình bậc nhất', 'ax + b = 0 &nbsp;(a ≠ 0)', 'x = −b : a'],
+    bac2: ['Phương trình bậc hai', 'ax² + bx + c = 0 &nbsp;(a ≠ 0)', 'Δ = b² − 4ac', 'x₁,₂ = (−b ± √Δ) : 2a'],
+    ucln: ['ƯCLN và BCNN', 'Phân tích mỗi số ra thừa số nguyên tố', 'ƯCLN(a, b) × BCNN(a, b) = a × b'],
+    phanso: ['Rút gọn phân số', 'd = ƯCLN(tử, mẫu)', 'a/b = (a : d) / (b : d)']
+  };
+  function ctMau() { $('dsCt').innerHTML = '<b>' + CT[dang][0] + '</b>' + CT[dang].slice(1).join('<br>'); }
+  ctMau();
+  /* ---- Toán tiểu học: tổng – hiệu, tổng – tỉ, hiệu – tỉ, trung bình cộng, tỉ số phần trăm (20/12/2026) ---- */
+  function giaiTongHieu() {
+    var t = doc('thT'), h = doc('thH');
+    if (isNaN(t) || isNaN(h)) return hien('gtKqDs', 'Vui lòng nhập đủ tổng và hiệu.', true);
+    if (t <= 0 || h < 0 || h >= t) return hien('gtKqDs', 'Tổng phải lớn hơn hiệu, và hiệu không âm.', true);
+    var lon = (t + h) / 2, be = t - lon;
+    hien('gtKqDs', '<h3>Tổng ' + so(t) + ', hiệu ' + so(h) + '</h3>' + dsBuoc([
+      'Theo sơ đồ, số lớn hơn số bé ' + so(h) + ' đơn vị.',
+      'Số lớn là: (' + so(t) + ' + ' + so(h) + ') : 2 = <b>' + so(lon) + '</b>',
+      'Số bé là: ' + so(t) + ' − ' + so(lon) + ' = <b>' + so(be) + '</b>',
+      'Thử lại: ' + so(lon) + ' + ' + so(be) + ' = ' + so(t) + ' và ' + so(lon) + ' − ' + so(be) + ' = ' + so(h),
+      'Đáp số: số lớn <b>' + so(lon) + '</b>, số bé <b>' + so(be) + '</b>'
+    ]));
+  }
+  function tiSo(idM, idN) { var m = doc(idM), n = doc(idN); return (isNaN(m) || isNaN(n) || m <= 0 || n <= 0) ? null : [m, n]; }
+  function giaiTongTi() {
+    var t = doc('ttT'), ts = tiSo('ttM', 'ttN');
+    if (isNaN(t) || t <= 0 || !ts) return hien('gtKqDs', 'Nhập tổng là số dương và tỉ số m/n với m, n dương.', true);
+    var m = ts[0], n = ts[1], phan = t / (m + n), a = phan * m, b = t - a;
+    hien('gtKqDs', '<h3>Tổng ' + so(t) + ', số thứ nhất bằng ' + so(m) + '/' + so(n) + ' số thứ hai</h3>' + dsBuoc([
+      'Coi số thứ nhất là ' + so(m) + ' phần, số thứ hai là ' + so(n) + ' phần bằng nhau.',
+      'Tổng số phần bằng nhau là: ' + so(m) + ' + ' + so(n) + ' = ' + so(m + n) + ' (phần)',
+      'Giá trị một phần là: ' + so(t) + ' : ' + so(m + n) + ' = ' + so(phan),
+      'Số thứ nhất là: ' + so(phan) + ' × ' + so(m) + ' = <b>' + so(a) + '</b>',
+      'Số thứ hai là: ' + so(t) + ' − ' + so(a) + ' = <b>' + so(b) + '</b>',
+      'Đáp số: số thứ nhất <b>' + so(a) + '</b>, số thứ hai <b>' + so(b) + '</b>'
+    ]));
+  }
+  function giaiHieuTi() {
+    var h = doc('htH'), ts = tiSo('htM', 'htN');
+    if (isNaN(h) || h <= 0 || !ts) return hien('gtKqDs', 'Nhập hiệu là số dương và tỉ số m/n với m, n dương.', true);
+    var m = ts[0], n = ts[1];
+    if (m === n) return hien('gtKqDs', 'Tỉ số bằng 1 thì hai số bằng nhau, hiệu phải bằng 0. Hãy nhập m khác n.', true);
+    if (m > n) { var tg = m; m = n; n = tg; }
+    var d = n - m, phan = h / d, be = phan * m, lon = be + h;
+    hien('gtKqDs', '<h3>Hiệu ' + so(h) + ', số bé bằng ' + so(m) + '/' + so(n) + ' số lớn</h3>' + dsBuoc([
+      'Coi số bé là ' + so(m) + ' phần, số lớn là ' + so(n) + ' phần bằng nhau.',
+      'Hiệu số phần bằng nhau là: ' + so(n) + ' − ' + so(m) + ' = ' + so(d) + ' (phần)',
+      'Giá trị một phần là: ' + so(h) + ' : ' + so(d) + ' = ' + so(phan),
+      'Số bé là: ' + so(phan) + ' × ' + so(m) + ' = <b>' + so(be) + '</b>',
+      'Số lớn là: ' + so(be) + ' + ' + so(h) + ' = <b>' + so(lon) + '</b>',
+      'Đáp số: số bé <b>' + so(be) + '</b>, số lớn <b>' + so(lon) + '</b>'
+    ]));
+  }
+  function docDay(id) {
+    var v = $(id).value.trim(), ds = v.split(/\s*;\s*|,\s+|\s+/).filter(Boolean);
+    if (ds.length === 1 && (v.match(/,/g) || []).length > 1) ds = v.split(',');
+    return ds.map(function (x) { return x.trim() === '' ? NaN : Number(x.trim().replace(',', '.')); });
+  }
+  function giaiTbc() {
+    var ds = docDay('tbcSo');
+    if (ds.length < 2 || ds.some(isNaN)) return hien('gtKqDs', 'Nhập ít nhất 2 số, cách nhau bởi dấu chấm phẩy hoặc dấu cách.', true);
+    var tong = ds.reduce(function (a, b) { return a + b; }, 0), tb = tong / ds.length;
+    hien('gtKqDs', '<h3>Trung bình cộng của ' + ds.length + ' số</h3>' + dsBuoc([
+      'Tổng các số là: ' + ds.map(function (x) { return so(x); }).join(' + ') + ' = ' + so(tong),
+      'Có ' + ds.length + ' số.',
+      'Trung bình cộng là: ' + so(tong) + ' : ' + ds.length + ' = <b>' + so(tb) + '</b>'
+    ]));
+  }
+  function giaiPhanTram() {
+    var a = doc('ptA'), b = doc('ptB'), loai = $('ptLoai').value;
+    if (isNaN(a) || isNaN(b)) return hien('gtKqDs', 'Vui lòng nhập đủ a và b.', true);
+    if (loai === '1') return hien('gtKqDs', '<h3>Tìm ' + so(a) + '% của ' + so(b) + '</h3>' + dsBuoc([
+      so(a) + '% của ' + so(b) + ' là: ' + so(b) + ' × ' + so(a) + ' : 100',
+      '= ' + so(b * a) + ' : 100 = <b>' + so(b * a / 100) + '</b>']));
+    if (loai === '2') {
+      if (b === 0) return hien('gtKqDs', 'Số b phải khác 0.', true);
+      return hien('gtKqDs', '<h3>Tỉ số phần trăm của ' + so(a) + ' và ' + so(b) + '</h3>' + dsBuoc([
+        'Thương của a và b: ' + so(a) + ' : ' + so(b) + ' = ' + so(a / b, 6),
+        'Nhân với 100 và viết thêm kí hiệu %: <b>' + so(a / b * 100, 2) + '%</b>']));
+    }
+    if (a === 0) return hien('gtKqDs', 'Số a (phần trăm) phải khác 0.', true);
+    hien('gtKqDs', '<h3>Tìm một số, biết ' + so(a) + '% của số đó là ' + so(b) + '</h3>' + dsBuoc([
+      'Số cần tìm là: ' + so(b) + ' : ' + so(a) + ' × 100',
+      '= ' + so(b / a, 6) + ' × 100 = <b>' + so(b / a * 100) + '</b>',
+      'Thử lại: ' + so(b / a * 100) + ' × ' + so(a) + ' : 100 = ' + so(b)]));
+  }
+  $('ptLoai').addEventListener('change', function () { $('gtKqDs').hidden = true; });
+  /* ---- Đại số ---- */
+  function giaiBac1() {
+    var a = doc('b1a'), b = doc('b1b');
+    if (isNaN(a) || isNaN(b)) return hien('gtKqDs', 'Vui lòng nhập đủ hệ số a và b.', true);
+    var pt = heSo(a) + 'x ' + (b < 0 ? '− ' + so(-b) : '+ ' + so(b)) + ' = 0';
+    if (a === 0) return hien('gtKqDs', '<h3>' + pt + '</h3>' + (b === 0 ? 'Phương trình có <b>vô số nghiệm</b> (mọi x đều thỏa mãn vì 0x = 0).' : 'Phương trình <b>vô nghiệm</b> vì 0x = ' + so(-b) + ' không xảy ra.'));
+    var x = -b / a, hs = huuTi(x);
+    hien('gtKqDs', '<h3>' + pt + '</h3>' + dsBuoc([
+      'Chuyển hạng tử tự do sang vế phải: ' + so(a) + 'x = ' + so(-b),
+      'Chia hai vế cho a = ' + so(a) + ': x = ' + so(-b) + ' : ' + so(a),
+      'Kết luận: <b>x = ' + (hs && hs.indexOf('/') > 0 ? hs + ' ≈ ' + so(x) : so(x)) + '</b>'
+    ]));
+  }
+  function giaiBac2() {
+    var a = doc('b2a'), b = doc('b2b'), c = doc('b2c');
+    if ([a, b, c].some(isNaN)) return hien('gtKqDs', 'Vui lòng nhập đủ hệ số a, b, c.', true);
+    if (a === 0) { $('b1a').value = so(b); $('b1b').value = so(c); return hien('gtKqDs', 'Hệ số a = 0 nên đây là phương trình bậc nhất ' + so(b) + 'x + ' + so(c) + ' = 0. Chọn dạng “Phương trình bậc nhất” để giải.', true); }
+    var d = b * b - 4 * a * c, pt = heSo(a) + 'x² ' + (b < 0 ? '− ' + heSo(-b) : '+ ' + heSo(b)) + 'x ' + (c < 0 ? '− ' + so(-c) : '+ ' + so(c)) + ' = 0';
+    var buoc = ['Xác định hệ số: a = ' + so(a) + ', b = ' + so(b) + ', c = ' + so(c),
+                'Tính biệt thức: Δ = b² − 4ac = (' + so(b) + ')² − 4·(' + so(a) + ')·(' + so(c) + ') = <b>' + so(d) + '</b>'];
+    if (d < 0) buoc.push('Δ < 0 nên phương trình <b>vô nghiệm</b> (không có nghiệm thực).');
+    else if (Math.abs(d) < 1e-12) { var x0 = -b / (2 * a), h0 = huuTi(x0); buoc.push('Δ = 0 nên phương trình có <b>nghiệm kép x₁ = x₂ = −b/(2a) = ' + (h0 && h0.indexOf('/') > 0 ? h0 + ' ≈ ' + so(x0) : so(x0)) + '</b>'); }
+    else {
+      var cd = Math.sqrt(d), x1 = (-b + cd) / (2 * a), x2 = (-b - cd) / (2 * a), h1 = huuTi(x1), h2 = huuTi(x2);
+      buoc.push('Δ > 0 nên phương trình có hai nghiệm phân biệt, √Δ = ' + (laNguyen(cd) ? so(cd) : '√' + so(d) + ' ≈ ' + so(cd)));
+      buoc.push('x₁ = (−b + √Δ)/(2a) = <b>' + (h1 && h1.indexOf('/') > 0 ? h1 + ' ≈ ' + so(x1) : so(x1)) + '</b>');
+      buoc.push('x₂ = (−b − √Δ)/(2a) = <b>' + (h2 && h2.indexOf('/') > 0 ? h2 + ' ≈ ' + so(x2) : so(x2)) + '</b>');
+      buoc.push('Kiểm tra theo Vi-ét: x₁ + x₂ = −b/a = ' + so(-b / a) + ', x₁·x₂ = c/a = ' + so(c / a));
+    }
+    hien('gtKqDs', '<h3>' + pt + '</h3>' + dsBuoc(buoc));
+  }
+  function giaiUcln() {
+    var ds = $('ucSo').value.split(/[\s,;]+/).filter(Boolean).map(Number);
+    if (ds.length < 2 || ds.some(function (x) { return !laNguyen(x) || x <= 0 || x > 1e12; })) return hien('gtKqDs', 'Nhập ít nhất 2 số nguyên dương (tối đa 12 chữ số).', true);
+    var g = ds.reduce(ucln), l = ds.reduce(function (a, b) { return a / ucln(a, b) * b; });
+    var buoc = ds.map(function (n) { return 'Phân tích ' + n + ' = ' + viet(tsnt(n)); });
+    buoc.push('ƯCLN = tích các thừa số nguyên tố <i>chung</i>, mỗi thừa số lấy số mũ <i>nhỏ nhất</i>: <b>ƯCLN = ' + g + '</b>');
+    buoc.push('BCNN = tích các thừa số nguyên tố <i>chung và riêng</i>, mỗi thừa số lấy số mũ <i>lớn nhất</i>: <b>BCNN = ' + l.toLocaleString('vi-VN') + '</b>');
+    hien('gtKqDs', '<h3>ƯCLN và BCNN của ' + ds.join(', ') + '</h3>' + dsBuoc(buoc));
+  }
+  function giaiPhanSo() {
+    var t = doc('psTu'), m = doc('psMau');
+    if (!laNguyen(t) || !laNguyen(m)) return hien('gtKqDs', 'Tử số và mẫu số phải là số nguyên.', true);
+    if (m === 0) return hien('gtKqDs', 'Mẫu số phải khác 0.', true);
+    var g = ucln(t, m), kq = phanSo(t, m);
+    var buoc = ['Tìm ƯCLN(' + Math.abs(t) + ', ' + Math.abs(m) + ') = ' + g,
+                'Chia cả tử và mẫu cho ' + g + ': ' + t + '/' + m + ' = (' + t + ' : ' + g + ')/(' + m + ' : ' + g + ')'];
+    buoc.push(g === 1 ? 'ƯCLN = 1 nên phân số đã tối giản.' : 'Phân số tối giản: <b>' + kq + '</b>' + (kq.indexOf('/') < 0 ? ' (số nguyên)' : ''));
+    buoc.push('Giá trị thập phân: ' + so(t / m, 6));
+    hien('gtKqDs', '<h3>Rút gọn ' + t + '/' + m + '</h3>' + dsBuoc(buoc));
+  }
+  $('gtGiaiDs').addEventListener('click', function () { ({ tonghieu: giaiTongHieu, tongti: giaiTongTi, hieuti: giaiHieuTi, tbc: giaiTbc, phantram: giaiPhanTram, bac1: giaiBac1, bac2: giaiBac2, ucln: giaiUcln, phanso: giaiPhanSo })[dang](); TI.am.click(); });
+  document.querySelectorAll('#gtDs input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('gtGiaiDs').click(); }); });
+
+  /* ---- Hình học ---- */
+  var PI = Math.PI;
+  var O = {
+    'vuong': [['a', 'Cạnh a', 5]], 'chu-nhat': [['a', 'Chiều dài a', 8], ['b', 'Chiều rộng b', 5]],
+    'tam-giac': [['a', 'Cạnh a', 3], ['b', 'Cạnh b', 4], ['c', 'Cạnh c', 5]], 'tam-giac-h': [['a', 'Đáy a', 6], ['h', 'Chiều cao h', 4]],
+    'tron': [['r', 'Bán kính r', 3]], 'thang': [['a', 'Đáy lớn a', 10], ['b', 'Đáy bé b', 6], ['h', 'Chiều cao h', 4], ['c', 'Cạnh bên c (để tính chu vi)', 5], ['d', 'Cạnh bên d (để tính chu vi)', 5]],
+    'binh-hanh': [['a', 'Cạnh đáy a', 8], ['b', 'Cạnh bên b', 5], ['h', 'Chiều cao h (ứng với đáy a)', 4]], 'thoi': [['d1', 'Đường chéo d₁', 8], ['d2', 'Đường chéo d₂', 6]],
+    'lap-phuong': [['a', 'Cạnh a', 4]], 'hop': [['a', 'Chiều dài a', 6], ['b', 'Chiều rộng b', 4], ['c', 'Chiều cao c', 3]],
+    'tru': [['r', 'Bán kính đáy r', 3], ['h', 'Chiều cao h', 5]], 'non': [['r', 'Bán kính đáy r', 3], ['h', 'Chiều cao h', 4]],
+    'cau': [['r', 'Bán kính r', 3]], 'lang-tru-tg': [['a', 'Cạnh đáy a', 3], ['b', 'Cạnh đáy b', 4], ['c', 'Cạnh đáy c', 5], ['h', 'Chiều cao lăng trụ h', 6]]
+  };
+  function veO() {
+    var loai = $('hhLoai').value;
+    var BT = { a: IC.ngang, b: IC.doc, c: IC.cheo, d: IC.cheo, d1: IC.ngang, d2: IC.doc, h: IC.doc, r: IC.bk };
+    $('hhO').innerHTML = O[loai].map(function (o) { return '<div><label class="gt-nhan" for="hh_' + o[0] + '">' + (BT[o[0]] || IC.ngang) + o[1] + '</label><input id="hh_' + o[0] + '" inputmode="decimal" value="' + o[2] + '"></div>'; }).join('');
+    $('hhO').querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('gtGiaiHh').click(); }); });
+    ve(loai); $('gtKqHh').hidden = true;
+  }
+  var S = 'stroke="#1b62e8" stroke-width="3.5" fill="#cfe2fd" stroke-linejoin="round"', T = 'font-family="Baloo 2,Be Vietnam Pro,sans-serif" font-size="19" font-style="italic" font-weight="800" fill="#0f2557"', N = 'stroke="#f97316" stroke-width="2.2" stroke-dasharray="6 5" fill="none"';
+  var TIA = '<g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M279 10l5 18M302 20l-11 14M321 44l-21 1"/></g>';
+  function svg(noi) { return '<svg class="gt-hv" viewBox="0 0 320 240" role="img" aria-label="Hình minh họa ' + $('hhLoai').selectedOptions[0].textContent + '">' + noi + TIA + '</svg>'; }
+  function ve(loai) {
+    var h = {
+      'vuong': '<rect x="85" y="45" width="150" height="150" ' + S + '/><text x="160" y="220" text-anchor="middle" ' + T + '>a</text>',
+      'chu-nhat': '<rect x="46" y="62" width="228" height="122" ' + S + '/><text x="160" y="212" text-anchor="middle" ' + T + '>a</text><text x="22" y="130" ' + T + '>b</text>',
+      'tam-giac': '<polygon points="50,195 270,195 120,45" ' + S + '/><text x="160" y="220" ' + T + '>c</text><text x="65" y="115" ' + T + '>a</text><text x="205" y="115" ' + T + '>b</text>',
+      'tam-giac-h': '<polygon points="50,195 270,195 120,45" ' + S + '/><line x1="120" y1="45" x2="120" y2="195" ' + N + '/><text x="160" y="220" ' + T + '>a</text><text x="127" y="130" ' + T + '>h</text>',
+      'tron': '<circle cx="160" cy="120" r="90" ' + S + '/><line x1="160" y1="120" x2="250" y2="120" ' + N + '/><circle cx="160" cy="120" r="4" fill="#10326b"/><text x="198" y="112" ' + T + '>r</text>',
+      'thang': '<polygon points="40,190 280,190 220,60 100,60" ' + S + '/><line x1="100" y1="60" x2="100" y2="190" ' + N + '/><text x="160" y="215" ' + T + '>a</text><text x="155" y="50" ' + T + '>b</text><text x="107" y="135" ' + T + '>h</text><text x="50" y="125" ' + T + '>c</text><text x="258" y="125" ' + T + '>d</text>',
+      'binh-hanh': '<polygon points="40,185 230,185 280,65 90,65" ' + S + '/><line x1="90" y1="65" x2="90" y2="185" ' + N + '/><text x="135" y="210" ' + T + '>a</text><text x="97" y="135" ' + T + '>h</text><text x="262" y="135" ' + T + '>b</text>',
+      'thoi': '<polygon points="160,30 270,120 160,210 50,120" ' + S + '/><line x1="50" y1="120" x2="270" y2="120" ' + N + '/><line x1="160" y1="30" x2="160" y2="210" ' + N + '/><text x="200" y="112" ' + T + '>d₁</text><text x="166" y="170" ' + T + '>d₂</text>',
+      'lap-phuong': '<polygon points="70,90 190,90 190,210 70,210" ' + S + '/><polygon points="70,90 120,45 240,45 190,90" fill="#bfdbfe" stroke="#1668e3" stroke-width="3" stroke-linejoin="round"/><polygon points="190,90 240,45 240,165 190,210" fill="#93c5fd" stroke="#1668e3" stroke-width="3" stroke-linejoin="round"/><text x="125" y="230" ' + T + '>a</text>',
+      'hop': '<polygon points="40,100 220,100 220,210 40,210" ' + S + '/><polygon points="40,100 100,50 280,50 220,100" fill="#bfdbfe" stroke="#1668e3" stroke-width="3" stroke-linejoin="round"/><polygon points="220,100 280,50 280,160 220,210" fill="#93c5fd" stroke="#1668e3" stroke-width="3" stroke-linejoin="round"/><text x="125" y="230" ' + T + '>a</text><text x="252" y="200" ' + T + '>b</text><text x="20" y="160" ' + T + '>c</text>',
+      'tru': '<path d="M90 60v120a70 22 0 0 0 140 0V60" ' + S + '/><ellipse cx="160" cy="60" rx="70" ry="22" fill="#bfdbfe" stroke="#1668e3" stroke-width="3"/><line x1="160" y1="60" x2="230" y2="60" ' + N + '/><text x="185" y="52" ' + T + '>r</text><text x="240" y="125" ' + T + '>h</text>',
+      'non': '<path d="M160 30L90 185a70 22 0 0 0 140 0z" ' + S + '/><line x1="160" y1="30" x2="160" y2="185" ' + N + '/><line x1="160" y1="185" x2="230" y2="185" ' + N + '/><text x="166" y="115" ' + T + '>h</text><text x="190" y="178" ' + T + '>r</text><text x="205" y="110" ' + T + '>l</text>',
+      'cau': '<circle cx="160" cy="120" r="90" ' + S + '/><ellipse cx="160" cy="120" rx="90" ry="26" fill="none" stroke="#1668e3" stroke-width="2" stroke-dasharray="5 4"/><line x1="160" y1="120" x2="250" y2="120" ' + N + '/><text x="198" y="112" ' + T + '>r</text>',
+      'lang-tru-tg': '<polygon points="60,200 180,200 100,150" ' + S + '/><polygon points="60,70 180,70 100,20" fill="#bfdbfe" stroke="#1668e3" stroke-width="3" stroke-linejoin="round"/><line x1="60" y1="70" x2="60" y2="200" stroke="#1668e3" stroke-width="3"/><line x1="180" y1="70" x2="180" y2="200" stroke="#1668e3" stroke-width="3"/><line x1="100" y1="20" x2="100" y2="150" stroke="#1668e3" stroke-width="2" stroke-dasharray="5 4"/><text x="190" y="140" ' + T + '>h</text>'
+    }[loai];
+    $('hhVe').innerHTML = svg(h);
+  }
+  $('hhLoai').addEventListener('change', function () { veO(); giaiHh(); });
+  function giaiHh() {
+    var loai = $('hhLoai').value, v = {}, thieu = false;
+    O[loai].forEach(function (o) { v[o[0]] = doc('hh_' + o[0]); if (isNaN(v[o[0]]) || v[o[0]] <= 0) thieu = true; });
+    if (thieu) return hien('gtKqHh', 'Các số đo phải là số dương.', true);
+    var a = v.a, b = v.b, c = v.c, h = v.h, r = v.r, buoc = [], U = $('hhDv').value;
+    PI = $('hhPi').value === 'dd' ? Math.PI : 3.14;
+    var piChu = PI === Math.PI ? 'π' : '3,14';
+    function dong(ten, ct, kq, dv) {
+      dv = dv ? (U ? dv.replace('(đơn vị²)', U + '²').replace('(đơn vị³)', U + '³') : dv) : U;
+      buoc.push('<span class="gt-ten">' + ten + ':</span>' + ct + ' &nbsp;= <b class="gt-so">' + so(kq) + (dv ? ' ' + dv : '') + '</b>');
+    }
+    switch (loai) {
+      case 'vuong': dong('Chu vi', 'P = 4a = 4 × ' + so(a), 4 * a); dong('Diện tích', 'S = a² = ' + so(a) + '²', a * a, '(đơn vị²)'); dong('Đường chéo', 'd = a√2', a * Math.SQRT2); break;
+      case 'chu-nhat': dong('Chu vi', 'P = 2(a + b) = 2 × (' + so(a) + ' + ' + so(b) + ')', 2 * (a + b)); dong('Diện tích', 'S = a × b = ' + so(a) + ' × ' + so(b), a * b, '(đơn vị²)'); dong('Đường chéo', 'd = √(a² + b²)', Math.sqrt(a * a + b * b)); break;
+      case 'tam-giac':
+        if (a + b <= c || a + c <= b || b + c <= a) return hien('gtKqHh', 'Ba cạnh ' + so(a) + ', ' + so(b) + ', ' + so(c) + ' không tạo thành tam giác (tổng hai cạnh phải lớn hơn cạnh còn lại).', true);
+        var p = (a + b + c) / 2; dong('Chu vi', 'P = a + b + c', a + b + c); buoc.push('Nửa chu vi p = (a + b + c)/2 = ' + so(p));
+        dong('Diện tích (công thức Hê-rông)', 'S = √[p(p − a)(p − b)(p − c)]', Math.sqrt(p * (p - a) * (p - b) * (p - c)), '(đơn vị²)');
+        var lon = Math.max(a, b, c), tong = a * a + b * b + c * c - lon * lon;
+        buoc.push(Math.abs(tong - lon * lon) < 1e-9 ? 'Nhận xét: tam giác <b>vuông</b> (định lí Pi-ta-go đảo).' : tong > lon * lon ? 'Nhận xét: tam giác nhọn.' : 'Nhận xét: tam giác tù.'); break;
+      case 'tam-giac-h': dong('Diện tích', 'S = (a × h) : 2 = (' + so(a) + ' × ' + so(h) + ') : 2', a * h / 2, '(đơn vị²)'); break;
+      case 'tron': dong('Chu vi', 'C = 2πr = 2 × ' + piChu + ' × ' + so(r), 2 * PI * r); dong('Đường kính', 'd = 2r = 2 × ' + so(r), 2 * r); dong('Diện tích', 'S = πr² = ' + piChu + ' × ' + so(r) + ' × ' + so(r), PI * r * r, '(đơn vị²)'); break;
+      case 'thang': dong('Diện tích', 'S = (a + b) × h : 2 = (' + so(a) + ' + ' + so(b) + ') × ' + so(h) + ' : 2', (a + b) * h / 2, '(đơn vị²)'); dong('Chu vi', 'P = a + b + c + d', a + b + v.c + v.d); break;
+      case 'binh-hanh': dong('Chu vi', 'P = 2(a + b)', 2 * (a + b)); dong('Diện tích', 'S = a × h = ' + so(a) + ' × ' + so(h), a * h, '(đơn vị²)'); break;
+      case 'thoi': var canh = Math.sqrt(v.d1 * v.d1 + v.d2 * v.d2) / 2; dong('Diện tích', 'S = d₁ × d₂ : 2', v.d1 * v.d2 / 2, '(đơn vị²)'); dong('Cạnh', 'a = √(d₁² + d₂²) : 2', canh); dong('Chu vi', 'P = 4a', 4 * canh); break;
+      case 'lap-phuong': dong('Diện tích xung quanh', 'Sxq = 4a²', 4 * a * a, '(đơn vị²)'); dong('Diện tích toàn phần', 'Stp = 6a²', 6 * a * a, '(đơn vị²)'); dong('Thể tích', 'V = a³ = ' + so(a) + '³', a * a * a, '(đơn vị³)'); break;
+      case 'hop': dong('Diện tích xung quanh', 'Sxq = 2(a + b) × c', 2 * (a + b) * c, '(đơn vị²)'); dong('Diện tích toàn phần', 'Stp = Sxq + 2ab', 2 * (a + b) * c + 2 * a * b, '(đơn vị²)'); dong('Thể tích', 'V = a × b × c', a * b * c, '(đơn vị³)'); break;
+      case 'tru': dong('Diện tích xung quanh', 'Sxq = 2πrh', 2 * PI * r * h, '(đơn vị²)'); dong('Diện tích toàn phần', 'Stp = 2πrh + 2πr²', 2 * PI * r * h + 2 * PI * r * r, '(đơn vị²)'); dong('Thể tích', 'V = πr²h', PI * r * r * h, '(đơn vị³)'); break;
+      case 'non': var l = Math.sqrt(r * r + h * h); dong('Đường sinh', 'l = √(r² + h²)', l); dong('Diện tích xung quanh', 'Sxq = πrl', PI * r * l, '(đơn vị²)'); dong('Diện tích toàn phần', 'Stp = πrl + πr²', PI * r * l + PI * r * r, '(đơn vị²)'); dong('Thể tích', 'V = (1/3)πr²h', PI * r * r * h / 3, '(đơn vị³)'); break;
+      case 'cau': dong('Diện tích mặt cầu', 'S = 4πr²', 4 * PI * r * r, '(đơn vị²)'); dong('Thể tích', 'V = (4/3)πr³', 4 / 3 * PI * r * r * r, '(đơn vị³)'); break;
+      case 'lang-tru-tg':
+        if (a + b <= c || a + c <= b || b + c <= a) return hien('gtKqHh', 'Ba cạnh đáy không tạo thành tam giác.', true);
+        var q = (a + b + c) / 2, sd = Math.sqrt(q * (q - a) * (q - b) * (q - c));
+        dong('Diện tích đáy (Hê-rông)', 'Sđ = √[p(p − a)(p − b)(p − c)]', sd, '(đơn vị²)'); dong('Diện tích xung quanh', 'Sxq = (a + b + c) × h', (a + b + c) * h, '(đơn vị²)');
+        dong('Diện tích toàn phần', 'Stp = Sxq + 2Sđ', (a + b + c) * h + 2 * sd, '(đơn vị²)'); dong('Thể tích', 'V = Sđ × h', sd * h, '(đơn vị³)'); break;
+    }
+    hien('gtKqHh', '<h3>' + $('hhLoai').selectedOptions[0].textContent + '</h3>' + dsBuoc(buoc) + '<p class="gt-chu-thich">' + IC.tin + 'Kết quả làm tròn 4 chữ số thập phân; ' + (PI === Math.PI ? 'π lấy theo máy tính (3,14159...).' : 'π lấy bằng 3,14 như ở tiểu học.') + '</p>');
+  }
+  $('gtGiaiHh').addEventListener('click', function () { giaiHh(); TI.am.click(); });
+  $('hhDv').addEventListener('change', giaiHh); $('hhPi').addEventListener('change', giaiHh);
+  veO(); giaiHh();
+})();
+
+</script>
+</body>
+</html>

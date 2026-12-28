@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Điểm danh lớp học, thống kê vắng, xuất Excel | Góc Học Tập</title>
+<meta name="description" content="Điểm danh lớp học nhanh: nhập danh sách từ Excel, chạm để ghi vắng có phép, không phép, đi muộn; thống kê số buổi vắng theo tháng, xuất Excel và in sổ A4.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/diem-danh-lop-hoc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Điểm danh lớp học, thống kê vắng, xuất Excel | Góc Học Tập">
+<meta property="og:description" content="Điểm danh lớp học nhanh: nhập danh sách từ Excel, chạm để ghi vắng có phép, không phép, đi muộn; thống kê số buổi vắng theo tháng, xuất Excel và in sổ A4.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/diem-danh-lop-hoc">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/diem-danh-lop-hoc#app", "name": "Điểm danh lớp học và thống kê số buổi vắng theo tháng", "url": "https://gochoctap.vn/tien-ich/diem-danh-lop-hoc", "description": "Điểm danh lớp học nhanh: nhập danh sách từ Excel, chạm để ghi vắng có phép, không phép, đi muộn; thống kê số buổi vắng theo tháng, xuất Excel và in sổ A4.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "điểm danh lớp học, sổ điểm danh, thống kê vắng học sinh", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Điểm danh lớp học", "item": "https://gochoctap.vn/tien-ich/diem-danh-lop-hoc"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Dữ liệu điểm danh được lưu ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Dữ liệu chỉ lưu trong trình duyệt trên máy đang dùng, không gửi lên máy chủ. Vì vậy điện thoại và máy tính không tự đồng bộ với nhau; hãy dùng một máy cố định và tải Excel định kì để lưu trữ."}}, {"@type": "Question", "name": "Nhập danh sách lớp từ file Excel thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bấm Nhập từ Excel và chọn file .xlsx hoặc .csv. Trang tự tìm dòng tiêu đề và cột Họ và tên, ghép được khi file tách riêng cột Họ đệm và Tên; thầy cô xem trước rồi bấm Nhập."}}, {"@type": "Question", "name": "Đi muộn có tính vào số buổi vắng không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Cột Tổng vắng chỉ cộng vắng có phép và vắng không phép; số lần đi muộn được thống kê riêng ở cột M."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="ti-hero"><div class="ti-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/diem-danh-lop-hoc">Điểm danh lớp học</a></nav><span class="ti-hero-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M6 8h8M6 11.5h5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="12" r="3.2" fill="#1e40af"/><path d="M16.5 22c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5z" fill="#1e40af"/></svg>Giáo viên</span><h1>Điểm danh lớp học và thống kê số buổi vắng theo tháng</h1><p>Nhập danh sách lớp từ Excel một lần, mỗi buổi chỉ cần chạm để ghi học sinh vắng có phép, vắng không phép hay đi muộn. Trang tự thống kê số buổi vắng theo tháng, xuất file Excel và in sổ điểm danh khổ A4 ngang; dữ liệu lưu ngay trên máy.</p></div><div class="ti-hero-hinh" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Minh họa Điểm danh lớp học" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ccgvMan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#e1edff"/></linearGradient><linearGradient id="ccgvVo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset="1" stop-color="#1d3fb8"/></linearGradient><linearGradient id="ccgvDe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cf7"/><stop offset="1" stop-color="#2346c2"/></linearGradient><linearGradient id="ccgvNhan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#ee6a12"/></linearGradient><linearGradient id="ccgvCoc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><filter id="ccgvBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1e3a8a" flood-opacity=".18"/></filter></defs><circle cx="300" cy="140" r="128" fill="#e6f1ff" opacity=".85"/><circle cx="120" cy="190" r="70" fill="#e9f3ff" opacity=".9"/><ellipse cx="270" cy="288" rx="236" ry="12" fill="#c6dcfb" opacity=".75"/><g transform="translate(108 238) rotate(-118)"><path d="M0 0C21.0 -23.520000000000003 63.0 -23.520000000000003 84 0C63.0 23.520000000000003 21.0 23.520000000000003 0 0Z" fill="#34d399"/><path d="M0 0C33.6 -3.36 58.8 -3.36 79.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(112 240) rotate(-92)"><path d="M0 0C24.0 -26.880000000000003 72.0 -26.880000000000003 96 0C72.0 26.880000000000003 24.0 26.880000000000003 0 0Z" fill="#34d399"/><path d="M0 0C38.400000000000006 -3.84 67.19999999999999 -3.84 91.19999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(116 240) rotate(-62)"><path d="M0 0C20.0 -22.400000000000002 60.0 -22.400000000000002 80 0C60.0 22.400000000000002 20.0 22.400000000000002 0 0Z" fill="#34d399"/><path d="M0 0C32.0 -3.2 56.0 -3.2 76.0 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 242) rotate(-150)"><path d="M0 0C16.0 -17.92 48.0 -17.92 64 0C48.0 17.92 16.0 17.92 0 0Z" fill="#34d399"/><path d="M0 0C25.6 -2.56 44.8 -2.56 60.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="34" y="250" width="160" height="28" rx="9" fill="#fbbf24"/><rect x="42" y="256" width="140" height="16" rx="5" fill="#fff7e0"/><rect x="48" y="220" width="150" height="30" rx="9" fill="#3b82f6"/><rect x="56" y="226" width="132" height="17" rx="5" fill="#eaf2ff"/><rect x="160" y="58" width="250" height="178" rx="18" fill="url(#ccgvVo)"/><rect x="172" y="70" width="226" height="154" rx="11" fill="url(#ccgvMan)"/><path d="M142 238h286l-14 22H156z" fill="url(#ccgvDe)"/><rect x="252" y="238" width="66" height="6" rx="3" fill="#1b3596"/><rect x="186" y="84" width="104" height="104" rx="22" fill="#fff" filter="url(#ccgvBong)"/><rect x="186" y="84" width="104" height="104" rx="22" fill="none" stroke="#fff1e2" stroke-width="3"/><text x="238" y="152" text-anchor="middle" font-size="60" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">📋</text><rect x="304" y="90" width="80" height="16" rx="8" fill="url(#ccgvNhan)"/><rect x="304" y="116" width="72" height="10" rx="5" fill="#c9d9f2"/><rect x="304" y="134" width="56" height="10" rx="5" fill="#dbe6f6"/><rect x="304" y="158" width="36" height="28" rx="8" fill="#fff1e2"/><rect x="346" y="158" width="38" height="28" rx="8" fill="#eef3fb"/><rect x="186" y="200" width="198" height="12" rx="6" fill="#e3ecf9"/><rect x="186" y="200" width="120" height="12" rx="6" fill="url(#ccgvNhan)"/><g transform="translate(466 246) rotate(-70)"><path d="M0 0C18.5 -20.720000000000002 55.5 -20.720000000000002 74 0C55.5 20.720000000000002 18.5 20.720000000000002 0 0Z" fill="#34d399"/><path d="M0 0C29.6 -2.96 51.8 -2.96 70.3 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(470 248) rotate(-40)"><path d="M0 0C20.5 -22.96 61.5 -22.96 82 0C61.5 22.96 20.5 22.96 0 0Z" fill="#34d399"/><path d="M0 0C32.800000000000004 -3.2800000000000002 57.4 -3.2800000000000002 77.89999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(462 250) rotate(-105)"><path d="M0 0C14.5 -16.240000000000002 43.5 -16.240000000000002 58 0C43.5 16.240000000000002 14.5 16.240000000000002 0 0Z" fill="#34d399"/><path d="M0 0C23.200000000000003 -2.32 40.599999999999994 -2.32 55.099999999999994 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="420" y="180" width="9" height="72" rx="3" fill="#ef4444" transform="rotate(-12 424 216)"/><path d="M412 176l9-17 8 19z" fill="#fde68a" transform="rotate(-12 424 216)"/><rect x="438" y="172" width="9" height="78" rx="3" fill="#f59e0b"/><path d="M438 172l4.5-17 4.5 17z" fill="#fde68a"/><rect x="454" y="180" width="9" height="72" rx="3" fill="#22c55e" transform="rotate(12 458 216)"/><path d="M454 180l4.5-17 4.5 17z" fill="#fde68a" transform="rotate(12 458 216)"/><path d="M410 216h68l-6 64h-56z" fill="url(#ccgvCoc)"/><rect x="408" y="210" width="72" height="12" rx="6" fill="#60a5fa"/><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M142 74l8 12M128 98l14 3M152 56l2 13"/></g><path d="M430 58C433.36 66.64 433.36 66.64 442 70C433.36 73.36 433.36 73.36 430 82C426.64 73.36 426.64 73.36 418 70C426.64 66.64 426.64 66.64 430 58Z" fill="#fbbf24"/><path d="M470 123C471.96 128.04 471.96 128.04 477 130C471.96 131.96 471.96 131.96 470 137C468.04 131.96 468.04 131.96 463 130C468.04 128.04 468.04 128.04 470 123Z" fill="#93c5fd"/><path d="M120 134C121.68 138.32 121.68 138.32 126 140C121.68 141.68 121.68 141.68 120 146C118.32 141.68 118.32 141.68 114 140C118.32 138.32 118.32 138.32 120 134Z" fill="#93c5fd"/><path d="M496 34C497.68 38.32 497.68 38.32 502 40C497.68 41.68 497.68 41.68 496 46C494.32 41.68 494.32 41.68 490 40C494.32 38.32 494.32 38.32 496 34Z" fill="#fbbf24"/></svg></div></div>
+<style>
+.dd-dau{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dd-lop{display:flex;gap:6px;align-items:center;flex:1 1 320px;max-width:520px}
+.dd-lop select{flex:1;min-width:0;font-weight:700}
+.dd-ic{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid #cfdcee;background:#fff;font-size:17px;cursor:pointer;color:#10326b}
+.dd-ic:hover{background:#f3f8ff;border-color:#9cc2f7}
+.dd-ngay{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:560px){.dd-ngay{width:100%}.dd-ngay input{flex:1;min-width:0;padding:0 8px}.dd-ngay .dd-ic{width:38px}.dd-ngay .ti-btn{padding:0 10px}}
+.dd-ngay input{min-height:44px;font-weight:700;width:auto;flex:0 1 180px}
+.dd-ngay .ti-btn{white-space:nowrap}
+.dd-tab{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:#eef5ff;margin:4px 0 14px;width:max-content;max-width:100%}
+.dd-tab button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;font:700 15px 'Be Vietnam Pro',sans-serif;color:#41557a;cursor:pointer}
+.dd-tab button[aria-selected=true]{background:#fff;color:#1b62e8;box-shadow:0 2px 8px rgba(22,70,160,.14)}
+.dd-pane[hidden]{display:none}
+.dd-tk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:700px){.dd-tk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dd-tk div{padding:10px 12px;border-radius:16px;background:#f7fbff;border:1.5px solid #e1ecfb}
+.dd-tk small{display:block;font-weight:700;font-size:12.5px;color:#5a6b8a}
+.dd-tk b{font:800 28px/1.1 'Baloo 2',sans-serif;color:#10326b}
+.dd-tk .co b{color:#15803d}.dd-tk .p b{color:#2563eb}.dd-tk .k b{color:#dc2626}.dd-tk .m b{color:#d97706}
+.dd-ds{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dd-ds li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:#fff;border:1.5px solid #e6eef9}
+.dd-ds li.P{background:#eff6ff;border-color:#bfdbfe}.dd-ds li.K{background:#fff1f2;border-color:#fecdd3}.dd-ds li.M{background:#fffbeb;border-color:#fde68a}
+.dd-ds .so{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eef5ff;font:800 13px 'Baloo 2',sans-serif;color:#1b4fb8}
+.dd-ds .ten{font-weight:700;font-size:16px;color:#10326b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-tt{display:flex;gap:4px}
+.dd-tt button{min-width:46px;min-height:40px;padding:0 10px;border-radius:12px;border:1.5px solid #dbe7f6;background:#fff;font:800 14px 'Be Vietnam Pro',sans-serif;color:#64748b;cursor:pointer}
+.dd-tt button[aria-pressed=true][data-tt=""]{background:#16a34a;border-color:#16a34a;color:#fff}
+.dd-tt button[aria-pressed=true][data-tt=P]{background:#2563eb;border-color:#2563eb;color:#fff}
+.dd-tt button[aria-pressed=true][data-tt=K]{background:#dc2626;border-color:#dc2626;color:#fff}
+.dd-tt button[aria-pressed=true][data-tt=M]{background:#d97706;border-color:#d97706;color:#fff}
+@media(max-width:560px){.dd-ds li{grid-template-columns:28px minmax(0,1fr)}.dd-tt{grid-column:1/-1}.dd-tt button{flex:1}}
+.dd-chu{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;font-size:13.5px;color:#475569}
+.dd-chu b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;margin-right:4px;color:#fff;font-size:12px}
+#ddTen{width:100%;min-height:300px;font-size:15.5px;line-height:1.55;resize:vertical}
+.dd-bang{overflow:auto;max-height:560px;border:1.5px solid #e1ecfb;border-radius:14px}
+.dd-bang table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.dd-bang th,.dd-bang td{border:1px solid #e6eef9;padding:5px 6px;text-align:center;white-space:nowrap}
+.dd-bang th{position:sticky;top:0;background:#1f5fd9;color:#fff;z-index:1}
+.dd-bang td.ten{text-align:left;font-weight:700;color:#10326b;position:sticky;left:0;background:#fff}
+.dd-bang td.cn{background:#f4f5f7}.dd-bang td.P{color:#2563eb;font-weight:800}.dd-bang td.K{color:#dc2626;font-weight:800}.dd-bang td.M{color:#d97706;font-weight:800}
+.dd-bang td.tong{font-weight:800;background:#f7fbff}
+.dd-trong{padding:28px;text-align:center;color:#7b8db0;border:2px dashed #dbe7f6;border-radius:18px}
+</style>
+<section class="ti-tool" id="ddTool" aria-labelledby="tdDd">
+  <div class="ti-tool-dau"><div class="ti-tool-trai"><span class="ti-tool-ic" aria-hidden="true">📋</span><h2 id="tdDd">Điểm danh lớp học</h2></div><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div>
+  <div class="dd-dau">
+    <div class="dd-lop"><select id="ddLop" class="ti-o" aria-label="Chọn lớp"></select><button type="button" class="dd-ic" id="ddLopMoi" title="Thêm lớp" aria-label="Thêm lớp">＋</button><button type="button" class="dd-ic" id="ddDoiTen" title="Đổi tên lớp" aria-label="Đổi tên lớp">✏️</button><button type="button" class="dd-ic" id="ddXoaLop" title="Xóa lớp" aria-label="Xóa lớp">🗑</button></div>
+    <div class="dd-ngay"><button type="button" class="dd-ic" id="ddLui" aria-label="Ngày trước">◀</button><input type="date" id="ddNgay" class="ti-o" aria-label="Ngày điểm danh"><button type="button" class="dd-ic" id="ddToi" aria-label="Ngày sau">▶</button><button type="button" class="ti-btn nho" id="ddHomNay">Hôm nay</button></div>
+  </div>
+  <div class="dd-tab" role="tablist">
+    <button type="button" role="tab" data-tab="dd" aria-selected="true">✅ Điểm danh</button>
+    <button type="button" role="tab" data-tab="ds" aria-selected="false">👥 Danh sách lớp</button>
+    <button type="button" role="tab" data-tab="tk" aria-selected="false">📊 Thống kê tháng</button>
+  </div>
+  <div class="dd-pane" data-pane="dd">
+    <div class="dd-tk" aria-live="polite"><div><small>Sĩ số</small><b id="ddSi">0</b></div><div class="co"><small>Có mặt</small><b id="ddCo">0</b></div><div class="p"><small>Vắng có phép</small><b id="ddP">0</b></div><div class="k"><small>Vắng không phép</small><b id="ddK">0</b></div><div class="m"><small>Đi muộn</small><b id="ddM">0</b></div></div>
+    <div class="ti-hang" style="justify-content:space-between;margin-bottom:10px"><span class="ti-ghi-chu" id="ddThu"></span><span class="ti-hang"><button type="button" class="ti-btn nho" id="ddChepBc" title="Chép nội dung báo cáo sĩ số để dán vào Zalo, tin nhắn">📋 Chép báo cáo</button><button type="button" class="ti-btn nho" id="ddTatCa">✓ Tất cả có mặt</button></span></div>
+    <ol class="dd-ds" id="ddDs"></ol>
+    <div class="dd-chu"><span><b style="background:#16a34a">✓</b>Có mặt</span><span><b style="background:#2563eb">P</b>Vắng có phép</span><span><b style="background:#dc2626">K</b>Vắng không phép</span><span><b style="background:#d97706">M</b>Đi muộn</span></div>
+  </div>
+  <div class="dd-pane" data-pane="ds" hidden>
+    <div class="tx-nhap" id="ddNhap"><div class="ti-hang" style="justify-content:center"><button type="button" class="ti-btn luc" id="ddNhapBtn">📥 Nhập từ Excel</button><button type="button" class="ti-btn nho" id="ddVq">🎡 Lấy từ Vòng quay</button><button type="button" class="ti-btn nho" id="ddMau">⬇ File mẫu</button></div>
+      <p>Chọn hoặc kéo thả file <b>.xlsx</b>, <b>.csv</b>; trang tự tìm cột “Họ và tên”. Hoặc gõ, dán tên vào ô dưới, mỗi dòng một học sinh.</p></div>
+    <label class="ti-nhan" for="ddTen">Danh sách học sinh (<span id="ddDem">0</span> em)</label>
+    <textarea id="ddTen" class="ti-o" spellcheck="false"></textarea>
+    <p class="ti-ghi-chu">Sửa tên trong ô này không làm mất dữ liệu điểm danh cũ của em đó nếu vẫn giữ nguyên thứ tự dòng.</p>
+  </div>
+  <div class="dd-pane" data-pane="tk" hidden>
+    <div class="ti-hang" style="justify-content:space-between;margin-bottom:10px"><label class="ti-hang" style="gap:8px;font-weight:700;color:#1e3a6e">Tháng <input type="month" id="ddThang" class="ti-o" style="width:auto"></label><button type="button" class="ti-btn nho" id="ddTai">⬇ Tải Excel tháng này</button></div>
+    <div id="ddBang"></div>
+  </div>
+  <p class="ti-ghi-chu" style="margin:12px 0 0">Dữ liệu chỉ lưu trong trình duyệt trên máy này. Hãy tải file Excel cuối mỗi tháng để lưu trữ.</p>
+</section>
+<script src="/tien-ich/assets/tien-ich-excel.js?v=1"></script>
+<section class="ti-tool tin" data-ten="Điểm danh lớp học" data-duong="gochoctap.vn/tien-ich/diem-danh-lop-hoc" id="dkIn" aria-labelledby="dkInTd">
+  <div class="tin-dau"><span class="ti-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg></span><div><h2 id="dkInTd">Tải và in sổ điểm danh</h2><p>Sổ điểm danh tháng có số liệu, sổ trống để ghi tay và phiếu điểm danh trong ngày.</p></div></div>
+  <div class="tin-khung">
+    <div>
+      <p class="tin-buoc"><i>1</i>Chọn mẫu</p>
+      <div class="tin-mau" role="radiogroup" aria-label="Mẫu in"><button type="button" role="radio" aria-checked="false" data-mau="thang"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Sổ điểm danh tháng</b><small>A4 ngang, có số liệu</small></button><button type="button" role="radio" aria-checked="false" data-mau="trong"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Sổ điểm danh trống</b><small>A4 ngang, ghi tay</small></button><button type="button" role="radio" aria-checked="false" data-mau="ngay"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Phiếu điểm danh ngày</b><small>A4 dọc</small></button><button type="button" role="radio" aria-checked="false" data-mau="hoc-ky"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Tổng hợp học kỳ</b><small>A4 ngang, 5 tháng</small></button></div>
+      <p class="tin-buoc"><i>2</i>Tùy chỉnh</p>
+      <div class="tin-tc"><div class="tin-dong" data-cho="thang trong"><span>Tháng</span><div><input type="month" id="dkThang" class="ti-o" style="max-width:220px"></div></div><div class="tin-dong" data-cho="hoc-ky"><span>Học kỳ</span><div><div class="tin-phan" id="dkHk" role="group"><button type="button" data-v="hk1" aria-pressed="true">Học kỳ I (9 – 1)</button><button type="button" data-v="hk2" aria-pressed="false">Học kỳ II (1 – 5)</button></div></div></div><div class="tin-dong"><span>Màu in</span><div><div class="tin-phan" id="dkMauIn" role="group"><button type="button" data-v="mau" aria-pressed="true">In màu</button><button type="button" data-v="den" aria-pressed="false">Đen trắng</button></div></div></div><p class="tin-ghi" id="dkGhiMau"></p></div>
+    </div>
+    <div class="tin-xem">
+      <div class="tin-xem-dau"><p class="tin-buoc" style="margin:0"><i>3</i>Xem trước và in</p>
+        <span class="tin-trang"><button type="button" id="dkTruoc" aria-label="Trang trước">‹</button><span id="dkSo">Trang 1/1</span><button type="button" id="dkSau" aria-label="Trang sau">›</button></span></div>
+      <div class="tin-giay"><canvas id="dkXem" width="840" height="1188" role="img" aria-label="Xem trước trang in"></canvas></div>
+      <div class="tin-nut"><button type="button" class="chinh" id="dkInNgay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg>In ngay</button><button type="button" class="phu" id="dkPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải PDF</button><button type="button" class="phu" id="dkPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải ảnh PNG</button></div>
+      <p class="tin-ghi" style="margin-top:10px">Khi in: chọn khổ A4, tỉ lệ 100% (kích thước thực), tắt mục “Đầu trang và chân trang” của trình duyệt. Ảnh PNG tải trang đang xem.</p>
+    </div>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-in.js?v=5"></script>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Điểm danh và thống kê chuyên cần cho giáo viên chủ nhiệm</h2><p>Điểm danh đầu giờ là việc giáo viên chủ nhiệm làm mỗi ngày, nhưng tổng hợp số buổi vắng cuối tháng trên giấy thường mất thời gian và dễ nhầm. Công cụ này cho thầy cô nhập danh sách lớp từ file Excel một lần, sau đó mỗi buổi chỉ cần chạm vào những em vắng hoặc đi muộn, còn lại mặc định là có mặt.</p><p>Trang phân biệt vắng có phép, vắng không phép và đi muộn; thẻ Thống kê tháng tự cộng số buổi của từng em, xuất ra file Excel để lưu hồ sơ hoặc in sổ điểm danh khổ A4 ngang. Dữ liệu được lưu trong trình duyệt của máy đang dùng, không gửi lên mạng.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Chuẩn bị danh sách:</b> ở thẻ <i>Danh sách lớp</i>, bấm <i>Nhập từ Excel</i> và chọn file danh sách, hoặc lấy từ Vòng quay gọi tên, hoặc gõ tên mỗi dòng một em.</li><li><b>Điểm danh:</b> chọn ngày, chạm P (vắng có phép), K (vắng không phép) hoặc M (đi muộn) cho em tương ứng; các ô số liệu phía trên cập nhật ngay.</li><li><b>Tổng hợp:</b> mở thẻ <i>Thống kê tháng</i> để xem bảng cả tháng, bấm <i>Tải Excel</i> hoặc in sổ ở khối Tải và in bên dưới.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Tải file Excel vào cuối mỗi tháng để lưu trữ, vì xóa dữ liệu trình duyệt hay đổi máy sẽ làm mất dữ liệu.</li><li>Có thể tạo nhiều lớp, ví dụ lớp chủ nhiệm và các lớp dạy bộ môn, rồi chọn lớp ở ô phía trên.</li><li>Mở trang trên điện thoại khi đứng lớp: các nút đủ lớn để chạm nhanh, không cần máy tính.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Dữ liệu điểm danh được lưu ở đâu?</summary><p>Dữ liệu chỉ lưu trong trình duyệt trên máy đang dùng, không gửi lên máy chủ. Vì vậy điện thoại và máy tính không tự đồng bộ với nhau; hãy dùng một máy cố định và tải Excel định kì để lưu trữ.</p></details><details><summary>Nhập danh sách lớp từ file Excel thế nào?</summary><p>Bấm Nhập từ Excel và chọn file .xlsx hoặc .csv. Trang tự tìm dòng tiêu đề và cột Họ và tên, ghép được khi file tách riêng cột Họ đệm và Tên; thầy cô xem trước rồi bấm Nhập.</p></details><details><summary>Đi muộn có tính vào số buổi vắng không?</summary><p>Không. Cột Tổng vắng chỉ cộng vắng có phép và vắng không phép; số lần đi muộn được thống kê riêng ở cột M.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/chia-nhom-ngau-nhien"><span class="bieu" aria-hidden="true">👥</span><span><b>Chia nhóm ngẫu nhiên</b><small>Chia lớp thành nhóm ngẫu nhiên theo số nhóm hoặc số người, cân bằng nam nữ, chọn nhóm trưởng, chiếu và in.</small></span></a><a class="ti-lq" href="/tien-ich/vong-quay-goi-ten"><span class="bieu" aria-hidden="true">🎡</span><span><b>Vòng quay gọi tên ngẫu nhiên</b><small>Nhập danh sách lớp từ Excel hoặc số thứ tự, quay chọn ngẫu nhiên, ẩn tên đã trúng, lưu nhiều lớp.</small></span></a><a class="ti-lq" href="/tien-ich/xep-so-do-cho-ngoi"><span class="bieu" aria-hidden="true">🪑</span><span><b>Xếp sơ đồ chỗ ngồi</b><small>Chọn số dãy bàn, kéo thả tên vào chỗ, xếp ngẫu nhiên hoặc xen kẽ nam nữ, in A4.</small></span></a><a class="ti-lq" href="/tien-ich/cham-diem-thi-dua"><span class="bieu" aria-hidden="true">🏆</span><span><b>Bảng chấm điểm thi đua</b><small>Tạo tổ, nhóm; cộng trừ điểm nhanh trên lớp, biểu đồ cột so sánh và lịch sử chấm điểm.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], THU_DAI = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+  var kho = TI.doc('diem-danh', null);
+  if (!kho || !kho.lop || !kho.lop.length) kho = { chon: 0, lop: [{ ten: 'Lớp của tôi', hs: [], dd: {} }] };
+  if (!(kho.chon >= 0 && kho.chon < kho.lop.length)) kho.chon = 0;
+  function lop() { return kho.lop[kho.chon]; }
+  function luu() { TI.luu('diem-danh', kho); }
+  function hai(n) { return n < 10 ? '0' + n : String(n); }
+  function khoaNgay(d) { return d.getFullYear() + '-' + hai(d.getMonth() + 1) + '-' + hai(d.getDate()); }
+  function docNgay(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var ngay = khoaNgay(new Date());
+  function moiId() { var m = 0; lop().hs.forEach(function (h) { m = Math.max(m, h.id); }); return m + 1; }
+  /* ---------- Điểm danh trong ngày ---------- */
+  function ve() {
+    var l = lop(), dd = l.dd[ngay] || {}, d = docNgay(ngay), dem = { '': 0, P: 0, K: 0, M: 0 };
+    $('ddNgay').value = ngay; $('ddThu').textContent = THU_DAI[d.getDay()] + ', ngày ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+    if (!l.hs.length) { $('ddDs').innerHTML = '<li class="dd-trong" style="display:block">Lớp chưa có học sinh. Mở thẻ <b>Danh sách lớp</b> để nhập từ Excel hoặc gõ tên.</li>'; }
+    else $('ddDs').innerHTML = l.hs.map(function (h, i) {
+      var tt = dd[h.id] || ''; dem[tt]++;
+      return '<li class="' + tt + '"><span class="so">' + (i + 1) + '</span><span class="ten">' + TI.e(h.ten) + '</span><span class="dd-tt" role="group" aria-label="Trạng thái của ' + TI.e(h.ten) + '">'
+        + [['', '✓', 'Có mặt'], ['P', 'P', 'Vắng có phép'], ['K', 'K', 'Vắng không phép'], ['M', 'M', 'Đi muộn']].map(function (b) {
+          return '<button type="button" data-id="' + h.id + '" data-tt="' + b[0] + '" aria-pressed="' + (tt === b[0]) + '" title="' + b[2] + '">' + b[1] + '</button>'; }).join('') + '</span></li>';
+    }).join('');
+    $('ddSi').textContent = l.hs.length; $('ddCo').textContent = l.hs.length - dem.P - dem.K; $('ddP').textContent = dem.P; $('ddK').textContent = dem.K; $('ddM').textContent = dem.M;
+  }
+  $('ddDs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tt]'); if (!b) return;
+    var l = lop(), dd = l.dd[ngay] || (l.dd[ngay] = {}), id = +b.dataset.id;
+    if (b.dataset.tt) dd[id] = b.dataset.tt; else delete dd[id];
+    if (!Object.keys(dd).length) delete l.dd[ngay];
+    luu(); ve(); veTk(); TI.am.click(); veIn();
+  });
+  /* chép báo cáo sĩ số ngày đang xem (20/12/2026) */
+  $('ddChepBc').addEventListener('click', function () {
+    var l = lop(), dd = l.dd[ngay] || {}, d = docNgay(ngay), nhom = { P: [], K: [], M: [] };
+    if (!l.hs.length) return TI.bao('Lớp chưa có học sinh');
+    l.hs.forEach(function (h) { var t = dd[h.id]; if (nhom[t]) nhom[t].push(h.ten); });
+    var vang = nhom.P.length + nhom.K.length, dong = [l.ten + ' – ' + THU_DAI[d.getDay()] + ', ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(),
+      'Sĩ số: ' + l.hs.length + ' · Có mặt: ' + (l.hs.length - vang) + ' · Vắng: ' + vang];
+    [['P', 'Vắng có phép'], ['K', 'Vắng không phép'], ['M', 'Đi muộn']].forEach(function (x) { if (nhom[x[0]].length) dong.push(x[1] + ' (' + nhom[x[0]].length + '): ' + nhom[x[0]].join(', ')); });
+    if (!vang && !nhom.M.length) dong.push('Cả lớp đi học đầy đủ, đúng giờ.');
+    var t = dong.join('\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { TI.bao('Đã chép báo cáo, dán vào tin nhắn là xong'); }, function () { window.prompt('Chép nội dung báo cáo:', t); });
+  });
+  $('ddTatCa').addEventListener('click', function () { delete lop().dd[ngay]; luu(); ve(); veTk(); veIn(); });
+  function doiNgay(n) { var d = docNgay(ngay); d.setDate(d.getDate() + n); ngay = khoaNgay(d); ve(); }
+  $('ddLui').addEventListener('click', function () { doiNgay(-1); }); $('ddToi').addEventListener('click', function () { doiNgay(1); });
+  $('ddHomNay').addEventListener('click', function () { ngay = khoaNgay(new Date()); ve(); });
+  $('ddNgay').addEventListener('change', function () { if (this.value) { ngay = this.value; ve(); } });
+  /* ---------- Danh sách lớp ---------- */
+  function veDs() { $('ddTen').value = lop().hs.map(function (h) { return h.ten; }).join('\n'); $('ddDem').textContent = lop().hs.length; }
+  $('ddTen').addEventListener('input', function () {
+    var l = lop(), ten = this.value.split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean), cu = l.hs.slice(), dung = {};
+    l.hs = ten.map(function (t, i) {   /* giữ mã cũ: trùng tên trước, rồi theo vị trí dòng */
+      var k = cu.findIndex(function (h) { return h.ten === t && !dung[h.id]; }); if (k < 0 && cu[i] && !dung[cu[i].id] && ten.indexOf(cu[i].ten) < 0) k = i;
+      if (k >= 0) { dung[cu[k].id] = 1; return { id: cu[k].id, ten: t }; }
+      return { id: 0, ten: t };
+    });
+    var m = 0; l.hs.forEach(function (h) { m = Math.max(m, h.id); }); cu.forEach(function (h) { m = Math.max(m, h.id); }); l.hs.forEach(function (h) { if (!h.id) h.id = ++m; });
+    $('ddDem').textContent = l.hs.length; luu(); ve(); veTk(); veLop(); veIn();
+  });
+  function apDung(kq) {
+    if (!kq) return;
+    var ds = kq.ds.map(function (x) { return x.ten; });
+    if (kq.kieu === 'moi') { kho.lop.push({ ten: kq.ten, hs: [], dd: {} }); kho.chon = kho.lop.length - 1; lop().hs = ds.map(function (t, i) { return { id: i + 1, ten: t }; }); }
+    else if (kq.kieu === 'thay') { var l = lop(); l.hs = ds.map(function (t, i) { return { id: i + 1, ten: t }; }); l.dd = {}; if (l.ten === 'Lớp của tôi' && kq.ten) l.ten = kq.ten; }
+    else { var id = moiId(); ds.forEach(function (t) { lop().hs.push({ id: id++, ten: t }); }); }
+    luu(); veLop(); veDs(); ve(); veTk(); veIn(); TI.am.ok(); TI.bao('Đã nhập ' + ds.length + ' học sinh vào lớp “' + lop().ten + '”');
+  }
+  function dich() {
+    var trong = !lop().hs.length;
+    return { dich: [{ v: 'moi', t: 'Tạo lớp mới', ten: true }, { v: 'thay', t: 'Thay danh sách lớp “' + lop().ten + '” (xóa dữ liệu điểm danh cũ)' }, { v: 'them', t: 'Thêm vào cuối lớp “' + lop().ten + '”' }], dichMacDinh: trong ? 'thay' : 'moi' };
+  }
+  function moTep(f) { TIEX.nhapTep(f, dich()).then(apDung); }
+  $('ddNhapBtn').addEventListener('click', function () { TIEX.chonTep(moTep); });
+  TIEX.keoTha($('ddTool'), $('ddNhap'), moTep);
+  $('ddMau').addEventListener('click', TIEX.taiMauDs);
+  $('ddTen').addEventListener('paste', function (e) {
+    var t = e.clipboardData && e.clipboardData.getData('text/plain'); if (!t || t.indexOf('\t') < 0) return;
+    e.preventDefault(); var o = dich(); o.goc = 'Lớp ' + (kho.lop.length + 1); TIEX.nhapDan(t, o).then(apDung);
+  });
+  $('ddVq').addEventListener('click', function () {
+    var vq = TI.doc('vong-quay', null), ds = vq && vq.lop ? vq.lop.filter(function (l) { return (l.ds || '').trim(); }) : [];
+    if (!ds.length) { TIEX.bao('Chưa có danh sách', 'Trên máy này chưa có lớp nào trong <a href="/tien-ich/vong-quay-goi-ten">Vòng quay gọi tên</a>.'); return; }
+    TIEX.hop({ tieu: '🎡 Lấy danh sách từ Vòng quay', noi: '<label class="ti-nhan" for="ddVqLop">Chọn lớp</label><select id="ddVqLop" class="ti-o tx-rong">' + ds.map(function (l, i) { return '<option value="' + i + '">' + TI.e(l.ten) + ' (' + l.ds.split('\n').filter(function (x) { return x.trim(); }).length + ' tên)</option>'; }).join('') + '</select>',
+      nut: [{ t: 'Hủy', v: null }, { t: 'Lấy danh sách', lop: 'chinh', gt: function () { return +$('ddVqLop').value; } }] }).then(function (i) {
+      if (i == null) return; var l = ds[i];
+      apDung({ ds: l.ds.split('\n').map(function (x) { return { ten: x.replace(/\s+/g, ' ').trim() }; }).filter(function (x) { return x.ten; }), kieu: lop().hs.length ? 'moi' : 'thay', ten: l.ten });
+    });
+  });
+  /* ---------- Lớp ---------- */
+  function veLop() { $('ddLop').innerHTML = kho.lop.map(function (l, i) { return '<option value="' + i + '">' + TI.e(l.ten) + ' (' + l.hs.length + ')</option>'; }).join(''); $('ddLop').value = kho.chon; }
+  $('ddLop').addEventListener('change', function () { kho.chon = +this.value; luu(); veDs(); ve(); veTk(); veIn(); });
+  $('ddLopMoi').addEventListener('click', function () { TIEX.hoiTen('Thêm lớp mới', 'Tên lớp', 'Lớp ' + (kho.lop.length + 1)).then(function (t) { if (!t) return; kho.lop.push({ ten: t, hs: [], dd: {} }); kho.chon = kho.lop.length - 1; luu(); veLop(); veDs(); ve(); veTk(); veIn(); document.querySelector('[data-tab=ds]').click(); }); });
+  $('ddDoiTen').addEventListener('click', function () { TIEX.hoiTen('Đổi tên lớp', 'Tên lớp', lop().ten).then(function (t) { if (!t) return; lop().ten = t; luu(); veLop(); veIn(); }); });
+  $('ddXoaLop').addEventListener('click', function () {
+    if (kho.lop.length < 2) { TIEX.bao('Không thể xóa', 'Cần giữ lại ít nhất một lớp.'); return; }
+    TIEX.hop({ tieu: 'Xóa lớp “' + lop().ten + '”?', noi: '<p class="tx-p">Danh sách và toàn bộ dữ liệu điểm danh của lớp này sẽ bị xóa khỏi máy, không khôi phục được. Nên tải Excel trước khi xóa.</p>', nut: [{ t: 'Hủy', v: null }, { t: '🗑 Xóa lớp', lop: 'do', v: true }] })
+      .then(function (ok) { if (!ok) return; kho.lop.splice(kho.chon, 1); kho.chon = 0; luu(); veLop(); veDs(); ve(); veTk(); veIn(); });
+  });
+  /* ---------- Thống kê tháng ---------- */
+  function thangNay() { return ngay.slice(0, 7); }
+  function soLieu(thang) {   /* { ngay: [d...], hs: [{ ten, o: { d: tt }, P, K, M }] } */
+    var l = lop(), p = thang.split('-'), y = +p[0], m = +p[1], so = new Date(y, m, 0).getDate();
+    return { y: y, m: m, so: so, hs: l.hs.map(function (h) {
+      var r = { ten: h.ten, o: {}, P: 0, K: 0, M: 0 };
+      for (var d = 1; d <= so; d++) { var tt = (l.dd[thang + '-' + hai(d)] || {})[h.id]; if (tt) { r.o[d] = tt; r[tt]++; } }
+      return r;
+    }) };
+  }
+  function veTk() {
+    var th = $('ddThang').value || thangNay(), s = soLieu(th);
+    if (!s.hs.length) { $('ddBang').innerHTML = '<div class="dd-trong">Lớp chưa có học sinh.</div>'; return; }
+    var h = '<div class="dd-bang"><table><thead><tr><th>STT</th><th style="text-align:left">Họ và tên</th>';
+    for (var d = 1; d <= s.so; d++) h += '<th>' + d + '<br><small>' + THU[new Date(s.y, s.m - 1, d).getDay()] + '</small></th>';
+    h += '<th>P</th><th>K</th><th>M</th><th>Tổng vắng</th></tr></thead><tbody>';
+    s.hs.forEach(function (r, i) {
+      h += '<tr><td>' + (i + 1) + '</td><td class="ten">' + TI.e(r.ten) + '</td>';
+      for (var d2 = 1; d2 <= s.so; d2++) { var cn = new Date(s.y, s.m - 1, d2).getDay() === 0, tt = r.o[d2] || ''; h += '<td class="' + (cn ? 'cn ' : '') + tt + '">' + tt + '</td>'; }
+      h += '<td class="tong">' + r.P + '</td><td class="tong">' + r.K + '</td><td class="tong">' + r.M + '</td><td class="tong">' + (r.P + r.K) + '</td></tr>';
+    });
+    $('ddBang').innerHTML = h + '</tbody></table></div>';
+  }
+  $('ddThang').addEventListener('change', veTk);
+  $('ddTai').addEventListener('click', function () {
+    var th = $('ddThang').value || thangNay(), s = soLieu(th); if (!s.hs.length) { TI.bao('Lớp chưa có học sinh'); return; }
+    var dau = ['STT', 'Họ và tên']; for (var d = 1; d <= s.so; d++) dau.push(String(d)); dau.push('Vắng có phép', 'Vắng không phép', 'Đi muộn', 'Tổng vắng');
+    var hang = [dau].concat(s.hs.map(function (r, i) { var x = [i + 1, r.ten]; for (var d2 = 1; d2 <= s.so; d2++) x.push(r.o[d2] || ''); x.push(r.P, r.K, r.M, r.P + r.K); return x; }));
+    var rong = [6, 28]; for (var k = 0; k < s.so; k++) rong.push(4.5); rong.push(13, 15, 10, 11);
+    TI.taiXuong(TIEX.taoXlsx(lop().ten + ' T' + s.m + '-' + s.y, rong, hang), 'diem-danh-' + TIEX.boDau(lop().ten).replace(/[^a-z0-9]+/g, '-') + '-' + th + '.xlsx');
+  });
+  document.querySelectorAll('.dd-tab [data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.dd-tab [data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      document.querySelectorAll('.dd-pane').forEach(function (p) { p.hidden = p.dataset.pane !== b.dataset.tab; });
+      if (b.dataset.tab === 'tk') { if (!$('ddThang').value) $('ddThang').value = thangNay(); veTk(); }
+    });
+  });
+
+  /* ---------- In ---------- */
+  function soThang(K, t, o, trong) {
+    var den = o.den, s = soLieu(o.thang), X = 8, W = 281; K.nen();
+    var y = K.dauTrang(trong ? 'SỔ ĐIỂM DANH' : 'TỔNG HỢP ĐIỂM DANH', lop().ten + ' · Tháng ' + s.m + '/' + s.y, { den: den, co: 11, m1: '#3b8cff', m2: '#1f5fd9' });
+    y -= 4;
+    var ds = s.hs.slice(t.i * 30, t.i * 30 + 30);
+    if (trong && !ds.length) { ds = []; for (var k0 = 0; k0 < 30; k0++) ds.push({ ten: '', o: {} }); }   /* 10/12: sổ trống vẫn in 30 dòng để ghi tay khi lớp chưa có danh sách */
+    var cTen = 46, cTong = trong ? 0 : 10, cw = (W - 8 - cTen - cTong * 3) / s.so, rh = Math.min(5.4, (182.5 - y) / Math.max(ds.length, 1));
+    K.hop(X, y, W, 9, 1.5, den ? '#e5e7eb' : '#1f5fd9');
+    K.T('STT', X + 4, y + 5.8, 2.6, { c: den ? '#111' : '#fff', a: 'center' }); K.T('Họ và tên', X + 9, y + 5.8, 3, { c: den ? '#111' : '#fff' });
+    for (var d = 1; d <= s.so; d++) { var xd = X + 8 + cTen + (d - 1) * cw, w = new Date(s.y, s.m - 1, d).getDay(); K.T(d, xd + cw / 2, y + 4.2, 2.5, { c: den ? '#111' : '#fff', a: 'center' }); K.T(THU[w], xd + cw / 2, y + 7.8, 1.9, { w: 600, f: 'v', c: den ? '#333' : '#dbeafe', a: 'center' }); }
+    if (!trong) ['P', 'K', 'M'].forEach(function (k, i) { K.T(k, X + W - cTong * (3 - i) + cTong / 2, y + 5.8, 3, { c: den ? '#111' : '#fff', a: 'center' }); });
+    y += 9;
+    ds.forEach(function (r, i) {
+      var yy = y + i * rh; if (i % 2) K.hop(X, yy, W, rh, 0, den ? '#f6f6f6' : '#f3f8ff');
+      K.T(t.i * 30 + i + 1, X + 4, yy + rh / 2 + 1, 2.6, { c: '#64748b', a: 'center' }); K.T(r.ten, X + 9, yy + rh / 2 + 1.1, 3, { w: 600, f: 'v', c: '#0f172a', max: cTen - 1 });
+      for (var d2 = 1; d2 <= s.so; d2++) {
+        var xd2 = X + 8 + cTen + (d2 - 1) * cw, cn = new Date(s.y, s.m - 1, d2).getDay() === 0;
+        if (cn) K.hop(xd2, yy, cw, rh, 0, den ? '#e5e5e5' : '#e8edf5');
+        K.duong(xd2, yy, xd2, yy + rh, '#d5deeb', .15);
+        var tt = !trong && r.o[d2]; if (tt) K.T(tt, xd2 + cw / 2, yy + rh / 2 + 1.1, 2.9, { c: den ? '#111' : { P: '#2563eb', K: '#dc2626', M: '#d97706' }[tt], a: 'center' });
+      }
+      if (!trong) ['P', 'K', 'M'].forEach(function (k, j) { K.T(r[k] || '', X + W - cTong * (3 - j) + cTong / 2, yy + rh / 2 + 1.1, 3, { c: '#0f172a', a: 'center' }); });
+      K.duong(X, yy + rh, X + W, yy + rh, '#d5deeb', .15);
+    });
+    K.R(X, y - 9, W, 9 + ds.length * rh, 1.5); K.c.lineWidth = .35; K.c.strokeStyle = den ? '#555' : '#1f5fd9'; K.c.stroke();
+    var yc = y + ds.length * rh + 4.4;
+    K.T('Kí hiệu: P – vắng có phép · K – vắng không phép · M – đi muộn · ô trống – có mặt. Cột tô xám là Chủ nhật.', X, yc, 2.8, { w: 600, f: 'v', c: '#475569' });
+    if (!ds.length) K.T('Lớp chưa có học sinh. Mở thẻ Danh sách lớp để nhập tên, hoặc chọn mẫu Sổ điểm danh trống để ghi tay.', 148.5, y + 20, 4.2, { w: 600, f: 'v', c: '#94a3b8', a: 'center' });
+    K.chan(null, den);
+  }
+  function phieuNgay(K, t, o) {
+    var den = o.den, l = lop(), dd = l.dd[ngay] || {}, d = docNgay(ngay); K.nen();
+    var y = K.dauTrang('PHIẾU ĐIỂM DANH', l.ten + ' · ' + THU_DAI[d.getDay()] + ', ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(), { den: den, co: 12, m1: '#2fcf93', m2: '#0c9a6c' });
+    var dem = { P: 0, K: 0, M: 0 }; l.hs.forEach(function (h) { var x = dd[h.id]; if (x) dem[x]++; });
+    K.T(l.hs.length ? 'Sĩ số: ' + l.hs.length + '   ·   Có mặt: ' + (l.hs.length - dem.P - dem.K) + '   ·   Vắng có phép: ' + dem.P + '   ·   Vắng không phép: ' + dem.K + '   ·   Đi muộn: ' + dem.M : 'Sĩ số: ……   ·   Có mặt: ……   ·   Vắng có phép: ……   ·   Vắng không phép: ……   ·   Đi muộn: ……', 105, y, 3.6, { w: 700, f: 'v', c: '#1e3a6e', a: 'center' }); y += 5;
+    var hs = l.hs.length ? l.hs : Array.from({ length: 50 }, function () { return { id: '', ten: '' }; }), trong = !l.hs.length;
+    var moi = Math.ceil(hs.length / 2), rh = Math.min(trong ? 8.6 : 7, (275 - y) / Math.max(moi, 1)), w = 89;
+    [0, 1].forEach(function (c) {
+      var x = 12 + c * (w + 8), yy = y, phan = hs.slice(c * moi, c * moi + moi); if (!phan.length) return;
+      K.hop(x, yy, w, 7, 2, den ? '#e5e7eb' : '#0c9a6c'); K.T('STT', x + 5, yy + 4.9, 2.8, { c: den ? '#111' : '#fff', a: 'center' }); K.T('Họ và tên', x + 12, yy + 4.9, 3, { c: den ? '#111' : '#fff' }); K.T('Điểm danh', x + w - 11, yy + 4.9, 2.8, { c: den ? '#111' : '#fff', a: 'center' }); yy += 7;
+      phan.forEach(function (h, i) {
+        var tt = dd[h.id] || ''; if (i % 2) K.hop(x, yy, w, rh, 0, den ? '#f6f6f6' : '#f0fbf6');
+        K.T(c * moi + i + 1, x + 5, yy + rh / 2 + 1.1, 3, { c: '#64748b', a: 'center' });
+        if (trong) { K.duong(x + 12, yy + rh - 1.6, x + w - 24, yy + rh - 1.6, '#cbd5e1', .22, [.8, .9]); K.hop(x + w - 13.5, yy + rh / 2 - 2.2, 4.4, 4.4, .8, '#fff', '#9ca3af', .3); }
+        else { K.T(h.ten, x + 12, yy + rh / 2 + 1.2, 3.3, { w: 600, f: 'v', c: '#0f172a', max: w - 32 });
+          K.T(tt ? { P: 'Vắng P', K: 'Vắng K', M: 'Muộn' }[tt] : '✓', x + w - 11, yy + rh / 2 + 1.2, 3.2, { c: den ? '#111' : (tt ? { P: '#2563eb', K: '#dc2626', M: '#d97706' }[tt] : '#16a34a'), a: 'center' }); }
+        yy += rh;
+      });
+    });
+    K.chan(null, den);
+  }
+  function trangThang(o) { var n = Math.max(1, Math.ceil(lop().hs.length / 30)); return Array.from({ length: n }, function (_, i) { return { i: i, n: n }; }); }
+  /* ---------- Tổng hợp học kỳ (10/12): số buổi P / K / M từng tháng của 5 tháng ---------- */
+  function thangHk(o) {
+    var p = (o.thang || thangNay()).split('-'), y = +p[0], m = +p[1], ds = [];
+    if (o.hk === 'hk2') { var y2 = m >= 9 ? y + 1 : y; [1, 2, 3, 4, 5].forEach(function (t) { ds.push({ y: y2, m: t }); }); }
+    else { var y1 = m >= 9 ? y : y - 1; [9, 10, 11, 12].forEach(function (t) { ds.push({ y: y1, m: t }); }); ds.push({ y: y1 + 1, m: 1 }); }
+    return ds;
+  }
+  function trangHk(o) { var n = Math.max(1, Math.ceil(lop().hs.length / 36)); return Array.from({ length: n }, function (_, i) { return { i: i, n: n }; }); }
+  function soHk(K, t, o) {
+    var den = o.den, l = lop(), ths = thangHk(o), X = 8, W = 281, c = K.c; K.nen();
+    var tenHk = o.hk === 'hk2' ? 'HỌC KỲ II' : 'HỌC KỲ I', nh = ths[0].y + ' – ' + (ths[0].y + (o.hk === 'hk2' ? 0 : 1));
+    var y = K.dauTrang('TỔNG HỢP ĐIỂM DANH ' + tenHk, l.ten + ' · Năm học ' + nh, { den: den, co: 11, m1: '#3b8cff', m2: '#1f5fd9' });
+    y -= 4;
+    var hs = l.hs.slice(t.i * 36, t.i * 36 + 36), ds = hs.map(function (h) {
+      var r = { ten: h.ten, th: [], P: 0, K: 0, M: 0 };
+      ths.forEach(function (th) {
+        var so = new Date(th.y, th.m, 0).getDate(), k = th.y + '-' + hai(th.m), d = { P: 0, K: 0, M: 0 };
+        for (var n = 1; n <= so; n++) { var tt = (l.dd[k + '-' + hai(n)] || {})[h.id]; if (tt) { d[tt]++; r[tt]++; } }
+        r.th.push(d);
+      });
+      return r;
+    });
+    if (!ds.length) { ds = []; for (var k0 = 0; k0 < 36; k0++) ds.push({ ten: '', th: ths.map(function () { return {}; }), trong: true }); }
+    var cStt = 9, cTen = 54, cGhi = 34, cTong = 27, cTh = (W - cStt - cTen - cGhi - cTong) / ths.length, c3 = cTh / 3, rh = Math.min(5.2, (186 - y - 12) / Math.max(ds.length, 1));
+    K.hop(X, y, W, 12, 1.5, den ? '#e5e7eb' : '#1f5fd9');
+    K.T('STT', X + cStt / 2, y + 7.6, 2.6, { c: den ? '#111' : '#fff', a: 'center' }); K.T('Họ và tên', X + cStt + 2, y + 7.6, 3, { c: den ? '#111' : '#fff' });
+    ths.forEach(function (th, i) {
+      var x = X + cStt + cTen + i * cTh; K.T('Tháng ' + th.m + '/' + th.y, x + cTh / 2, y + 4.6, 2.7, { c: den ? '#111' : '#fff', a: 'center' });
+      ['P', 'K', 'M'].forEach(function (k, j) { K.T(k, x + j * c3 + c3 / 2, y + 10, 2.6, { c: den ? '#111' : '#dbeafe', a: 'center' }); });
+      K.duong(x, y, x, y + 12, den ? '#ccc' : '#93c5fd', .2);
+    });
+    var xT = X + cStt + cTen + ths.length * cTh; K.T('Cả học kỳ', xT + cTong / 2, y + 4.6, 2.7, { c: den ? '#111' : '#fff', a: 'center' });
+    ['P', 'K', 'M'].forEach(function (k, j) { K.T(k, xT + j * cTong / 3 + cTong / 6, y + 10, 2.6, { c: den ? '#111' : '#dbeafe', a: 'center' }); });
+    K.T('Ghi chú', xT + cTong + cGhi / 2, y + 7.6, 2.8, { c: den ? '#111' : '#fff', a: 'center' });
+    y += 12;
+    ds.forEach(function (r, i) {
+      var yy = y + i * rh; if (i % 2) K.hop(X, yy, W, rh, 0, den ? '#f6f6f6' : '#f3f8ff');
+      K.T(t.i * 36 + i + 1, X + cStt / 2, yy + rh / 2 + 1, 2.6, { c: '#64748b', a: 'center' }); if (r.ten) K.T(r.ten, X + cStt + 2, yy + rh / 2 + 1.1, 3, { w: 600, f: 'v', c: '#0f172a', max: cTen - 3 });
+      r.th.forEach(function (d, k) {
+        var x = X + cStt + cTen + k * cTh; K.duong(x, yy, x, yy + rh, den ? '#ccc' : '#d5deeb', .15);
+        ['P', 'K', 'M'].forEach(function (kk, j) { if (!r.trong && d[kk]) K.T(d[kk], x + j * c3 + c3 / 2, yy + rh / 2 + 1.1, 2.8, { c: den ? '#111' : { P: '#2563eb', K: '#dc2626', M: '#d97706' }[kk], a: 'center' }); if (j) K.duong(x + j * c3, yy, x + j * c3, yy + rh, den ? '#eee' : '#e8eef6', .12); });
+      });
+      K.duong(xT, yy, xT, yy + rh, den ? '#ccc' : '#d5deeb', .15);
+      ['P', 'K', 'M'].forEach(function (kk, j) { if (!r.trong && r[kk]) K.T(r[kk], xT + j * cTong / 3 + cTong / 6, yy + rh / 2 + 1.1, 3, { c: '#0f172a', a: 'center' }); if (j) K.duong(xT + j * cTong / 3, yy, xT + j * cTong / 3, yy + rh, den ? '#eee' : '#e8eef6', .12); });
+      K.duong(xT + cTong, yy, xT + cTong, yy + rh, den ? '#ccc' : '#d5deeb', .15);
+      K.duong(X, yy + rh, X + W, yy + rh, '#d5deeb', .15);
+    });
+    K.R(X, y - 12, W, 12 + ds.length * rh, 1.5); c.lineWidth = .35; c.strokeStyle = den ? '#555' : '#1f5fd9'; c.stroke();
+    var yc = y + ds.length * rh + 4.4;
+    K.T('P – vắng có phép · K – vắng không phép · M – đi muộn. Số liệu lấy từ các ngày đã điểm danh trên trang này; tháng chưa điểm danh để trống.', X, yc, 2.8, { w: 600, f: 'v', c: '#475569' });
+    K.T('Giáo viên chủ nhiệm', X + W - 30, yc + 6, 3.2, { c: '#10326b', a: 'center' });
+    K.chan(null, den);
+  }
+  var dk = TIIN.tao({
+    ma: 'dk',
+    mau: [
+      { id: 'thang', ngang: true, trang: trangThang, ve: function (K, t, o) { soThang(K, t, o, false); }, ghi: 'Lấy dữ liệu điểm danh của tháng đã chọn, kèm tổng số buổi vắng của từng em.' },
+      { id: 'trong', ngang: true, trang: trangThang, ve: function (K, t, o) { soThang(K, t, o, true); }, ghi: 'Có sẵn tên học sinh và các ngày trong tháng để ghi tay.' },
+      { id: 'ngay', trang: function () { return [{}]; }, ve: phieuNgay, ghi: 'Danh sách điểm danh của ngày đang chọn ở trên.' },
+      { id: 'hoc-ky', ngang: true, trang: trangHk, ve: soHk, ghi: 'Cộng số buổi vắng có phép, không phép, đi muộn của từng tháng trong học kỳ; năm học lấy theo tháng đang chọn ở trên.' }
+    ],
+    doc: function () { return { thang: $('dkThang').value || thangNay(), hk: TIIN.gt('dkHk'), den: TIIN.gt('dkMauIn') === 'den', k: JSON.stringify(lop()).length + ngay + kho.chon }; },
+    tenTep: function (o, m) { return { thang: 'tong-hop-diem-danh-' + o.thang, trong: 'so-diem-danh-' + o.thang, ngay: 'phieu-diem-danh-' + ngay, 'hoc-ky': 'tong-hop-diem-danh-' + o.hk }[m]; }
+  });
+  function veIn() { dk.ve(); }
+  $('dkThang').value = thangNay();
+  veLop(); veDs(); ve(); veTk();
+  window.DD_TEST = { soLieu: soLieu, kho: function () { return kho; } };
+})();
+
+</script>
+</body>
+</html>

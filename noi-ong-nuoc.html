@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Nối Ống Nước (Flow) – 60 màn nối màu | Góc Học Tập</title>
+<meta name="description" content="Chơi Nối Ống Nước (Flow) miễn phí: 60 màn qua 4 cấp 5x5 đến 8x8. Vẽ đường ống nối các cặp van cùng màu không cắt nhau, phủ kín bàn cờ để đạt 3 sao.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Nối Ống Nước (Flow) Online – 60 màn nối cặp màu 5×5 đến 8×8 | Góc Học Tập">
+<meta property="og:description" content="Giải đố nối cặp van cùng màu không giao cắt qua 60 màn từ Dễ 5x5 tới Chuyên gia 8x8.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+/* ===== Nối Ống Nước — Giao diện tinh gọn, ống mảnh mượt & kéo thả 60fps ===== */
+:root{
+  --board:420px;--khung-w:460px;--gap:10px;
+  --chu:#0f172a;--mo:#64748b;--xanh:#2563eb;--vang:#f59e0b;--vien:#cbd5e1;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;height:auto}
+body{
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;color:var(--chu);
+  user-select:none;-webkit-user-select:none;overscroll-behavior:none;
+  background:linear-gradient(160deg,#edf4fc 0%,#e4edf8 60%,#f5f0e6 100%);
+  touch-action:manipulation;overflow-x:hidden;overflow-y:auto
+}
+body.choi{overflow-x:hidden;overflow-y:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--xanh);outline-offset:2px}
+[hidden]{display:none!important}
+
+.trang{
+  min-height:100%;display:flex;flex-direction:column;align-items:center;
+  gap:var(--gap);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));
+  max-width:640px;margin:0 auto
+}
+body.choi .trang{height:100vh;height:100dvh;min-height:540px;justify-content:center}
+
+/* Thanh đầu */
+.dau{width:100%;max-width:var(--khung-w);display:flex;align-items:center;gap:8px;flex:none}
+.nut-tron{
+  width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;
+  background:#fff;border:1.5px solid var(--vien);color:#1e293b;
+  box-shadow:0 2px 0 #cbd5e1,0 4px 10px rgba(15,23,42,.06);transition:transform .1s
+}
+.nut-tron:active{transform:translateY(2px);box-shadow:0 0 0 #cbd5e1}
+.nut-tron svg{width:20px;height:20px}
+.nut-tron.tat{opacity:.48}
+.tieu-de{
+  flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
+  height:44px;border-radius:16px;background:#fff;border:1.5px solid var(--vien);padding:0 8px;
+  box-shadow:0 4px 12px rgba(15,23,42,.05)
+}
+.tieu-de .doi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--xanh);flex:none}
+.tieu-de .doi:hover{background:#eff6ff}
+.tieu-de .giua{flex:1;min-width:0;text-align:center;line-height:1.1;padding:2px 4px;border-radius:10px}
+.tieu-de .giua:hover{background:#f8fafc}
+.tieu-de b{display:block;font:800 18px/1.1 "Baloo 2",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0f234c}
+.tieu-de small{display:block;font-size:11.5px;font-weight:700;color:var(--mo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap{display:inline-block;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:800;color:#fff;margin-left:5px;vertical-align:1px}
+.cap1{background:#16a34a}.cap2{background:#d97706}.cap3{background:#ea580c}.cap4{background:#dc2626}
+
+/* Màn chọn cấp độ & màn chơi */
+.chon-man{width:100%;max-width:var(--khung-w);display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
+.thanh-cap-do{
+  width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+  background:#fff;border:1.5px solid var(--vien);padding:5px;border-radius:18px;
+  box-shadow:0 4px 12px rgba(15,23,42,.05)
+}
+.btn-cd{
+  padding:8px 4px;border-radius:13px;font-size:12.5px;font-weight:800;color:var(--mo);
+  text-align:center;white-space:nowrap;transition:background-color .14s,color .14s,box-shadow .14s;line-height:1.2
+}
+.btn-cd span{display:block;font-size:10.5px;font-weight:700;opacity:.82}
+.btn-cd:hover{color:#0f234c;background:#f1f5f9}
+.btn-cd.dang-chon{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.28)}
+.btn-cd.dang-chon span{opacity:.92}
+
+.banner-sao{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1.5px solid var(--vien);border-radius:16px;padding:10px 14px;
+  box-shadow:0 4px 12px rgba(15,23,42,.05)
+}
+.banner-trai{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:#0f234c}
+.banner-sao b{font:800 18px/1 "Baloo 2",sans-serif;color:#d97706}
+.tien-cap{flex:1;max-width:160px;height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.tien-cap i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .25s ease}
+
+.luoi-chon-man{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.the-man{
+  aspect-ratio:1;border-radius:16px;background:#fff;border:1.5px solid var(--vien);
+  box-shadow:0 3px 0 #cbd5e1,0 5px 12px rgba(15,23,42,.05);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform .12s,border-color .14s,box-shadow .14s
+}
+.the-man:hover{transform:translateY(-2px);border-color:#93c5fd}
+.the-man:active{transform:translateY(2px);box-shadow:0 0 0 #cbd5e1}
+.the-man .so-man{font:800 21px/1 "Baloo 2",sans-serif;color:#0f234c}
+.the-man .sao-man{font-size:11px;letter-spacing:1px;color:#cbd5e1}
+.the-man.hoan-thanh{background:#f0fdf4;border-color:#86efac;box-shadow:0 3px 0 #86efac}
+.the-man.hoan-thanh .sao-man{color:#f59e0b}
+.the-man.hoan-hao{background:#fefce8;border-color:#fcd34d;box-shadow:0 3px 0 #fcd34d}
+
+/* Khu vực chơi game */
+.choi-game{width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--gap)}
+.hud-bar{
+  width:100%;max-width:var(--board);display:flex;flex-direction:column;gap:7px;
+  background:#fff;border:1.5px solid var(--vien);border-radius:16px;padding:8px 12px;
+  box-shadow:0 4px 12px rgba(15,23,42,.05)
+}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hud-item{display:flex;align-items:baseline;gap:5px}
+.hud-item .nhan{font-size:11px;font-weight:700;color:var(--mo);text-transform:uppercase;letter-spacing:.3px}
+.hud-item .tri{font:800 17px/1 "Baloo 2",sans-serif;color:#0f234c;font-variant-numeric:tabular-nums}
+.hud-item .tri.xanh{color:#16a34a}
+.hud-bottom{display:flex;align-items:center;gap:10px}
+.thanh-phu-track{flex:1;height:5px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.thanh-phu-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#16c47f);transition:width .2s ease}
+.danh-sach-mau-hud{display:flex;align-items:center;gap:6px;flex:none}
+.dot-hud{
+  width:13px;height:13px;border-radius:50%;position:relative;opacity:.48;
+  border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.15);
+  transition:transform .16s,opacity .16s,box-shadow .16s
+}
+.dot-hud.done{opacity:1;transform:scale(1.18);box-shadow:0 0 0 2px rgba(22,163,74,.45)}
+
+/* Bàn cờ midnight navy tối giản, tỷ lệ chuẩn */
+.khung-ban-co{
+  position:relative;width:var(--board);height:var(--board);flex:none;
+  background:linear-gradient(180deg,#132854 0%,#0b1938 100%);
+  border-radius:22px;border:1.5px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 7px 0 #08132d,0 16px 30px rgba(15,23,42,.22);
+  overflow:hidden;touch-action:none;contain:layout style paint
+}
+.luoi-o-vuong{
+  position:absolute;inset:0;display:grid;pointer-events:none;z-index:1
+}
+.o-luoi{box-shadow:inset 0 0 0 0.5px rgba(148,163,184,.14)}
+.svg-ong-nuoc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+
+/* Công cụ */
+.thanh-cong-cu{width:100%;max-width:var(--board);display:flex;justify-content:center;gap:8px;flex:none;overflow:visible}
+.nut{
+  height:42px;padding:0 14px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-weight:800;font-size:14px;background:#fff;border:1.5px solid var(--vien);color:#1e293b;flex:1;max-width:155px;
+  box-shadow:0 2px 0 #cbd5e1,0 4px 10px rgba(15,23,42,.04);transition:transform .1s,opacity .16s
+}
+.nut:active{transform:translateY(2px);box-shadow:0 0 0 #cbd5e1}
+.nut:disabled{opacity:.38;cursor:default}
+.nut svg{width:17px;height:17px;flex:none}
+.nut.chinh{background:linear-gradient(180deg,#fef08a 0%,#facc15 55%,#f59e0b 100%);border-color:#d97706;box-shadow:0 2px 0 #b45309;color:#451a03}
+.nut.xanh{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:#15803d;box-shadow:0 2px 0 #166534;color:#fff}
+.ghi-chu{font-size:12px;color:var(--mo);text-align:center;font-weight:600;flex:none;line-height:1.25}
+
+/* Hộp thoại thắng & luật chơi */
+.phu{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.5);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.hop{
+  width:min(420px,100%);max-height:calc(100% - 20px);overflow:auto;
+  background:#fff;border-radius:24px;padding:22px 20px;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.24);animation:hienHop .22s ease-out
+}
+@keyframes hienHop{0%{transform:translateY(12px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
+.hop h2{font:800 24px/1.15 "Baloo 2",sans-serif;color:#0f234c;margin-bottom:6px}
+.hop p{color:var(--mo);font-weight:600;font-size:14px;line-height:1.5}
+.sao{font-size:34px;letter-spacing:4px;margin:6px 0}
+.sao .mo{opacity:.2;filter:grayscale(1)}
+.chi-tiet-thang{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;
+  background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:10px
+}
+.chi-tiet-thang small{display:block;font-size:11px;font-weight:700;color:var(--mo)}
+.chi-tiet-thang b{font:800 18px/1.2 "Baloo 2",sans-serif;color:#0f234c}
+.hang-nut{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.hang-nut .nut{max-width:none}
+
+/* Modal luật chơi sáng gọn */
+.hd-box{text-align:left;position:relative}
+.hd-dong{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  background:#f1f5f9;color:#475569;display:grid;place-items:center
+}
+.hd-dong:hover{background:#e2e8f0;color:#0f172a}
+.hd-muc{margin-top:10px;padding:11px 13px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0}
+.hd-muc b{display:block;font-size:13px;color:#0f234c;margin-bottom:3px}
+.hd-muc p{font-size:13px;color:#475569;line-height:1.45}
+
+.phao{position:fixed;inset:0;pointer-events:none;z-index:55}
+.bao{
+  position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:70;background:#0f234c;color:#fff;
+  font-weight:700;font-size:13px;padding:8px 15px;border-radius:999px;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center
+}
+.bao.hien{opacity:.96}
+
+@media (max-width:560px){
+  .trang{gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .nut-tron{width:40px;height:40px}.tieu-de{height:42px}.tieu-de b{font-size:16px}
+  .luoi-chon-man{gap:7px}.the-man .so-man{font-size:19px}
+  .btn-cd{font-size:11.5px;padding:7px 2px}.nut{height:40px;padding:0 10px;font-size:13px}
+  .ghi-chu{font-size:11.5px}
+}
+@media (max-height:560px){
+  body.choi .trang{justify-content:flex-start;gap:6px;padding:6px 10px}
+  .nut-tron{width:36px;height:36px}.tieu-de{height:38px}.nut{height:36px;font-size:13px}
+  .hud-bar{padding:6px 10px;gap:5px}.ghi-chu{font-size:11px}
+}
+@media (max-width:760px),(pointer:coarse){.phu{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(15,23,42,.62)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/goi-y-qc.js?v=1"></script>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/noi-ong-nuoc">
+  <meta property="og:url" content="https://gochoctap.vn/noi-ong-nuoc">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Nối ống nước", "description": "Chơi Nối Ống Nước (Flow) miễn phí: 60 màn qua 4 cấp 5x5 đến 8x8. Vẽ đường ống nối các cặp van cùng màu không cắt nhau, phủ kín bàn cờ để đạt 3 sao.", "url": "https://gochoctap.vn/noi-ong-nuoc", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Nối ống nước", "item": "https://gochoctap.vn/noi-ong-nuoc"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="trang">
+  <!-- Thanh đầu -->
+  <div class="dau">
+    <button class="nut-tron" id="btnQuayLai" aria-label="Quay lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="tieu-de">
+      <button class="doi" id="btnManTruoc" hidden aria-label="Màn trước"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></button>
+      <button class="giua" id="btnTieuDe" aria-label="Chọn màn"><b id="txtTieuDe">Nối Ống Nước</b><small id="txtPhuDe">60 màn tư duy</small></button>
+      <button class="doi" id="btnManSau" hidden aria-label="Màn sau"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></button>
+    </div>
+    <button class="nut-tron" id="btnMoHuongDan" aria-label="Hướng dẫn cách chơi" title="Luật chơi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><circle cx="12" cy="16.8" r=".8" fill="currentColor" stroke="none"/></svg></button>
+    <button class="nut-tron" id="btnAmThanh" aria-label="Bật/tắt âm thanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="songAm" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+  </div>
+
+  <!-- Màn 1: Chọn Cấp Độ & Màn Chơi -->
+  <div id="manChonMan" class="chon-man">
+    <div class="thanh-cap-do" role="tablist" aria-label="Chọn cấp độ">
+      <button class="btn-cd dang-chon" data-capdo="1">Dễ<span>5×5</span></button>
+      <button class="btn-cd" data-capdo="2">Vừa<span>6×6</span></button>
+      <button class="btn-cd" data-capdo="3">Khó<span>7×7</span></button>
+      <button class="btn-cd" data-capdo="4">Chuyên gia<span>8×8</span></button>
+    </div>
+
+    <div class="banner-sao">
+      <div class="banner-trai"><span>⭐</span><span>Tổng sao</span><b id="txtTongSao">0/180</b></div>
+      <div class="tien-cap" aria-hidden="true"><i id="thanhSaoCap" style="width:0%"></i></div>
+    </div>
+
+    <div class="luoi-chon-man" id="danhSachTheMan"></div>
+  </div>
+
+  <!-- Màn 2: Chơi Game -->
+  <div id="manChoiGame" class="choi-game" hidden>
+    <div class="hud-bar">
+      <div class="hud-top">
+        <div class="hud-item"><span class="nhan">Đường nối</span><span class="tri" id="hudPipes">0/3</span></div>
+        <div class="hud-item"><span class="nhan">Phủ kín</span><span class="tri" id="hudFlow">0%</span></div>
+        <div class="hud-item"><span class="nhan">Số bước</span><span class="tri" id="hudMoves">0</span></div>
+      </div>
+      <div class="hud-bottom">
+        <div class="thanh-phu-track"><div class="thanh-phu-fill" id="hudProgressBar"></div></div>
+        <div class="danh-sach-mau-hud" id="hudColorCapsules" aria-label="Trạng thái các màu"></div>
+      </div>
+    </div>
+
+    <div class="khung-ban-co" id="banCoContainer">
+      <div class="luoi-o-vuong" id="luoiOVuong"></div>
+      <svg class="svg-ong-nuoc" id="svgOngNuoc" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs id="svgDefs"></defs>
+        <g id="svgCells"></g>
+        <g id="svgPipes"></g>
+        <g id="svgNodes"></g>
+        <g id="svgActive"></g>
+      </svg>
+    </div>
+
+    <div class="thanh-cong-cu">
+      <button id="btnGoiY" class="nut chinh" title="Gợi ý một đường"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Gợi ý</span></button>
+      <button id="btnHoanTac" class="nut" title="Hoàn tác bước trước" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Hoàn tác</span></button>
+      <button id="btnLamLai" class="nut" title="Xoá chơi lại màn này"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Làm lại</span></button>
+    </div>
+
+    <p class="ghi-chu">Chạm vào chấm màu và kéo nối đến chấm cùng màu · vuốt lùi để rút ống</p>
+  </div>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Nối Ống Nước">
+  <span class="game-seo-guide__badge">Tư duy Logic · Học sinh Tiểu học &amp; THCS</span>
+  <h1>Nối Ống Nước (Flow) – 60 màn kéo đường nối cặp màu lấp kín bàn cờ</h1>
+  <p>Nối Ống Nước (Flow) là trò chơi giải đố nối các cặp van cùng màu trên bảng vuông sao cho những đường ống không cắt nhau và phủ kín 100% ô trống. Khác hẳn với <a href="/xoay-ong-nuoc">Thợ Sửa Ống Nước (Pipe Plumber)</a> (xoay từng khớp ống lắp sẵn), ở trò này bé tự do kéo tay vẽ đường nối nhiều cặp màu riêng biệt.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Mỗi bàn cờ chứa nhiều cặp chấm van tròn cùng màu (đỏ, xanh dương, vàng, xanh lá...). Bé nối thông tất cả các cặp van cùng màu mà không để hai màu cắt ngang hay đè lên nhau.</p>
+  <ul>
+    <li><strong>60 màn chơi 4 cấp độ:</strong> Chia đều mỗi cấp 15 màn: <strong>Dễ (5×5)</strong>, <strong>Vừa (6×6)</strong>, <strong>Khó (7×7)</strong> và <strong>Chuyên gia (8×8)</strong> với số lượng màu tăng dần.</li>
+    <li><strong>Kéo thả mượt mà:</strong> Chạm vào van màu hoặc thân ống đang vẽ rồi kéo liền mạch qua các ô tới van đích cùng màu; vuốt lùi lại để thu ngắn hoặc kéo đè để đổi hướng ống.</li>
+    <li><strong>Công cụ &amp; chấm 3 sao:</strong> Dùng nút <strong>Hoàn tác</strong> để lùi 1 bước, nút <strong>Làm lại</strong> xóa màn hiện tại, hoặc <strong>Gợi ý</strong> nối sẵn 1 cặp màu. Hoàn thành nối đủ cặp và lấp kín 100% ô trên bàn đạt trọn 3 sao.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Ưu tiên nối các cặp van nằm ở góc bàn hoặc sát mép ngoài chạy men dọc viền trước; nhờ vậy phần trung tâm thông thoáng nhường chỗ cho các cặp màu phải vòng qua nhau. Nếu còn sót ô trống dù đã nối hết màu, thử kéo một đường ống gần đó vòng qua phủ nốt ô trống để đủ 3 sao.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Rèn tư duy hoạch định tuyến đường song song, tránh xung đột tài nguyên (không gian ô lưới) và phát triển logic suy luận đa bước.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Nối Ống Nước (Flow) khác gì Thợ Sửa Ống Nước?</strong> Ở trò Flow này, bé kéo vẽ đường nối từng cặp chấm nhiều màu sao cho kín hết mọi ô; còn Pipe Plumber xoay 90° các đoạn ống có sẵn cho 1 dòng nước.</p>
+  <p><strong>Đã nối hết các màu nhưng sao chưa được 3 sao?</strong> Bé cần điền đường ống phủ kín toàn bộ 100% số ô trên bảng chứ không chỉ nối tới đích.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/xoay-ong-nuoc">Thợ Sửa Ống Nước</a>
+    <a href="/ve-mot-net">Vẽ Một Nét</a>
+    <a href="/phan-loai-nuoc-mau">Phân Loại Nước Màu</a>
+    <a href="/sokoban">Đẩy thùng vào kho</a>
+  </div>
+</section>
+
+<!-- Popup Thắng -->
+<div id="popupThang" class="phu" hidden>
+  <div class="hop" role="dialog" aria-modal="true" aria-labelledby="popupTieuDe">
+    <div class="sao" id="popupSao"></div>
+    <h2 id="popupTieuDe">Xuất sắc!</h2>
+    <p id="popupThongDiep"></p>
+    <div class="chi-tiet-thang">
+      <div><small>Thời gian</small><b id="popTime">00:00</b></div>
+      <div><small>Số bước</small><b id="popMoves">0/0</b></div>
+      <div><small>Phủ kín</small><b id="popFlow">100%</b></div>
+    </div>
+    <div class="hang-nut">
+      <button id="btnChoiLaiMan" class="nut">Chơi lại</button>
+      <button id="btnManTiepTheo" class="nut xanh">Màn tiếp theo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hướng dẫn -->
+<div id="modalHuongDan" class="phu" hidden>
+  <div class="hop hd-box" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+    <button id="btnDongHuongDan" class="hd-dong" aria-label="Đóng hướng dẫn">✕</button>
+    <h2 id="modalHdTitle">Cách chơi Nối Ống Nước</h2>
+    <p>Nối các cặp van cùng màu mà không để các đường ống cắt nhau.</p>
+    <div class="hd-muc">
+      <b>🎯 Mục tiêu</b>
+      <p>Lấp kín 100% các ô trên bàn cờ bằng các đường ống liên tục để đạt tối đa 3 sao.</p>
+    </div>
+    <div class="hd-muc">
+      <b>🖐️ Thao tác mượt</b>
+      <p>Chạm vào đầu van màu hoặc thân ống đang vẽ rồi kéo liền tay; vuốt lùi lại để thu ngắn hoặc kéo đè để đổi hướng.</p>
+    </div>
+    <div class="hd-muc">
+      <b>💡 Mẹo nhỏ</b>
+      <p>Ưu tiên đi sát mép bàn cờ cho các cặp điểm nằm ngoài rìa, nhường khoảng trống trung tâm cho các đường cắt chéo.</p>
+    </div>
+    <div class="hang-nut"><button id="btnBatDauChoi" class="nut xanh">Đã hiểu, bắt đầu chơi</button></div>
+  </div>
+</div>
+
+<canvas class="phao" id="fireworksCanvas"></canvas>
+<div class="bao" id="bao" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const ALL_LEVELS = [{"id": 1, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 1, "ten": "Màn 1", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [3, 2], "p2": [1, 2], "length": 11}, {"color": 1, "p1": [0, 0], "p2": [4, 0], "length": 7}, {"color": 2, "p1": [3, 3], "p2": [0, 2], "length": 7}], "solutions": [{"color": 0, "path": [[3, 2], [4, 2], [4, 3], [4, 4], [3, 4], [2, 4], [1, 4], [0, 4], [0, 3], [1, 3], [1, 2]]}, {"color": 1, "path": [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [4, 1], [4, 0]]}, {"color": 2, "path": [[3, 3], [2, 3], [2, 2], [2, 1], [1, 1], [0, 1], [0, 2]]}]}, {"id": 2, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 2, "ten": "Màn 2", "size": 5, "numColors": 4, "pairs": [{"color": 0, "p1": [3, 3], "p2": [3, 0], "length": 6}, {"color": 1, "p1": [1, 4], "p2": [2, 1], "length": 9}, {"color": 2, "p1": [4, 4], "p2": [1, 1], "length": 7}, {"color": 3, "p1": [3, 1], "p2": [2, 2], "length": 3}], "solutions": [{"color": 0, "path": [[3, 3], [4, 3], [4, 2], [4, 1], [4, 0], [3, 0]]}, {"color": 1, "path": [[1, 4], [0, 4], [0, 3], [0, 2], [0, 1], [0, 0], [1, 0], [2, 0], [2, 1]]}, {"color": 2, "path": [[4, 4], [3, 4], [2, 4], [2, 3], [1, 3], [1, 2], [1, 1]]}, {"color": 3, "path": [[3, 1], [3, 2], [2, 2]]}]}, {"id": 3, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 3, "ten": "Màn 3", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [2, 2], "p2": [4, 3], "length": 12}, {"color": 1, "p1": [0, 0], "p2": [4, 0], "length": 5}, {"color": 2, "p1": [0, 2], "p2": [4, 1], "length": 8}], "solutions": [{"color": 0, "path": [[2, 2], [1, 2], [1, 3], [0, 3], [0, 4], [1, 4], [2, 4], [2, 3], [3, 3], [3, 4], [4, 4], [4, 3]]}, {"color": 1, "path": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]]}, {"color": 2, "path": [[0, 2], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2], [4, 2], [4, 1]]}]}, {"id": 4, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 4, "ten": "Màn 4", "size": 5, "numColors": 4, "pairs": [{"color": 0, "p1": [4, 1], "p2": [4, 3], "length": 3}, {"color": 1, "p1": [3, 2], "p2": [1, 1], "length": 8}, {"color": 2, "p1": [4, 4], "p2": [0, 4], "length": 9}, {"color": 3, "p1": [2, 0], "p2": [4, 0], "length": 5}], "solutions": [{"color": 0, "path": [[4, 1], [4, 2], [4, 3]]}, {"color": 1, "path": [[3, 2], [2, 2], [1, 2], [0, 2], [0, 1], [0, 0], [1, 0], [1, 1]]}, {"color": 2, "path": [[4, 4], [3, 4], [3, 3], [2, 3], [2, 4], [1, 4], [1, 3], [0, 3], [0, 4]]}, {"color": 3, "path": [[2, 0], [2, 1], [3, 1], [3, 0], [4, 0]]}]}, {"id": 5, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 5, "ten": "Màn 5", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [3, 1], "p2": [1, 3], "length": 13}, {"color": 1, "p1": [4, 4], "p2": [2, 2], "length": 9}, {"color": 2, "p1": [1, 0], "p2": [0, 1], "length": 3}], "solutions": [{"color": 0, "path": [[3, 1], [4, 1], [4, 0], [3, 0], [2, 0], [2, 1], [1, 1], [1, 2], [0, 2], [0, 3], [0, 4], [1, 4], [1, 3]]}, {"color": 1, "path": [[4, 4], [4, 3], [4, 2], [3, 2], [3, 3], [3, 4], [2, 4], [2, 3], [2, 2]]}, {"color": 2, "path": [[1, 0], [0, 0], [0, 1]]}]}, {"id": 6, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 6, "ten": "Màn 6", "size": 5, "numColors": 4, "pairs": [{"color": 0, "p1": [0, 1], "p2": [3, 0], "length": 5}, {"color": 1, "p1": [4, 0], "p2": [3, 2], "length": 4}, {"color": 2, "p1": [4, 4], "p2": [2, 4], "length": 5}, {"color": 3, "p1": [0, 2], "p2": [3, 1], "length": 11}], "solutions": [{"color": 0, "path": [[0, 1], [0, 0], [1, 0], [2, 0], [3, 0]]}, {"color": 1, "path": [[4, 0], [4, 1], [4, 2], [3, 2]]}, {"color": 2, "path": [[4, 4], [4, 3], [3, 3], [3, 4], [2, 4]]}, {"color": 3, "path": [[0, 2], [0, 3], [0, 4], [1, 4], [1, 3], [2, 3], [2, 2], [1, 2], [1, 1], [2, 1], [3, 1]]}]}, {"id": 7, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 7, "ten": "Màn 7", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [3, 1], "p2": [1, 2], "length": 10}, {"color": 1, "p1": [3, 3], "p2": [4, 0], "length": 7}, {"color": 2, "p1": [3, 2], "p2": [1, 3], "length": 8}], "solutions": [{"color": 0, "path": [[3, 1], [3, 0], [2, 0], [2, 1], [1, 1], [1, 0], [0, 0], [0, 1], [0, 2], [1, 2]]}, {"color": 1, "path": [[3, 3], [3, 4], [4, 4], [4, 3], [4, 2], [4, 1], [4, 0]]}, {"color": 2, "path": [[3, 2], [2, 2], [2, 3], [2, 4], [1, 4], [0, 4], [0, 3], [1, 3]]}]}, {"id": 8, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 8, "ten": "Màn 8", "size": 5, "numColors": 4, "pairs": [{"color": 0, "p1": [3, 1], "p2": [3, 3], "length": 5}, {"color": 1, "p1": [1, 0], "p2": [0, 4], "length": 8}, {"color": 2, "p1": [2, 2], "p2": [4, 0], "length": 7}, {"color": 3, "p1": [2, 3], "p2": [4, 3], "length": 5}], "solutions": [{"color": 0, "path": [[3, 1], [4, 1], [4, 2], [3, 2], [3, 3]]}, {"color": 1, "path": [[1, 0], [0, 0], [0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [0, 4]]}, {"color": 2, "path": [[2, 2], [1, 2], [1, 1], [2, 1], [2, 0], [3, 0], [4, 0]]}, {"color": 3, "path": [[2, 3], [2, 4], [3, 4], [4, 4], [4, 3]]}]}, {"id": 9, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 9, "ten": "Màn 9", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [4, 2], "p2": [0, 1], "length": 8}, {"color": 1, "p1": [2, 2], "p2": [3, 3], "length": 7}, {"color": 2, "p1": [3, 2], "p2": [1, 3], "length": 10}], "solutions": [{"color": 0, "path": [[4, 2], [4, 1], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [0, 1]]}, {"color": 1, "path": [[2, 2], [2, 3], [2, 4], [3, 4], [4, 4], [4, 3], [3, 3]]}, {"color": 2, "path": [[3, 2], [3, 1], [2, 1], [1, 1], [1, 2], [0, 2], [0, 3], [0, 4], [1, 4], [1, 3]]}]}, {"id": 10, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 10, "ten": "Màn 10", "size": 5, "numColors": 4, "pairs": [{"color": 0, "p1": [0, 3], "p2": [2, 2], "length": 8}, {"color": 1, "p1": [4, 3], "p2": [2, 4], "length": 4}, {"color": 2, "p1": [0, 1], "p2": [4, 2], "length": 8}, {"color": 3, "p1": [4, 0], "p2": [0, 0], "length": 5}], "solutions": [{"color": 0, "path": [[0, 3], [0, 4], [1, 4], [1, 3], [2, 3], [3, 3], [3, 2], [2, 2]]}, {"color": 1, "path": [[4, 3], [4, 4], [3, 4], [2, 4]]}, {"color": 2, "path": [[0, 1], [0, 2], [1, 2], [1, 1], [2, 1], [3, 1], [4, 1], [4, 2]]}, {"color": 3, "path": [[4, 0], [3, 0], [2, 0], [1, 0], [0, 0]]}]}, {"id": 11, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 11, "ten": "Màn 11", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [4, 0], "p2": [4, 4], "length": 11}, {"color": 1, "p1": [3, 4], "p2": [3, 2], "length": 3}, {"color": 2, "p1": [0, 4], "p2": [0, 0], "length": 11}], "solutions": [{"color": 0, "path": [[4, 0], [3, 0], [2, 0], [1, 0], [1, 1], [2, 1], [3, 1], [4, 1], [4, 2], [4, 3], [4, 4]]}, {"color": 1, "path": [[3, 4], [3, 3], [3, 2]]}, {"color": 2, "path": [[0, 4], [1, 4], [2, 4], [2, 3], [2, 2], [1, 2], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0]]}]}, {"id": 12, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 12, "ten": "Màn 12", "size": 5, "numColors": 4, "pairs": [{"color": 0, "p1": [2, 1], "p2": [3, 3], "length": 8}, {"color": 1, "p1": [3, 1], "p2": [4, 4], "length": 7}, {"color": 2, "p1": [0, 2], "p2": [0, 0], "length": 5}, {"color": 3, "p1": [1, 2], "p2": [1, 4], "length": 5}], "solutions": [{"color": 0, "path": [[2, 1], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [3, 3]]}, {"color": 1, "path": [[3, 1], [3, 2], [2, 2], [2, 3], [2, 4], [3, 4], [4, 4]]}, {"color": 2, "path": [[0, 2], [0, 1], [1, 1], [1, 0], [0, 0]]}, {"color": 3, "path": [[1, 2], [1, 3], [0, 3], [0, 4], [1, 4]]}]}, {"id": 13, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 13, "ten": "Màn 13", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [4, 0], "p2": [0, 3], "length": 10}, {"color": 1, "p1": [3, 3], "p2": [2, 4], "length": 9}, {"color": 2, "p1": [0, 4], "p2": [1, 2], "length": 6}], "solutions": [{"color": 0, "path": [[4, 0], [3, 0], [2, 0], [2, 1], [1, 1], [1, 0], [0, 0], [0, 1], [0, 2], [0, 3]]}, {"color": 1, "path": [[3, 3], [3, 2], [3, 1], [4, 1], [4, 2], [4, 3], [4, 4], [3, 4], [2, 4]]}, {"color": 2, "path": [[0, 4], [1, 4], [1, 3], [2, 3], [2, 2], [1, 2]]}]}, {"id": 14, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 14, "ten": "Màn 14", "size": 5, "numColors": 4, "pairs": [{"color": 0, "p1": [2, 0], "p2": [3, 2], "length": 6}, {"color": 1, "p1": [1, 0], "p2": [3, 1], "length": 4}, {"color": 2, "p1": [4, 4], "p2": [0, 4], "length": 7}, {"color": 3, "p1": [0, 0], "p2": [2, 3], "length": 8}], "solutions": [{"color": 0, "path": [[2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [3, 2]]}, {"color": 1, "path": [[1, 0], [1, 1], [2, 1], [3, 1]]}, {"color": 2, "path": [[4, 4], [4, 3], [3, 3], [3, 4], [2, 4], [1, 4], [0, 4]]}, {"color": 3, "path": [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3], [1, 2], [2, 2], [2, 3]]}]}, {"id": 15, "capDo": 1, "tenCapDo": "Dễ (5x5)", "badge": "🟢", "soMan": 15, "ten": "Màn 15", "size": 5, "numColors": 3, "pairs": [{"color": 0, "p1": [2, 0], "p2": [0, 2], "length": 7}, {"color": 1, "p1": [3, 4], "p2": [2, 2], "length": 10}, {"color": 2, "p1": [0, 4], "p2": [3, 2], "length": 8}], "solutions": [{"color": 0, "path": [[2, 0], [1, 0], [0, 0], [0, 1], [1, 1], [1, 2], [0, 2]]}, {"color": 1, "path": [[3, 4], [4, 4], [4, 3], [4, 2], [4, 1], [4, 0], [3, 0], [3, 1], [2, 1], [2, 2]]}, {"color": 2, "path": [[0, 4], [0, 3], [1, 3], [1, 4], [2, 4], [2, 3], [3, 3], [3, 2]]}]}, {"id": 16, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 1, "ten": "Màn 1", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [3, 5], "p2": [5, 1], "length": 11}, {"color": 1, "p1": [2, 1], "p2": [2, 3], "length": 9}, {"color": 2, "p1": [0, 0], "p2": [2, 2], "length": 13}, {"color": 3, "p1": [5, 0], "p2": [4, 1], "length": 3}], "solutions": [{"color": 0, "path": [[3, 5], [3, 4], [4, 4], [4, 5], [5, 5], [5, 4], [5, 3], [4, 3], [4, 2], [5, 2], [5, 1]]}, {"color": 1, "path": [[2, 1], [1, 1], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3]]}, {"color": 2, "path": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 5], [2, 5], [2, 4], [1, 4], [1, 3], [1, 2], [2, 2]]}, {"color": 3, "path": [[5, 0], [4, 0], [4, 1]]}]}, {"id": 17, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 2, "ten": "Màn 2", "size": 6, "numColors": 5, "pairs": [{"color": 0, "p1": [0, 0], "p2": [4, 4], "length": 11}, {"color": 1, "p1": [2, 4], "p2": [3, 3], "length": 3}, {"color": 2, "p1": [2, 3], "p2": [4, 3], "length": 5}, {"color": 3, "p1": [5, 5], "p2": [5, 0], "length": 6}, {"color": 4, "p1": [1, 4], "p2": [4, 1], "length": 11}], "solutions": [{"color": 0, "path": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [4, 4]]}, {"color": 1, "path": [[2, 4], [3, 4], [3, 3]]}, {"color": 2, "path": [[2, 3], [2, 2], [3, 2], [4, 2], [4, 3]]}, {"color": 3, "path": [[5, 5], [5, 4], [5, 3], [5, 2], [5, 1], [5, 0]]}, {"color": 4, "path": [[1, 4], [1, 3], [1, 2], [1, 1], [1, 0], [2, 0], [2, 1], [3, 1], [3, 0], [4, 0], [4, 1]]}]}, {"id": 18, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 3, "ten": "Màn 3", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [3, 5], "p2": [4, 4], "length": 11}, {"color": 1, "p1": [2, 1], "p2": [2, 5], "length": 13}, {"color": 2, "p1": [3, 2], "p2": [5, 0], "length": 7}, {"color": 3, "p1": [0, 0], "p2": [4, 0], "length": 5}], "solutions": [{"color": 0, "path": [[3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [4, 3], [3, 3], [2, 3], [2, 4], [3, 4], [4, 4]]}, {"color": 1, "path": [[2, 1], [2, 2], [1, 2], [1, 1], [0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [0, 4], [0, 5], [1, 5], [2, 5]]}, {"color": 2, "path": [[3, 2], [3, 1], [4, 1], [4, 2], [5, 2], [5, 1], [5, 0]]}, {"color": 3, "path": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]]}]}, {"id": 19, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 4, "ten": "Màn 4", "size": 6, "numColors": 5, "pairs": [{"color": 0, "p1": [2, 0], "p2": [0, 0], "length": 5}, {"color": 1, "p1": [1, 2], "p2": [0, 3], "length": 3}, {"color": 2, "p1": [0, 4], "p2": [2, 5], "length": 8}, {"color": 3, "p1": [4, 1], "p2": [5, 3], "length": 12}, {"color": 4, "p1": [3, 3], "p2": [5, 0], "length": 8}], "solutions": [{"color": 0, "path": [[2, 0], [1, 0], [1, 1], [0, 1], [0, 0]]}, {"color": 1, "path": [[1, 2], [0, 2], [0, 3]]}, {"color": 2, "path": [[0, 4], [0, 5], [1, 5], [1, 4], [1, 3], [2, 3], [2, 4], [2, 5]]}, {"color": 3, "path": [[4, 1], [5, 1], [5, 2], [4, 2], [4, 3], [4, 4], [3, 4], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3]]}, {"color": 4, "path": [[3, 3], [3, 2], [2, 2], [2, 1], [3, 1], [3, 0], [4, 0], [5, 0]]}]}, {"id": 20, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 5, "ten": "Màn 5", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [4, 2], "p2": [2, 4], "length": 7}, {"color": 1, "p1": [3, 5], "p2": [1, 4], "length": 6}, {"color": 2, "p1": [2, 1], "p2": [0, 2], "length": 14}, {"color": 3, "p1": [5, 0], "p2": [5, 4], "length": 9}], "solutions": [{"color": 0, "path": [[4, 2], [3, 2], [2, 2], [2, 3], [3, 3], [3, 4], [2, 4]]}, {"color": 1, "path": [[3, 5], [2, 5], [1, 5], [0, 5], [0, 4], [1, 4]]}, {"color": 2, "path": [[2, 1], [3, 1], [4, 1], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [0, 1], [1, 1], [1, 2], [1, 3], [0, 3], [0, 2]]}, {"color": 3, "path": [[5, 0], [5, 1], [5, 2], [5, 3], [4, 3], [4, 4], [4, 5], [5, 5], [5, 4]]}]}, {"id": 21, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 6, "ten": "Màn 6", "size": 6, "numColors": 5, "pairs": [{"color": 0, "p1": [3, 0], "p2": [2, 3], "length": 11}, {"color": 1, "p1": [4, 4], "p2": [5, 5], "length": 3}, {"color": 2, "p1": [4, 2], "p2": [4, 5], "length": 8}, {"color": 3, "p1": [0, 5], "p2": [0, 0], "length": 8}, {"color": 4, "p1": [5, 1], "p2": [3, 2], "length": 6}], "solutions": [{"color": 0, "path": [[3, 0], [2, 0], [2, 1], [2, 2], [1, 2], [1, 3], [1, 4], [1, 5], [2, 5], [2, 4], [2, 3]]}, {"color": 1, "path": [[4, 4], [5, 4], [5, 5]]}, {"color": 2, "path": [[4, 2], [5, 2], [5, 3], [4, 3], [3, 3], [3, 4], [3, 5], [4, 5]]}, {"color": 3, "path": [[0, 5], [0, 4], [0, 3], [0, 2], [0, 1], [1, 1], [1, 0], [0, 0]]}, {"color": 4, "path": [[5, 1], [5, 0], [4, 0], [4, 1], [3, 1], [3, 2]]}]}, {"id": 22, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 7, "ten": "Màn 7", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [1, 1], "p2": [2, 0], "length": 5}, {"color": 1, "p1": [2, 4], "p2": [1, 2], "length": 10}, {"color": 2, "p1": [5, 5], "p2": [5, 0], "length": 16}, {"color": 3, "p1": [1, 0], "p2": [0, 3], "length": 5}], "solutions": [{"color": 0, "path": [[1, 1], [2, 1], [3, 1], [3, 0], [2, 0]]}, {"color": 1, "path": [[2, 4], [2, 5], [1, 5], [0, 5], [0, 4], [1, 4], [1, 3], [2, 3], [2, 2], [1, 2]]}, {"color": 2, "path": [[5, 5], [4, 5], [3, 5], [3, 4], [3, 3], [3, 2], [4, 2], [4, 3], [4, 4], [5, 4], [5, 3], [5, 2], [5, 1], [4, 1], [4, 0], [5, 0]]}, {"color": 3, "path": [[1, 0], [0, 0], [0, 1], [0, 2], [0, 3]]}]}, {"id": 23, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 8, "ten": "Màn 8", "size": 6, "numColors": 5, "pairs": [{"color": 0, "p1": [5, 5], "p2": [0, 5], "length": 6}, {"color": 1, "p1": [3, 0], "p2": [0, 4], "length": 10}, {"color": 2, "p1": [5, 0], "p2": [4, 3], "length": 5}, {"color": 3, "p1": [1, 3], "p2": [5, 3], "length": 9}, {"color": 4, "p1": [4, 0], "p2": [2, 1], "length": 6}], "solutions": [{"color": 0, "path": [[5, 5], [4, 5], [3, 5], [2, 5], [1, 5], [0, 5]]}, {"color": 1, "path": [[3, 0], [2, 0], [1, 0], [0, 0], [0, 1], [1, 1], [1, 2], [0, 2], [0, 3], [0, 4]]}, {"color": 2, "path": [[5, 0], [5, 1], [5, 2], [4, 2], [4, 3]]}, {"color": 3, "path": [[1, 3], [1, 4], [2, 4], [2, 3], [3, 3], [3, 4], [4, 4], [5, 4], [5, 3]]}, {"color": 4, "path": [[4, 0], [4, 1], [3, 1], [3, 2], [2, 2], [2, 1]]}]}, {"id": 24, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 9, "ten": "Màn 9", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [0, 1], "p2": [1, 4], "length": 11}, {"color": 1, "p1": [2, 0], "p2": [4, 1], "length": 8}, {"color": 2, "p1": [5, 3], "p2": [2, 3], "length": 10}, {"color": 3, "p1": [3, 1], "p2": [0, 0], "length": 7}], "solutions": [{"color": 0, "path": [[0, 1], [0, 2], [1, 2], [1, 3], [0, 3], [0, 4], [0, 5], [1, 5], [2, 5], [2, 4], [1, 4]]}, {"color": 1, "path": [[2, 0], [3, 0], [4, 0], [5, 0], [5, 1], [5, 2], [4, 2], [4, 1]]}, {"color": 2, "path": [[5, 3], [5, 4], [5, 5], [4, 5], [3, 5], [3, 4], [4, 4], [4, 3], [3, 3], [2, 3]]}, {"color": 3, "path": [[3, 1], [3, 2], [2, 2], [2, 1], [1, 1], [1, 0], [0, 0]]}]}, {"id": 25, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 10, "ten": "Màn 10", "size": 6, "numColors": 5, "pairs": [{"color": 0, "p1": [3, 4], "p2": [2, 2], "length": 8}, {"color": 1, "p1": [1, 0], "p2": [1, 5], "length": 10}, {"color": 2, "p1": [3, 0], "p2": [5, 2], "length": 5}, {"color": 3, "p1": [3, 3], "p2": [5, 5], "length": 7}, {"color": 4, "p1": [2, 0], "p2": [4, 1], "length": 6}], "solutions": [{"color": 0, "path": [[3, 4], [3, 5], [2, 5], [2, 4], [1, 4], [1, 3], [2, 3], [2, 2]]}, {"color": 1, "path": [[1, 0], [0, 0], [0, 1], [1, 1], [1, 2], [0, 2], [0, 3], [0, 4], [0, 5], [1, 5]]}, {"color": 2, "path": [[3, 0], [4, 0], [5, 0], [5, 1], [5, 2]]}, {"color": 3, "path": [[3, 3], [4, 3], [5, 3], [5, 4], [4, 4], [4, 5], [5, 5]]}, {"color": 4, "path": [[2, 0], [2, 1], [3, 1], [3, 2], [4, 2], [4, 1]]}]}, {"id": 26, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 11, "ten": "Màn 11", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [4, 3], "p2": [0, 1], "length": 13}, {"color": 1, "p1": [3, 0], "p2": [4, 1], "length": 11}, {"color": 2, "p1": [3, 5], "p2": [0, 2], "length": 7}, {"color": 3, "p1": [5, 3], "p2": [4, 4], "length": 5}], "solutions": [{"color": 0, "path": [[4, 3], [3, 3], [3, 4], [2, 4], [1, 4], [1, 3], [2, 3], [2, 2], [1, 2], [1, 1], [1, 0], [0, 0], [0, 1]]}, {"color": 1, "path": [[3, 0], [2, 0], [2, 1], [3, 1], [3, 2], [4, 2], [5, 2], [5, 1], [5, 0], [4, 0], [4, 1]]}, {"color": 2, "path": [[3, 5], [2, 5], [1, 5], [0, 5], [0, 4], [0, 3], [0, 2]]}, {"color": 3, "path": [[5, 3], [5, 4], [5, 5], [4, 5], [4, 4]]}]}, {"id": 27, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 12, "ten": "Màn 12", "size": 6, "numColors": 5, "pairs": [{"color": 0, "p1": [1, 4], "p2": [5, 3], "length": 10}, {"color": 1, "p1": [3, 3], "p2": [0, 5], "length": 8}, {"color": 2, "p1": [0, 2], "p2": [2, 0], "length": 9}, {"color": 3, "p1": [1, 2], "p2": [4, 0], "length": 6}, {"color": 4, "p1": [5, 2], "p2": [5, 0], "length": 3}], "solutions": [{"color": 0, "path": [[1, 4], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [5, 4], [4, 4], [4, 3], [5, 3]]}, {"color": 1, "path": [[3, 3], [3, 4], [2, 4], [2, 3], [1, 3], [0, 3], [0, 4], [0, 5]]}, {"color": 2, "path": [[0, 2], [0, 1], [0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [3, 0], [2, 0]]}, {"color": 3, "path": [[1, 2], [2, 2], [3, 2], [4, 2], [4, 1], [4, 0]]}, {"color": 4, "path": [[5, 2], [5, 1], [5, 0]]}]}, {"id": 28, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 13, "ten": "Màn 13", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [0, 4], "p2": [2, 5], "length": 18}, {"color": 1, "p1": [1, 1], "p2": [2, 3], "length": 6}, {"color": 2, "p1": [0, 0], "p2": [4, 0], "length": 9}, {"color": 3, "p1": [1, 2], "p2": [2, 1], "length": 3}], "solutions": [{"color": 0, "path": [[0, 4], [0, 5], [1, 5], [1, 4], [2, 4], [3, 4], [3, 3], [3, 2], [4, 2], [5, 2], [5, 3], [4, 3], [4, 4], [5, 4], [5, 5], [4, 5], [3, 5], [2, 5]]}, {"color": 1, "path": [[1, 1], [0, 1], [0, 2], [0, 3], [1, 3], [2, 3]]}, {"color": 2, "path": [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [4, 1], [5, 1], [5, 0], [4, 0]]}, {"color": 3, "path": [[1, 2], [2, 2], [2, 1]]}]}, {"id": 29, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 14, "ten": "Màn 14", "size": 6, "numColors": 5, "pairs": [{"color": 0, "p1": [5, 3], "p2": [3, 3], "length": 7}, {"color": 1, "p1": [5, 2], "p2": [5, 0], "length": 5}, {"color": 2, "p1": [3, 5], "p2": [1, 4], "length": 10}, {"color": 3, "p1": [3, 1], "p2": [1, 0], "length": 4}, {"color": 4, "p1": [0, 0], "p2": [4, 3], "length": 10}], "solutions": [{"color": 0, "path": [[5, 3], [5, 4], [5, 5], [4, 5], [4, 4], [3, 4], [3, 3]]}, {"color": 1, "path": [[5, 2], [5, 1], [4, 1], [4, 0], [5, 0]]}, {"color": 2, "path": [[3, 5], [2, 5], [1, 5], [0, 5], [0, 4], [0, 3], [1, 3], [2, 3], [2, 4], [1, 4]]}, {"color": 3, "path": [[3, 1], [3, 0], [2, 0], [1, 0]]}, {"color": 4, "path": [[0, 0], [0, 1], [0, 2], [1, 2], [1, 1], [2, 1], [2, 2], [3, 2], [4, 2], [4, 3]]}]}, {"id": 30, "capDo": 2, "tenCapDo": "Vừa (6x6)", "badge": "🟡", "soMan": 15, "ten": "Màn 15", "size": 6, "numColors": 4, "pairs": [{"color": 0, "p1": [0, 0], "p2": [4, 4], "length": 11}, {"color": 1, "p1": [3, 2], "p2": [0, 5], "length": 11}, {"color": 2, "p1": [4, 2], "p2": [1, 2], "length": 8}, {"color": 3, "p1": [5, 4], "p2": [1, 5], "length": 6}], "solutions": [{"color": 0, "path": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [5, 1], [5, 2], [5, 3], [4, 3], [4, 4]]}, {"color": 1, "path": [[3, 2], [2, 2], [2, 3], [3, 3], [3, 4], [2, 4], [1, 4], [1, 3], [0, 3], [0, 4], [0, 5]]}, {"color": 2, "path": [[4, 2], [4, 1], [3, 1], [2, 1], [1, 1], [0, 1], [0, 2], [1, 2]]}, {"color": 3, "path": [[5, 4], [5, 5], [4, 5], [3, 5], [2, 5], [1, 5]]}]}, {"id": 31, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 1, "ten": "Màn 1", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [1, 5], "p2": [3, 4], "length": 12}, {"color": 1, "p1": [6, 6], "p2": [5, 4], "length": 10}, {"color": 2, "p1": [6, 0], "p2": [0, 2], "length": 15}, {"color": 3, "p1": [6, 1], "p2": [4, 2], "length": 6}, {"color": 4, "p1": [3, 5], "p2": [5, 6], "length": 6}], "solutions": [{"color": 0, "path": [[1, 5], [1, 6], [0, 6], [0, 5], [0, 4], [0, 3], [1, 3], [1, 4], [2, 4], [2, 3], [3, 3], [3, 4]]}, {"color": 1, "path": [[6, 6], [6, 5], [5, 5], [4, 5], [4, 4], [4, 3], [5, 3], [6, 3], [6, 4], [5, 4]]}, {"color": 2, "path": [[6, 0], [5, 0], [4, 0], [3, 0], [3, 1], [3, 2], [2, 2], [2, 1], [2, 0], [1, 0], [0, 0], [0, 1], [1, 1], [1, 2], [0, 2]]}, {"color": 3, "path": [[6, 1], [6, 2], [5, 2], [5, 1], [4, 1], [4, 2]]}, {"color": 4, "path": [[3, 5], [2, 5], [2, 6], [3, 6], [4, 6], [5, 6]]}]}, {"id": 32, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 2, "ten": "Màn 2", "size": 7, "numColors": 6, "pairs": [{"color": 0, "p1": [5, 4], "p2": [2, 6], "length": 6}, {"color": 1, "p1": [1, 6], "p2": [1, 3], "length": 6}, {"color": 2, "p1": [5, 1], "p2": [3, 0], "length": 6}, {"color": 3, "p1": [2, 5], "p2": [4, 3], "length": 7}, {"color": 4, "p1": [4, 6], "p2": [6, 0], "length": 9}, {"color": 5, "p1": [5, 3], "p2": [0, 0], "length": 15}], "solutions": [{"color": 0, "path": [[5, 4], [5, 5], [4, 5], [3, 5], [3, 6], [2, 6]]}, {"color": 1, "path": [[1, 6], [0, 6], [0, 5], [0, 4], [0, 3], [1, 3]]}, {"color": 2, "path": [[5, 1], [5, 0], [4, 0], [4, 1], [3, 1], [3, 0]]}, {"color": 3, "path": [[2, 5], [1, 5], [1, 4], [2, 4], [3, 4], [4, 4], [4, 3]]}, {"color": 4, "path": [[4, 6], [5, 6], [6, 6], [6, 5], [6, 4], [6, 3], [6, 2], [6, 1], [6, 0]]}, {"color": 5, "path": [[5, 3], [5, 2], [4, 2], [3, 2], [3, 3], [2, 3], [2, 2], [1, 2], [0, 2], [0, 1], [1, 1], [2, 1], [2, 0], [1, 0], [0, 0]]}]}, {"id": 33, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 3, "ten": "Màn 3", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [4, 4], "p2": [4, 0], "length": 11}, {"color": 1, "p1": [1, 5], "p2": [2, 1], "length": 12}, {"color": 2, "p1": [3, 3], "p2": [6, 5], "length": 14}, {"color": 3, "p1": [3, 0], "p2": [0, 1], "length": 5}, {"color": 4, "p1": [6, 2], "p2": [4, 2], "length": 7}], "solutions": [{"color": 0, "path": [[4, 4], [3, 4], [2, 4], [1, 4], [1, 3], [2, 3], [2, 2], [3, 2], [3, 1], [4, 1], [4, 0]]}, {"color": 1, "path": [[1, 5], [2, 5], [2, 6], [1, 6], [0, 6], [0, 5], [0, 4], [0, 3], [0, 2], [1, 2], [1, 1], [2, 1]]}, {"color": 2, "path": [[3, 3], [4, 3], [5, 3], [6, 3], [6, 4], [5, 4], [5, 5], [4, 5], [3, 5], [3, 6], [4, 6], [5, 6], [6, 6], [6, 5]]}, {"color": 3, "path": [[3, 0], [2, 0], [1, 0], [0, 0], [0, 1]]}, {"color": 4, "path": [[6, 2], [6, 1], [6, 0], [5, 0], [5, 1], [5, 2], [4, 2]]}]}, {"id": 34, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 4, "ten": "Màn 4", "size": 7, "numColors": 6, "pairs": [{"color": 0, "p1": [4, 6], "p2": [0, 6], "length": 11}, {"color": 1, "p1": [6, 4], "p2": [4, 1], "length": 8}, {"color": 2, "p1": [3, 1], "p2": [4, 3], "length": 4}, {"color": 3, "p1": [1, 1], "p2": [0, 3], "length": 10}, {"color": 4, "p1": [1, 3], "p2": [5, 6], "length": 10}, {"color": 5, "p1": [5, 1], "p2": [3, 0], "length": 6}], "solutions": [{"color": 0, "path": [[4, 6], [3, 6], [3, 5], [2, 5], [2, 6], [1, 6], [1, 5], [1, 4], [0, 4], [0, 5], [0, 6]]}, {"color": 1, "path": [[6, 4], [5, 4], [5, 3], [6, 3], [6, 2], [5, 2], [4, 2], [4, 1]]}, {"color": 2, "path": [[3, 1], [3, 2], [3, 3], [4, 3]]}, {"color": 3, "path": [[1, 1], [0, 1], [0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2], [0, 2], [0, 3]]}, {"color": 4, "path": [[1, 3], [2, 3], [2, 4], [3, 4], [4, 4], [4, 5], [5, 5], [6, 5], [6, 6], [5, 6]]}, {"color": 5, "path": [[5, 1], [6, 1], [6, 0], [5, 0], [4, 0], [3, 0]]}]}, {"id": 35, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 5, "ten": "Màn 5", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [6, 0], "p2": [3, 1], "length": 7}, {"color": 1, "p1": [1, 3], "p2": [1, 0], "length": 6}, {"color": 2, "p1": [2, 0], "p2": [0, 4], "length": 9}, {"color": 3, "p1": [3, 6], "p2": [6, 3], "length": 15}, {"color": 4, "p1": [5, 5], "p2": [6, 1], "length": 12}], "solutions": [{"color": 0, "path": [[6, 0], [5, 0], [5, 1], [4, 1], [4, 0], [3, 0], [3, 1]]}, {"color": 1, "path": [[1, 3], [0, 3], [0, 2], [0, 1], [0, 0], [1, 0]]}, {"color": 2, "path": [[2, 0], [2, 1], [1, 1], [1, 2], [2, 2], [2, 3], [2, 4], [1, 4], [0, 4]]}, {"color": 3, "path": [[3, 6], [2, 6], [1, 6], [0, 6], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [4, 6], [5, 6], [6, 6], [6, 5], [6, 4], [6, 3]]}, {"color": 4, "path": [[5, 5], [5, 4], [5, 3], [4, 3], [4, 4], [3, 4], [3, 3], [3, 2], [4, 2], [5, 2], [6, 2], [6, 1]]}]}, {"id": 36, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 6, "ten": "Màn 6", "size": 7, "numColors": 6, "pairs": [{"color": 0, "p1": [6, 3], "p2": [4, 0], "length": 8}, {"color": 1, "p1": [2, 3], "p2": [5, 1], "length": 6}, {"color": 2, "p1": [2, 0], "p2": [1, 2], "length": 8}, {"color": 3, "p1": [0, 5], "p2": [1, 0], "length": 7}, {"color": 4, "p1": [0, 6], "p2": [1, 3], "length": 5}, {"color": 5, "p1": [2, 6], "p2": [6, 6], "length": 15}], "solutions": [{"color": 0, "path": [[6, 3], [5, 3], [5, 2], [6, 2], [6, 1], [6, 0], [5, 0], [4, 0]]}, {"color": 1, "path": [[2, 3], [3, 3], [4, 3], [4, 2], [4, 1], [5, 1]]}, {"color": 2, "path": [[2, 0], [3, 0], [3, 1], [3, 2], [2, 2], [2, 1], [1, 1], [1, 2]]}, {"color": 3, "path": [[0, 5], [0, 4], [0, 3], [0, 2], [0, 1], [0, 0], [1, 0]]}, {"color": 4, "path": [[0, 6], [1, 6], [1, 5], [1, 4], [1, 3]]}, {"color": 5, "path": [[2, 6], [2, 5], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [6, 5], [5, 5], [4, 5], [3, 5], [3, 6], [4, 6], [5, 6], [6, 6]]}]}, {"id": 37, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 7, "ten": "Màn 7", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [4, 5], "p2": [2, 6], "length": 14}, {"color": 1, "p1": [0, 6], "p2": [0, 4], "length": 3}, {"color": 2, "p1": [3, 0], "p2": [6, 3], "length": 7}, {"color": 3, "p1": [0, 2], "p2": [1, 1], "length": 13}, {"color": 4, "p1": [4, 2], "p2": [0, 3], "length": 12}], "solutions": [{"color": 0, "path": [[4, 5], [5, 5], [5, 4], [6, 4], [6, 5], [6, 6], [5, 6], [4, 6], [3, 6], [3, 5], [2, 5], [1, 5], [1, 6], [2, 6]]}, {"color": 1, "path": [[0, 6], [0, 5], [0, 4]]}, {"color": 2, "path": [[3, 0], [4, 0], [5, 0], [6, 0], [6, 1], [6, 2], [6, 3]]}, {"color": 3, "path": [[0, 2], [0, 1], [0, 0], [1, 0], [2, 0], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [2, 2], [1, 2], [1, 1]]}, {"color": 4, "path": [[4, 2], [4, 1], [5, 1], [5, 2], [5, 3], [4, 3], [4, 4], [3, 4], [2, 4], [1, 4], [1, 3], [0, 3]]}]}, {"id": 38, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 8, "ten": "Màn 8", "size": 7, "numColors": 6, "pairs": [{"color": 0, "p1": [5, 0], "p2": [6, 4], "length": 8}, {"color": 1, "p1": [3, 1], "p2": [5, 3], "length": 11}, {"color": 2, "p1": [4, 6], "p2": [6, 6], "length": 3}, {"color": 3, "p1": [6, 5], "p2": [3, 6], "length": 7}, {"color": 4, "p1": [3, 3], "p2": [1, 5], "length": 5}, {"color": 5, "p1": [3, 4], "p2": [1, 0], "length": 15}], "solutions": [{"color": 0, "path": [[5, 0], [6, 0], [6, 1], [5, 1], [5, 2], [6, 2], [6, 3], [6, 4]]}, {"color": 1, "path": [[3, 1], [4, 1], [4, 0], [3, 0], [2, 0], [2, 1], [2, 2], [3, 2], [4, 2], [4, 3], [5, 3]]}, {"color": 2, "path": [[4, 6], [5, 6], [6, 6]]}, {"color": 3, "path": [[6, 5], [5, 5], [5, 4], [4, 4], [4, 5], [3, 5], [3, 6]]}, {"color": 4, "path": [[3, 3], [2, 3], [1, 3], [1, 4], [1, 5]]}, {"color": 5, "path": [[3, 4], [2, 4], [2, 5], [2, 6], [1, 6], [0, 6], [0, 5], [0, 4], [0, 3], [0, 2], [1, 2], [1, 1], [0, 1], [0, 0], [1, 0]]}]}, {"id": 39, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 9, "ten": "Màn 9", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [0, 6], "p2": [2, 5], "length": 12}, {"color": 1, "p1": [5, 6], "p2": [6, 4], "length": 6}, {"color": 2, "p1": [4, 2], "p2": [4, 6], "length": 5}, {"color": 3, "p1": [1, 5], "p2": [0, 0], "length": 13}, {"color": 4, "p1": [5, 0], "p2": [3, 2], "length": 13}], "solutions": [{"color": 0, "path": [[0, 6], [1, 6], [2, 6], [3, 6], [3, 5], [3, 4], [3, 3], [2, 3], [1, 3], [1, 4], [2, 4], [2, 5]]}, {"color": 1, "path": [[5, 6], [6, 6], [6, 5], [5, 5], [5, 4], [6, 4]]}, {"color": 2, "path": [[4, 2], [4, 3], [4, 4], [4, 5], [4, 6]]}, {"color": 3, "path": [[1, 5], [0, 5], [0, 4], [0, 3], [0, 2], [1, 2], [2, 2], [2, 1], [2, 0], [1, 0], [1, 1], [0, 1], [0, 0]]}, {"color": 4, "path": [[5, 0], [6, 0], [6, 1], [6, 2], [6, 3], [5, 3], [5, 2], [5, 1], [4, 1], [4, 0], [3, 0], [3, 1], [3, 2]]}]}, {"id": 40, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 10, "ten": "Màn 10", "size": 7, "numColors": 6, "pairs": [{"color": 0, "p1": [0, 0], "p2": [4, 1], "length": 8}, {"color": 1, "p1": [4, 3], "p2": [5, 0], "length": 5}, {"color": 2, "p1": [4, 6], "p2": [6, 5], "length": 4}, {"color": 3, "p1": [2, 4], "p2": [5, 5], "length": 11}, {"color": 4, "p1": [5, 3], "p2": [1, 6], "length": 16}, {"color": 5, "p1": [6, 0], "p2": [6, 4], "length": 5}], "solutions": [{"color": 0, "path": [[0, 0], [0, 1], [1, 1], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1]]}, {"color": 1, "path": [[4, 3], [4, 2], [5, 2], [5, 1], [5, 0]]}, {"color": 2, "path": [[4, 6], [5, 6], [6, 6], [6, 5]]}, {"color": 3, "path": [[2, 4], [2, 3], [1, 3], [1, 4], [1, 5], [2, 5], [2, 6], [3, 6], [3, 5], [4, 5], [5, 5]]}, {"color": 4, "path": [[5, 3], [5, 4], [4, 4], [3, 4], [3, 3], [3, 2], [3, 1], [2, 1], [2, 2], [1, 2], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 6]]}, {"color": 5, "path": [[6, 0], [6, 1], [6, 2], [6, 3], [6, 4]]}]}, {"id": 41, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 11, "ten": "Màn 11", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [6, 6], "p2": [5, 3], "length": 19}, {"color": 1, "p1": [4, 1], "p2": [2, 1], "length": 5}, {"color": 2, "p1": [2, 0], "p2": [1, 1], "length": 3}, {"color": 3, "p1": [0, 4], "p2": [0, 0], "length": 5}, {"color": 4, "p1": [0, 5], "p2": [3, 2], "length": 17}], "solutions": [{"color": 0, "path": [[6, 6], [6, 5], [6, 4], [5, 4], [5, 5], [5, 6], [4, 6], [4, 5], [4, 4], [4, 3], [4, 2], [5, 2], [5, 1], [5, 0], [6, 0], [6, 1], [6, 2], [6, 3], [5, 3]]}, {"color": 1, "path": [[4, 1], [4, 0], [3, 0], [3, 1], [2, 1]]}, {"color": 2, "path": [[2, 0], [1, 0], [1, 1]]}, {"color": 3, "path": [[0, 4], [0, 3], [0, 2], [0, 1], [0, 0]]}, {"color": 4, "path": [[0, 5], [0, 6], [1, 6], [1, 5], [1, 4], [1, 3], [1, 2], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 6], [3, 5], [3, 4], [3, 3], [3, 2]]}]}, {"id": 42, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 12, "ten": "Màn 12", "size": 7, "numColors": 6, "pairs": [{"color": 0, "p1": [1, 2], "p2": [6, 6], "length": 10}, {"color": 1, "p1": [5, 4], "p2": [3, 2], "length": 11}, {"color": 2, "p1": [3, 0], "p2": [6, 0], "length": 10}, {"color": 3, "p1": [0, 2], "p2": [2, 0], "length": 7}, {"color": 4, "p1": [0, 6], "p2": [1, 5], "length": 3}, {"color": 5, "p1": [1, 3], "p2": [1, 6], "length": 8}], "solutions": [{"color": 0, "path": [[1, 2], [2, 2], [2, 3], [3, 3], [3, 4], [3, 5], [3, 6], [4, 6], [5, 6], [6, 6]]}, {"color": 1, "path": [[5, 4], [6, 4], [6, 5], [5, 5], [4, 5], [4, 4], [4, 3], [4, 2], [4, 1], [3, 1], [3, 2]]}, {"color": 2, "path": [[3, 0], [4, 0], [5, 0], [5, 1], [5, 2], [5, 3], [6, 3], [6, 2], [6, 1], [6, 0]]}, {"color": 3, "path": [[0, 2], [0, 1], [0, 0], [1, 0], [1, 1], [2, 1], [2, 0]]}, {"color": 4, "path": [[0, 6], [0, 5], [1, 5]]}, {"color": 5, "path": [[1, 3], [0, 3], [0, 4], [1, 4], [2, 4], [2, 5], [2, 6], [1, 6]]}]}, {"id": 43, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 13, "ten": "Màn 13", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [3, 2], "p2": [0, 0], "length": 12}, {"color": 1, "p1": [1, 2], "p2": [0, 6], "length": 10}, {"color": 2, "p1": [6, 5], "p2": [3, 3], "length": 8}, {"color": 3, "p1": [5, 3], "p2": [6, 4], "length": 7}, {"color": 4, "p1": [2, 6], "p2": [2, 1], "length": 12}], "solutions": [{"color": 0, "path": [[3, 2], [3, 1], [4, 1], [5, 1], [6, 1], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0]]}, {"color": 1, "path": [[1, 2], [1, 1], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 5], [1, 6], [0, 6]]}, {"color": 2, "path": [[6, 5], [6, 6], [5, 6], [5, 5], [5, 4], [4, 4], [3, 4], [3, 3]]}, {"color": 3, "path": [[5, 3], [4, 3], [4, 2], [5, 2], [6, 2], [6, 3], [6, 4]]}, {"color": 4, "path": [[2, 6], [3, 6], [4, 6], [4, 5], [3, 5], [2, 5], [2, 4], [1, 4], [1, 3], [2, 3], [2, 2], [2, 1]]}]}, {"id": 44, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 14, "ten": "Màn 14", "size": 7, "numColors": 6, "pairs": [{"color": 0, "p1": [3, 4], "p2": [5, 5], "length": 8}, {"color": 1, "p1": [3, 6], "p2": [0, 6], "length": 6}, {"color": 2, "p1": [2, 1], "p2": [2, 5], "length": 11}, {"color": 3, "p1": [4, 0], "p2": [6, 4], "length": 7}, {"color": 4, "p1": [2, 3], "p2": [5, 1], "length": 8}, {"color": 5, "p1": [2, 2], "p2": [0, 0], "length": 9}], "solutions": [{"color": 0, "path": [[3, 4], [3, 5], [4, 5], [4, 6], [5, 6], [6, 6], [6, 5], [5, 5]]}, {"color": 1, "path": [[3, 6], [2, 6], [1, 6], [1, 5], [0, 5], [0, 6]]}, {"color": 2, "path": [[2, 1], [1, 1], [0, 1], [0, 2], [1, 2], [1, 3], [0, 3], [0, 4], [1, 4], [2, 4], [2, 5]]}, {"color": 3, "path": [[4, 0], [5, 0], [6, 0], [6, 1], [6, 2], [6, 3], [6, 4]]}, {"color": 4, "path": [[2, 3], [3, 3], [4, 3], [4, 4], [5, 4], [5, 3], [5, 2], [5, 1]]}, {"color": 5, "path": [[2, 2], [3, 2], [4, 2], [4, 1], [3, 1], [3, 0], [2, 0], [1, 0], [0, 0]]}]}, {"id": 45, "capDo": 3, "tenCapDo": "Khó (7x7)", "badge": "🟠", "soMan": 15, "ten": "Màn 15", "size": 7, "numColors": 5, "pairs": [{"color": 0, "p1": [3, 0], "p2": [2, 2], "length": 8}, {"color": 1, "p1": [0, 1], "p2": [0, 4], "length": 8}, {"color": 2, "p1": [3, 5], "p2": [6, 4], "length": 9}, {"color": 3, "p1": [2, 5], "p2": [0, 6], "length": 6}, {"color": 4, "p1": [4, 3], "p2": [1, 3], "length": 18}], "solutions": [{"color": 0, "path": [[3, 0], [2, 0], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [2, 2]]}, {"color": 1, "path": [[0, 1], [0, 0], [1, 0], [1, 1], [1, 2], [0, 2], [0, 3], [0, 4]]}, {"color": 2, "path": [[3, 5], [3, 6], [4, 6], [4, 5], [5, 5], [5, 6], [6, 6], [6, 5], [6, 4]]}, {"color": 3, "path": [[2, 5], [2, 6], [1, 6], [1, 5], [0, 5], [0, 6]]}, {"color": 4, "path": [[4, 3], [4, 2], [4, 1], [4, 0], [5, 0], [6, 0], [6, 1], [5, 1], [5, 2], [6, 2], [6, 3], [5, 3], [5, 4], [4, 4], [3, 4], [2, 4], [1, 4], [1, 3]]}]}, {"id": 46, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 1, "ten": "Màn 1", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [0, 0], "p2": [7, 0], "length": 8}, {"color": 1, "p1": [3, 4], "p2": [0, 5], "length": 13}, {"color": 2, "p1": [7, 5], "p2": [6, 7], "length": 8}, {"color": 3, "p1": [7, 3], "p2": [2, 1], "length": 8}, {"color": 4, "p1": [5, 3], "p2": [2, 4], "length": 15}, {"color": 5, "p1": [6, 3], "p2": [0, 4], "length": 12}], "solutions": [{"color": 0, "path": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0]]}, {"color": 1, "path": [[3, 4], [3, 5], [3, 6], [3, 7], [2, 7], [1, 7], [0, 7], [0, 6], [1, 6], [2, 6], [2, 5], [1, 5], [0, 5]]}, {"color": 2, "path": [[7, 5], [7, 4], [6, 4], [6, 5], [6, 6], [7, 6], [7, 7], [6, 7]]}, {"color": 3, "path": [[7, 3], [7, 2], [7, 1], [6, 1], [5, 1], [4, 1], [3, 1], [2, 1]]}, {"color": 4, "path": [[5, 3], [5, 4], [5, 5], [5, 6], [5, 7], [4, 7], [4, 6], [4, 5], [4, 4], [4, 3], [3, 3], [2, 3], [1, 3], [1, 4], [2, 4]]}, {"color": 5, "path": [[6, 3], [6, 2], [5, 2], [4, 2], [3, 2], [2, 2], [1, 2], [1, 1], [0, 1], [0, 2], [0, 3], [0, 4]]}]}, {"id": 47, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 2, "ten": "Màn 2", "size": 8, "numColors": 7, "pairs": [{"color": 0, "p1": [5, 1], "p2": [7, 0], "length": 10}, {"color": 1, "p1": [0, 5], "p2": [7, 4], "length": 13}, {"color": 2, "p1": [1, 1], "p2": [4, 1], "length": 6}, {"color": 3, "p1": [2, 6], "p2": [0, 7], "length": 8}, {"color": 4, "p1": [6, 6], "p2": [4, 7], "length": 6}, {"color": 5, "p1": [0, 0], "p2": [6, 2], "length": 11}, {"color": 6, "p1": [0, 1], "p2": [2, 4], "length": 10}], "solutions": [{"color": 0, "path": [[5, 1], [5, 2], [5, 3], [5, 4], [6, 4], [6, 3], [7, 3], [7, 2], [7, 1], [7, 0]]}, {"color": 1, "path": [[0, 5], [0, 4], [1, 4], [1, 5], [2, 5], [3, 5], [4, 5], [4, 6], [5, 6], [5, 5], [6, 5], [7, 5], [7, 4]]}, {"color": 2, "path": [[1, 1], [1, 2], [2, 2], [3, 2], [4, 2], [4, 1]]}, {"color": 3, "path": [[2, 6], [3, 6], [3, 7], [2, 7], [1, 7], [1, 6], [0, 6], [0, 7]]}, {"color": 4, "path": [[6, 6], [7, 6], [7, 7], [6, 7], [5, 7], [4, 7]]}, {"color": 5, "path": [[0, 0], [1, 0], [2, 0], [2, 1], [3, 1], [3, 0], [4, 0], [5, 0], [6, 0], [6, 1], [6, 2]]}, {"color": 6, "path": [[0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [4, 4], [3, 4], [2, 4]]}]}, {"id": 48, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 3, "ten": "Màn 3", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [3, 3], "p2": [2, 0], "length": 15}, {"color": 1, "p1": [5, 0], "p2": [6, 2], "length": 8}, {"color": 2, "p1": [5, 3], "p2": [7, 6], "length": 8}, {"color": 3, "p1": [5, 7], "p2": [3, 4], "length": 6}, {"color": 4, "p1": [7, 5], "p2": [7, 0], "length": 8}, {"color": 5, "p1": [0, 3], "p2": [4, 5], "length": 19}], "solutions": [{"color": 0, "path": [[3, 3], [4, 3], [4, 2], [3, 2], [2, 2], [2, 3], [1, 3], [1, 2], [0, 2], [0, 1], [0, 0], [1, 0], [1, 1], [2, 1], [2, 0]]}, {"color": 1, "path": [[5, 0], [4, 0], [3, 0], [3, 1], [4, 1], [5, 1], [5, 2], [6, 2]]}, {"color": 2, "path": [[5, 3], [6, 3], [6, 4], [6, 5], [6, 6], [6, 7], [7, 7], [7, 6]]}, {"color": 3, "path": [[5, 7], [5, 6], [5, 5], [5, 4], [4, 4], [3, 4]]}, {"color": 4, "path": [[7, 5], [7, 4], [7, 3], [7, 2], [7, 1], [6, 1], [6, 0], [7, 0]]}, {"color": 5, "path": [[0, 3], [0, 4], [0, 5], [1, 5], [1, 4], [2, 4], [2, 5], [3, 5], [3, 6], [2, 6], [1, 6], [0, 6], [0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [4, 6], [4, 5]]}]}, {"id": 49, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 4, "ten": "Màn 4", "size": 8, "numColors": 7, "pairs": [{"color": 0, "p1": [6, 4], "p2": [4, 5], "length": 10}, {"color": 1, "p1": [2, 7], "p2": [7, 7], "length": 6}, {"color": 2, "p1": [3, 6], "p2": [4, 3], "length": 9}, {"color": 3, "p1": [7, 2], "p2": [5, 2], "length": 13}, {"color": 4, "p1": [2, 2], "p2": [4, 0], "length": 9}, {"color": 5, "p1": [1, 5], "p2": [0, 7], "length": 6}, {"color": 6, "p1": [2, 4], "p2": [0, 0], "length": 11}], "solutions": [{"color": 0, "path": [[6, 4], [7, 4], [7, 5], [7, 6], [6, 6], [6, 5], [5, 5], [5, 6], [4, 6], [4, 5]]}, {"color": 1, "path": [[2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]]}, {"color": 2, "path": [[3, 6], [2, 6], [2, 5], [3, 5], [3, 4], [4, 4], [5, 4], [5, 3], [4, 3]]}, {"color": 3, "path": [[7, 2], [7, 3], [6, 3], [6, 2], [6, 1], [7, 1], [7, 0], [6, 0], [5, 0], [5, 1], [4, 1], [4, 2], [5, 2]]}, {"color": 4, "path": [[2, 2], [2, 3], [3, 3], [3, 2], [3, 1], [2, 1], [2, 0], [3, 0], [4, 0]]}, {"color": 5, "path": [[1, 5], [0, 5], [0, 6], [1, 6], [1, 7], [0, 7]]}, {"color": 6, "path": [[2, 4], [1, 4], [0, 4], [0, 3], [1, 3], [1, 2], [0, 2], [0, 1], [1, 1], [1, 0], [0, 0]]}]}, {"id": 50, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 5, "ten": "Màn 5", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [3, 2], "p2": [7, 0], "length": 7}, {"color": 1, "p1": [1, 0], "p2": [3, 0], "length": 7}, {"color": 2, "p1": [5, 1], "p2": [7, 4], "length": 6}, {"color": 3, "p1": [0, 4], "p2": [2, 4], "length": 9}, {"color": 4, "p1": [6, 6], "p2": [4, 6], "length": 19}, {"color": 5, "p1": [0, 0], "p2": [0, 7], "length": 16}], "solutions": [{"color": 0, "path": [[3, 2], [3, 1], [4, 1], [4, 0], [5, 0], [6, 0], [7, 0]]}, {"color": 1, "path": [[1, 0], [1, 1], [1, 2], [2, 2], [2, 1], [2, 0], [3, 0]]}, {"color": 2, "path": [[5, 1], [6, 1], [7, 1], [7, 2], [7, 3], [7, 4]]}, {"color": 3, "path": [[0, 4], [0, 5], [0, 6], [1, 6], [2, 6], [2, 5], [1, 5], [1, 4], [2, 4]]}, {"color": 4, "path": [[6, 6], [6, 7], [7, 7], [7, 6], [7, 5], [6, 5], [6, 4], [6, 3], [6, 2], [5, 2], [4, 2], [4, 3], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7], [4, 7], [4, 6]]}, {"color": 5, "path": [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [3, 3], [3, 4], [4, 4], [4, 5], [3, 5], [3, 6], [3, 7], [2, 7], [1, 7], [0, 7]]}]}, {"id": 51, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 6, "ten": "Màn 6", "size": 8, "numColors": 7, "pairs": [{"color": 0, "p1": [2, 6], "p2": [0, 4], "length": 7}, {"color": 1, "p1": [5, 6], "p2": [1, 4], "length": 7}, {"color": 2, "p1": [4, 1], "p2": [3, 3], "length": 6}, {"color": 3, "p1": [4, 5], "p2": [7, 2], "length": 13}, {"color": 4, "p1": [4, 2], "p2": [3, 4], "length": 4}, {"color": 5, "p1": [7, 5], "p2": [2, 7], "length": 14}, {"color": 6, "p1": [2, 4], "p2": [0, 0], "length": 13}], "solutions": [{"color": 0, "path": [[2, 6], [1, 6], [1, 7], [0, 7], [0, 6], [0, 5], [0, 4]]}, {"color": 1, "path": [[5, 6], [4, 6], [3, 6], [3, 5], [2, 5], [1, 5], [1, 4]]}, {"color": 2, "path": [[4, 1], [4, 0], [3, 0], [3, 1], [3, 2], [3, 3]]}, {"color": 3, "path": [[4, 5], [5, 5], [5, 4], [5, 3], [5, 2], [5, 1], [5, 0], [6, 0], [7, 0], [7, 1], [6, 1], [6, 2], [7, 2]]}, {"color": 4, "path": [[4, 2], [4, 3], [4, 4], [3, 4]]}, {"color": 5, "path": [[7, 5], [7, 4], [7, 3], [6, 3], [6, 4], [6, 5], [6, 6], [7, 6], [7, 7], [6, 7], [5, 7], [4, 7], [3, 7], [2, 7]]}, {"color": 6, "path": [[2, 4], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [1, 1], [1, 2], [2, 2], [2, 1], [2, 0], [1, 0], [0, 0]]}]}, {"id": 52, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 7, "ten": "Màn 7", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [5, 5], "p2": [7, 5], "length": 7}, {"color": 1, "p1": [7, 2], "p2": [6, 3], "length": 7}, {"color": 2, "p1": [5, 6], "p2": [0, 7], "length": 25}, {"color": 3, "p1": [4, 4], "p2": [7, 3], "length": 5}, {"color": 4, "p1": [4, 0], "p2": [1, 1], "length": 13}, {"color": 5, "p1": [3, 4], "p2": [5, 0], "length": 7}], "solutions": [{"color": 0, "path": [[5, 5], [6, 5], [6, 6], [6, 7], [7, 7], [7, 6], [7, 5]]}, {"color": 1, "path": [[7, 2], [7, 1], [7, 0], [6, 0], [6, 1], [6, 2], [6, 3]]}, {"color": 2, "path": [[5, 6], [5, 7], [4, 7], [3, 7], [3, 6], [4, 6], [4, 5], [3, 5], [2, 5], [1, 5], [1, 4], [2, 4], [2, 3], [1, 3], [1, 2], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 6], [2, 6], [2, 7], [1, 7], [0, 7]]}, {"color": 3, "path": [[4, 4], [5, 4], [6, 4], [7, 4], [7, 3]]}, {"color": 4, "path": [[4, 0], [3, 0], [3, 1], [4, 1], [4, 2], [3, 2], [2, 2], [2, 1], [2, 0], [1, 0], [0, 0], [0, 1], [1, 1]]}, {"color": 5, "path": [[3, 4], [3, 3], [4, 3], [5, 3], [5, 2], [5, 1], [5, 0]]}]}, {"id": 53, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 8, "ten": "Màn 8", "size": 8, "numColors": 7, "pairs": [{"color": 0, "p1": [6, 2], "p2": [5, 0], "length": 10}, {"color": 1, "p1": [6, 6], "p2": [7, 7], "length": 11}, {"color": 2, "p1": [4, 3], "p2": [2, 4], "length": 6}, {"color": 3, "p1": [7, 4], "p2": [3, 1], "length": 10}, {"color": 4, "p1": [0, 3], "p2": [2, 7], "length": 9}, {"color": 5, "p1": [3, 0], "p2": [0, 2], "length": 8}, {"color": 6, "p1": [4, 6], "p2": [3, 4], "length": 10}], "solutions": [{"color": 0, "path": [[6, 2], [7, 2], [7, 1], [7, 0], [6, 0], [6, 1], [5, 1], [4, 1], [4, 0], [5, 0]]}, {"color": 1, "path": [[6, 6], [7, 6], [7, 5], [6, 5], [6, 4], [5, 4], [5, 5], [5, 6], [5, 7], [6, 7], [7, 7]]}, {"color": 2, "path": [[4, 3], [3, 3], [2, 3], [1, 3], [1, 4], [2, 4]]}, {"color": 3, "path": [[7, 4], [7, 3], [6, 3], [5, 3], [5, 2], [4, 2], [3, 2], [2, 2], [2, 1], [3, 1]]}, {"color": 4, "path": [[0, 3], [0, 4], [0, 5], [1, 5], [1, 6], [0, 6], [0, 7], [1, 7], [2, 7]]}, {"color": 5, "path": [[3, 0], [2, 0], [1, 0], [0, 0], [0, 1], [1, 1], [1, 2], [0, 2]]}, {"color": 6, "path": [[4, 6], [4, 7], [3, 7], [3, 6], [2, 6], [2, 5], [3, 5], [4, 5], [4, 4], [3, 4]]}]}, {"id": 54, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 9, "ten": "Màn 9", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [3, 3], "p2": [4, 2], "length": 19}, {"color": 1, "p1": [4, 7], "p2": [6, 4], "length": 14}, {"color": 2, "p1": [1, 1], "p2": [5, 0], "length": 6}, {"color": 3, "p1": [6, 0], "p2": [6, 2], "length": 5}, {"color": 4, "p1": [0, 7], "p2": [3, 0], "length": 13}, {"color": 5, "p1": [4, 3], "p2": [6, 1], "length": 7}], "solutions": [{"color": 0, "path": [[3, 3], [3, 4], [3, 5], [4, 5], [4, 6], [3, 6], [3, 7], [2, 7], [1, 7], [1, 6], [2, 6], [2, 5], [1, 5], [1, 4], [2, 4], [2, 3], [2, 2], [3, 2], [4, 2]]}, {"color": 1, "path": [[4, 7], [5, 7], [6, 7], [7, 7], [7, 6], [6, 6], [5, 6], [5, 5], [6, 5], [7, 5], [7, 4], [7, 3], [6, 3], [6, 4]]}, {"color": 2, "path": [[1, 1], [2, 1], [3, 1], [4, 1], [4, 0], [5, 0]]}, {"color": 3, "path": [[6, 0], [7, 0], [7, 1], [7, 2], [6, 2]]}, {"color": 4, "path": [[0, 7], [0, 6], [0, 5], [0, 4], [0, 3], [1, 3], [1, 2], [0, 2], [0, 1], [0, 0], [1, 0], [2, 0], [3, 0]]}, {"color": 5, "path": [[4, 3], [4, 4], [5, 4], [5, 3], [5, 2], [5, 1], [6, 1]]}]}, {"id": 55, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 10, "ten": "Màn 10", "size": 8, "numColors": 7, "pairs": [{"color": 0, "p1": [7, 5], "p2": [6, 1], "length": 6}, {"color": 1, "p1": [1, 4], "p2": [1, 2], "length": 13}, {"color": 2, "p1": [0, 7], "p2": [2, 6], "length": 4}, {"color": 3, "p1": [4, 3], "p2": [3, 7], "length": 6}, {"color": 4, "p1": [4, 6], "p2": [7, 7], "length": 5}, {"color": 5, "p1": [4, 0], "p2": [7, 4], "length": 8}, {"color": 6, "p1": [7, 6], "p2": [1, 1], "length": 22}], "solutions": [{"color": 0, "path": [[7, 5], [6, 5], [6, 4], [6, 3], [6, 2], [6, 1]]}, {"color": 1, "path": [[1, 4], [0, 4], [0, 5], [0, 6], [1, 6], [1, 5], [2, 5], [2, 4], [2, 3], [1, 3], [0, 3], [0, 2], [1, 2]]}, {"color": 2, "path": [[0, 7], [1, 7], [2, 7], [2, 6]]}, {"color": 3, "path": [[4, 3], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7]]}, {"color": 4, "path": [[4, 6], [4, 7], [5, 7], [6, 7], [7, 7]]}, {"color": 5, "path": [[4, 0], [5, 0], [6, 0], [7, 0], [7, 1], [7, 2], [7, 3], [7, 4]]}, {"color": 6, "path": [[7, 6], [6, 6], [5, 6], [5, 5], [4, 5], [4, 4], [5, 4], [5, 3], [5, 2], [5, 1], [4, 1], [4, 2], [3, 2], [2, 2], [2, 1], [3, 1], [3, 0], [2, 0], [1, 0], [0, 0], [0, 1], [1, 1]]}]}, {"id": 56, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 11, "ten": "Màn 11", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [4, 3], "p2": [7, 0], "length": 19}, {"color": 1, "p1": [0, 7], "p2": [3, 7], "length": 12}, {"color": 2, "p1": [3, 2], "p2": [1, 0], "length": 17}, {"color": 3, "p1": [0, 4], "p2": [4, 5], "length": 8}, {"color": 4, "p1": [5, 7], "p2": [7, 7], "length": 3}, {"color": 5, "p1": [0, 2], "p2": [3, 3], "length": 5}], "solutions": [{"color": 0, "path": [[4, 3], [5, 3], [5, 4], [5, 5], [5, 6], [6, 6], [7, 6], [7, 5], [6, 5], [6, 4], [7, 4], [7, 3], [6, 3], [6, 2], [7, 2], [7, 1], [6, 1], [6, 0], [7, 0]]}, {"color": 1, "path": [[0, 7], [0, 6], [0, 5], [1, 5], [1, 6], [1, 7], [2, 7], [2, 6], [3, 6], [4, 6], [4, 7], [3, 7]]}, {"color": 2, "path": [[3, 2], [4, 2], [5, 2], [5, 1], [5, 0], [4, 0], [4, 1], [3, 1], [3, 0], [2, 0], [2, 1], [2, 2], [1, 2], [1, 1], [0, 1], [0, 0], [1, 0]]}, {"color": 3, "path": [[0, 4], [1, 4], [2, 4], [2, 5], [3, 5], [3, 4], [4, 4], [4, 5]]}, {"color": 4, "path": [[5, 7], [6, 7], [7, 7]]}, {"color": 5, "path": [[0, 2], [0, 3], [1, 3], [2, 3], [3, 3]]}]}, {"id": 57, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 12, "ten": "Màn 12", "size": 8, "numColors": 7, "pairs": [{"color": 0, "p1": [4, 0], "p2": [7, 4], "length": 14}, {"color": 1, "p1": [3, 6], "p2": [0, 7], "length": 5}, {"color": 2, "p1": [4, 4], "p2": [3, 3], "length": 3}, {"color": 3, "p1": [7, 5], "p2": [0, 4], "length": 17}, {"color": 4, "p1": [0, 5], "p2": [2, 6], "length": 6}, {"color": 5, "p1": [2, 3], "p2": [3, 2], "length": 7}, {"color": 6, "p1": [1, 0], "p2": [5, 1], "length": 12}], "solutions": [{"color": 0, "path": [[4, 0], [5, 0], [6, 0], [7, 0], [7, 1], [6, 1], [6, 2], [7, 2], [7, 3], [6, 3], [5, 3], [5, 4], [6, 4], [7, 4]]}, {"color": 1, "path": [[3, 6], [3, 7], [2, 7], [1, 7], [0, 7]]}, {"color": 2, "path": [[4, 4], [4, 3], [3, 3]]}, {"color": 3, "path": [[7, 5], [7, 6], [7, 7], [6, 7], [5, 7], [4, 7], [4, 6], [5, 6], [6, 6], [6, 5], [5, 5], [4, 5], [3, 5], [3, 4], [2, 4], [1, 4], [0, 4]]}, {"color": 4, "path": [[0, 5], [0, 6], [1, 6], [1, 5], [2, 5], [2, 6]]}, {"color": 5, "path": [[2, 3], [1, 3], [0, 3], [0, 2], [1, 2], [2, 2], [3, 2]]}, {"color": 6, "path": [[1, 0], [0, 0], [0, 1], [1, 1], [2, 1], [2, 0], [3, 0], [3, 1], [4, 1], [4, 2], [5, 2], [5, 1]]}]}, {"id": 58, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 13, "ten": "Màn 13", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [7, 3], "p2": [5, 0], "length": 14}, {"color": 1, "p1": [7, 6], "p2": [6, 4], "length": 8}, {"color": 2, "p1": [0, 7], "p2": [0, 2], "length": 12}, {"color": 3, "p1": [4, 5], "p2": [6, 2], "length": 8}, {"color": 4, "p1": [1, 2], "p2": [3, 5], "length": 12}, {"color": 5, "p1": [5, 6], "p2": [2, 6], "length": 10}], "solutions": [{"color": 0, "path": [[7, 3], [7, 2], [7, 1], [7, 0], [6, 0], [6, 1], [5, 1], [5, 2], [4, 2], [4, 1], [3, 1], [3, 0], [4, 0], [5, 0]]}, {"color": 1, "path": [[7, 6], [7, 7], [6, 7], [6, 6], [6, 5], [7, 5], [7, 4], [6, 4]]}, {"color": 2, "path": [[0, 7], [0, 6], [0, 5], [1, 5], [2, 5], [2, 4], [2, 3], [1, 3], [1, 4], [0, 4], [0, 3], [0, 2]]}, {"color": 3, "path": [[4, 5], [5, 5], [5, 4], [4, 4], [4, 3], [5, 3], [6, 3], [6, 2]]}, {"color": 4, "path": [[1, 2], [1, 1], [0, 1], [0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [3, 2], [3, 3], [3, 4], [3, 5]]}, {"color": 5, "path": [[5, 6], [5, 7], [4, 7], [4, 6], [3, 6], [3, 7], [2, 7], [1, 7], [1, 6], [2, 6]]}]}, {"id": 59, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 14, "ten": "Màn 14", "size": 8, "numColors": 7, "pairs": [{"color": 0, "p1": [5, 0], "p2": [3, 1], "length": 6}, {"color": 1, "p1": [2, 4], "p2": [3, 7], "length": 7}, {"color": 2, "p1": [7, 2], "p2": [5, 4], "length": 7}, {"color": 3, "p1": [0, 2], "p2": [3, 0], "length": 6}, {"color": 4, "p1": [1, 6], "p2": [1, 3], "length": 8}, {"color": 5, "p1": [4, 7], "p2": [6, 0], "length": 20}, {"color": 6, "p1": [1, 2], "p2": [4, 6], "length": 10}], "solutions": [{"color": 0, "path": [[5, 0], [4, 0], [4, 1], [4, 2], [3, 2], [3, 1]]}, {"color": 1, "path": [[2, 4], [1, 4], [1, 5], [2, 5], [2, 6], [2, 7], [3, 7]]}, {"color": 2, "path": [[7, 2], [6, 2], [6, 3], [7, 3], [7, 4], [6, 4], [5, 4]]}, {"color": 3, "path": [[0, 2], [0, 1], [0, 0], [1, 0], [2, 0], [3, 0]]}, {"color": 4, "path": [[1, 6], [1, 7], [0, 7], [0, 6], [0, 5], [0, 4], [0, 3], [1, 3]]}, {"color": 5, "path": [[4, 7], [5, 7], [6, 7], [7, 7], [7, 6], [7, 5], [6, 5], [6, 6], [5, 6], [5, 5], [4, 5], [4, 4], [4, 3], [5, 3], [5, 2], [5, 1], [6, 1], [7, 1], [7, 0], [6, 0]]}, {"color": 6, "path": [[1, 2], [1, 1], [2, 1], [2, 2], [2, 3], [3, 3], [3, 4], [3, 5], [3, 6], [4, 6]]}]}, {"id": 60, "capDo": 4, "tenCapDo": "Chuyên gia (8x8)", "badge": "🔴", "soMan": 15, "ten": "Màn 15", "size": 8, "numColors": 6, "pairs": [{"color": 0, "p1": [1, 0], "p2": [7, 2], "length": 13}, {"color": 1, "p1": [7, 3], "p2": [7, 7], "length": 13}, {"color": 2, "p1": [0, 0], "p2": [1, 4], "length": 18}, {"color": 3, "p1": [3, 5], "p2": [4, 7], "length": 4}, {"color": 4, "p1": [1, 2], "p2": [3, 4], "length": 5}, {"color": 5, "p1": [5, 1], "p2": [5, 3], "length": 11}], "solutions": [{"color": 0, "path": [[1, 0], [1, 1], [2, 1], [2, 0], [3, 0], [3, 1], [4, 1], [4, 0], [5, 0], [6, 0], [7, 0], [7, 1], [7, 2]]}, {"color": 1, "path": [[7, 3], [7, 4], [7, 5], [7, 6], [6, 6], [6, 5], [5, 5], [4, 5], [4, 6], [5, 6], [5, 7], [6, 7], [7, 7]]}, {"color": 2, "path": [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [1, 7], [0, 7], [0, 6], [1, 6], [1, 5], [0, 5], [0, 4], [1, 4]]}, {"color": 3, "path": [[3, 5], [3, 6], [3, 7], [4, 7]]}, {"color": 4, "path": [[1, 2], [2, 2], [3, 2], [3, 3], [3, 4]]}, {"color": 5, "path": [[5, 1], [6, 1], [6, 2], [6, 3], [6, 4], [5, 4], [4, 4], [4, 3], [4, 2], [5, 2], [5, 3]]}]}];
+
+const TEN_CAP = { 1: 'Dễ 5×5', 2: 'Vừa 6×6', 3: 'Khó 7×7', 4: 'Chuyên gia 8×8' };
+const PALETTE = [
+  { code: '#ff3b5c', light: '#ff99aa', dark: '#b81434', name: 'Đỏ' },
+  { code: '#2589ff', light: '#8bc2ff', dark: '#0f52b5', name: 'Xanh dương' },
+  { code: '#f5b800', light: '#ffe680', dark: '#b57e00', name: 'Vàng' },
+  { code: '#16c47f', light: '#84f2c3', dark: '#0a8552', name: 'Xanh lá' },
+  { code: '#ff7a21', light: '#ffba8a', dark: '#b84705', name: 'Cam' },
+  { code: '#9b51ff', light: '#cea3ff', dark: '#5c1eb8', name: 'Tím' },
+  { code: '#00c7e6', light: '#8ceeff', dark: '#007c94', name: 'Xanh ngọc' },
+  { code: '#f43fa5', light: '#ff9dd3', dark: '#ad146b', name: 'Hồng' }
+];
+
+/* ================= ÂM THANH (Web Audio) ================= */
+class SoundController {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+    try { this.enabled = localStorage.getItem('noi-ong-nuoc-am') !== '0'; } catch (e) {}
+  }
+  toggle() {
+    this.enabled = !this.enabled;
+    try { localStorage.setItem('noi-ong-nuoc-am', this.enabled ? '1' : '0'); } catch (e) {}
+    return this.enabled;
+  }
+  init() {
+    if (!this.ctx) {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (A) this.ctx = new A();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  }
+  playPop(freq = 440) {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    try {
+      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+      o.frequency.exponentialRampToValueAtTime(freq * 1.45, t + 0.065);
+      g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + 0.08);
+    } catch (e) {}
+  }
+  playWaterFlow() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    try {
+      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(520, t);
+      o.frequency.exponentialRampToValueAtTime(760, t + 0.11);
+      g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.1, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + 0.13);
+    } catch (e) {}
+  }
+  playSuccessPipe() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    try {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const t = this.ctx.currentTime + i * 0.055, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + 0.24);
+      });
+    } catch (e) {}
+  }
+  playWinLevel() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    try {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+        const t = this.ctx.currentTime + i * 0.08, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + 0.38);
+      });
+    } catch (e) {}
+  }
+}
+const sound = new SoundController();
+
+/* ================= PHÁO HOA ================= */
+let fwCanvas = null, fwCtx = null, fwAnimId = 0, fireworksList = [];
+function initFireworks() {
+  fwCanvas = document.getElementById('fireworksCanvas');
+  if (fwCanvas && fwCanvas.getContext) fwCtx = fwCanvas.getContext('2d');
+}
+function stopFireworks() {
+  cancelAnimationFrame(fwAnimId); fwAnimId = 0; fireworksList = [];
+  if (fwCtx && fwCanvas) fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+}
+function triggerWinFireworks() {
+  if (!fwCanvas || !fwCtx) return;
+  stopFireworks();
+  const dpr = window.devicePixelRatio || 1;
+  const W = fwCanvas.width = (window.innerWidth || 400) * dpr;
+  const H = fwCanvas.height = (window.innerHeight || 700) * dpr;
+  const cols = ['#ff3b5c', '#2589ff', '#f5b800', '#16c47f', '#ff7a21', '#9b51ff'];
+  const no = (x, y) => {
+    const c = cols[Math.floor(Math.random() * cols.length)];
+    for (let i = 0; i < 36; i++) {
+      const a = Math.random() * 6.283, v = (2 + Math.random() * 4) * dpr;
+      fireworksList.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 1, c: Math.random() < .25 ? '#fff' : c });
+    }
+  };
+  const start = performance.now();
+  let bursts = 0;
+  const step = (t) => {
+    fwAnimId = 0;
+    const elapsed = t - start;
+    fwCtx.clearRect(0, 0, W, H);
+    if (bursts < 5 && elapsed > bursts * 280) {
+      no(W * (0.2 + Math.random() * 0.6), H * (0.18 + Math.random() * 0.32));
+      bursts++;
+    }
+    for (let i = fireworksList.length - 1; i >= 0; i--) {
+      const p = fireworksList[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.06 * dpr; p.vx *= 0.985; p.a -= 0.014;
+      if (p.a <= 0) { fireworksList.splice(i, 1); continue; }
+      fwCtx.globalAlpha = p.a; fwCtx.fillStyle = p.c;
+      fwCtx.beginPath(); fwCtx.arc(p.x, p.y, 2.8 * dpr, 0, 6.283); fwCtx.fill();
+    }
+    if (elapsed < 3400 && (fireworksList.length || bursts < 5)) fwAnimId = requestAnimationFrame(step);
+    else fwCtx.clearRect(0, 0, W, H);
+  };
+  fwAnimId = requestAnimationFrame(step);
+}
+
+/* ================= TIỆN ÍCH ĐƯỜNG ỐNG MƯỢT ================= */
+function buildPipePath(path, cellW) {
+  if (!path || path.length < 2) return '';
+  const rad = cellW * 0.22;
+  const px = (pt) => (pt[1] + 0.5) * cellW;
+  const py = (pt) => (pt[0] + 0.5) * cellW;
+  let d = 'M ' + px(path[0]).toFixed(2) + ' ' + py(path[0]).toFixed(2);
+  for (let i = 1; i < path.length - 1; i++) {
+    const prev = path[i - 1], cur = path[i], next = path[i + 1];
+    const dx1 = cur[1] - prev[1], dy1 = cur[0] - prev[0];
+    const dx2 = next[1] - cur[1], dy2 = next[0] - cur[0];
+    if (dx1 === dx2 && dy1 === dy2) continue;
+    const cx = px(cur), cy = py(cur);
+    const ax = cx - dx1 * rad, ay = cy - dy1 * rad;
+    const bx = cx + dx2 * rad, by = cy + dy2 * rad;
+    d += ' L ' + ax.toFixed(2) + ' ' + ay.toFixed(2) +
+         ' Q ' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ' ' + bx.toFixed(2) + ' ' + by.toFixed(2);
+  }
+  const last = path[path.length - 1];
+  d += ' L ' + px(last).toFixed(2) + ' ' + py(last).toFixed(2);
+  return d;
+}
+
+/* ================= ĐÁP ỨNG BỐ CỤC ================= */
+let resizeRaf = 0;
+function tinhCo() {
+  const W0 = window.innerWidth || 390, H = window.innerHeight || 700;
+  const mob = W0 < 560, thap = H <= 560;
+  const W = Math.min(W0, 640) - (mob ? 20 : 28);
+  const chromeH = thap ? 174 : (mob ? 212 : 232);
+  const board = Math.max(230, Math.min(480, W, H - chromeH));
+  const khungW = Math.max(board, Math.min(W, 480));
+  const st = document.documentElement.style;
+  st.setProperty('--board', Math.round(board) + 'px');
+  st.setProperty('--khung-w', Math.round(khungW) + 'px');
+  return { board: Math.round(board), khungW: Math.round(khungW) };
+}
+
+/* ================= QUẢN LÝ TRÒ CHƠI ================= */
+class GameController {
+  constructor() {
+    this.capDoHienTai = 1;
+    this.manHienTai = null;
+    this.cellPaths = {};
+    this.undoStack = [];
+    this.moves = 0;
+    this.startTime = 0;
+    this.isDragging = false;
+    this.activeColor = null;
+    this.activePointerId = null;
+    this.boardRect = null;
+    this.renderRaf = 0;
+    this.winTimer = 0;
+    this.baoHen = 0;
+    this.storageKey = '5su_noi_ong_nuoc_progress';
+    this.progress = this.loadProgress();
+
+    this.initElements();
+    this.bindEvents();
+    tinhCo();
+    this.veManHinhChonMan();
+  }
+
+  loadProgress() {
+    try {
+      const data = localStorage.getItem(this.storageKey);
+      return data ? JSON.parse(data) : {};
+    } catch (e) { return {}; }
+  }
+  saveProgress() {
+    try { localStorage.setItem(this.storageKey, JSON.stringify(this.progress)); } catch (e) {}
+  }
+
+  initElements() {
+    const g = (id) => document.getElementById(id);
+    this.manChonMan = g('manChonMan');
+    this.manChoiGame = g('manChoiGame');
+    this.txtTieuDe = g('txtTieuDe');
+    this.txtPhuDe = g('txtPhuDe');
+    this.btnManTruoc = g('btnManTruoc');
+    this.btnManSau = g('btnManSau');
+    this.btnTieuDe = g('btnTieuDe');
+    this.txtTongSao = g('txtTongSao');
+    this.thanhSaoCap = g('thanhSaoCap');
+    this.danhSachTheMan = g('danhSachTheMan');
+
+    this.banCoContainer = g('banCoContainer');
+    this.luoiOVuong = g('luoiOVuong');
+    this.svgDefs = g('svgDefs');
+    this.svgCells = g('svgCells');
+    this.svgPipes = g('svgPipes');
+    this.svgNodes = g('svgNodes');
+    this.svgActive = g('svgActive');
+
+    this.hudPipes = g('hudPipes');
+    this.hudFlow = g('hudFlow');
+    this.hudMoves = g('hudMoves');
+    this.hudProgressBar = g('hudProgressBar');
+    this.hudColorCapsules = g('hudColorCapsules');
+    this.dotEls = {};
+
+    this.btnQuayLai = g('btnQuayLai');
+    this.btnAmThanh = g('btnAmThanh');
+    this.songAm = g('songAm');
+    this.btnMoHuongDan = g('btnMoHuongDan');
+    this.modalHuongDan = g('modalHuongDan');
+    this.btnDongHuongDan = g('btnDongHuongDan');
+    this.btnBatDauChoi = g('btnBatDauChoi');
+
+    this.btnGoiY = g('btnGoiY');
+    this.btnHoanTac = g('btnHoanTac');
+    this.btnLamLai = g('btnLamLai');
+
+    this.popupThang = g('popupThang');
+    this.btnChoiLaiMan = g('btnChoiLaiMan');
+    this.btnManTiepTheo = g('btnManTiepTheo');
+    this.baoEl = g('bao');
+
+    this.gy = window.GoiYQC ? window.GoiYQC.khoiTao({ ma: 'noi-ong-nuoc', nut: this.btnGoiY }) : null;
+    this.syncSoundIcon();
+  }
+
+  syncSoundIcon() {
+    this.btnAmThanh.classList.toggle('tat', !sound.enabled);
+    if (this.songAm) this.songAm.style.display = sound.enabled ? '' : 'none';
+  }
+
+  bao(text) {
+    if (!this.baoEl) return;
+    this.baoEl.textContent = text;
+    this.baoEl.classList.add('hien');
+    clearTimeout(this.baoHen);
+    this.baoHen = setTimeout(() => this.baoEl.classList.remove('hien'), 1800);
+  }
+
+  bindEvents() {
+    this.btnAmThanh.addEventListener('click', () => {
+      const b = sound.toggle();
+      this.syncSoundIcon();
+      if (b) sound.playPop(520);
+    });
+
+    this.btnQuayLai.addEventListener('click', () => {
+      if (!this.manChoiGame.hidden) {
+        this.veManHinhChonMan();
+      } else {
+        stopFireworks();
+        try { if (window.parent && window.parent !== window) { window.parent.postMessage({ hanhDong: 'veLai' }, '*'); return; } } catch (e) {}
+        if (history.length > 1) history.back(); else location.href = '/';
+      }
+    });
+
+    this.btnTieuDe.addEventListener('click', () => {
+      if (!this.manChoiGame.hidden) this.veManHinhChonMan();
+    });
+    this.btnManTruoc.addEventListener('click', () => this.chuyenManTheoBuoc(-1));
+    this.btnManSau.addEventListener('click', () => this.chuyenManTheoBuoc(1));
+
+    document.querySelectorAll('.btn-cd').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-cd').forEach((b) => b.classList.remove('dang-chon'));
+        btn.classList.add('dang-chon');
+        this.capDoHienTai = parseInt(btn.dataset.capdo, 10);
+        this.renderLevelSelect();
+      });
+    });
+
+    this.btnGoiY.addEventListener('click', () => this.dungGoiY());
+    this.btnHoanTac.addEventListener('click', () => this.undo());
+    this.btnLamLai.addEventListener('click', () => { this.resetLevel(); this.bao('Đã xoá đường ống màn này'); });
+
+    this.btnChoiLaiMan.addEventListener('click', () => {
+      this.popupThang.hidden = true;
+      this.resetLevel();
+    });
+    this.btnManTiepTheo.addEventListener('click', () => {
+      this.popupThang.hidden = true;
+      this.chuyenManTiepTheo();
+    });
+
+    const moHD = () => { this.modalHuongDan.hidden = false; };
+    const dongHD = () => { this.modalHuongDan.hidden = true; };
+    this.btnMoHuongDan.addEventListener('click', moHD);
+    this.btnDongHuongDan.addEventListener('click', dongHD);
+    this.btnBatDauChoi.addEventListener('click', dongHD);
+    this.modalHuongDan.addEventListener('click', (e) => { if (e.target === this.modalHuongDan) dongHD(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !this.modalHuongDan.hidden) dongHD();
+    });
+
+    const banCo = this.banCoContainer;
+    banCo.addEventListener('pointerdown', (e) => this.onPointerDown(e));
+    window.addEventListener('pointermove', (e) => this.onPointerMove(e), { passive: true });
+    window.addEventListener('pointerup', (e) => this.onPointerUp(e));
+    window.addEventListener('pointercancel', (e) => this.onPointerUp(e));
+  }
+
+  veManHinhChonMan() {
+    cancelAnimationFrame(this.renderRaf); this.renderRaf = 0;
+    clearTimeout(this.winTimer);
+    stopFireworks();
+    this.isDragging = false; this.activeColor = null; this.activePointerId = null;
+    document.body.classList.remove('choi');
+    this.manChoiGame.hidden = true;
+    this.popupThang.hidden = true;
+    this.manChonMan.hidden = false;
+    this.btnManTruoc.hidden = true;
+    this.btnManSau.hidden = true;
+    this.txtTieuDe.textContent = 'Nối Ống Nước';
+    this.txtPhuDe.textContent = '60 màn tư duy';
+    this.renderLevelSelect();
+  }
+
+  renderLevelSelect() {
+    const levelsInCap = ALL_LEVELS.filter((m) => m.capDo === this.capDoHienTai);
+    let totalStars = 0;
+    ALL_LEVELS.forEach((m) => { totalStars += (this.progress[m.id]?.stars || 0); });
+    this.txtTongSao.textContent = totalStars + '/' + (ALL_LEVELS.length * 3);
+    if (this.thanhSaoCap) this.thanhSaoCap.style.width = Math.round((totalStars / (ALL_LEVELS.length * 3)) * 100) + '%';
+
+    const frag = document.createDocumentFragment();
+    this.danhSachTheMan.innerHTML = '';
+    levelsInCap.forEach((m) => {
+      const stars = this.progress[m.id]?.stars || 0;
+      const starStr = stars === 3 ? '★★★' : (stars === 2 ? '★★☆' : (stars === 1 ? '★☆☆' : '☆☆☆'));
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'the-man' + (stars >= 1 ? ' hoan-thanh' : '') + (stars === 3 ? ' hoan-hao' : '');
+      card.innerHTML = '<div class="so-man">' + m.soMan + '</div><div class="sao-man">' + starStr + '</div>';
+      card.addEventListener('click', () => {
+        sound.playPop(480);
+        this.startLevel(m);
+      });
+      frag.appendChild(card);
+    });
+    this.danhSachTheMan.appendChild(frag);
+  }
+
+  startLevel(level) {
+    cancelAnimationFrame(this.renderRaf); this.renderRaf = 0;
+    clearTimeout(this.winTimer);
+    stopFireworks();
+    this.manHienTai = level;
+    this.capDoHienTai = level.capDo;
+    document.querySelectorAll('.btn-cd').forEach((b) => {
+      b.classList.toggle('dang-chon', parseInt(b.dataset.capdo, 10) === this.capDoHienTai);
+    });
+
+    this.cellPaths = {};
+    this.undoStack = [];
+    this.moves = 0;
+    this.startTime = Date.now();
+    this.isDragging = false;
+    this.activeColor = null;
+    this.activePointerId = null;
+
+    document.body.classList.add('choi');
+    this.manChonMan.hidden = true;
+    this.popupThang.hidden = true;
+    this.manChoiGame.hidden = false;
+    this.btnManTruoc.hidden = false;
+    this.btnManSau.hidden = false;
+
+    this.txtTieuDe.innerHTML = 'Màn ' + level.id + '<span class="cap cap' + level.capDo + '">' + TEN_CAP[level.capDo] + '</span>';
+    const saved = this.progress[level.id];
+    this.txtPhuDe.textContent = saved
+      ? ('Đã qua · ' + '★'.repeat(saved.stars) + ' · ' + level.numColors + ' đường ống')
+      : (level.size + '×' + level.size + ' · ' + level.numColors + ' cặp điểm màu');
+
+    tinhCo();
+    this.renderBoard();
+    this.buildColorDots();
+    this.renderAllNow();
+  }
+
+  buildColorDots() {
+    this.dotEls = {};
+    if (!this.hudColorCapsules || !this.manHienTai) return;
+    const frag = document.createDocumentFragment();
+    this.hudColorCapsules.innerHTML = '';
+    this.manHienTai.pairs.forEach((pair) => {
+      const col = PALETTE[pair.color % PALETTE.length];
+      const dot = document.createElement('span');
+      dot.className = 'dot-hud';
+      dot.style.backgroundColor = col.code;
+      dot.title = col.name;
+      this.dotEls[pair.color] = dot;
+      frag.appendChild(dot);
+    });
+    this.hudColorCapsules.appendChild(frag);
+  }
+
+  renderBoard() {
+    const size = this.manHienTai.size;
+    this.luoiOVuong.innerHTML = '';
+    this.luoiOVuong.style.gridTemplateColumns = 'repeat(' + size + ',1fr)';
+    this.luoiOVuong.style.gridTemplateRows = 'repeat(' + size + ',1fr)';
+    const frag = document.createDocumentFragment();
+    const total = size * size;
+    for (let i = 0; i < total; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'o-luoi';
+      frag.appendChild(cell);
+    }
+    this.luoiOVuong.appendChild(frag);
+
+    let defsHtml = '';
+    PALETTE.forEach((col, idx) => {
+      defsHtml += '<radialGradient id="pipeNodeGrad' + idx + '" cx="35%" cy="30%" r="70%">' +
+        '<stop offset="0%" stop-color="' + col.light + '"/>' +
+        '<stop offset="55%" stop-color="' + col.code + '"/>' +
+        '<stop offset="100%" stop-color="' + col.dark + '"/>' +
+        '</radialGradient>';
+    });
+    this.svgDefs.innerHTML = defsHtml;
+  }
+
+  scheduleRender() {
+    if (this.renderRaf) return;
+    this.renderRaf = requestAnimationFrame(() => {
+      this.renderRaf = 0;
+      if (this.manHienTai) this.renderAllNow();
+    });
+  }
+
+  renderAllNow() {
+    cancelAnimationFrame(this.renderRaf); this.renderRaf = 0;
+    this.renderSVG();
+    this.updateHUD();
+  }
+
+  renderSVG() {
+    if (!this.manHienTai) return;
+    const size = this.manHienTai.size;
+    const cellW = 100 / size;
+    const pipeW = cellW * 0.30;
+    const nodeR = cellW * 0.27;
+
+    let cellsHtml = '', pipesHtml = '', nodesHtml = '', activeHtml = '';
+
+    this.manHienTai.pairs.forEach((pair) => {
+      const colIdx = pair.color;
+      const col = PALETTE[colIdx % PALETTE.length];
+      const path = this.cellPaths[colIdx];
+      const isDone = this.isColorCompleted(colIdx);
+
+      if (path && path.length >= 2) {
+        const pad = cellW * 0.08, s = cellW - pad * 2, rx = cellW * 0.16;
+        const op = isDone ? 0.16 : 0.10;
+        for (let i = 0; i < path.length; i++) {
+          const cx = path[i][1] * cellW + pad, cy = path[i][0] * cellW + pad;
+          cellsHtml += '<rect x="' + cx.toFixed(2) + '" y="' + cy.toFixed(2) + '" width="' + s.toFixed(2) + '" height="' + s.toFixed(2) + '" rx="' + rx.toFixed(2) + '" fill="' + col.code + '" fill-opacity="' + op + '"/>';
+        }
+        const d = buildPipePath(path, cellW);
+        pipesHtml +=
+          '<path d="' + d + '" fill="none" stroke="' + col.code + '" stroke-opacity="' + (isDone ? 0.26 : 0.16) + '" stroke-width="' + (pipeW * 1.65).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="' + d + '" fill="none" stroke="' + col.code + '" stroke-width="' + pipeW.toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="' + d + '" fill="none" stroke="' + col.light + '" stroke-opacity="0.72" stroke-width="' + (pipeW * 0.28).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+
+      if (this.isDragging && this.activeColor === colIdx && path && path.length >= 1) {
+        const tip = path[path.length - 1];
+        const tx = (tip[1] + 0.5) * cellW, ty = (tip[0] + 0.5) * cellW;
+        activeHtml += '<circle cx="' + tx.toFixed(2) + '" cy="' + ty.toFixed(2) + '" r="' + (cellW * 0.37).toFixed(2) + '" fill="' + col.code + '" fill-opacity="0.24"/>';
+      }
+
+      const gradId = colIdx % PALETTE.length;
+      [pair.p1, pair.p2].forEach((pt) => {
+        const nx = (pt[1] + 0.5) * cellW, ny = (pt[0] + 0.5) * cellW;
+        if (isDone) {
+          nodesHtml += '<circle cx="' + nx.toFixed(2) + '" cy="' + ny.toFixed(2) + '" r="' + (nodeR * 1.32).toFixed(2) + '" fill="none" stroke="' + col.light + '" stroke-opacity="0.55" stroke-width="' + (cellW * 0.045).toFixed(2) + '"/>';
+        }
+        nodesHtml +=
+          '<circle cx="' + nx.toFixed(2) + '" cy="' + ny.toFixed(2) + '" r="' + nodeR.toFixed(2) + '" fill="url(#pipeNodeGrad' + gradId + ')" stroke="rgba(255,255,255,0.88)" stroke-width="' + (cellW * 0.04).toFixed(2) + '"/>' +
+          '<circle cx="' + (nx - nodeR * 0.28).toFixed(2) + '" cy="' + (ny - nodeR * 0.28).toFixed(2) + '" r="' + (nodeR * 0.24).toFixed(2) + '" fill="rgba(255,255,255,0.75)"/>' +
+          '<circle cx="' + nx.toFixed(2) + '" cy="' + ny.toFixed(2) + '" r="' + (nodeR * 0.22).toFixed(2) + '" fill="#ffffff" fill-opacity="0.92"/>';
+      });
+    });
+
+    this.svgCells.innerHTML = cellsHtml;
+    this.svgPipes.innerHTML = pipesHtml;
+    this.svgNodes.innerHTML = nodesHtml;
+    this.svgActive.innerHTML = activeHtml;
+  }
+
+  getCellFromPointer(e, useCached) {
+    const rect = (useCached && this.boardRect) ? this.boardRect : this.banCoContainer.getBoundingClientRect();
+    if (!rect || !rect.width || !rect.height) return null;
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    if (x < -12 || x > rect.width + 12 || y < -12 || y > rect.height + 12) return null;
+    const size = this.manHienTai.size;
+    const c = Math.max(0, Math.min(size - 1, Math.floor((x / rect.width) * size)));
+    const r = Math.max(0, Math.min(size - 1, Math.floor((y / rect.height) * size)));
+    return { r, c };
+  }
+
+  isEndpoint(r, c) {
+    const pairs = this.manHienTai.pairs;
+    for (let i = 0; i < pairs.length; i++) {
+      const p = pairs[i];
+      if ((p.p1[0] === r && p.p1[1] === c) || (p.p2[0] === r && p.p2[1] === c)) return p;
+    }
+    return null;
+  }
+
+  hasOtherColorAt(r, c, ignoreColor) {
+    for (const k in this.cellPaths) {
+      if (parseInt(k, 10) === ignoreColor) continue;
+      const path = this.cellPaths[k];
+      for (let i = 0; i < path.length; i++) if (path[i][0] === r && path[i][1] === c) return true;
+    }
+    return false;
+  }
+
+  onPointerDown(e) {
+    if (!this.manHienTai || e.button > 0) return;
+    this.boardRect = this.banCoContainer.getBoundingClientRect();
+    const cell = this.getCellFromPointer(e, true);
+    if (!cell) return;
+    const { r, c } = cell;
+
+    const ep = this.isEndpoint(r, c);
+    if (ep) {
+      e.preventDefault();
+      this.saveSnapshot();
+      this.isDragging = true;
+      this.activeColor = ep.color;
+      this.activePointerId = e.pointerId;
+      try { this.banCoContainer.setPointerCapture(e.pointerId); } catch (err) {}
+      this.moves++;
+      this.cellPaths[ep.color] = [[r, c]];
+      sound.playWaterFlow();
+      this.renderAllNow();
+      return;
+    }
+
+    for (const colIdx in this.cellPaths) {
+      const path = this.cellPaths[colIdx];
+      const idx = path.findIndex((pt) => pt[0] === r && pt[1] === c);
+      if (idx !== -1) {
+        e.preventDefault();
+        this.saveSnapshot();
+        this.isDragging = true;
+        this.activeColor = parseInt(colIdx, 10);
+        this.activePointerId = e.pointerId;
+        try { this.banCoContainer.setPointerCapture(e.pointerId); } catch (err) {}
+        this.moves++;
+        this.cellPaths[colIdx] = path.slice(0, idx + 1);
+        sound.playPop(520);
+        this.renderAllNow();
+        return;
+      }
+    }
+  }
+
+  stepOneCell(r, c) {
+    const curPath = this.cellPaths[this.activeColor];
+    if (!curPath || !curPath.length) return false;
+    const last = curPath[curPath.length - 1];
+    if (last[0] === r && last[1] === c) return false;
+    if (Math.abs(last[0] - r) + Math.abs(last[1] - c) !== 1) return false;
+
+    if (curPath.length >= 2) {
+      const prev = curPath[curPath.length - 2];
+      if (prev[0] === r && prev[1] === c) {
+        curPath.pop();
+        sound.playPop(350);
+        return true;
+      }
+    }
+
+    const selfIdx = curPath.findIndex((pt) => pt[0] === r && pt[1] === c);
+    if (selfIdx !== -1) {
+      this.cellPaths[this.activeColor] = curPath.slice(0, selfIdx + 1);
+      sound.playPop(350);
+      return true;
+    }
+
+    const ep = this.isEndpoint(r, c);
+    if (ep) {
+      if (ep.color !== this.activeColor) return false;
+      curPath.push([r, c]);
+      this.isDragging = false;
+      this.activeColor = null;
+      this.activePointerId = null;
+      sound.playSuccessPipe();
+      this.renderAllNow();
+      this.checkVictory();
+      return false;
+    }
+
+    for (const colIdx in this.cellPaths) {
+      if (parseInt(colIdx, 10) === this.activeColor) continue;
+      const otherPath = this.cellPaths[colIdx];
+      const matchIdx = otherPath.findIndex((pt) => pt[0] === r && pt[1] === c);
+      if (matchIdx !== -1) this.cellPaths[colIdx] = otherPath.slice(0, matchIdx);
+    }
+
+    curPath.push([r, c]);
+    sound.playPop(420 + Math.min(curPath.length * 18, 360));
+    return true;
+  }
+
+  moveToTargetCell(r, c) {
+    const curPath = this.cellPaths[this.activeColor];
+    if (!curPath || !curPath.length) return false;
+    const last = curPath[curPath.length - 1];
+    if (last[0] === r && last[1] === c) return false;
+
+    const dr = r - last[0], dc = c - last[1];
+    const dist = Math.abs(dr) + Math.abs(dc);
+    let changed = false;
+
+    if (dist === 1) {
+      changed = this.stepOneCell(r, c);
+    } else if ((dr === 0 || dc === 0) && dist <= 4) {
+      const sr = Math.sign(dr), sc = Math.sign(dc);
+      for (let k = 1; k <= dist; k++) {
+        const cont = this.stepOneCell(last[0] + sr * k, last[1] + sc * k);
+        changed = true;
+        if (!cont) break;
+      }
+    } else if (Math.abs(dr) === 1 && Math.abs(dc) === 1) {
+      const selfDiagIdx = curPath.findIndex((pt) => pt[0] === r && pt[1] === c);
+      if (selfDiagIdx !== -1) {
+        this.cellPaths[this.activeColor] = curPath.slice(0, selfDiagIdx + 1);
+        sound.playPop(350);
+        return true;
+      }
+      const candidates = [[last[0], c], [r, last[1]]];
+      let chosen = null;
+      for (let pass = 0; pass < 2 && !chosen; pass++) {
+        for (let i = 0; i < candidates.length; i++) {
+          const br = candidates[i][0], bc = candidates[i][1];
+          const ep = this.isEndpoint(br, bc);
+          if (ep) continue;
+          const onSelf = curPath.some((pt) => pt[0] === br && pt[1] === bc);
+          if (onSelf) continue;
+          if (pass === 0 && this.hasOtherColorAt(br, bc, this.activeColor)) continue;
+          chosen = [br, bc];
+          break;
+        }
+      }
+      if (chosen) {
+        const cont = this.stepOneCell(chosen[0], chosen[1]);
+        changed = true;
+        if (cont) this.stepOneCell(r, c);
+      }
+    }
+    return changed;
+  }
+
+  onPointerMove(e) {
+    if (!this.isDragging || this.activeColor === null) return;
+    if (this.activePointerId !== null && e.pointerId !== this.activePointerId) return;
+    const cell = this.getCellFromPointer(e, true);
+    if (!cell) return;
+    if (this.moveToTargetCell(cell.r, cell.c) && this.isDragging) {
+      this.scheduleRender();
+    }
+  }
+
+  onPointerUp(e) {
+    if (!this.isDragging) return;
+    if (this.activePointerId !== null && e && e.pointerId !== this.activePointerId) return;
+    this.isDragging = false;
+    this.activeColor = null;
+    this.activePointerId = null;
+    this.renderAllNow();
+    this.checkVictory();
+  }
+
+  saveSnapshot() {
+    const copy = {};
+    for (const k in this.cellPaths) copy[k] = this.cellPaths[k].map((pt) => [pt[0], pt[1]]);
+    this.undoStack.push({ paths: copy, moves: this.moves });
+    if (this.undoStack.length > 30) this.undoStack.shift();
+  }
+
+  undo() {
+    if (!this.undoStack.length) return;
+    const snap = this.undoStack.pop();
+    this.cellPaths = snap.paths;
+    this.moves = snap.moves;
+    sound.playPop(320);
+    this.renderAllNow();
+  }
+
+  resetLevel() {
+    this.saveSnapshot();
+    this.cellPaths = {};
+    this.moves = 0;
+    this.renderAllNow();
+    sound.playPop(300);
+  }
+
+  pathMatchesSolution(cur, solPath) {
+    if (!cur || cur.length !== solPath.length) return false;
+    let fwd = true, rev = true;
+    for (let i = 0; i < cur.length; i++) {
+      if (cur[i][0] !== solPath[i][0] || cur[i][1] !== solPath[i][1]) fwd = false;
+      const ri = cur.length - 1 - i;
+      if (cur[i][0] !== solPath[ri][0] || cur[i][1] !== solPath[ri][1]) rev = false;
+    }
+    return fwd || rev;
+  }
+
+  dungGoiY() {
+    if (!this.manHienTai) return;
+    const sols = this.manHienTai.solutions;
+    let target = sols.find((sol) => !this.isColorCompleted(sol.color));
+    if (!target) {
+      target = sols.find((sol) => !this.pathMatchesSolution(this.cellPaths[sol.color], sol.path));
+    }
+    if (!target) {
+      this.bao('Màn chơi đã hoàn thành!');
+      return;
+    }
+    if (this.gy && !this.gy.kiemTra()) return;
+    if (this.gy) this.gy.tru();
+
+    this.saveSnapshot();
+    const col = target.color;
+    this.cellPaths[col] = target.path.map((pt) => [pt[0], pt[1]]);
+    for (const otherCol in this.cellPaths) {
+      if (parseInt(otherCol, 10) === col) continue;
+      this.cellPaths[otherCol] = this.cellPaths[otherCol].filter(
+        (pt) => !target.path.some((spt) => spt[0] === pt[0] && spt[1] === pt[1])
+      );
+    }
+    this.moves++;
+    sound.playSuccessPipe();
+    this.renderAllNow();
+    this.checkVictory();
+  }
+
+  isColorCompleted(colIdx) {
+    const path = this.cellPaths[colIdx];
+    if (!path || path.length < 2) return false;
+    const cNum = parseInt(colIdx, 10);
+    const pair = this.manHienTai.pairs.find((p) => p.color === cNum);
+    if (!pair) return false;
+    const a = path[0], b = path[path.length - 1];
+    return (a[0] === pair.p1[0] && a[1] === pair.p1[1] && b[0] === pair.p2[0] && b[1] === pair.p2[1]) ||
+           (a[0] === pair.p2[0] && a[1] === pair.p2[1] && b[0] === pair.p1[0] && b[1] === pair.p1[1]);
+  }
+
+  updateHUD() {
+    if (!this.manHienTai) return;
+    const totalColors = this.manHienTai.numColors;
+    let connected = 0;
+    this.manHienTai.pairs.forEach((pair) => {
+      const done = this.isColorCompleted(pair.color);
+      if (done) connected++;
+      const dot = this.dotEls[pair.color];
+      if (dot) dot.classList.toggle('done', done);
+    });
+
+    const totalCells = this.manHienTai.size * this.manHienTai.size;
+    const occupied = new Set();
+    for (const k in this.cellPaths) {
+      this.cellPaths[k].forEach((pt) => occupied.add(pt[0] + ',' + pt[1]));
+    }
+    const flowPercent = Math.round((occupied.size / totalCells) * 100);
+
+    this.hudPipes.textContent = connected + '/' + totalColors;
+    this.hudPipes.className = (connected === totalColors) ? 'tri xanh' : 'tri';
+    this.hudFlow.textContent = flowPercent + '%';
+    this.hudFlow.className = (flowPercent === 100) ? 'tri xanh' : 'tri';
+    this.hudMoves.textContent = String(this.moves);
+    if (this.hudProgressBar) this.hudProgressBar.style.width = flowPercent + '%';
+    if (this.btnHoanTac) this.btnHoanTac.disabled = this.undoStack.length === 0;
+  }
+
+  checkVictory() {
+    if (!this.manHienTai) return;
+    const totalColors = this.manHienTai.numColors;
+    let connected = 0;
+    for (const pair of this.manHienTai.pairs) if (this.isColorCompleted(pair.color)) connected++;
+    if (connected !== totalColors) return;
+
+    const totalCells = this.manHienTai.size * this.manHienTai.size;
+    const occupied = new Set();
+    for (const k in this.cellPaths) this.cellPaths[k].forEach((pt) => occupied.add(pt[0] + ',' + pt[1]));
+    const flowPercent = Math.round((occupied.size / totalCells) * 100);
+
+    let stars = 1, title = 'Hoàn thành!', msg = 'Đã nối hết ống (' + flowPercent + '% ô). Hãy phủ kín 100% bàn cờ để đạt 3 sao!';
+    if (flowPercent === 100) {
+      if (this.moves <= totalColors) {
+        stars = 3; title = 'Hoàn hảo! 🎉';
+        msg = 'Xuất sắc! Phủ kín 100% bàn cờ với số bước tối ưu nhất.';
+      } else {
+        stars = 2; title = 'Rất tuyệt vời!';
+        msg = 'Đã phủ kín 100% bàn cờ! Thử nối gọn trong ' + totalColors + ' bước để đạt 3 sao.';
+      }
+    }
+
+    const prev = this.progress[this.manHienTai.id];
+    const prevStars = prev?.stars || 0;
+    const timeSpent = Math.max(1, Math.round((Date.now() - this.startTime) / 1000));
+    const timeStr = String(Math.floor(timeSpent / 60)).padStart(2, '0') + ':' + String(timeSpent % 60).padStart(2, '0');
+
+    if (!prev || stars > prevStars || (stars === prevStars && this.moves < prev.moves)) {
+      this.progress[this.manHienTai.id] = {
+        stars: Math.max(stars, prevStars),
+        moves: this.moves,
+        time: timeSpent
+      };
+      this.saveProgress();
+    }
+
+    sound.playWinLevel();
+    triggerWinFireworks();
+
+    document.getElementById('popupSao').innerHTML = [0, 1, 2].map((k) => '<span class="' + (k < stars ? '' : 'mo') + '">⭐</span>').join('');
+    document.getElementById('popupTieuDe').textContent = title;
+    document.getElementById('popupThongDiep').textContent = msg;
+    document.getElementById('popTime').textContent = timeStr;
+    document.getElementById('popMoves').textContent = this.moves + '/' + totalColors;
+    document.getElementById('popFlow').textContent = flowPercent + '%';
+    const hasNext = this.manHienTai.id < ALL_LEVELS.length;
+    this.btnManTiepTheo.textContent = hasNext ? 'Màn tiếp theo →' : 'Về màn 1 →';
+
+    const curId = this.manHienTai.id;
+    clearTimeout(this.winTimer);
+    this.winTimer = setTimeout(() => {
+      if (this.manHienTai && this.manHienTai.id === curId && !this.manChoiGame.hidden) {
+        this.popupThang.hidden = false;
+      }
+    }, 450);
+  }
+
+  chuyenManTheoBuoc(delta) {
+    if (!this.manHienTai) return;
+    const idx = ALL_LEVELS.findIndex((m) => m.id === this.manHienTai.id);
+    if (idx === -1) return;
+    const nextIdx = (idx + delta + ALL_LEVELS.length) % ALL_LEVELS.length;
+    this.startLevel(ALL_LEVELS[nextIdx]);
+  }
+
+  chuyenManTiepTheo() {
+    if (!this.manHienTai) return;
+    const nextLevel = ALL_LEVELS.find((m) => m.id === this.manHienTai.id + 1) || ALL_LEVELS[0];
+    this.startLevel(nextLevel);
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (resizeRaf) return;
+  resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; tinhCo(); });
+});
+window.addEventListener('DOMContentLoaded', () => {
+  initFireworks();
+  window.gameApp = new GameController();
+});
+</script>
+</body>
+</html>

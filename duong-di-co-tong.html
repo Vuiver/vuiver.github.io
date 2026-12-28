@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đường đi có tổng – Tìm đường cộng nhẩm cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Đường đi có tổng miễn phí: đi từ cờ xuất phát tới đích qua các ô số sao cho tổng đúng bằng số cho trước. Luyện cộng nhẩm và suy luận, 3 cấp độ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đường đi có tổng – Tìm đường cộng nhẩm cho bé | Góc Học Tập">
+<meta property="og:description" content="Tìm đường từ cờ xuất phát tới đích sao cho tổng các ô đi qua đúng bằng số đích!">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.dt { width: min(100%, 470px); margin: 0 auto; text-align: center; }
+.dt-dau { display: flex; justify-content: center; align-items: stretch; gap: 10px; margin-bottom: 10px; }
+.dt-dau div { flex: 1; max-width: 170px; padding: 7px 10px; border-radius: 14px; background: rgba(15, 23, 42, .6); border: 1px solid rgba(148, 163, 184, .25); color: #cbd5e1; font-size: 13px; font-weight: 700; }
+.dt-dau b { display: block; font: 800 28px/1.1 'Baloo 2', sans-serif; color: #fde68a; }
+.dt-dau .hien b { color: #fff; } .dt-dau .hien.du b { color: #4ade80; } .dt-dau .hien.qua b { color: #f87171; }
+.dt-luoi { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; width: min(100%, 420px); margin: 0 auto; padding: 10px; border-radius: 20px;
+  background: rgba(15, 23, 42, .6); box-shadow: inset 0 0 0 2px rgba(148, 163, 184, .25), 0 12px 26px rgba(0, 0, 0, .35); }
+.dt-o { position: relative; z-index: 1; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; padding: 0; color: #0f172a;
+  font: 800 calc(var(--co) * .4) / 1 'Baloo 2', sans-serif; background: linear-gradient(180deg, #f8fafc, #cbd5e1); box-shadow: 0 4px 0 #64748b; transition: background .15s, transform .1s; }
+.dt-o.di { color: #451a03; background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 4px 0 #b45309; }
+.dt-o.cuoi { box-shadow: 0 0 0 3px #fff, 0 4px 0 #b45309; }
+.dt-o.ke { outline: 2px dashed rgba(253, 230, 138, .75); outline-offset: -5px; }
+.dt-o.goi-y { animation: dtNhay .7s ease-in-out 3; }
+@keyframes dtNhay { 50% { box-shadow: 0 0 0 4px #38bdf8, 0 0 20px rgba(56, 189, 248, .8); transform: scale(.93); } }
+.dt-o i { position: absolute; top: -9px; right: -6px; font-size: calc(var(--co) * .3); font-style: normal; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4)); }
+.dt-luoi.dung .dt-o.di { background: linear-gradient(180deg, #bbf7d0, #22c55e); box-shadow: 0 4px 0 #15803d; }
+.dt-luoi.sai { animation: ktcRung .38s; } .dt-luoi.sai .dt-o.di { background: linear-gradient(180deg, #fecaca, #f87171); box-shadow: 0 4px 0 #b91c1c; }
+.dt-net { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.dt-tb { min-height: 46px; margin-top: 12px; padding: 9px 12px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.45; color: #e2e8f0;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .2); }
+.dt-tb b { color: #fde68a; }
+.dt-dk { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 520px) { .dt-luoi { gap: 6px; padding: 8px; } .dt-dau b { font-size: 24px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/duong-di-co-tong">
+  <meta property="og:url" content="https://gochoctap.vn/duong-di-co-tong">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Đường đi có tổng", "description": "Chơi Đường đi có tổng miễn phí: đi từ cờ xuất phát tới đích qua các ô số sao cho tổng đúng bằng số cho trước. Luyện cộng nhẩm và suy luận, 3 cấp độ.", "url": "https://gochoctap.vn/duong-di-co-tong", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Đường đi có tổng", "item": "https://gochoctap.vn/duong-di-co-tong"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Đường đi có tổng">
+  <span class="game-seo-guide__badge">Toán học · 6–11 tuổi</span>
+  <h1>Đường đi có tổng – Tìm đường qua các ô số để được đúng tổng</h1>
+  <p><strong>Đường đi có tổng</strong> là trò chơi kết hợp cộng nhẩm và tìm đường. Trên bảng có các ô số, bé đi từ ô có cờ xuất phát tới ô đích, cộng tất cả các số trên đường đi. Đường đúng là đường có tổng bằng đúng số đích cho trước. Cấp Dễ và Vừa chỉ được đi sang phải hoặc xuống dưới; cấp Khó được đi cả bốn hướng nhưng không đi lại ô cũ.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chạm vào ô kề ô cuối của đường để đi tiếp (ô có viền nét đứt là ô đi được). Chạm lại một ô đã đi để quay về ô đó.</li>
+    <li>Máy tính: dùng phím mũi tên để đi, phím Backspace để lùi một ô.</li>
+    <li>Tổng hiện tại luôn hiện ở trên. Tới ô đích mà tổng chưa đúng thì bé lùi lại và thử đường khác.</li>
+    <li>Mỗi lượt có 6 bảng, đi đúng ngay càng nhiều thì càng nhiều sao.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Ước lượng trước: đường đi qua nhiều số lớn sẽ có tổng lớn, đường qua nhiều số nhỏ sẽ có tổng nhỏ.</li>
+    <li>Tính ngược: lấy số đích trừ đi tổng hiện tại để biết các ô còn lại phải cộng được bao nhiêu.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi giúp bé cộng nhẩm nhiều số liên tiếp, ước lượng và kiểm tra lại kết quả, đồng thời luyện tư duy tìm đường và thử – sai có kế hoạch.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Một bảng có thể có nhiều đường đúng không?</strong> Có thể có, nhưng bảng được chọn sao cho chỉ có rất ít đường đúng. Đường nào có tổng bằng số đích cũng được tính là đúng.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/thap-so">Tháp số</a>
+    <a href="/tinh-ra-24">Tính ra 24</a>
+    <a href="/can-bang-toan">Cân bằng bàn cân toán học</a>
+    <a href="/me-cung">Mê cung</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Bảng n×n, đi từ ô 0 (góc trên trái) tới ô n*n-1 (góc dưới phải).
+     bon: false = chỉ đi sang phải / xuống dưới; true = đi 4 hướng, không đi lại ô cũ.
+     toiDa: số đường có tổng bằng số đích được phép (chọn bảng có rất ít đường đúng). */
+  var CAP = {
+    de: { ten: 'Dễ', n: 3, lon: 5, bon: false, toiDa: 2, ngan: 0 },
+    vua: { ten: 'Vừa', n: 4, lon: 9, bon: false, toiDa: 1, ngan: 0 },
+    kho: { ten: 'Khó', n: 4, lon: 9, bon: true, toiDa: 1, ngan: 9 }
+  };
+  var SO_BANG = 6;
+  function keO(i, n, bon) {
+    var r = Math.floor(i / n), c = i % n, ds = [];
+    if (c < n - 1) ds.push(i + 1); if (r < n - 1) ds.push(i + n);
+    if (bon) { if (c > 0) ds.push(i - 1); if (r > 0) ds.push(i - n); }
+    return ds;
+  }
+  /* Liệt kê mọi đường đi từ ô đầu tới ô đích (không lặp ô) */
+  function moiDuong(n, bon) {
+    var kq = [], dich = n * n - 1, dang = [0], co = {}; co[0] = 1;
+    (function di(i) {
+      if (i === dich) { kq.push(dang.slice()); return; }
+      keO(i, n, bon).forEach(function (j) { if (!co[j]) { co[j] = 1; dang.push(j); di(j); dang.pop(); co[j] = 0; } });
+    })(0);
+    return kq;
+  }
+  var DUONG = {};
+  function dsDuong(C) { var k = C.n + (C.bon ? 'b' : 'p'); return DUONG[k] || (DUONG[k] = moiDuong(C.n, C.bon)); }
+  function tongDuong(so, d) { var s = 0; for (var i = 0; i < d.length; i++) s += so[d[i]]; return s; }
+  /* Tạo bảng: số ngẫu nhiên, chọn số đích là tổng của một đường mà rất ít đường khác có cùng tổng */
+  function taoBang(C, r) {
+    var ds = dsDuong(C);
+    for (var lan = 0; lan < 400; lan++) {
+      var so = [];
+      for (var i = 0; i < C.n * C.n; i++) so.push(1 + Math.floor(r() * C.lon));
+      var dem = {};
+      ds.forEach(function (d) { var t = tongDuong(so, d); dem[t] = (dem[t] || 0) + 1; });
+      var ung = ds.filter(function (d) { return d.length >= C.ngan && dem[tongDuong(so, d)] <= C.toiDa; });
+      if (!ung.length) continue;
+      var d = ung[Math.floor(r() * ung.length)], t = tongDuong(so, d);
+      /* tránh đích là tổng lớn nhất hoặc nhỏ nhất (dễ đoán) ở cấp Vừa, Khó */
+      var tat = Object.keys(dem).map(Number);
+      if (C.toiDa === 1 && (t === Math.max.apply(null, tat) || t === Math.min.apply(null, tat))) continue;
+      return { so: so, dich: t, mau: d, soDuong: dem[t] };
+    }
+    return null;
+  }
+  /* Có đường đúng nào bắt đầu bằng phần đã đi không; trả về đường đó */
+  function noiTiep(C, so, dich, dau) {
+    var ds = dsDuong(C);
+    for (var k = 0; k < ds.length; k++) {
+      var d = ds[k];
+      if (d.length < dau.length) continue;
+      var ok = true;
+      for (var i = 0; i < dau.length; i++) if (d[i] !== dau[i]) { ok = false; break; }
+      if (ok && tongDuong(so, d) === dich) return d;
+    }
+    return null;
+  }
+
+  var T = KTC.tao({
+    ma: 'duong-di-co-tong', ten: 'Đường đi có tổng', bieu: '🚩', mau: ['#fbbf24', '#0ea5e9'],
+    huongDan: {
+      mucTieu: 'Đi từ ô có cờ 🚩 tới ô đích 🏁 sao cho tổng các số trên đường đi đúng bằng số đích.',
+      cachChoi: 'Chạm ô kề ô cuối của đường để đi tiếp (ô viền nét đứt là ô đi được); chạm lại ô đã đi để quay về ô đó. Máy tính: phím mũi tên để đi, Backspace để lùi. Cấp Dễ, Vừa chỉ đi sang phải hoặc xuống; cấp Khó đi 4 hướng, không đi lại ô cũ.',
+      meo: 'Lấy số đích trừ tổng hiện tại để biết phần đường còn lại phải cộng được bao nhiêu.'
+    },
+    khiThoat: function () { }
+  });
+  T.datSo([['bang', 'Bảng', '–'], ['dung', 'Đúng ngay', '0'], ['sai', 'Lần sai', '0']]);
+  var st = null;
+  function moBatDau() {
+    st = null; T.san.innerHTML = ''; T.tien(0);
+    T.dat('bang', '–'); T.dat('dung', '0'); T.dat('sai', '0');
+    T.batDau({
+      moTa: 'Tìm đường từ cờ xuất phát tới đích sao cho tổng các ô đi qua đúng bằng số đích. Mỗi lượt ' + SO_BANG + ' bảng.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 3×3, số 1–5'], ['vua', 'Vừa · 4×4, số 1–9'], ['kho', 'Khó · 4×4, đi 4 hướng']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': ' + k + ' lần sai' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    st = { cap: cap, C: CAP[cap], i: -1, dungNgay: 0, sai: 0, goiY: 0 };
+    T.dat('dung', '0'); T.dat('sai', '0');
+    bangTiep();
+  }
+  function bangTiep() {
+    st.i++;
+    if (st.i >= SO_BANG) { ketThuc(); return; }
+    var b = taoBang(st.C, Math.random);
+    st.b = b; st.duong = [0]; st.saiBang = 0; st.xong = false;
+    T.dat('bang', (st.i + 1) + '/' + SO_BANG); T.tien(st.i / SO_BANG);
+    var n = st.C.n, h = '';
+    for (var k = 0; k < n * n; k++) h += '<button type="button" class="dt-o" data-o="' + k + '" aria-label="Ô số ' + b.so[k] + '">' + b.so[k] + (k === 0 ? '<i aria-hidden="true">🚩</i>' : k === n * n - 1 ? '<i aria-hidden="true">🏁</i>' : '') + '</button>';
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    T.san.innerHTML = '<div class="dt"><div class="dt-dau"><div>Số đích<b id="dtDich">' + b.dich + '</b></div><div class="hien" id="dtHienO">Tổng hiện tại<b id="dtHien">0</b></div></div>'
+      + '<div class="dt-luoi" id="dtLuoi" style="--n:' + n + '">' + h + '<svg class="dt-net" id="dtNet" aria-hidden="true"></svg></div>'
+      + '<div class="dt-tb" id="dtTb" aria-live="polite"></div>'
+      + '<div class="dt-dk"><button type="button" class="ktc-nut" id="dtXoa">↺ Đi lại từ đầu</button><button type="button" class="ktc-nut cam" id="dtGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="dtTiep" hidden>' + (st.i + 1 < SO_BANG ? 'Bảng tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    var luoi = document.getElementById('dtLuoi');
+    luoi.addEventListener('click', function (e) { var o = e.target.closest('.dt-o'); if (o) chamO(Number(o.getAttribute('data-o'))); });
+    document.getElementById('dtXoa').onclick = function () { if (!st.xong) { st.duong = [0]; ve(); } };
+    document.getElementById('dtTiep').onclick = bangTiep;
+    T.ganGoiY(document.getElementById('dtGoiY'), goiY);
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { capCo(); veNet(); }) : null; if (ro) ro.observe(luoi);
+    capCo(); ve();
+    bao(st.C.bon ? 'Đi được cả 4 hướng nhưng không đi lại ô cũ. Tổng phải bằng <b>' + b.dich + '</b>.' : 'Chỉ đi sang phải hoặc xuống dưới. Tổng phải bằng <b>' + b.dich + '</b>.');
+  }
+  function capCo() { var l = document.getElementById('dtLuoi'); if (l) l.style.setProperty('--co', ((l.clientWidth - 20) / st.C.n) + 'px'); }
+  function bao(html) { document.getElementById('dtTb').innerHTML = html; }
+  function tongHien() { return tongDuong(st.b.so, st.duong); }
+  function ve() {
+    var n = st.C.n, cuoi = st.duong[st.duong.length - 1], ke = st.xong ? [] : keO(cuoi, n, st.C.bon).filter(function (j) { return st.duong.indexOf(j) < 0; });
+    document.querySelectorAll('#dtLuoi .dt-o').forEach(function (el) {
+      var k = Number(el.getAttribute('data-o'));
+      el.classList.toggle('di', st.duong.indexOf(k) >= 0); el.classList.toggle('cuoi', k === cuoi && !st.xong); el.classList.toggle('ke', ke.indexOf(k) >= 0);
+      el.classList.remove('goi-y');
+    });
+    var t = tongHien(), o = document.getElementById('dtHienO');
+    document.getElementById('dtHien').textContent = t;
+    o.classList.toggle('du', t === st.b.dich); o.classList.toggle('qua', t > st.b.dich);
+    veNet();
+  }
+  /* Nét nối tâm các ô đã đi */
+  function veNet() {
+    var net = document.getElementById('dtNet'), luoi = document.getElementById('dtLuoi'); if (!net || !st) return;
+    var W = luoi.clientWidth, H = luoi.clientHeight, pts = st.duong.map(function (k) {
+      var el = luoi.querySelector('.dt-o[data-o="' + k + '"]'); return (el.offsetLeft + el.offsetWidth / 2) + ',' + (el.offsetTop + el.offsetHeight / 2);
+    });
+    net.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    net.innerHTML = pts.length > 1 ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' : '';
+  }
+  function chamO(k) {
+    if (!st || st.xong) return;
+    var n = st.C.n, vt = st.duong.indexOf(k), luoi = document.getElementById('dtLuoi');
+    luoi.classList.remove('sai');
+    if (vt >= 0) { if (vt === 0 && st.duong.length === 1) return; st.duong = st.duong.slice(0, Math.max(1, vt + (vt === st.duong.length - 1 ? 0 : 1))); T.am('cham'); ve(); return; }
+    var cuoi = st.duong[st.duong.length - 1];
+    if (keO(cuoi, n, st.C.bon).indexOf(k) < 0) { T.rung(luoi.querySelector('.dt-o[data-o="' + k + '"]')); bao(st.C.bon ? 'Chỉ đi sang ô kề bên ô cuối của đường (có viền nét đứt).' : 'Chỉ đi sang phải hoặc xuống dưới, sang ô kề bên ô cuối của đường.'); return; }
+    st.duong.push(k); T.am('cham'); ve();
+    if (k === n * n - 1) kiemTra();
+    else bao('Tổng hiện tại <b>' + tongHien() + '</b>, còn thiếu <b>' + (st.b.dich - tongHien()) + '</b> để bằng số đích.');
+  }
+  function kiemTra() {
+    var t = tongHien(), luoi = document.getElementById('dtLuoi');
+    if (t === st.b.dich) {
+      st.xong = true; luoi.classList.add('dung'); T.am('dung');
+      if (!st.saiBang) { st.dungNgay++; T.dat('dung', String(st.dungNgay)); }
+      ve();
+      var r = luoi.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 14);
+      bao('🎉 Đúng rồi! ' + st.duong.map(function (k) { return st.b.so[k]; }).join(' + ') + ' = <b>' + t + '</b>');
+      ['dtXoa', 'dtGoiY'].forEach(function (id) { document.getElementById(id).hidden = true; });
+      var b = document.getElementById('dtTiep'); b.hidden = false; b.focus({ preventScroll: true });
+    } else {
+      st.saiBang++; st.sai++; T.dat('sai', String(st.sai)); T.am('sai');
+      luoi.classList.remove('sai'); void luoi.offsetWidth; luoi.classList.add('sai');
+      bao('Tới đích nhưng tổng là <b>' + t + '</b>, ' + (t > st.b.dich ? 'nhiều hơn' : 'ít hơn') + ' số đích <b>' + st.b.dich + '</b>. Chạm lại một ô đã đi để quay về rồi thử đường khác nhé.');
+    }
+  }
+  function goiY() {
+    if (!st || st.xong) return false;
+    var dau = st.duong[st.duong.length - 1] === st.C.n * st.C.n - 1 ? st.duong.slice(0, -1) : st.duong.slice(), d = noiTiep(st.C, st.b.so, st.b.dich, dau);
+    while (!d && dau.length > 1) { dau.pop(); d = noiTiep(st.C, st.b.so, st.b.dich, dau); }
+    var catBot = dau.length < st.duong.length;
+    st.duong = dau; document.getElementById('dtLuoi').classList.remove('sai'); ve();
+    var k = d[dau.length], el = document.querySelector('#dtLuoi .dt-o[data-o="' + k + '"]');
+    el.classList.add('goi-y'); st.goiY++;
+    bao('💡 ' + (catBot ? 'Đường vừa rồi không dẫn tới đáp án, đã lùi về chỗ còn đi đúng. ' : '') + 'Đi tiếp vào ô số <b>' + st.b.so[k] + '</b> đang nhấp nháy.');
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || st.xong || e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('ktcPhu').hidden || !document.getElementById('dtLuoi')) return;
+    var n = st.C.n, cuoi = st.duong[st.duong.length - 1], r = Math.floor(cuoi / n), c = cuoi % n, k = -1;
+    if (e.key === 'ArrowRight' && c < n - 1) k = cuoi + 1; else if (e.key === 'ArrowDown' && r < n - 1) k = cuoi + n;
+    else if (e.key === 'ArrowLeft' && c > 0) k = cuoi - 1; else if (e.key === 'ArrowUp' && r > 0) k = cuoi - n;
+    else if (e.key === 'Backspace') { e.preventDefault(); if (st.duong.length > 1) { st.duong.pop(); ve(); } return; }
+    else return;
+    e.preventDefault();
+    if (k >= 0) {
+      if (st.duong.length > 1 && k === st.duong[st.duong.length - 2]) { st.duong.pop(); ve(); return; }
+      chamO(k);
+    }
+  });
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.sai <= 1 ? 3 : st.sai <= 3 ? 2 : 1, cap = st.cap, kl = T.doc('kyLuc', {}), moi = '';
+    if (kl[cap] == null || st.sai < kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = st.sai; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: true, tieuDe: sao === 3 ? 'Nhà thám hiểm tính nhẩm!' : 'Hoàn thành!',
+      dong: ['Cấp ' + st.C.ten + ' · đúng ngay <b>' + st.dungNgay + '/' + SO_BANG + '</b> bảng · <b>' + st.sai + '</b> lần tới đích sai tổng' + (st.goiY ? ' · ' + st.goiY + ' gợi ý' : ''),
+        sao < 3 ? 'Tới đích sai tổng không quá 1 lần để được 3 sao.' : 'Cộng nhẩm rất chắc!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

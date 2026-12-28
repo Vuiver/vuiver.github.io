@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đặt dấu câu – Trò chơi điền dấu chấm, phẩy cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Đặt dấu câu miễn phí: chạm vào chỗ trống giữa các từ để đặt dấu chấm, dấu phẩy, dấu chấm hỏi, dấu chấm than cho đúng. Có giải thích, 3 cấp độ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đặt dấu câu – Trò chơi điền dấu chấm, phẩy cho bé | Góc Học Tập">
+<meta property="og:description" content="Chạm vào chỗ trống để đặt dấu chấm, dấu phẩy, dấu hỏi, dấu than cho câu văn.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.dc { width: min(100%, 600px); margin: 0 auto; text-align: center; }
+.dc-hoi { margin: 0 0 10px; font: 800 18px/1.35 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.dc-cau { padding: 16px 12px; border-radius: 20px; text-align: left; line-height: 2.5; font: 700 22px/2.5 'Be Vietnam Pro', sans-serif; color: #0f172a;
+  background: #fffdf5; box-shadow: inset 0 0 0 3px #fde68a, 0 12px 26px rgba(0, 0, 0, .3); }
+.dc-tu { white-space: nowrap; }
+.dc-co { color: #b45309; font-weight: 800; }
+.dc-khe { position: relative; display: inline-block; min-width: 20px; height: 38px; margin: 0 1px; padding: 0 3px; vertical-align: middle; border-radius: 8px;
+  font: 800 26px/38px 'Baloo 2', sans-serif; color: #1d4ed8; background: transparent; border: 0; }
+.dc-khe:empty::before { content: ''; position: absolute; left: 50%; bottom: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #cbd5e1; }
+.dc-khe:hover { background: rgba(253, 230, 138, .5); }
+.dc-khe.dang { background: #fde68a; box-shadow: 0 0 0 2px #f59e0b; }
+.dc-khe.dang:empty::before { background: #b45309; }
+.dc-khe.dung { color: #15803d; background: #dcfce7; }
+.dc-khe.sai { color: #b91c1c; background: #fee2e2; box-shadow: 0 0 0 2px #ef4444; }
+.dc-khe[data-dung]::after { content: attr(data-dung); position: absolute; left: 50%; top: -22px; transform: translateX(-50%); padding: 0 6px; border-radius: 6px;
+  font: 800 18px/22px 'Baloo 2', sans-serif; color: #fff; background: #16a34a; white-space: nowrap; min-width: 22px; text-align: center; }
+.dc-bang { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.dc-bang button { min-width: 64px; min-height: 58px; padding: 4px 10px; border-radius: 16px; color: #0f172a; font: 800 30px/1 'Baloo 2', sans-serif;
+  background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 4px 0 #94a3b8; }
+.dc-bang button small { display: block; font: 700 11px/1.2 'Be Vietnam Pro', sans-serif; color: #475569; }
+.dc-bang button:disabled { opacity: .4; }
+.dc-tb { min-height: 46px; margin-top: 12px; padding: 9px 12px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.55; color: #e2e8f0; text-align: left;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .2); }
+.dc-tb b { color: #fde68a; } .dc-tb b.ok { color: #4ade80; } .dc-tb b.no { color: #fca5a5; } .dc-tb q { quotes: none; font-weight: 800; color: #fff; }
+.dc-dk { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 520px) { .dc-cau { font-size: 19px; line-height: 2.4; padding: 14px 10px; } .dc-khe { height: 34px; font-size: 24px; line-height: 34px; } .dc-bang button { min-width: 56px; min-height: 54px; font-size: 26px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/dat-dau-cau">
+  <meta property="og:url" content="https://gochoctap.vn/dat-dau-cau">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Đặt dấu câu", "description": "Chơi Đặt dấu câu miễn phí: chạm vào chỗ trống giữa các từ để đặt dấu chấm, dấu phẩy, dấu chấm hỏi, dấu chấm than cho đúng. Có giải thích, 3 cấp độ.", "url": "https://gochoctap.vn/dat-dau-cau", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Đặt dấu câu", "item": "https://gochoctap.vn/dat-dau-cau"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Đặt dấu câu">
+  <span class="game-seo-guide__badge">Ngôn ngữ · Tiếng Việt lớp 1–5</span>
+  <h1>Đặt dấu câu – Luyện dùng dấu chấm, dấu phẩy, dấu chấm hỏi, dấu chấm than</h1>
+  <p><strong>Đặt dấu câu</strong> giúp bé luyện dùng bốn dấu câu thường gặp trong môn Tiếng Việt tiểu học. Các câu văn bị mất dấu, bé chạm vào chỗ trống giữa các từ rồi chọn dấu phù hợp. Sau mỗi câu, trò chơi giải thích vì sao dùng dấu đó: câu kể dùng dấu chấm, câu hỏi dùng dấu chấm hỏi, câu bộc lộ cảm xúc dùng dấu chấm than, dấu phẩy ngăn cách các sự vật được kể ra hoặc đặt sau lời gọi.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Cấp Dễ: chỉ chọn dấu cuối câu (chấm, hỏi hoặc than). Cấp Vừa: đặt cả dấu phẩy và dấu cuối câu. Cấp Khó: đoạn hai câu, đặt đủ mọi dấu.</li>
+    <li>Chạm vào chỗ trống (dấu chấm nhỏ màu xám giữa các từ) để chọn, rồi chạm dấu ở hàng nút bên dưới. Muốn bỏ dấu thì bấm Xóa. Máy tính: gõ phím dấu , . ? ! và dùng mũi tên để chuyển chỗ trống.</li>
+    <li>Bấm <strong>Kiểm tra</strong>: chỗ đúng hiện màu xanh, chỗ sai hiện màu đỏ kèm dấu đúng.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Tìm từ để hỏi như ai, gì, đâu, nào, mấy, bao giờ, vì sao, hoặc cặp “có … không”, “đã … chưa”: đó là câu hỏi.</li>
+    <li>Những từ như ôi, chà, a, quá, thật, lắm thường báo hiệu câu cảm, dùng dấu chấm than.</li>
+    <li>Khi kể ra nhiều sự vật, đặt dấu phẩy giữa các sự vật, riêng trước chữ “và” thì không cần.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Đặt dấu câu đúng giúp câu văn rõ nghĩa và đọc lên có ngữ điệu. Trò chơi bám theo các kiểu câu bé học ở lớp 1–5: câu kể, câu hỏi, câu cảm và câu có dấu phẩy ngăn cách.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có câu nào chấp nhận nhiều cách đặt dấu không?</strong> Có. Ví dụ dấu phẩy sau cụm chỉ thời gian, nơi chốn ở đầu câu (“Sáng nay”, “Trên bàn”) có thể đặt hoặc không, trò chơi chấp nhận cả hai.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/ghep-tu-thanh-cau">Ghép từ thành câu</a>
+    <a href="/dong-nghia-trai-nghia">Đồng nghĩa – trái nghĩa</a>
+    <a href="/noi-tu">Nối từ</a>
+    <a href="/cau-do-dan-gian">Câu đố dân gian</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Kho câu tự soạn theo kiểu câu lớp 1–5. Mỗi câu ghi đủ dấu; [,_] là chỗ có thể đặt hoặc không đặt dấu phẩy, [!.] là chỗ chấp nhận hai dấu. */
+  var KHO = {"de": [
+["Hôm nay trời nắng đẹp.", "Câu kể một sự việc nên kết thúc bằng dấu chấm."],
+["Bạn tên là gì?", "Câu hỏi có từ “gì” nên kết thúc bằng dấu chấm hỏi."],
+["Ôi, chú mèo con đáng yêu quá!", "Câu bộc lộ cảm xúc (có “ôi”, “quá”) nên kết thúc bằng dấu chấm than."],
+["Em đang học lớp mấy?", "Câu hỏi có từ “mấy” nên kết thúc bằng dấu chấm hỏi."],
+["Mẹ em là cô giáo.", "Câu giới thiệu, kể về một người nên kết thúc bằng dấu chấm."],
+["Nhà bạn ở đâu?", "Câu hỏi có từ “đâu” nên kết thúc bằng dấu chấm hỏi."],
+["Chà, chiếc diều bay cao quá!", "Câu bộc lộ sự thích thú (có “chà”, “quá”) nên kết thúc bằng dấu chấm than."],
+["Con chó nhà em tên là Mực.", "Câu kể nên kết thúc bằng dấu chấm."],
+["Bao giờ lớp mình đi tham quan?", "Câu hỏi có từ “bao giờ” nên kết thúc bằng dấu chấm hỏi."],
+["Bông hoa hồng này thơm quá!", "Câu bộc lộ cảm xúc (có từ “quá”) nên kết thúc bằng dấu chấm than."],
+["Chú gà trống gáy vang mỗi sáng.", "Câu kể nên kết thúc bằng dấu chấm."],
+["Ai đang hát ngoài sân thế?", "Câu hỏi có từ “ai” nên kết thúc bằng dấu chấm hỏi."],
+["Ôi, trời mưa to quá!", "Câu bộc lộ cảm xúc (có “ôi”, “quá”) nên kết thúc bằng dấu chấm than."],
+["Bạn có thích ăn kem không?", "Câu hỏi dạng “có … không” nên kết thúc bằng dấu chấm hỏi."],
+["Em giúp mẹ quét nhà.", "Câu kể nên kết thúc bằng dấu chấm."],
+["Vì sao bầu trời có màu xanh?", "Câu hỏi có từ “vì sao” nên kết thúc bằng dấu chấm hỏi."],
+["Ồ, bức tranh của bạn đẹp thật!", "Câu khen, bộc lộ cảm xúc (có “ồ”, “thật”) nên kết thúc bằng dấu chấm than."],
+["Lớp em có ba mươi bạn.", "Câu kể nên kết thúc bằng dấu chấm."],
+["Bạn đã làm bài tập chưa?", "Câu hỏi dạng “đã … chưa” nên kết thúc bằng dấu chấm hỏi."],
+["Chao ôi, cánh đồng lúa rộng mênh mông!", "Câu bộc lộ cảm xúc (có “chao ôi”) nên kết thúc bằng dấu chấm than."],
+["Bố em đi làm bằng xe máy.", "Câu kể nên kết thúc bằng dấu chấm."],
+["Quyển sách này giá bao nhiêu tiền?", "Câu hỏi có từ “bao nhiêu” nên kết thúc bằng dấu chấm hỏi."],
+["A, mẹ về rồi!", "Câu bộc lộ niềm vui (có từ “a”) nên kết thúc bằng dấu chấm than."],
+["Con voi có cái vòi rất dài.", "Câu kể, tả con vật nên kết thúc bằng dấu chấm."],
+["Sao hôm nay bạn đến muộn thế?", "Câu hỏi có từ “sao” nên kết thúc bằng dấu chấm hỏi."],
+["Hoan hô, đội mình thắng rồi!", "Câu bộc lộ niềm vui (có “hoan hô”) nên kết thúc bằng dấu chấm than."],
+["Em thích đọc truyện cổ tích.", "Câu kể nên kết thúc bằng dấu chấm."],
+["Cái bút chì của tớ đâu rồi?", "Câu hỏi có từ “đâu” nên kết thúc bằng dấu chấm hỏi."],
+["Tuyệt quá, mai cả nhà đi biển!", "Câu bộc lộ niềm vui (có “tuyệt quá”) nên kết thúc bằng dấu chấm than."],
+["Ông em năm nay bảy mươi tuổi.", "Câu kể nên kết thúc bằng dấu chấm."]
+],
+"vua": [
+["Vườn nhà em có cam, quýt, bưởi và nhãn.", "Dấu phẩy ngăn cách các loại quả được kể ra, trước “và” không cần dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Mẹ đi chợ mua rau, thịt, cá và trứng.", "Dấu phẩy ngăn cách các thứ mẹ mua, trước “và” không cần dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Bạn thích màu đỏ, màu vàng hay màu xanh?", "Dấu phẩy ngăn cách các màu được kể ra, trước “hay” không cần dấu phẩy. Câu hỏi kết thúc bằng dấu chấm hỏi."],
+["Trong lớp em[,_] có bàn, ghế, bảng đen và tủ sách.", "Dấu phẩy ngăn cách các đồ vật được kể ra. Sau “Trong lớp em” có thể đặt hoặc không đặt dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Ôi, những bông hoa này đẹp quá!", "Dấu phẩy đặt sau từ cảm thán “Ôi”. Câu bộc lộ cảm xúc kết thúc bằng dấu chấm than."],
+["Mẹ ơi, con được điểm mười[!.]", "Dấu phẩy đặt sau lời gọi “Mẹ ơi”. Câu khoe niềm vui thường dùng dấu chấm than, dùng dấu chấm cũng được."],
+["Lan, Hoa và Mai là bạn thân của em.", "Dấu phẩy ngăn cách tên các bạn được kể ra, trước “và” không cần dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Bạn có mang bút, thước và tẩy không?", "Dấu phẩy ngăn cách các đồ dùng được kể ra. Câu hỏi dạng “có … không” kết thúc bằng dấu chấm hỏi."],
+["Chú mèo nhà em có bộ lông trắng, mềm và mượt.", "Dấu phẩy ngăn cách các từ tả bộ lông. Câu kể kết thúc bằng dấu chấm."],
+["Các bạn ơi, mau ra sân chơi nào!", "Dấu phẩy đặt sau lời gọi “Các bạn ơi”. Câu rủ rê có từ “nào” kết thúc bằng dấu chấm than."],
+["Bé ăn cơm, uống sữa[,_] rồi đi ngủ.", "Dấu phẩy ngăn cách các việc bé làm, trước “rồi” có thể đặt hoặc không đặt dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Em thích học Toán, Tiếng Việt và Âm nhạc.", "Dấu phẩy ngăn cách các môn học được kể ra, trước “và” không cần dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Ông em trồng cà chua, bắp cải và su hào.", "Dấu phẩy ngăn cách các loại rau được kể ra, trước “và” không cần dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Chà, bạn vẽ con rồng giỏi thật!", "Dấu phẩy đặt sau từ cảm thán “Chà”. Câu khen bộc lộ cảm xúc kết thúc bằng dấu chấm than."],
+["Mùa hè có nắng vàng, gió mát và tiếng ve kêu.", "Dấu phẩy ngăn cách các sự vật được kể ra, trước “và” không cần dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Ai đã tưới cây, nhặt lá và quét sân?", "Dấu phẩy ngăn cách các việc được kể ra. Câu hỏi có từ “ai” kết thúc bằng dấu chấm hỏi."],
+["Bố mẹ, ông bà và em cùng đi chơi công viên.", "Dấu phẩy ngăn cách những người được kể ra, trước “và” không cần dấu phẩy. Câu kể kết thúc bằng dấu chấm."],
+["Bạn đi học bằng xe đạp hay xe buýt?", "Câu hỏi lựa chọn có từ “hay” kết thúc bằng dấu chấm hỏi. Câu này không cần dấu phẩy."],
+["Nam ơi, cậu có đi đá bóng không?", "Dấu phẩy đặt sau lời gọi “Nam ơi”. Câu hỏi dạng “có … không” kết thúc bằng dấu chấm hỏi."],
+["Trên bàn[,_] có sách, vở, bút và thước kẻ.", "Dấu phẩy ngăn cách các đồ dùng được kể ra. Sau “Trên bàn” có thể đặt hoặc không đặt dấu phẩy. Câu kể kết thúc bằng dấu chấm."]
+],
+"kho": [
+["Sáng nay[,_] em dậy sớm. Em cùng bố ra công viên tập thể dục.", "Hai câu kể, mỗi câu kết thúc bằng dấu chấm. Sau “Sáng nay” có thể đặt hoặc không đặt dấu phẩy."],
+["Trời ơi, mưa to quá! Mình chưa mang áo mưa.", "Câu đầu bộc lộ cảm xúc (“Trời ơi”, “quá”) nên có dấu phẩy sau “Trời ơi” và dấu chấm than ở cuối. Câu sau là câu kể, dùng dấu chấm."],
+["Bạn đã làm xong bài chưa? Tớ còn hai câu nữa.", "Câu đầu là câu hỏi dạng “đã … chưa” nên dùng dấu chấm hỏi. Câu sau là câu kể, dùng dấu chấm."],
+["Hè này[,_] cả nhà em về quê. Quê em có cánh đồng, dòng sông và lũy tre xanh.", "Hai câu kể dùng dấu chấm. Dấu phẩy ngăn cách các cảnh vật được kể ra, trước “và” không cần dấu phẩy."],
+["Ôi, chú chim non bị ngã! Em nhẹ nhàng đặt nó vào tổ.", "Câu đầu bộc lộ cảm xúc nên có dấu phẩy sau “Ôi” và dấu chấm than ở cuối. Câu sau là câu kể, dùng dấu chấm."],
+["Lan ơi, bạn có đi đá cầu không? Tớ đợi bạn ở sân trường.", "Dấu phẩy đặt sau lời gọi “Lan ơi”. Câu hỏi “có … không” dùng dấu chấm hỏi, câu kể sau dùng dấu chấm."],
+["Giờ ra chơi[,_] chúng em chơi nhảy dây, đá cầu và trốn tìm. Tiếng cười vang khắp sân trường.", "Dấu phẩy ngăn cách các trò chơi được kể ra. Hai câu kể đều dùng dấu chấm. Sau “Giờ ra chơi” có thể đặt hoặc không đặt dấu phẩy."],
+["Mẹ đi chợ mua cá, rau và hoa quả. Chiều nay[,_] cả nhà sẽ ăn cơm sớm.", "Dấu phẩy ngăn cách các thứ mẹ mua. Hai câu kể đều dùng dấu chấm. Sau “Chiều nay” có thể đặt hoặc không đặt dấu phẩy."],
+["Chú bộ đội về thăm trường. Chúng em vui mừng quá!", "Câu đầu là câu kể, dùng dấu chấm. Câu sau bộc lộ cảm xúc (có “quá”) nên dùng dấu chấm than."],
+["Vì sao lá cây có màu xanh? Cô giáo đã giải thích cho chúng em.", "Câu đầu là câu hỏi có từ “vì sao” nên dùng dấu chấm hỏi. Câu sau là câu kể, dùng dấu chấm."],
+["Ngoài vườn[,_] hoa hồng, hoa cúc và hoa mai đua nhau nở. Khu vườn đẹp quá!", "Dấu phẩy ngăn cách các loài hoa được kể ra. Câu đầu là câu kể, câu sau bộc lộ cảm xúc nên dùng dấu chấm than."],
+["Con mèo nhà em tên là Mướp. Nó rất thích nằm sưởi nắng.", "Hai câu kể, mỗi câu kết thúc bằng dấu chấm."],
+["A, cầu vồng kìa! Cầu vồng có bảy màu rất đẹp.", "Câu đầu bộc lộ sự ngạc nhiên (có “a”, “kìa”) nên có dấu phẩy sau “A” và dấu chấm than. Câu sau là câu kể, dùng dấu chấm."],
+["Bố ơi, bao giờ mình đi biển? Con muốn xây lâu đài cát.", "Dấu phẩy đặt sau lời gọi “Bố ơi”. Câu hỏi có “bao giờ” dùng dấu chấm hỏi, câu kể sau dùng dấu chấm."],
+["Chà, chiếc bánh sinh nhật to quá! Trên bánh[,_] có hoa, nến và dòng chữ chúc mừng.", "Câu đầu bộc lộ cảm xúc nên có dấu phẩy sau “Chà” và dấu chấm than. Câu sau kể các thứ trên bánh, dùng dấu phẩy để ngăn cách và dấu chấm ở cuối."]
+]};
+  var CAP = { de: { ten: 'Dễ', so: 10 }, vua: { ten: 'Vừa', so: 8 }, kho: { ten: 'Khó', so: 6 } };
+  var DAU = [[',', 'phẩy'], ['.', 'chấm'], ['?', 'hỏi'], ['!', 'than']];
+  /* Tách câu thành các từ và tập dấu được chấp nhận ở chỗ trống ngay sau mỗi từ ('' = không có dấu) */
+  function tachCau(c) {
+    var tu = [], nhan = [];
+    c.split(' ').forEach(function (t) {
+      var m = t.match(/^(.*?)(\[[^\]]+\]|[,.?!])?$/), dau = m[2] || '';
+      tu.push(m[1]);
+      if (!dau) nhan.push(['']);
+      else if (dau.charAt(0) === '[') nhan.push(dau.slice(1, -1).split('').map(function (x) { return x === '_' ? '' : x; }));
+      else nhan.push([dau]);
+    });
+    return { tu: tu, nhan: nhan };
+  }
+  function tron(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var T = KTC.tao({
+    ma: 'dat-dau-cau', ten: 'Đặt dấu câu', bieu: '✏️', mau: ['#f472b6', '#38bdf8'],
+    huongDan: {
+      mucTieu: 'Đặt đúng dấu chấm, dấu phẩy, dấu chấm hỏi, dấu chấm than vào các chỗ trống trong câu.',
+      cachChoi: 'Chạm vào chỗ trống giữa các từ (chấm xám nhỏ) để chọn, rồi chạm dấu ở hàng nút bên dưới; bấm Xóa để bỏ dấu. Máy tính: gõ , . ? ! và dùng mũi tên để chuyển chỗ trống, Enter để kiểm tra. Cấp Dễ chỉ chọn dấu cuối câu.',
+      meo: 'Có từ để hỏi (ai, gì, đâu, mấy, bao giờ, vì sao, có … không) là câu hỏi. Có ôi, chà, a, quá, thật là câu cảm. Kể ra nhiều sự vật thì đặt dấu phẩy, trước “và” không cần.'
+    },
+    khiThoat: function () { }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null;
+  function moBatDau() {
+    st = null; T.san.innerHTML = ''; T.tien(0);
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0');
+    T.batDau({
+      moTa: 'Câu văn bị mất dấu! Chạm vào chỗ trống và chọn dấu chấm, phẩy, hỏi hay than cho đúng.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · dấu cuối câu'], ['vua', 'Vừa · thêm dấu phẩy'], ['kho', 'Khó · đoạn hai câu']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': đúng ' + k + '/' + CAP[c.cap].so + ' câu' : KHO[c.cap].length + ' câu trong kho · chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    var ds = tron(KHO[cap].slice(), Math.random).slice(0, CAP[cap].so);
+    st = { cap: cap, C: CAP[cap], ds: ds, i: -1, dung: 0, chuoi: 0, chuoiMax: 0, goiY: 0 };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    cauTiep();
+  }
+  function cauTiep() {
+    st.i++;
+    if (st.i >= st.ds.length) { ketThuc(); return; }
+    var muc = st.ds[st.i], tc = tachCau(muc[0]), n = tc.tu.length, de = st.cap === 'de';
+    st.q = { tu: tc.tu, nhan: tc.nhan, gt: muc[1], chon: tc.tu.map(function () { return ''; }), mo: [], dang: de ? n - 1 : -1, daTra: false };
+    /* Dễ: chỉ chỗ cuối câu được chọn, các dấu bên trong hiện sẵn */
+    for (var k = 0; k < n; k++) st.q.mo.push(!de || k === n - 1);
+    T.dat('cau', (st.i + 1) + '/' + st.ds.length); T.tien(st.i / st.ds.length);
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    T.san.innerHTML = '<div class="dc"><p class="dc-hoi">' + (de ? 'Chọn dấu cuối câu cho đúng' : st.cap === 'vua' ? 'Đặt dấu phẩy và dấu cuối câu' : 'Đặt đủ các dấu câu cho đoạn văn') + '</p>'
+      + '<div class="dc-cau" id="dcCau"></div>'
+      + '<div class="dc-bang" id="dcBang">' + (de ? '' : '<button type="button" data-d=",">,<small>phẩy</small></button>')
+      + '<button type="button" data-d=".">.<small>chấm</small></button><button type="button" data-d="?">?<small>hỏi</small></button><button type="button" data-d="!">!<small>than</small></button>'
+      + (de ? '' : '<button type="button" data-d="">✕<small>xóa</small></button>') + '</div>'
+      + '<div class="dc-tb" id="dcTb" aria-live="polite">' + (de ? 'Câu này kết thúc bằng dấu gì?' : 'Chạm vào chỗ trống giữa hai từ (chấm xám nhỏ) rồi chọn dấu. Có thể có chỗ không cần dấu.') + '</div>'
+      + '<div class="dc-dk"><button type="button" class="ktc-nut cam" id="dcGoiY">💡 Gợi ý</button><button type="button" class="ktc-nut xanh" id="dcKiem">✔ Kiểm tra</button>'
+      + '<button type="button" class="ktc-nut chinh" id="dcTiep" hidden>' + (st.i + 1 < st.ds.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('dcCau').onclick = function (e) { var b = e.target.closest('.dc-khe'); if (b && !st.q.daTra) { st.q.dang = Number(b.getAttribute('data-k')); ve(); } };
+    document.getElementById('dcBang').onclick = function (e) { var b = e.target.closest('button[data-d]'); if (b) datDau(b.getAttribute('data-d')); };
+    document.getElementById('dcKiem').onclick = kiemTra;
+    document.getElementById('dcTiep').onclick = cauTiep;
+    T.ganGoiY(document.getElementById('dcGoiY'), goiY);
+    ve();
+  }
+  function ve(ketQua) {
+    var q = st.q, h = '';
+    q.tu.forEach(function (t, k) {
+      h += '<span class="dc-tu">' + t;
+      if (!q.mo[k]) { h += q.nhan[k][0] ? '<span class="dc-co">' + q.nhan[k][0] + '</span>' : ''; h += '</span> '; return; }
+      var lop = 'dc-khe' + (k === q.dang && !q.daTra ? ' dang' : ''), them = '';
+      if (ketQua) {
+        var dung = q.nhan[k].indexOf(q.chon[k]) >= 0;
+        lop += q.chon[k] || !dung ? (dung ? ' dung' : ' sai') : '';
+        if (!dung) them = ' data-dung="' + (q.nhan[k][0] || 'bỏ dấu') + '"';
+      }
+      h += '<button type="button" class="' + lop + '" data-k="' + k + '"' + them + ' aria-label="Chỗ trống sau từ ' + t + '">' + q.chon[k] + '</button></span> ';
+    });
+    document.getElementById('dcCau').innerHTML = h;
+  }
+  function datDau(d) {
+    var q = st.q; if (!q || q.daTra) return;
+    if (q.dang < 0) { document.getElementById('dcTb').innerHTML = 'Bé chạm vào một chỗ trống giữa hai từ trước đã nhé.'; return; }
+    q.chon[q.dang] = d; T.am('cham');
+    if (st.cap === 'de') { ve(); kiemTra(); return; }
+    ve();
+  }
+  function kiemTra() {
+    var q = st.q; if (!q || q.daTra) return;
+    var n = q.tu.length;
+    if (!q.chon.some(function (x, k) { return x && q.mo[k]; })) { document.getElementById('dcTb').innerHTML = 'Bé chưa đặt dấu nào. Chạm vào chỗ trống rồi chọn dấu nhé!'; return; }
+    q.daTra = true;
+    var saiCho = 0;
+    for (var k = 0; k < n; k++) if (q.mo[k] && q.nhan[k].indexOf(q.chon[k]) < 0) saiCho++;
+    var dung = !saiCho;
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); } else { st.chuoi = 0; T.am('sai'); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    ve(true);
+    var cauDung = q.tu.map(function (t, k) { return t + q.nhan[k][0]; }).join(' ');
+    document.getElementById('dcTb').innerHTML = (dung ? '<b class="ok">✔ Đúng rồi!</b> ' : '<b class="no">✘ Có ' + saiCho + ' chỗ chưa đúng.</b> Câu đúng: <q>' + cauDung + '</q><br>') + q.gt;
+    ['dcGoiY', 'dcKiem'].forEach(function (id) { document.getElementById(id).hidden = true; });
+    document.querySelectorAll('#dcBang button').forEach(function (b) { b.disabled = true; });
+    var t = document.getElementById('dcTiep'); t.hidden = false; t.focus({ preventScroll: true });
+  }
+  /* Gợi ý: điền đúng một chỗ đang thiếu hoặc sai (bỏ qua chỗ dấu phẩy không bắt buộc) */
+  function goiY() {
+    var q = st && st.q; if (!q || q.daTra) return false;
+    if (st.cap === 'de') {
+      /* Dễ: làm mờ một dấu cuối câu chắc chắn sai */
+      var sai = [].slice.call(document.querySelectorAll('#dcBang button[data-d]')).filter(function (b) { return !b.disabled && q.nhan[q.tu.length - 1].indexOf(b.getAttribute('data-d')) < 0; });
+      if (sai.length <= 1) return false;
+      sai[Math.floor(Math.random() * sai.length)].disabled = true; st.goiY++;
+      document.getElementById('dcTb').innerHTML = '💡 Đã bỏ bớt một dấu chắc chắn không đúng.';
+      return true;
+    }
+    var ung = [];
+    q.tu.forEach(function (t, k) { if (q.mo[k] && q.nhan[k].indexOf(q.chon[k]) < 0) ung.push(k); });
+    if (!ung.length) { document.getElementById('dcTb').innerHTML = '💡 Các dấu đã đặt đều đúng, bấm Kiểm tra nhé!'; return false; }
+    var k = ung[Math.floor(Math.random() * ung.length)], d = q.nhan[k][0];
+    q.chon[k] = d; q.dang = k; st.goiY++; ve();
+    var ten = { ',': 'dấu phẩy', '.': 'dấu chấm', '?': 'dấu chấm hỏi', '!': 'dấu chấm than', '': 'không cần dấu' }[d];
+    document.getElementById('dcTb').innerHTML = '💡 Sau từ <b>' + q.tu[k] + '</b>: ' + ten + '. Đã điền giúp bé.';
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    var q = st && st.q;
+    if (!q || q.daTra || e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('ktcPhu').hidden || !document.getElementById('dcCau')) return;
+    if (',.?!'.indexOf(e.key) >= 0 && e.key) { if (st.cap === 'de' && e.key === ',') return; e.preventDefault(); datDau(e.key); }
+    else if ((e.key === 'Backspace' || e.key === 'Delete') && st.cap !== 'de') { e.preventDefault(); datDau(''); }
+    else if (e.key === 'Enter') { e.preventDefault(); kiemTra(); }
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && st.cap !== 'de') {
+      e.preventDefault(); var n = q.tu.length;
+      q.dang = q.dang < 0 ? 0 : (q.dang + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; ve();
+    }
+  });
+  function ketThuc() {
+    T.tien(1);
+    var n = st.ds.length, ty = st.dung / n, sao = ty >= .9 ? 3 : ty >= .7 ? 2 : ty >= .5 ? 1 : 0, cap = st.cap, kl = T.doc('kyLuc', {}), moi = '';
+    if (kl[cap] == null || st.dung > kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = st.dung; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Dấu câu chuẩn từng chỗ!' : sao ? 'Hoàn thành!' : 'Cố gắng thêm nhé!',
+      dong: ['Cấp ' + st.C.ten + ' · đúng <b>' + st.dung + '/' + n + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>' + (st.goiY ? ' · ' + st.goiY + ' gợi ý' : ''),
+        sao < 3 ? 'Đúng từ 90% số câu trở lên để được 3 sao.' : 'Câu văn rõ ràng, đọc lên thật hay!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

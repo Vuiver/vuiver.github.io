@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ma Phương Kỳ Diệu — Game giải ô số Lạc Thư 3×3 | Góc Học Tập</title>
+<meta name="description" content="Chơi Ma Phương Kỳ Diệu (Lạc Thư 3x3) miễn phí: 30 màn tăng dần độ khó. Điền số 1 đến 9 không trùng để mọi hàng, cột, đường chéo đều có tổng 15.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Ma Phương Kỳ Diệu — Game giải ô số Lạc Thư 3×3 | Góc Học Tập">
+<meta property="og:description" content="Trò chơi ma trận số 3x3 chuẩn Lạc Thư gồm 30 màn thử thách tính nhẩm tổng 15 cho học sinh Tiểu học.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #0f172a;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-sub: #94a3b8;
+  --accent-purple: #8b5cf6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: radial-gradient(circle at 50% 20%, #2e1065 0%, #0f172a 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+.header-bar {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateX(-2px);
+}
+
+.game-title {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-bar {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 10px 18px;
+  margin-bottom: 14px;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 900;
+  color: #c084fc;
+}
+
+.board-container {
+  width: 100%;
+  max-width: 440px;
+  background: #090d16;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+}
+
+.square-cell {
+  background: #1e293b;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 900;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.square-cell:hover:not(.fixed) {
+  background: #334155;
+  transform: translateY(-2px);
+}
+
+.square-cell.fixed {
+  background: #0f172a;
+  border-color: #475569;
+  color: #94a3b8;
+  cursor: default;
+}
+
+.square-cell.selected {
+  border-color: #c084fc;
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.5);
+  background: #2e1065;
+}
+
+.sums-info {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-sub);
+  display: flex;
+  gap: 16px;
+}
+
+.sums-info span b {
+  color: #34d399;
+}
+
+.keyboard-grid {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.key-btn {
+  background: #1e293b;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 0;
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.key-btn:hover {
+  background: #334155;
+  border-color: #c084fc;
+}
+
+.instruction-bar {
+  font-size: 13px;
+  color: var(--text-sub);
+  text-align: center;
+  max-width: 440px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.instruction-bar b {
+  color: #c084fc;
+}
+
+.controls {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-ctrl {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 12px;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-ctrl:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  background: #1e293b;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 28px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.modal-card h2 {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: #c084fc;
+}
+
+.modal-card p {
+  color: var(--text-sub);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.btn-modal {
+  width: 100%;
+  background: #8b5cf6;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-modal:hover {
+  background: #7c3aed;
+}
+
+canvas#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* Tinh chỉnh ma phương Lạc Thư huyền bí */
+.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; max-width: 480px; width: 100%; }
+.magic-cell {
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35) !important;
+  cursor: pointer;
+}
+.magic-cell:active { transform: scale(0.92) !important; }
+.magic-cell.correct-sum {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 20px rgba(34,197,94,0.5) !important;
+}
+@media (max-width: 480px) {
+  body { padding: 8px; }
+  .game-title { font-size: 17px; }
+}
+
+
+.grid-cell {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease !important;
+}
+.grid-cell:hover:not(.locked) {
+  transform: scale(1.05);
+}
+.grid-cell.filled {
+  animation: magicNumPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes magicNumPop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/o-so-ma-thuat">
+  <meta property="og:url" content="https://gochoctap.vn/o-so-ma-thuat">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ô số ma thuật", "description": "Chơi Ma Phương Kỳ Diệu (Lạc Thư 3x3) miễn phí: 30 màn tăng dần độ khó. Điền số 1 đến 9 không trùng để mọi hàng, cột, đường chéo đều có tổng 15.", "url": "https://gochoctap.vn/o-so-ma-thuat", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Ô số ma thuật", "item": "https://gochoctap.vn/o-so-ma-thuat"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="header-bar">
+  <a href="/tu-duy" class="btn-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    Thoát
+  </a>
+  <div class="game-title">
+    <span>🔢 Ô Số Ma Thuật</span>
+  
+    <button id="btnMoHuongDan" class="btn-huong-dan-chung" title="Hướng dẫn cách chơi" aria-label="Hướng dẫn cách chơi">
+  <svg class="icon-help" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+  <span class="btn-text-hd">Luật chơi</span>
+</button>
+  </div>
+  <div style="width: 60px;"></div>
+</div>
+
+<div class="status-bar">
+  <div class="status-item">
+    <div class="status-label">Màn chơi</div>
+    <div class="status-val" id="levelTxt">1 / 30</div>
+  </div>
+  <div class="status-item" style="align-items: flex-end;">
+    <div class="status-label">Tổng ma thuật</div>
+    <div class="status-val" id="magicSumTxt">15</div>
+  </div>
+</div>
+
+<div class="board-container">
+  <div class="grid-3x3" id="grid3x3"></div>
+  <div class="sums-info">
+    <span>Mỗi hàng ngang: <b>15</b></span>
+    <span>Mỗi cột dọc: <b>15</b></span>
+    <span>Đường chéo: <b>15</b></span>
+  </div>
+</div>
+
+<div class="keyboard-grid" id="keyboardGrid"></div>
+
+<div class="instruction-bar">
+  Chạm vào ô trống trên ma trận rồi chọn số <b>1 đến 9</b> sao cho tổng các hàng, cột và đường chéo đều bằng <b>15</b>!
+</div>
+
+<div class="controls">
+  <button class="btn-ctrl" onclick="taiLaiMan()">🔄 Thử lại</button>
+  <button class="btn-ctrl" onclick="manTiep()">Tiếp ⏭️</button>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Ma Phương Kỳ Diệu">
+  <span class="game-seo-guide__badge">Số học cổ điển &amp; Đối xứng</span>
+  <h1>Ma Phương Kỳ Diệu — Bí mật tổng 15 trên bảng Lạc Thư 3×3</h1>
+  <p><strong>Ma Phương Kỳ Diệu</strong> đưa bài toán ô vuông Lạc Thư nổi tiếng vào <strong>30 màn chơi</strong> gọn nhẹ, giúp học sinh Tiểu học lớp 2–5 rèn phản xạ cộng nhẩm nhanh và nhận ra quy luật đối xứng kỳ thú của các con số từ 1 đến 9.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Mỗi màn sử dụng một ma trận <strong>3×3</strong> xoay quanh 8 biến thể đối xứng chuẩn của Lạc Thư. Một số ô cho sẵn cố định, các ô còn lại được che trống tăng dần theo cấp độ: màn 1–10 che 3 ô, màn 11–20 che 5 ô và màn 21–30 che 6 ô.</li>
+    <li>Nhiệm vụ của bạn là điền đủ bộ số từ <strong>1 đến 9</strong> (không lặp lại số nào) sao cho tổng 3 số trên mỗi hàng ngang, mỗi cột dọc và cả 2 đường chéo chính đều bằng <strong>15</strong>.</li>
+    <li>Để nhập số, hãy chạm chọn một ô trống trên bảng lưới rồi bấm vào phím số <strong>1–9</strong> ở bàn phím phía dưới. Nếu muốn sửa lại, chọn ô đã điền và bấm phím xóa <strong>⌫</strong>, hoặc nhấn <strong>Thử lại</strong> để làm mới màn hiện tại.</li>
+    <li>Ngay khi toàn bộ 9 ô được điền đủ, hệ thống tự động kiểm tra đủ 8 tổng bằng 15 và thông báo chiến thắng trước khi chuyển sang màn tiếp theo.</li>
+  </ul>
+
+  <h3>Mẹo chơi &amp; chiến thuật giải nhanh</h3>
+  <ul>
+    <li>Ưu tiên giải trước hàng, cột hoặc đường chéo chỉ còn thiếu đúng 1 ô bằng cách lấy <strong>15 trừ đi tổng hai số đã biết</strong>.</li>
+    <li>Ghi nhớ quy luật vàng của ma phương 3×3: số <strong>5</strong> luôn nằm ở ô chính giữa, còn <strong>4 góc</strong> bắt buộc là các số chẵn (2, 4, 6, 8).</li>
+    <li>Mọi cặp số đối xứng qua tâm luôn có tổng bằng <strong>10</strong> (1 đối 9, 2 đối 8, 3 đối 7, 4 đối 6), giúp bạn suy ra ngay ô đối diện chỉ trong một giây.</li>
+  </ul>
+
+  <h3>Lợi ích phát triển trí não</h3>
+  <p>Thường xuyên giải ô số ma thuật giúp học sinh ghi nhớ bảng cộng trừ trong phạm vi 15 một cách tự nhiên, cải thiện khả năng suy luận đa chiều và quan sát cấu trúc đối xứng toán học.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có được dùng trùng một chữ số trên bảng không?</strong> Không. Mỗi ma phương 3×3 hợp lệ phải dùng trọn vẹn cả 9 chữ số khác nhau từ 1 đến 9.</p>
+  <p><strong>Làm sao để xem lại luật tổng 15 khi đang chơi?</strong> Bạn có thể bấm nút dấu chấm hỏi <strong>?</strong> ở góc trên bên phải để mở hộp hướng dẫn bất kỳ lúc nào.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/can-bang-toan">Cân Bằng Toán Học</a>
+    <a href="/sudoku">Sudoku Thiếu Nhi</a>
+    <a href="/ghep-so-2048">Ghép Số 2048</a>
+    <a href="/do-min">Dò Mìn Thông Minh</a>
+  </div>
+</section>
+
+<div class="modal-overlay" id="endModal">
+  <div class="modal-card">
+    <div style="font-size: 46px; margin-bottom: 8px;">🎉</div>
+    <h2>Ma Trận Hoàn Hảo!</h2>
+    <p>Bạn đã giải đố Ô số ma thuật cực kỳ xuất sắc!</p>
+    <button class="btn-modal" onclick="manTiep()">Màn Kế Tiếp</button>
+  </div>
+</div>
+
+<script>
+// 8 phép quay/đối xứng của Ma trận Lo Shu 3x3 chuẩn có tổng = 15:
+const BASE_SQUARES = [
+  [8, 1, 6, 3, 5, 7, 4, 9, 2],
+  [6, 1, 8, 7, 5, 3, 2, 9, 4],
+  [2, 9, 4, 7, 5, 3, 6, 1, 8],
+  [4, 9, 2, 3, 5, 7, 8, 1, 6],
+  [8, 3, 4, 1, 5, 9, 6, 7, 2],
+  [4, 3, 8, 9, 5, 1, 2, 7, 6],
+  [6, 7, 2, 1, 5, 9, 8, 3, 4],
+  [2, 7, 6, 9, 5, 1, 4, 3, 8]
+];
+
+let manHienTai = 1;
+let oDuocChon = null;
+let bangHienTai = []; // Mảng 9 phần tử
+let oCoDinh = []; // boolean 9 phần tử
+let dapAnDung = [];
+
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function phatAm(loai) {
+  try {
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (loai === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(450, now);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } else if (loai === 'win') {
+      [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.12, now + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(now + i * 0.08);
+        o.stop(now + i * 0.08 + 0.25);
+      });
+    }
+  } catch(e) {}
+}
+
+function taoManChoi(man) {
+  manHienTai = man;
+  document.getElementById('levelTxt').innerText = manHienTai + ' / 30';
+  document.getElementById('endModal').classList.remove('active');
+  oDuocChon = null;
+
+  // Chọn 1 biến thể ma trận cơ bản
+  dapAnDung = [...BASE_SQUARES[(manHienTai - 1) % BASE_SQUARES.length]];
+
+  // Số ô bị che trống (tăng dần theo cấp độ: 3 -> 5 -> 7 ô)
+  const soOChe = (manHienTai <= 10) ? 3 : (manHienTai <= 20 ? 5 : 6);
+  const cheIndices = [];
+  while (cheIndices.length < soOChe) {
+    const idx = Math.floor(Math.random() * 9);
+    if (!cheIndices.includes(idx)) cheIndices.push(idx);
+  }
+
+  bangHienTai = [];
+  oCoDinh = [];
+  for (let i = 0; i < 9; i++) {
+    if (cheIndices.includes(i)) {
+      bangHienTai.push(0);
+      oCoDinh.push(false);
+    } else {
+      bangHienTai.push(dapAnDung[i]);
+      oCoDinh.push(true);
+    }
+  }
+
+  veBang();
+  veBanPhim();
+}
+
+function veBang() {
+  const grid = document.getElementById('grid3x3');
+  grid.innerHTML = '';
+
+  for (let i = 0; i < 9; i++) {
+    const cell = document.createElement('div');
+    const isFixed = oCoDinh[i];
+    const isSelected = (oDuocChon === i);
+    cell.className = 'square-cell' + (isFixed ? ' fixed' : '') + (isSelected ? ' selected' : '');
+    cell.innerText = bangHienTai[i] > 0 ? bangHienTai[i] : '';
+    cell.onclick = () => onCellClick(i);
+    grid.appendChild(cell);
+  }
+}
+
+function veBanPhim() {
+  const grid = document.getElementById('keyboardGrid');
+  grid.innerHTML = '';
+
+  for (let i = 1; i <= 9; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'key-btn';
+    btn.innerText = i;
+    btn.onclick = () => onKeyClick(i);
+    grid.appendChild(btn);
+  }
+
+  const btnDel = document.createElement('button');
+  btnDel.className = 'key-btn';
+  btnDel.innerText = '⌫';
+  btnDel.onclick = () => onKeyClick(0);
+  grid.appendChild(btnDel);
+}
+
+function onCellClick(idx) {
+  if (oCoDinh[idx]) return;
+  oDuocChon = (oDuocChon === idx) ? null : idx;
+  phatAm('click');
+  veBang();
+}
+
+function onKeyClick(num) {
+  if (oDuocChon === null || oCoDinh[oDuocChon]) return;
+  bangHienTai[oDuocChon] = num;
+  phatAm('click');
+  veBang();
+  kiemTraThang();
+}
+
+function kiemTraThang() {
+  // Kiểm tra đã điền hết số chưa
+  if (bangHienTai.some(v => v === 0)) return;
+
+  const b = bangHienTai;
+  // Hàng
+  const r1 = b[0] + b[1] + b[2];
+  const r2 = b[3] + b[4] + b[5];
+  const r3 = b[6] + b[7] + b[8];
+  // Cột
+  const c1 = b[0] + b[3] + b[6];
+  const c2 = b[1] + b[4] + b[7];
+  const c3 = b[2] + b[5] + b[8];
+  // Chéo
+  const d1 = b[0] + b[4] + b[8];
+  const d2 = b[2] + b[4] + b[6];
+
+  const tatCaBang15 = (r1 === 15 && r2 === 15 && r3 === 15 &&
+                       c1 === 15 && c2 === 15 && c3 === 15 &&
+                       d1 === 15 && d2 === 15);
+
+  const khongTrungLap = (new Set(b)).size === 9;
+
+  if (tatCaBang15 && khongTrungLap) {
+    phatAm('win');
+    banPhaoHoa();
+    setTimeout(() => {
+      document.getElementById('endModal').classList.add('active');
+    }, 400);
+  }
+}
+
+function taiLaiMan() {
+  taoManChoi(manHienTai);
+}
+
+function manTiep() {
+  document.getElementById('endModal').classList.remove('active');
+  let next = manHienTai + 1;
+  if (next > 30) next = 1;
+  taoManChoi(next);
+}
+
+function banPhaoHoa() {
+  const canvas = document.getElementById('fireworks');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#c084fc', '#a855f7', '#38bdf8', '#fbbf24', '#34d399'];
+
+  for (let i = 0; i < 90; i++) {
+    particles.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      vx: (Math.random() - 0.5) * 12,
+      vy: (Math.random() - 0.5) * 12 - 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 1,
+      size: Math.random() * 4 + 2
+    });
+  }
+
+  let frames = 0;
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.15;
+      p.alpha -= 0.015;
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    frames++;
+    if (frames < 70) requestAnimationFrame(loop);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  loop();
+}
+
+taoManChoi(1);
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">✨</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Hình vuông ma thuật Lạc Thư</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Ma Phương Ma Thuật</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Điền các con số vào lưới sao cho tổng các số trên mỗi hàng ngang, cột dọc và hai đường chéo đều bằng nhau (Số ma thuật).</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm vào ô trống trên lưới rồi chọn con số muốn điền từ dãy số bên dưới.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Với ma phương cấp 3x3 chứa các số từ 1 đến 9: Tổng ma thuật luôn luôn là 15, và số ở chính tâm bắt buộc phải là số 5!</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

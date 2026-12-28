@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đếm hình – Tam giác, hình chữ nhật, khối lập phương | Góc Học Tập</title>
+<meta name="description" content="Chơi Đếm hình miễn phí: đếm đoạn thẳng, tam giác, hình vuông, hình chữ nhật và khối lập phương xếp chồng. Có lời giải tô từng hình, 3 cấp lớp 1–5.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đếm hình – Tam giác, hình chữ nhật, khối lập phương | Góc Học Tập">
+<meta property="og:description" content="Đếm đúng số hình ẩn trong một hình vẽ, xem lời giải tô từng hình một. Rèn quan sát và tư duy hình học.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.dh { width: min(100%, 560px); margin: 0 auto; }
+.dh-hoi { margin: 2px 0 10px; text-align: center; font: 800 23px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.dh-hoi small { display: block; font: 600 13px/1.4 'Be Vietnam Pro', sans-serif; color: #94a3b8; }
+.dh-hinh { position: relative; border-radius: 22px; background: #fffdf5; box-shadow: inset 0 0 0 3px #fde68a, 0 14px 30px rgba(0, 0, 0, .35); overflow: hidden; }
+.dh-hinh svg { display: block; width: 100%; height: auto; }
+.dh-dem { position: absolute; right: 10px; top: 10px; padding: 4px 12px; border-radius: 999px; font: 800 18px/1.2 'Baloo 2', sans-serif;
+  color: #fff; background: #f97316; box-shadow: 0 4px 12px rgba(249, 115, 22, .4); }
+.dh-ds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.dh-ds button { height: 62px; border-radius: 18px; font: 800 28px/1 'Baloo 2', sans-serif; color: #0f172a;
+  background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 6px 0 #94a3b8, 0 10px 20px rgba(0, 0, 0, .28); transition: transform .1s, opacity .25s; }
+.dh-ds button:active { transform: translateY(3px); box-shadow: 0 3px 0 #94a3b8; }
+.dh-ds button.dung { background: linear-gradient(180deg, #bbf7d0, #4ade80); box-shadow: 0 6px 0 #15803d, 0 0 22px rgba(74, 222, 128, .45); }
+.dh-ds button.sai { background: linear-gradient(180deg, #fecaca, #f87171); box-shadow: 0 6px 0 #b91c1c; }
+.dh-ds button.mo { opacity: .35; }
+.dh-ds button.loai { opacity: .15; pointer-events: none; text-decoration: line-through; }
+.dh-gt { margin-top: 14px; padding: 12px 14px; border-radius: 16px; font-size: 15px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.dh-gt b.ok { color: #4ade80; } .dh-gt b.no { color: #fca5a5; }
+.dh-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.dh-to { fill: rgba(250, 204, 21, .45); stroke: #f97316; stroke-width: 4; stroke-linejoin: round; }
+.dh-to-net { stroke: #f97316; stroke-width: 7; stroke-linecap: round; }
+@media (max-width: 520px) { .dh-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dh-ds button { height: 56px; } .dh-hoi { font-size: 20px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/dem-hinh">
+  <meta property="og:url" content="https://gochoctap.vn/dem-hinh">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Đếm hình", "description": "Chơi Đếm hình miễn phí: đếm đoạn thẳng, tam giác, hình vuông, hình chữ nhật và khối lập phương xếp chồng. Có lời giải tô từng hình, 3 cấp lớp 1–5.", "url": "https://gochoctap.vn/dem-hinh", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Đếm hình", "item": "https://gochoctap.vn/dem-hinh"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Đếm hình">
+  <span class="game-seo-guide__badge">Không gian &amp; Hình học · Lớp 1–5</span>
+  <h1>Đếm hình – Trò chơi đếm tam giác, hình chữ nhật và khối lập phương</h1>
+  <p><strong>Đếm hình</strong> là dạng bài quen thuộc trong sách Toán và các kỳ thi toán tư duy: nhìn một hình vẽ và đếm xem có tất cả bao nhiêu đoạn thẳng, hình tam giác, hình vuông, hình chữ nhật hay khối lập phương. Cái khó là các hình lớn được ghép từ nhiều hình nhỏ nên rất dễ đếm sót. Mỗi câu trên Góc Học Tập đều có <strong>lời giải tô màu từng hình một</strong> để bé thấy rõ mình đã sót hình nào.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn cấp độ: <strong>Dễ</strong> (lớp 1–2), <strong>Vừa</strong> (lớp 3), <strong>Khó</strong> (lớp 4–5). Mỗi lượt có 10 câu, hình vẽ do máy tạo nên lượt nào cũng khác.</li>
+    <li>Đọc câu hỏi, đếm trên hình rồi chọn một trong bốn đáp án.</li>
+    <li>Sau mỗi câu có lời giải; bấm <strong>Xem đếm từng hình</strong> để máy tô lần lượt từng hình và đếm cùng bé.</li>
+    <li>Với khối lập phương: các khối không treo lơ lửng, khối ở trên luôn có khối đỡ bên dưới, kể cả khối bị che khuất.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Đếm có thứ tự: hình đơn (1 phần) trước, rồi hình ghép từ 2 phần, 3 phần… cuối cùng là hình lớn nhất.</li>
+    <li>Đếm đoạn thẳng: từ điểm đầu tiên nối tới mọi điểm bên phải, rồi chuyển sang điểm tiếp theo.</li>
+    <li>Đếm khối lập phương: ghi số khối của từng cột rồi cộng lại, đừng quên những khối nằm dưới.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng quan sát, đếm có hệ thống để không sót, không trùng và tưởng tượng hình khối trong không gian. Đây là kỹ năng nền tảng cho các bài toán hình học và các dạng đếm hình thường gặp trong đề thi toán tư duy.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Hình vuông có được tính là hình chữ nhật không?</strong> Ở câu đếm hình chữ nhật, các ô được vẽ dài hơn rộng nên không có hình vuông nào, bé không phải băn khoăn.</p>
+  <p><strong>Kết quả có được lưu không?</strong> Kỷ lục từng cấp độ được lưu trên trình duyệt của máy đang dùng.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/xoay-hinh-doi-xung">Xoay hình và đối xứng</a>
+    <a href="/tangram">Xếp hình Tangram</a>
+    <a href="/ve-mot-net">Vẽ hình một nét</a>
+    <a href="/dem-nhanh">Đếm nhanh số lượng</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var SO_CAU = 10, W = 320, H = 230, NET = '#1e3a8a';
+  var CAP = {
+    de: { ten: 'Dễ', loai: ['doan', 'quat', 'luoi', 'khoi'] },
+    vua: { ten: 'Vừa', loai: ['doan', 'quat', 'luoi', 'luoi', 'khoi'] },
+    kho: { ten: 'Khó', loai: ['doan', 'quat', 'quat', 'luoi', 'khoi', 'khoi'] }
+  };
+  function nn(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function chon(ds) { return ds[Math.floor(Math.random() * ds.length)]; }
+  function C2(n) { return n * (n - 1) / 2; }
+  function diem(p) { return p.map(function (x) { return x[0].toFixed(1) + ',' + x[1].toFixed(1); }).join(' '); }
+
+  /* ---------- Dạng 1: đoạn thẳng trên một đường ---------- */
+  function cauDoan(cap) {
+    var n = cap === 'de' ? nn(3, 4) : cap === 'vua' ? nn(4, 5) : nn(5, 6), x0 = 34, x1 = W - 34, y = 118, xs = [];
+    var ten = 'ABCDEFG';
+    for (var i = 0; i < n; i++) xs.push(x0 + (x1 - x0) * (i === 0 ? 0 : i === n - 1 ? 1 : (i + (Math.random() - .5) * .3) / (n - 1)));
+    var svg = '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="' + NET + '" stroke-width="3"/>'
+      + xs.map(function (x, i) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="5.5" fill="' + NET + '"/><text x="' + x.toFixed(1) + '" y="' + (y - 16) + '" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#0f172a">' + ten[i] + '</text>'; }).join('');
+    var hinh = [], phan = [];
+    for (var a = 0; a < n; a++) { phan.push(n - 1 - a); for (var b = a + 1; b < n; b++) hinh.push({ net: [xs[a], y, xs[b], y], ten: ten[a] + ten[b] }); }
+    var dau = phan.filter(function (x) { return x; });
+    return { hoi: 'Có bao nhiêu đoạn thẳng?', phu: 'Mỗi đoạn thẳng nối hai điểm trên đường thẳng', svg: svg, dung: C2(n), hinh: hinh,
+      nham: [n - 1, n, C2(n) - 1, C2(n) + 1],
+      giai: 'Từ ' + ten[0] + ' nối tới ' + (n - 1) + ' điểm bên phải, từ ' + ten[1] + ' nối tới ' + (n - 2) + ' điểm… Cộng lại: ' + dau.join(' + ') + ' = <b>' + C2(n) + '</b> đoạn thẳng.' };
+  }
+  /* ---------- Dạng 2: tam giác hình quạt (tia từ đỉnh, có thể có đường ngang) ---------- */
+  function cauQuat(cap) {
+    var r = cap === 'de' ? nn(1, 2) : cap === 'vua' ? nn(2, 3) : nn(3, 4);
+    var h = cap === 'de' ? 0 : cap === 'vua' ? nn(0, 1) : nn(1, 2);
+    var A = [W / 2, 16], yDay = 212, xB = 26, xC = W - 26, P = [];
+    for (var i = 0; i < r + 2; i++) {
+      var t = i === 0 ? 0 : i === r + 1 ? 1 : (i + (Math.random() - .5) * .45) / (r + 1);
+      P.push([xB + (xC - xB) * t, yDay]);
+    }
+    var Y = [], tq = h === 1 ? [.56] : h === 2 ? [.43, .72] : [];
+    tq.forEach(function (t) { Y.push(A[1] + (yDay - A[1]) * t); }); Y.push(yDay);
+    function X(i, y) { return A[0] + (P[i][0] - A[0]) * (y - A[1]) / (yDay - A[1]); }
+    var svg = '';
+    P.forEach(function (p) { svg += '<line x1="' + A[0] + '" y1="' + A[1] + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1] + '" stroke="' + NET + '" stroke-width="3" stroke-linecap="round"/>'; });
+    Y.forEach(function (y) { svg += '<line x1="' + X(0, y).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + X(r + 1, y).toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + NET + '" stroke-width="3" stroke-linecap="round"/>'; });
+    var hinh = [];
+    Y.forEach(function (y) { for (var a = 0; a < r + 2; a++) for (var b = a + 1; b < r + 2; b++) hinh.push({ da: [A, [X(a, y), y], [X(b, y), y]] }); });
+    var nho = r + 1, motTang = C2(r + 2), tang = Y.length, cong = [];
+    for (var k = nho; k >= 1; k--) cong.push(k);
+    var giai = 'Mỗi tầng có ' + nho + ' tam giác nhỏ; tam giác ghép từ 1, 2, … ' + nho + ' phần: ' + cong.join(' + ') + ' = ' + motTang + '.';
+    if (tang > 1) giai += ' Có ' + tang + ' tầng (mỗi đường ngang cùng đáy tạo một tầng), nên có ' + motTang + ' × ' + tang + ' = <b>' + motTang * tang + '</b> tam giác.';
+    else giai = giai.replace(' = ' + motTang + '.', ' = <b>' + motTang + '</b> tam giác.');
+    return { hoi: 'Có bao nhiêu hình tam giác?', phu: 'Đếm cả tam giác nhỏ và tam giác ghép', svg: svg, dung: motTang * tang, hinh: hinh,
+      nham: [nho * tang, nho * (tang + 1), motTang * tang - 1, motTang * tang + 2, motTang], giai: giai };
+  }
+  /* ---------- Dạng 3: hình vuông / hình chữ nhật trong lưới ô ---------- */
+  function cauLuoi(cap) {
+    var vuong = Math.random() < .45, m, n;
+    if (vuong) { n = cap === 'de' ? 2 : cap === 'vua' ? 3 : 4; m = n; }
+    else { var kt = chon(cap === 'de' ? [[1, 2], [1, 3]] : cap === 'vua' ? [[1, 4], [2, 2], [2, 3]] : [[2, 4], [3, 3], [2, 3]]); m = kt[0]; n = kt[1]; }
+    /* Ô hình chữ nhật vẽ dài gấp 1,6 lần rộng nên không có hình vuông nào lẫn vào */
+    var cw, ch;
+    if (vuong) { cw = ch = Math.min(52, 200 / n); } else { cw = Math.min(70, 280 / n); ch = cw / 1.6; if (ch * m > 190) { ch = 190 / m; cw = ch * 1.6; } }
+    var x0 = (W - cw * n) / 2, y0 = (H - ch * m) / 2, svg = '<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (cw * n).toFixed(1) + '" height="' + (ch * m).toFixed(1) + '" fill="#e0f2fe"/>';
+    for (var i = 0; i <= n; i++) svg += '<line x1="' + (x0 + i * cw).toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + (x0 + i * cw).toFixed(1) + '" y2="' + (y0 + m * ch).toFixed(1) + '" stroke="' + NET + '" stroke-width="3"/>';
+    for (var j = 0; j <= m; j++) svg += '<line x1="' + x0.toFixed(1) + '" y1="' + (y0 + j * ch).toFixed(1) + '" x2="' + (x0 + n * cw).toFixed(1) + '" y2="' + (y0 + j * ch).toFixed(1) + '" stroke="' + NET + '" stroke-width="3"/>';
+    var hinh = [], nhom = {};
+    for (var a = 1; a <= m; a++) for (var b = 1; b <= n; b++) {
+      if (vuong && a !== b) continue;
+      for (var r0 = 0; r0 + a <= m; r0++) for (var c0 = 0; c0 + b <= n; c0++) {
+        hinh.push({ hcn: [x0 + c0 * cw, y0 + r0 * ch, b * cw, a * ch] });
+        var k = vuong ? a + '×' + a : String(a * b); nhom[k] = (nhom[k] || 0) + 1;
+      }
+    }
+    var tong = hinh.length, phan = Object.keys(nhom).sort(function (p, q) { return parseInt(p) - parseInt(q); });
+    var giai = vuong
+      ? 'Hình vuông ' + phan.map(function (k) { return k + ' ô: ' + nhom[k]; }).join(', ') + '. Cộng lại: ' + phan.map(function (k) { return nhom[k]; }).join(' + ') + ' = <b>' + tong + '</b> hình vuông.'
+      : 'Đếm theo số ô ghép lại: ' + phan.map(function (k) { return k + ' ô: ' + nhom[k]; }).join(', ') + '. Cộng lại: ' + phan.map(function (k) { return nhom[k]; }).join(' + ') + ' = <b>' + tong + '</b> hình chữ nhật.';
+    return { hoi: vuong ? 'Có bao nhiêu hình vuông?' : 'Có bao nhiêu hình chữ nhật?', phu: vuong ? 'Đếm cả hình vuông ghép từ nhiều ô' : 'Đếm cả hình chữ nhật ghép từ nhiều ô',
+      svg: svg, dung: tong, hinh: hinh, nham: [m * n, m * n + 1, tong - 1, tong + 1, tong - 2], giai: giai };
+  }
+  /* ---------- Dạng 4: khối lập phương xếp chồng (cột phía sau không thấp hơn cột phía trước) ---------- */
+  function cauKhoi(cap) {
+    var nx, ny, cao;
+    if (cap === 'de') { nx = nn(2, 3); ny = 1; cao = 2; } else if (cap === 'vua') { nx = 2; ny = nn(2, 3); cao = 3; } else { nx = 3; ny = 3; cao = 3; }
+    var Hc, tong;
+    do {
+      Hc = [];
+      for (var x = 0; x < nx; x++) {
+        Hc.push([]);
+        for (var y = 0; y < ny; y++) {
+          var tren = Math.min(x ? Hc[x - 1][y] : cao, y ? Hc[x][y - 1] : cao);
+          Hc[x].push(x === 0 && y === 0 ? cao : nn(cap === 'kho' ? 0 : 1, tren));
+        }
+      }
+      tong = 0; var an = 0;
+      Hc.forEach(function (c) { c.forEach(function (v) { tong += v; if (v > 1) an += v - 1; }); });
+    } while ((cap !== 'de' && an < 2) || tong < 3);
+    var e = Math.min(34, 150 / (nx + ny + cao * 1.15)) * 1.6, a = e * .866, b = e * .5, cx = W / 2 + (ny - nx) * a / 2, cy = H / 2 - (nx + ny) * b / 2 + cao * e / 2;
+    function P(x, y, z) { return [cx + (x - y) * a, cy + (x + y) * b - z * e]; }
+    var khoi = [];
+    for (var s = 0; s <= nx + ny; s++) for (var xx = 0; xx < nx; xx++) { var yy = s - xx; if (yy < 0 || yy >= ny) continue; for (var z = 0; z < Hc[xx][yy]; z++) khoi.push([xx, yy, z]); }
+    var san = P(nx / 2, ny / 2, 0);
+    var svg = '<ellipse cx="' + san[0].toFixed(1) + '" cy="' + (san[1] + 4).toFixed(1) + '" rx="' + ((nx + ny) * a * .62).toFixed(1) + '" ry="' + ((nx + ny) * b * .62).toFixed(1) + '" fill="rgba(15,23,42,.1)"/>';
+    khoi.forEach(function (k) {
+      var x = k[0], y = k[1], z = k[2];
+      svg += '<polygon points="' + diem([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)]) + '" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.6" stroke-linejoin="round"/>'
+        + '<polygon points="' + diem([P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)]) + '" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.6" stroke-linejoin="round"/>'
+        + '<polygon points="' + diem([P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)]) + '" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="1.6" stroke-linejoin="round"/>';
+    });
+    var hinh = [], cot = [];
+    for (var s2 = 0; s2 <= nx + ny; s2++) for (var x2 = 0; x2 < nx; x2++) {
+      var y2 = s2 - x2; if (y2 < 0 || y2 >= ny || !Hc[x2][y2]) continue;
+      var t = P(x2 + .5, y2 + .5, Hc[x2][y2]); cot.push(Hc[x2][y2]); hinh.push({ so: Hc[x2][y2], tam: t });
+    }
+    var nhin = cot.length;
+    return { hoi: 'Có bao nhiêu khối lập phương?', phu: 'Khối ở trên luôn có khối đỡ bên dưới, kể cả khối bị che', svg: svg, dung: tong, hinh: hinh, khoi: true,
+      nham: [nhin, tong - 1, tong + 1, tong - 2, tong + 2],
+      giai: 'Ghi số khối của từng cột (nhìn từ trên xuống) rồi cộng lại: ' + cot.join(' + ') + ' = <b>' + tong + '</b> khối lập phương.' };
+  }
+  function taoCau(cap, loai) {
+    var c = loai === 'doan' ? cauDoan(cap) : loai === 'quat' ? cauQuat(cap) : loai === 'luoi' ? cauLuoi(cap) : cauKhoi(cap);
+    var lua = [c.dung];
+    KTC.tron(c.nham.slice()).forEach(function (x) { if (lua.length < 4 && x > 0 && lua.indexOf(x) < 0) lua.push(x); });
+    for (var d = 1; lua.length < 4; d++) { if (lua.indexOf(c.dung + d) < 0) lua.push(c.dung + d); if (lua.length < 4 && c.dung - d > 0 && lua.indexOf(c.dung - d) < 0) lua.push(c.dung - d); }
+    c.lua = KTC.tron(lua); return c;
+  }
+
+  var T = KTC.tao({
+    ma: 'dem-hinh', ten: 'Đếm hình', bieu: '🔺', mau: ['#fbbf24', '#2563eb'],
+    huongDan: {
+      mucTieu: 'Đếm đúng số đoạn thẳng, tam giác, hình vuông, hình chữ nhật hoặc khối lập phương trong hình vẽ.',
+      cachChoi: 'Đếm trên hình rồi chọn một trong bốn đáp án. Sau mỗi câu bấm <b>Xem đếm từng hình</b> để máy tô lần lượt từng hình.',
+      meo: 'Đếm có thứ tự: hình 1 phần trước, rồi hình ghép 2 phần, 3 phần… Với khối lập phương, ghi số khối từng cột rồi cộng lại.'
+    },
+    khiThoat: function () { dungTo(); }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null, henTo = 0;
+  function moBatDau() {
+    dungTo(); T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0);
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_CAU + ' câu đếm hình. Sau mỗi câu có lời giải tô từng hình.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · lớp 1–2'], ['vua', 'Vừa · lớp 3'], ['kho', 'Khó · lớp 4–5']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': ' + k + '/' + SO_CAU + ' câu đúng' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    var ds = [], goc = CAP[cap].loai;
+    while (ds.length < SO_CAU) ds = ds.concat(KTC.tron(goc.slice()));
+    st = { cap: cap, loai: ds.slice(0, SO_CAU), so: 0, dung: 0, chuoi: 0, chuoiMax: 0 };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    moCau();
+  }
+  function moCau() {
+    dungTo();
+    var c = st.cau = taoCau(st.cap, st.loai[st.so]); st.daTra = false;
+    T.dat('cau', (st.so + 1) + '/' + SO_CAU); T.tien(st.so / SO_CAU);
+    T.san.innerHTML = '<div class="dh"><div class="dh-hoi">' + c.hoi + '<small>' + c.phu + '</small></div>'
+      + '<div class="dh-hinh"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Hình vẽ cần đếm">' + c.svg + '<g id="dhTo"></g></svg><span class="dh-dem" id="dhDem" hidden></span></div>'
+      + '<div class="dh-ds" id="dhDs">' + c.lua.map(function (x) { return '<button type="button" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>'
+      + '<div id="dhGt"></div>'
+      + '<div class="dh-dk"><button type="button" class="ktc-nut cam" id="dhGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut" id="dhXem" hidden>▶ Xem đếm từng hình</button>'
+      + '<button type="button" class="ktc-nut chinh" id="dhTiep" hidden>' + (st.so + 1 < SO_CAU ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('dhDs').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-v]'); if (!b || st.daTra) return; tra(b);
+    });
+    document.getElementById('dhXem').onclick = xemTo;
+    document.getElementById('dhTiep').onclick = function () { st.so++; if (st.so >= SO_CAU) ketThuc(); else moCau(); };
+    T.ganGoiY(document.getElementById('dhGoiY'), function () {
+      if (st.daTra) return false;
+      var sai = Array.prototype.filter.call(document.querySelectorAll('#dhDs button:not(.loai)'), function (b) { return Number(b.getAttribute('data-v')) !== c.dung; });
+      if (sai.length <= 1) { T.bao('Chỉ còn hai đáp án, bé chọn nhé!'); return false; }
+      sai[Math.floor(Math.random() * sai.length)].classList.add('loai');
+      T.bao(c.khoi ? 'Mẹo: đếm số khối của từng cột rồi cộng lại' : 'Mẹo: đếm hình nhỏ trước, rồi hình ghép từ 2, 3 phần…', '', 2600);
+      return true;
+    });
+  }
+  function tra(b) {
+    var c = st.cau, v = Number(b.getAttribute('data-v')), dung = v === c.dung;
+    st.daTra = true;
+    document.querySelectorAll('#dhDs button').forEach(function (x) { if (Number(x.getAttribute('data-v')) === c.dung) x.classList.add('dung'); else if (x !== b) x.classList.add('mo'); });
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); var r = b.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 10); }
+    else { b.classList.add('sai'); st.chuoi = 0; T.am('sai'); T.rung(b); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    document.getElementById('dhGt').innerHTML = '<div class="dh-gt">' + (dung ? '<b class="ok">✔ Chính xác!</b> ' : '<b class="no">✘ Chưa đúng, đáp án là ' + c.dung + '.</b> ') + c.giai + '</div>';
+    document.getElementById('dhGoiY').hidden = true;
+    document.getElementById('dhXem').hidden = false;
+    var t = document.getElementById('dhTiep'); t.hidden = false; t.focus();
+  }
+  /* Lời giải: tô lần lượt từng hình, ô số đếm tăng dần */
+  function dungTo() { clearTimeout(henTo); henTo = 0; }
+  function xemTo() {
+    dungTo();
+    var c = st.cau, g = document.getElementById('dhTo'), dem = document.getElementById('dhDem'), i = 0, cong = 0;
+    var nhip = c.hinh.length > 24 ? 260 : c.hinh.length > 12 ? 420 : 650;
+    dem.hidden = false; g.innerHTML = '';
+    (function buoc() {
+      if (!document.getElementById('dhTo') || i >= c.hinh.length) {
+        if (dem && i >= c.hinh.length) { dem.textContent = 'Tất cả: ' + c.dung; if (c.khoi) g.innerHTML = c.hinh.map(nhanSo).join(''); else g.innerHTML = ''; T.am('dung'); }
+        return;
+      }
+      var h = c.hinh[i];
+      if (c.khoi) { cong += h.so; g.innerHTML = c.hinh.slice(0, i + 1).map(nhanSo).join(''); dem.textContent = cong; }
+      else { g.innerHTML = veTo(h); dem.textContent = i + 1; }
+      T.am('cham'); i++;
+      henTo = setTimeout(buoc, nhip);
+    })();
+  }
+  function nhanSo(h) {
+    return '<circle cx="' + h.tam[0].toFixed(1) + '" cy="' + (h.tam[1] - 2).toFixed(1) + '" r="13" fill="#f97316" stroke="#fff" stroke-width="2.5"/>'
+      + '<text x="' + h.tam[0].toFixed(1) + '" y="' + (h.tam[1] + 4.5).toFixed(1) + '" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="#fff">' + h.so + '</text>';
+  }
+  function veTo(h) {
+    if (h.net) return '<line class="dh-to-net" x1="' + h.net[0].toFixed(1) + '" y1="' + h.net[1] + '" x2="' + h.net[2].toFixed(1) + '" y2="' + h.net[3] + '"/>';
+    if (h.da) return '<polygon class="dh-to" points="' + diem(h.da) + '"/>';
+    return '<rect class="dh-to" x="' + h.hcn[0].toFixed(1) + '" y="' + h.hcn[1].toFixed(1) + '" width="' + h.hcn[2].toFixed(1) + '" height="' + h.hcn[3].toFixed(1) + '" rx="2"/>';
+  }
+  function ketThuc() {
+    dungTo(); T.tien(1);
+    var sao = st.dung >= 9 ? 3 : st.dung >= 7 ? 2 : st.dung >= 5 ? 1 : 0;
+    var kl = T.doc('kyLuc', {}), k = kl[st.cap], moi = '';
+    if (st.dung > (k || 0)) { if (k) moi = 'Kỷ lục mới!'; kl[st.cap] = st.dung; T.luu('kyLuc', kl); }
+    var cap = st.cap;
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Mắt tinh, đếm giỏi!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố gắng thêm nhé!',
+      dong: ['Đúng <b>' + st.dung + '/' + SO_CAU + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>', sao < 3 ? 'Đúng từ 9 câu trở lên để được 3 sao.' : 'Không bỏ sót hình nào!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

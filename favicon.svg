@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d39b"/>
+      <stop offset="100%" stop-color="#0ea47a"/>
+    </linearGradient>
+    <linearGradient id="bgBlue" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2b7bff"/>
+      <stop offset="52%" stop-color="#1646b8"/>
+      <stop offset="100%" stop-color="#0f2e85"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="starHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffe066" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#ffd43b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffd43b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bookCover" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6cc7ff"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6cc7ff"/>
+    </linearGradient>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#f2f7ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0.3">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#f2f7ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="starGold" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#fff099"/>
+      <stop offset="45%" stop-color="#ffd43b"/>
+      <stop offset="100%" stop-color="#ff881a"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff881a"/>
+      <stop offset="100%" stop-color="#ffb82e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Khung xanh ngọc ngoài cùng -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bgMint)"/>
+
+  <!-- Lòng xanh dương đậm -->
+  <rect x="32" y="32" width="448" height="448" rx="90" fill="url(#bgBlue)"/>
+  <!-- Vầng sáng dịu nửa trên -->
+  <path d="M122 32h268c49.7 0 90 40.3 90 90v42c-74 34-149 46-224 46s-150-12-224-46v-42c0-49.7 40.3-90 90-90z" fill="url(#gloss)"/>
+
+  <!-- Quầng sáng mềm sau ngôi sao -->
+  <circle cx="256" cy="108" r="76" fill="url(#starHalo)"/>
+
+  <!-- Ngôi sao 4 cánh trên gáy sách -->
+  <path d="M256 62c4.5 23 19 37.5 42 42-23 4.5-37.5 19-42 42-4.5-23-19-37.5-42-42 23-4.5 37.5-19 42-42z"
+        fill="url(#starGold)" stroke="#fff7cc" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Đổ bóng nhẹ dưới sách -->
+  <path d="M84 342c58-12 124-4 172 20 48-24 114-32 172-20v20c-56-12-122-2-172 22-50-24-116-34-172-22z"
+        fill="#081a52" opacity="0.4"/>
+
+  <!-- Bìa 3D đáy sách -->
+  <path d="M82 176c56-14 118-6 174 22 56-28 118-36 174-22 10 2.5 16 11 16 21v140c0 11-10 19-21 16.5-54-12-116-4-169 20-53-24-115-32-169-20-11 2.5-21-5.5-21-16.5V197c0-10 6-18.5 16-21z"
+        fill="url(#bookCover)"/>
+
+  <!-- Dải ruy-băng đánh dấu trang -->
+  <path d="M237 334h38v68l-19-13-19 13z" fill="url(#ribbon)" stroke="#0f2e85" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Hai trang sách trắng -->
+  <path d="M98 164c54-14 112-6 158 20v152c-46-22-104-28-158-16-9 2-18-5-18-14.5V179c0-7.5 5-13.8 18-15z"
+        fill="url(#pageL)"/>
+  <path d="M414 164c-54-14-112-6-158 20v152c46-22 104-28 158-16 9 2 18-5 18-14.5V179c0-7.5-5-13.8-18-15z"
+        fill="url(#pageR)"/>
+
+  <!-- Đường gáy giữa -->
+  <path d="M256 182v156" stroke="#1646b8" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Dòng chữ bên trang trái -->
+  <path d="M126 208c30-5 66-2 92 9M126 246c30-5 66-2 92 9M126 284c30-5 66-2 92 9"
+        fill="none" stroke="#4d8dff" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Dòng chữ bên trang phải -->
+  <path d="M386 208c-30-5-66-2-92 9M386 246c-30-5-66-2-92 9M386 284c-30-5-66-2-92 9"
+        fill="none" stroke="#4d8dff" stroke-width="16" stroke-linecap="round"/>
+</svg>

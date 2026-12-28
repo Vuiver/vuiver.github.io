@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Ghép Bóng Hình – 35 màn cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Ghép Bóng Hình miễn phí với 35 màn nối hình thật và bóng đen. Chạm chọn hoặc kéo thả đơn giản, giúp bé 5–9 tuổi rèn khả năng quan sát hình khối.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Ghép Bóng Hình Online – 35 màn nối hình thật và bóng đen | Góc Học Tập">
+<meta property="og:description" content="Trò chơi đối chiếu hình thật và bóng đen qua 35 màn từ dễ đến khó dành cho trẻ em tiểu học.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+
+/* ==================== 5SU GAME PRO DESIGN SYSTEM ==================== */
+:root {
+  --gp-gold: #f59e0b;
+  --gp-gold-light: #fef08a;
+  --gp-blue: #3b82f6;
+  --gp-cyan: #06b6d4;
+  --gp-green: #10b981;
+  --gp-red: #ef4444;
+  --gp-card-bg: rgba(15, 23, 42, 0.75);
+  --gp-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Header Game Pro */
+.game-pro-header {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin: 0 auto 10px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+.gp-btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.gp-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+.gp-btn-icon:active {
+  transform: scale(0.92);
+}
+
+.gp-level-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.3));
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+.gp-level-badge:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(217, 119, 6, 0.45));
+  border-color: #fbbf24;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+.gp-level-badge:active {
+  transform: scale(0.95);
+}
+.gp-level-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fef08a;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.gp-level-arrow {
+  font-size: 11px;
+  color: #fcd34d;
+}
+
+.gp-stars-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+}
+.gp-star-icon {
+  color: #fbbf24;
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.6));
+}
+
+/* Modal Chọn Màn (Level Selector Modal) */
+.gp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gp-modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gp-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid rgba(147, 197, 253, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+.gp-modal-overlay.show .gp-modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.gp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.gp-modal-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gp-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.gp-modal-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.gp-level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 16px 2px;
+  overflow-y: auto;
+  max-height: 55vh;
+  margin: 6px 0;
+}
+@media (max-width: 380px) {
+  .gp-level-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+}
+
+.gp-lvl-item {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+.gp-lvl-item:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+}
+.gp-lvl-item:active {
+  transform: scale(0.92);
+}
+.gp-lvl-item.current {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: #93c5fd;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+  animation: pulseCurrentLvl 2s infinite alternate;
+}
+@keyframes pulseCurrentLvl {
+  0% { transform: scale(1); box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+  100% { transform: scale(1.05); box-shadow: 0 0 25px rgba(96, 165, 250, 0.8); }
+}
+.gp-lvl-item.completed {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35));
+  border-color: #34d399;
+}
+.gp-lvl-item.locked {
+  opacity: 0.45;
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(255, 255, 255, 0.05);
+  cursor: not-allowed;
+}
+.gp-lvl-item.locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+.gp-lvl-num {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.gp-lvl-stars {
+  font-size: 10px;
+  color: #fbbf24;
+}
+
+/* Modal Chiến Thắng Hoành Tráng (Victory Dialog) */
+.gp-victory-box {
+  text-align: center;
+  max-width: 420px;
+  padding: 30px 24px;
+}
+.gp-trophy-anim {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 10px 25px rgba(245, 158, 11, 0.5));
+  animation: bounceTrophy 1.2s infinite alternate ease-in-out;
+}
+@keyframes bounceTrophy {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-8px) scale(1.06); }
+}
+.gp-vic-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gp-vic-sub {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+.gp-vic-stars-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.gp-vic-star {
+  font-size: 38px;
+  color: #fbbf24;
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8));
+  animation: starPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+.gp-vic-star:nth-child(1) { animation-delay: 0.15s; }
+.gp-vic-star:nth-child(2) { animation-delay: 0.35s; }
+.gp-vic-star:nth-child(3) { animation-delay: 0.55s; }
+@keyframes starPop {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  80% { transform: scale(1.25) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.gp-vic-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.gp-btn-vic {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gp-btn-vic.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.gp-btn-vic.secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.gp-btn-vic.primary {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+}
+.gp-btn-vic.primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+}
+.gp-btn-vic:active {
+  transform: scale(0.95);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: radial-gradient(circle at 50% 20%, #1e293b 0%, #090d16 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px 24px;
+  overflow-x: hidden;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.matching-arena {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.column-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.column-title {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid rgba(255,255,255,0.08);
+}
+
+.match-card {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.match-card:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.3);
+}
+.match-card:active {
+  transform: scale(0.94);
+}
+.match-card.selected {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.7) !important;
+  transform: scale(1.05);
+}
+.match-card.matched {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.5) !important;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (max-width: 520px) {
+  .matching-arena {
+    gap: 10px;
+  }
+  .column-box {
+    gap: 8px;
+  }
+  .match-card {
+    aspect-ratio: auto;
+    height: clamp(52px, 8.5vh, 66px);
+    padding: 6px 12px;
+    border-radius: 16px;
+  }
+  .match-card .svg-obj {
+    width: auto;
+    height: 100%;
+    max-height: 48px;
+  }
+}
+
+.shadow-card .svg-obj {
+  filter: brightness(0) drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+  opacity: 0.85;
+}
+
+.svg-obj {
+  width: 75%;
+  height: 75%;
+  display: block;
+}
+
+.card-item {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+.card-item:hover:not(.matched) {
+  transform: translateY(-3px) scale(1.06);
+}
+.card-item:active:not(.matched) {
+  transform: scale(0.92);
+}
+.card-item.matched {
+  animation: matchLockPulse 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+}
+@keyframes matchLockPulse {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.15); box-shadow: 0 0 25px #10b981; }
+  100% { transform: scale(1); }
+}
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/ghep-bong">
+  <meta property="og:url" content="https://gochoctap.vn/ghep-bong">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ghép bóng tương ứng", "description": "Chơi Ghép Bóng Hình miễn phí với 35 màn nối hình thật và bóng đen. Chạm chọn hoặc kéo thả đơn giản, giúp bé 5–9 tuổi rèn khả năng quan sát hình khối.", "url": "https://gochoctap.vn/ghep-bong", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Ghép bóng tương ứng", "item": "https://gochoctap.vn/ghep-bong"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<div class="game-container">
+  <!-- Header Game Pro -->
+  <header class="game-pro-header">
+    <a href="/tu-duy" class="gp-btn-icon" title="Quay lại">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </a>
+
+    <div class="gp-level-badge" id="btnChonMan" title="Bấm để chọn màn">
+      <span class="gp-level-title" id="txtLevelBadge">Màn 1: Cún & Mèo Vui Nhộn</span>
+      <span class="gp-level-arrow">▼</span>
+    </div>
+
+    <div style="display: flex; gap: 6px;">
+      <button class="gp-btn-icon" id="btnSoundToggle" title="Bật/Tắt âm thanh">
+        <svg id="iconSound" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+      <button class="gp-btn-icon" id="btnMoHuongDan" title="Hướng dẫn chơi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Đấu trường ghép bóng -->
+  <div class="matching-arena">
+    <div class="column-box">
+      <div class="column-title">🎨 Hình Thật</div>
+      <div id="colReal" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+    <div class="column-box">
+      <div class="column-title">👥 Bóng Đen</div>
+      <div id="colShadow" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+  </div>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Ghép Bóng Hình">
+  <span class="game-seo-guide__badge">Nhận diện Hình khối · Mầm non &amp; Lớp 1–3</span>
+  <h1>Ghép Bóng Hình (Shadow Matching) – 35 màn nối hình và bóng đen cho bé</h1>
+  <p>Ghép Bóng Hình là trò chơi quan sát đường nét dành cho trẻ từ 5 tuổi đến lớp 3. Trên bảng đối chiếu gồm hai cột Hình Thật và Bóng Đen, bé tìm đúng hình bóng (silhouette) trùng khớp từng con vật, phương tiện hoặc đồ vật quen thuộc.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Mỗi màn hiển thị cột Hình Thật đầy màu sắc bên trái và cột Bóng Đen đã xáo trộn vị trí bên phải. Bé phải ghép toàn bộ các cặp tương ứng để mở khóa màn tiếp theo.</p>
+  <ul>
+    <li><strong>35 màn chơi chọn nhanh:</strong> Hệ thống có 35 màn tăng dần số cặp đối chiếu; nút chọn màn ở góc trên giúp chuyển bất kỳ màn nào đã mở, kèm nút bật/tắt âm thanh và hướng dẫn nhanh.</li>
+    <li><strong>Hai cách thao tác linh hoạt:</strong> Bé có thể chạm chọn một hình bên cột Hình Thật rồi chạm vào chiếc bóng khớp ở cột Bóng Đen, hoặc chạm giữ kéo thả hình đè trực tiếp lên bóng tương ứng.</li>
+    <li><strong>Hoàn thành &amp; chấm 3 sao:</strong> Ghép đúng hết mọi cặp sẽ hiện bảng chúc mừng 3 sao kèm nút <strong>Chơi lại</strong> hoặc <strong>Màn tiếp</strong>.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Khi gặp màn có nhiều hình dáng tương đồng, đừng nhìn màu sắc bên trong hình thật mà hãy chú ý khung viền ngoài cùng các chi tiết nhô đặc trưng như tai nhọn, vòi voi, sừng hươu, cánh chim hay bánh xe. Tìm những hình có đường nét độc đáo nhất trước để thu hẹp số bóng còn lại.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Rèn khả năng nhận diện đường bao hình học (contour recognition), tăng vốn từ vựng đồ vật – động vật xung quanh và luyện sự khéo léo phối hợp tay mắt.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Bé nhỏ chưa quen kéo thả trên màn hình cảm ứng có chơi được không?</strong> Có; bé chỉ cần chạm một lần vào hình thật rồi chạm vào bóng đen tương ứng để ghép cặp.</p>
+  <p><strong>Chọn nhầm cặp có làm hỏng ván chơi không?</strong> Không, trò chơi chỉ báo nhẹ để bé thử lại ngay cặp chính xác mà không trừ lượt hay khóa bàn.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tim-diem-khac">Tìm Điểm Khác Biệt</a>
+    <a href="/tim-hinh-khac">Tìm Hình Khác Biệt</a>
+    <a href="/tim-do-vat">Truy Tìm Đồ Vật</a>
+    <a href="/dem-nhanh">Đếm Nhanh Siêu Tốc</a>
+  </div>
+</section>
+
+<!-- Modal Chọn Màn (35 Màn) -->
+<div class="gp-modal-overlay" id="modalLevelSelect">
+  <div class="gp-modal-box">
+    <div class="gp-modal-header">
+      <h3 class="gp-modal-title">🗺️ Chọn Màn Chơi (35 Màn)</h3>
+      <button class="gp-modal-close" id="btnCloseLvlModal">✕</button>
+    </div>
+    <div class="gp-level-grid" id="lvlGrid"></div>
+  </div>
+</div>
+
+<!-- Modal Chiến Thắng -->
+<div class="gp-modal-overlay" id="modalVictory">
+  <div class="gp-modal-box gp-victory-box">
+    <div class="gp-trophy-anim">
+      <svg viewBox="0 0 100 100" class="svg-obj">
+        <defs>
+          <linearGradient id="gTrophy" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <path d="M25,25 C15,25 15,45 25,52 L28,52 C30,68 45,74 50,74 C55,74 70,68 72,52 L75,52 C85,45 85,25 75,25 Z" fill="url(#gTrophy)" stroke="#78350f" stroke-width="2"/>
+        <path d="M15,30 C8,30 8,42 16,45 L25,45 L25,30 Z" fill="url(#gTrophy)"/>
+        <path d="M85,30 C92,30 92,42 84,45 L75,45 L75,30 Z" fill="url(#gTrophy)"/>
+        <path d="M42,74 L42,86 L32,92 L68,92 L58,86 L58,74 Z" fill="url(#gTrophy)" stroke="#78350f" stroke-width="2"/>
+      </svg>
+    </div>
+    <h2 class="gp-vic-title">QUAN SÁT TUYỆT ĐỈNH!</h2>
+    <p class="gp-vic-sub" id="vicSubText">Bạn đã ghép chính xác toàn bộ bóng đen!</p>
+    <div class="gp-vic-stars-row">
+      <span class="gp-vic-star">⭐</span>
+      <span class="gp-vic-star">⭐</span>
+      <span class="gp-vic-star">⭐</span>
+    </div>
+    <div class="gp-vic-actions">
+      <button class="gp-btn-vic secondary" id="btnReplay">🔄 Chơi lại</button>
+      <button class="gp-btn-vic primary" id="btnNextLevel">▶️ Màn tiếp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// Hệ thống âm thanh Web Audio Synthesizer chất lượng cao 5SU
+const GameSound = (function() {
+  let ctx = null;
+  let muted = false;
+  function getCtx() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume();
+    }
+    return ctx;
+  }
+  return {
+    toggleMute: function() {
+      muted = !muted;
+      return muted;
+    },
+    isMuted: function() { return muted; },
+    tap: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(600, c.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(800, c.currentTime + 0.04);
+      g.gain.setValueAtTime(0.12, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.04);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(); osc.stop(c.currentTime + 0.05);
+    },
+    success: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, i) => {
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        const t = c.currentTime + i * 0.06;
+        g.gain.setValueAtTime(0.15, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(t); osc.stop(t + 0.22);
+      });
+    },
+    error: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, c.currentTime);
+      osc.frequency.linearRampToValueAtTime(140, c.currentTime + 0.15);
+      g.gain.setValueAtTime(0.15, c.currentTime);
+      g.gain.linearRampToValueAtTime(0.01, c.currentTime + 0.15);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(); osc.stop(c.currentTime + 0.16);
+    },
+    win: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const chord = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+      chord.forEach((freq, i) => {
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const t = c.currentTime + i * 0.08;
+        g.gain.setValueAtTime(0.2, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(t); osc.stop(t + 0.65);
+      });
+    }
+  };
+})();
+
+
+// THƯ VIỆN SVG RỰC RỠ
+const SVG_ITEMS = {
+  dog: `<svg viewBox="0 0 100 100" class="svg-obj"><defs><linearGradient id="gDog" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs><circle cx="50" cy="52" r="32" fill="url(#gDog)"/><circle cx="38" cy="48" r="4.5" fill="#1e293b"/><circle cx="62" cy="48" r="4.5" fill="#1e293b"/><ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#0f172a"/><path d="M26,18 C18,22 14,36 18,48 C20,44 26,38 32,36 Z" fill="#9a3412"/><path d="M74,18 C82,22 86,36 82,48 C80,44 74,38 68,36 Z" fill="#9a3412"/></svg>`,
+  cat: `<svg viewBox="0 0 100 100" class="svg-obj"><defs><linearGradient id="gCat" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/></linearGradient></defs><polygon points="24,18 36,40 18,36" fill="#475569"/><polygon points="76,18 64,40 82,36" fill="#475569"/><circle cx="50" cy="54" r="32" fill="url(#gCat)"/><ellipse cx="38" cy="50" rx="4" ry="6" fill="#facc15"/><ellipse cx="62" cy="50" rx="4" ry="6" fill="#facc15"/><polygon points="50,58 46,62 54,62" fill="#f472b6"/></svg>`,
+  rabbit: `<svg viewBox="0 0 100 100" class="svg-obj"><defs><linearGradient id="gRab" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient></defs><ellipse cx="38" cy="24" rx="8" ry="22" fill="url(#gRab)" transform="rotate(-8 38 24)"/><ellipse cx="62" cy="24" rx="8" ry="22" fill="url(#gRab)" transform="rotate(8 62 24)"/><circle cx="50" cy="62" r="28" fill="url(#gRab)"/><ellipse cx="40" cy="58" rx="4" ry="5" fill="#be185d"/><ellipse cx="60" cy="58" rx="4" ry="5" fill="#be185d"/></svg>`,
+  bear: `<svg viewBox="0 0 100 100" class="svg-obj"><circle cx="28" cy="28" r="12" fill="#78350f"/><circle cx="72" cy="28" r="12" fill="#78350f"/><circle cx="50" cy="54" r="32" fill="#9a3412"/><ellipse cx="50" cy="65" rx="14" ry="10" fill="#fef3c7"/><circle cx="40" cy="48" r="4" fill="#0f172a"/><circle cx="60" cy="48" r="4" fill="#0f172a"/></svg>`,
+  lion: `<svg viewBox="0 0 100 100" class="svg-obj"><circle cx="50" cy="52" r="38" fill="#f97316"/><circle cx="50" cy="54" r="26" fill="#fef08a"/><circle cx="40" cy="48" r="4" fill="#0f172a"/><circle cx="60" cy="48" r="4" fill="#0f172a"/></svg>`,
+  apple: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M50,22 C62,14 74,18 72,28 C62,32 54,28 50,22 Z" fill="#22c55e"/><path d="M50,35 C38,26 15,34 16,62 C17,84 38,94 50,91 C62,94 83,84 84,62 C85,34 62,26 50,35 Z" fill="#ef4444"/></svg>`,
+  orange: `<svg viewBox="0 0 100 100" class="svg-obj"><circle cx="50" cy="54" r="38" fill="#fb923c"/><ellipse cx="50" cy="18" rx="8" ry="3" fill="#65a30d"/></svg>`,
+  banana: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M22,25 C35,16 65,22 82,55 C90,70 85,82 78,84 C70,86 64,74 54,58 C42,40 28,34 22,25 Z" fill="#facc15"/></svg>`,
+  strawberry: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M50,28 C28,26 18,48 24,70 C28,84 45,94 50,94 C55,94 72,84 76,70 C82,48 72,26 50,28 Z" fill="#f43f5e"/><path d="M38,20 C42,26 50,28 50,28 C52,28 58,26 62,20 Z" fill="#22c55e"/></svg>`,
+  watermelon: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M12,48 C16,84 84,84 88,48 Z" fill="#15803d"/><path d="M20,48 C24,76 76,76 80,48 Z" fill="#ef4444"/></svg>`,
+  car: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M12,56 L24,34 Q32,32 50,32 Q68,32 76,42 L88,52 L92,64 L8,64 Z" fill="#3b82f6"/><circle cx="28" cy="68" r="11" fill="#0f172a"/><circle cx="72" cy="68" r="11" fill="#0f172a"/></svg>`,
+  rocket: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M50,10 C36,25 34,50 34,74 L66,74 C66,50 64,25 50,10 Z" fill="#f8fafc"/><path d="M50,10 C42,22 40,30 40,30 L60,30 C60,30 58,22 50,10 Z" fill="#ef4444"/><circle cx="50" cy="46" r="9" fill="#0284c7"/></svg>`,
+  balloon: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M50,14 C30,14 20,32 24,56 C28,72 45,78 48,82 L52,82 C55,78 72,72 76,56 C80,32 70,14 50,14 Z" fill="#ec4899"/></svg>`,
+  crown: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M16,74 L22,34 L40,54 L50,22 L60,54 L78,34 L84,74 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><circle cx="50" cy="20" r="6" fill="#3b82f6"/></svg>`,
+  key: `<svg viewBox="0 0 100 100" class="svg-obj"><path d="M28,26 C36,18 50,18 58,26 C66,34 66,48 58,56 L58,86 L48,86 L48,56 C40,48 38,34 28,26 Z" fill="#eab308"/><circle cx="50" cy="38" r="8" fill="#1e1b4b"/></svg>`,
+  gem: `<svg viewBox="0 0 100 100" class="svg-obj"><polygon points="26,30 74,30 90,48 50,86 10,48" fill="#06b6d4" stroke="#164e63" stroke-width="2"/></svg>`,
+  star: `<svg viewBox="0 0 100 100" class="svg-obj"><polygon points="50,10 62,38 92,41 68,60 76,90 50,74 24,90 32,60 8,41 38,38" fill="#facc15"/></svg>`
+};
+
+// 35 MÀN CHƠI PHÂN CẤP TỪ DỄ ĐẾN KHÓ
+const DANH_SACH_20_MAN = [
+  { ten: 'Cún & Mèo Vui Nhộn', items: ['dog', 'cat', 'rabbit', 'bear'] },
+  { ten: 'Vườn Trái Cây Tươi', items: ['apple', 'orange', 'banana', 'strawberry'] },
+  { ten: 'Phương Tiện Tốc Độ', items: ['car', 'rocket', 'balloon', 'dog'] },
+  { ten: 'Bảo Vật Hoàng Gia', items: ['crown', 'key', 'gem', 'star'] },
+  { ten: 'Thế Giới Hoang Dã', items: ['lion', 'bear', 'rabbit', 'cat'] },
+  { ten: 'Mùa Hè Sảng Khoái', items: ['watermelon', 'orange', 'strawberry', 'apple', 'banana'] },
+  { ten: 'Hành Trình Thám Hiểm', items: ['rocket', 'car', 'star', 'gem', 'balloon'] },
+  { ten: 'Kho Báu Đảo Ngọc', items: ['crown', 'key', 'gem', 'star', 'lion'] },
+  { ten: 'Khu Rừng Thần Kỳ', items: ['rabbit', 'dog', 'bear', 'apple', 'strawberry'] },
+  { ten: 'Chuyến Đi Của Bé', items: ['car', 'balloon', 'dog', 'cat', 'banana'] },
+  { ten: 'Bộ Sưu Tập Quý Tộc', items: ['crown', 'gem', 'key', 'star', 'apple'] },
+  { ten: 'Bữa Tiệc Muông Thú', items: ['lion', 'dog', 'cat', 'bear', 'rabbit'] },
+  { ten: 'Vũ Trụ Bao La', items: ['rocket', 'star', 'balloon', 'gem', 'crown'] },
+  { ten: 'Khu Vườn Của Mẹ', items: ['strawberry', 'orange', 'apple', 'watermelon', 'banana'] },
+  { ten: 'Chúa Tể Muôn Loài', items: ['lion', 'bear', 'dog', 'cat', 'rabbit', 'crown'] },
+  { ten: 'Bí Mật Lăng Mộ', items: ['key', 'crown', 'gem', 'star', 'lion', 'bear'] },
+  { ten: 'Đường Đua Siêu Cấp', items: ['car', 'rocket', 'balloon', 'star', 'gem', 'apple'] },
+  { ten: 'Thế Giới Ngọt Ngào', items: ['strawberry', 'banana', 'orange', 'watermelon', 'apple', 'star'] },
+  { ten: 'Vệ Binh Hoàng Gia', items: ['crown', 'key', 'gem', 'star', 'lion', 'car'] },
+  { ten: 'Đỉnh Cao Nhận Diện', items: ['rocket', 'crown', 'lion', 'strawberry', 'gem', 'rabbit'] }
+,
+  { ten: 'Muông Thú Bắc Cực', items: ['bear', 'rabbit', 'fish', 'star'] },
+  { ten: 'Vũ Điệu Của Lửa', items: ['lion', 'rocket', 'crown', 'gem'] },
+  { ten: 'Hoa Quả Miệt Vườn', items: ['orange', 'strawberry', 'watermelon', 'banana', 'apple'] },
+  { ten: 'Hành Tinh Pha Lê', items: ['gem', 'star', 'crown', 'key', 'rocket'] },
+  { ten: 'Thảo Nguyên Xanh', items: ['dog', 'cat', 'rabbit', 'bear', 'lion'] },
+  { ten: 'Ngày Hội Khinh Khí Cầu', items: ['balloon', 'rocket', 'star', 'car', 'crown'] },
+  { ten: 'Bữa Ăn Dinh Dưỡng', items: ['apple', 'banana', 'orange', 'watermelon', 'strawberry'] },
+  { ten: 'Báu Vật Đáy Biển', items: ['fish', 'gem', 'star', 'crown', 'key'] },
+  { ten: 'Đua Xe Siêu Tốc', items: ['car', 'rocket', 'balloon', 'dog', 'star'] },
+  { ten: 'Thung Lũng Hoa Quả', items: ['watermelon', 'strawberry', 'banana', 'apple', 'orange'] },
+  { ten: 'Rừng Già Châu Phi', items: ['lion', 'bear', 'dog', 'cat', 'rabbit', 'banana'] },
+  { ten: 'Kho Báu Hoàng Gia 2', items: ['crown', 'key', 'gem', 'star', 'lion', 'car'] },
+  { ten: 'Chuyến Bay Ngân Hà', items: ['rocket', 'star', 'balloon', 'gem', 'crown', 'apple'] },
+  { ten: 'Vườn Thú Mở', items: ['dog', 'cat', 'rabbit', 'bear', 'lion', 'fish'] },
+  { ten: 'Đại Thử Thách Ghép Bóng', items: ['rocket', 'crown', 'lion', 'strawberry', 'gem', 'watermelon'] }
+];
+let curLvl = 0;
+let unlockedLvl = 1;
+let selectedReal = null;
+let selectedShadow = null;
+let matchedCount = 0;
+
+try {
+  const saved = localStorage.getItem('5SU_SHADOW_LVL');
+  if (saved) unlockedLvl = Math.max(1, parseInt(saved, 10));
+} catch(e) {}
+
+function saveProgress() {
+  try {
+    localStorage.setItem('5SU_SHADOW_LVL', Math.max(unlockedLvl, curLvl + 2));
+  } catch(e) {}
+}
+
+function loadLevel(idx) {
+  curLvl = idx;
+  matchedCount = 0;
+  selectedReal = null;
+  selectedShadow = null;
+
+  const lvl = DANH_SACH_20_MAN[curLvl];
+  document.getElementById('txtLevelBadge').textContent = `Màn ${curLvl + 1}: ${lvl.ten}`;
+
+  // Trộn thứ tự cột thật và cột bóng
+  const realItems = [...lvl.items].sort(() => Math.random() - 0.5);
+  const shadowItems = [...lvl.items].sort(() => Math.random() - 0.5);
+
+  const colR = document.getElementById('colReal');
+  const colS = document.getElementById('colShadow');
+  colR.innerHTML = '';
+  colS.innerHTML = '';
+
+  realItems.forEach(id => {
+    const card = document.createElement('div');
+    card.className = 'match-card real-card';
+    card.dataset.id = id;
+    card.innerHTML = SVG_ITEMS[id] || '';
+    card.addEventListener('click', () => onRealClicked(card, id));
+    colR.appendChild(card);
+  });
+
+  shadowItems.forEach(id => {
+    const card = document.createElement('div');
+    card.className = 'match-card shadow-card';
+    card.dataset.id = id;
+    card.innerHTML = SVG_ITEMS[id] || '';
+    card.addEventListener('click', () => onShadowClicked(card, id));
+    colS.appendChild(card);
+  });
+}
+
+function onRealClicked(card, id) {
+  if (card.classList.contains('matched')) return;
+  GameSound.tap();
+  document.querySelectorAll('.real-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedReal = { card, id };
+  checkMatch();
+}
+
+function onShadowClicked(card, id) {
+  if (card.classList.contains('matched')) return;
+  GameSound.tap();
+  document.querySelectorAll('.shadow-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedShadow = { card, id };
+  checkMatch();
+}
+
+function checkMatch() {
+  if (!selectedReal || !selectedShadow) return;
+
+  if (selectedReal.id === selectedShadow.id) {
+    GameSound.success();
+    selectedReal.card.classList.add('matched');
+    selectedShadow.card.classList.add('matched');
+    selectedReal.card.classList.remove('selected');
+    selectedShadow.card.classList.remove('selected');
+    selectedReal = null;
+    selectedShadow = null;
+    matchedCount++;
+
+    const total = DANH_SACH_20_MAN[curLvl].items.length;
+    if (matchedCount >= total) {
+      setTimeout(onLevelWon, 500);
+    }
+  } else {
+    GameSound.error();
+    const r = selectedReal.card;
+    const s = selectedShadow.card;
+    r.style.transform = 'translateX(-6px)';
+    s.style.transform = 'translateX(6px)';
+    setTimeout(() => {
+      r.style.transform = '';
+      s.style.transform = '';
+      r.classList.remove('selected');
+      s.classList.remove('selected');
+      selectedReal = null;
+      selectedShadow = null;
+    }, 400);
+  }
+}
+
+function onLevelWon() {
+  GameSound.win();
+  unlockedLvl = Math.max(unlockedLvl, curLvl + 2);
+  saveProgress();
+  document.getElementById('vicSubText').textContent = `Xuất sắc! Bạn đã vượt qua Màn ${curLvl + 1}: ${DANH_SACH_20_MAN[curLvl].ten}!`;
+  document.getElementById('modalVictory').classList.add('show');
+}
+
+// BẬT / TẮT ÂM THANH
+document.getElementById('btnSoundToggle').addEventListener('click', function() {
+  const isMuted = GameSound.toggleMute();
+  this.style.opacity = isMuted ? '0.45' : '1';
+});
+
+// BẢNG CHỌN MÀN
+const modalLvl = document.getElementById('modalLevelSelect');
+document.getElementById('btnChonMan').addEventListener('click', function() {
+  GameSound.tap();
+  renderLevelGrid();
+  modalLvl.classList.add('show');
+});
+document.getElementById('btnCloseLvlModal').addEventListener('click', () => modalLvl.classList.remove('show'));
+
+function renderLevelGrid() {
+  const grid = document.getElementById('lvlGrid');
+  grid.innerHTML = '';
+  DANH_SACH_20_MAN.forEach((lvl, i) => {
+    const item = document.createElement('div');
+    const isLocked = (i + 1) > unlockedLvl;
+    const isCurrent = i === curLvl;
+    item.className = `gp-lvl-item ${isCurrent ? 'current' : ''} ${isLocked ? 'locked' : ''}`;
+    item.innerHTML = `
+      <span class="gp-lvl-num">${i + 1}</span>
+      <span class="gp-lvl-stars">${isLocked ? '🔒' : '⭐⭐⭐'}</span>
+    `;
+    if (!isLocked) {
+      item.addEventListener('click', () => {
+        GameSound.tap();
+        modalLvl.classList.remove('show');
+        loadLevel(i);
+      });
+    }
+    grid.appendChild(item);
+  });
+}
+
+// CHIẾN THẮNG ACTIONS
+document.getElementById('btnReplay').addEventListener('click', () => {
+  GameSound.tap();
+  document.getElementById('modalVictory').classList.remove('show');
+  loadLevel(curLvl);
+});
+document.getElementById('btnNextLevel').addEventListener('click', () => {
+  GameSound.tap();
+  document.getElementById('modalVictory').classList.remove('show');
+  if (curLvl + 1 < DANH_SACH_20_MAN.length) {
+    loadLevel(curLvl + 1);
+  } else {
+    loadLevel(0);
+  }
+});
+
+loadLevel(0);
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">👥</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Nhận diện hình bóng</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Ghép Bóng Tương Ứng</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Nối hoặc chọn chính xác bóng đen (silhouette) tương ứng với từng con vật hoặc đồ vật màu sắc.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm vào đồ vật rồi chạm vào chiếc bóng tương ứng, hoặc kéo thả đồ vật đè lên chiếc bóng chính xác.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Tập trung vào các đường nét đặc trưng nổi bật nhất không thể trộn lẫn như tai nhọn, vòi voi, sừng hươu, cánh chim hay bánh xe.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

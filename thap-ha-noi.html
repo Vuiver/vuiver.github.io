@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tháp Hà Nội 3–8 đĩa – Game logic | Góc Học Tập</title>
+<meta name="description" content="Chơi Tháp Hà Nội (Tower of Hanoi) miễn phí với 6 cấp 3 đến 8 đĩa. Chuyển hết đĩa từ cọc A sang cọc C, đĩa nhỏ luôn nằm trên đĩa lớn, ít bước nhất.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tháp Hà Nội Online (3–8 Đĩa) – Game logic đệ quy | Góc Học Tập">
+<meta property="og:description" content="Thử thách toán học đệ quy Tháp Hà Nội từ 3 đến 8 đĩa giúp trẻ rèn tư duy logic và tính toán chiến thuật.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+:root {
+  --sky1: #060d24; --sky2: #0e2354; --ink: #ffffff; --muted: #9eb9e8;
+  --blue1: #3d8bff; --blue2: #1a56d0; --blue3: #0c3285;
+  --yel1: #ffe15a; --yel2: #f6b512; --yel3: #c27e00;
+  --green1: #2fb45a; --green2: #1c883e;
+  --red1: #ff4d61; --red2: #d41e33;
+  --org1: #ff8a34; --org2: #d95b05;
+  --pur1: #a769ff; --pur2: #7230d4;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; height: auto; margin: 0; }
+body {
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(90% 70% at 50% 30%, var(--sky2), var(--sky1) 85%) fixed;
+  background-color: var(--sky1);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+.scene { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.scene::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(61,139,255,.08) 0%, transparent 70%),
+              linear-gradient(115deg, transparent 40%, rgba(120,180,255,.05) 40% 52%, transparent 52%);
+}
+.wrap {
+  position: relative; z-index: 1; max-width: 720px; margin: 0 auto;
+  padding: 12px 14px 28px; min-height: 100%; display: flex; flex-direction: column; align-items: center;
+}
+.disp { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+button { font: inherit; cursor: pointer; color: inherit; border: none; background: none; padding: 0; }
+button:focus-visible { outline: 3px solid var(--yel1); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+/* Nút 3D */
+.g3 {
+  border: 2px solid rgba(255,255,255,.32); background: linear-gradient(180deg, var(--blue1), var(--blue2));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.2),
+              0 5px 0 var(--blue3), 0 10px 18px -6px rgba(0,0,0,.6);
+  color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.25); transition: transform .08s, box-shadow .08s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.g3:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.2),
+              0 1px 0 var(--blue3), 0 4px 8px -4px rgba(0,0,0,.6);
+}
+.g3.yel {
+  background: linear-gradient(180deg, var(--yel1), var(--yel2)); color: #0f2e72;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 5px 0 var(--yel3), 0 10px 18px -6px rgba(0,0,0,.6);
+}
+.g3.yel:not(:disabled):active { box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 1px 0 var(--yel3); }
+.g3.green {
+  background: linear-gradient(180deg, #3bd96c, #25a850);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 5px 0 #156d32, 0 10px 18px -6px rgba(0,0,0,.6);
+}
+.g3.green:not(:disabled):active { box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 1px 0 #156d32; }
+
+.title-txt {
+  color: #fff; -webkit-text-stroke: 1.5px #0d2a6b; paint-order: stroke fill;
+  text-shadow: 0 3px 0 #0d2a6b, 0 6px 14px rgba(0,0,0,.45);
+}
+
+/* Top bar */
+.top-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.btn-tron { width: 44px; height: 44px; border-radius: 50%; font-size: 20px; flex: none; }
+.btn-tron svg { width: 22px; height: 22px; fill: currentColor; }
+.thong-tin-dau { text-align: center; flex: 1; min-width: 0; }
+.thong-tin-dau h1 { font-size: clamp(20px, 5.5vw, 28px); margin: 0; line-height: 1.1; }
+
+/* Tabs 6 Cấp Độ */
+.thanh-cap-do {
+  display: flex; gap: 4px; background: rgba(8,20,55,.75); padding: 5px; border-radius: 24px;
+  border: 1.5px solid rgba(110,165,255,.25); box-shadow: 0 6px 16px rgba(0,0,0,.4);
+  margin-bottom: 14px; width: 100%; max-width: 580px; overflow-x: auto;
+}
+.btn-cd {
+  flex: 1; min-width: 68px; padding: 7px 4px; border-radius: 18px; font-size: 12px; font-weight: 800; color: var(--muted);
+  text-align: center; white-space: nowrap; transition: all .15s;
+}
+.btn-cd.dang-chon {
+  background: linear-gradient(180deg, var(--yel1), var(--yel2)); color: #0b2052;
+  box-shadow: 0 4px 12px rgba(246,181,18,.45);
+}
+
+/* Bảng thông số */
+.bang-thong-so {
+  display: flex; width: 100%; max-width: 580px; justify-content: space-between; align-items: center;
+  background: rgba(12, 28, 68, 0.75); border: 1.5px solid rgba(110,165,255,.3); border-radius: 16px;
+  padding: 8px 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.3);
+}
+.item-thong-so { text-align: center; }
+.item-thong-so .nhan { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.item-thong-so .tri { font-family: "Baloo 2", sans-serif; font-size: 20px; font-weight: 800; color: #fff; }
+.item-thong-so .tri.xanh { color: #00e676; }
+.item-thong-so .tri.vang { color: #ffd600; }
+
+/* Sân khấu Tháp Hà Nội */
+.san-khau-thap {
+  position: relative; width: 100%; max-width: 580px; height: 320px;
+  background: radial-gradient(ellipse at center, rgba(19, 44, 105, 0.6) 0%, rgba(8, 18, 48, 0.9) 100%);
+  border-radius: 20px; border: 2.5px solid rgba(110, 165, 255, 0.35);
+  box-shadow: inset 0 2px 14px rgba(0,0,0,.8), 0 8px 24px rgba(0,0,0,.5);
+  display: flex; align-items: flex-end; justify-content: space-around;
+  padding: 0 16px 36px; margin-bottom: 16px; overflow: hidden;
+}
+
+/* Đế gỗ chân tháp */
+.de-go {
+  position: absolute; bottom: 14px; left: 16px; right: 16px; height: 22px;
+  background: linear-gradient(180deg, #8d5b28, #503112);
+  border-radius: 12px; border: 2px solid #b87b3e;
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.3), 0 6px 14px rgba(0,0,0,.7);
+}
+
+/* 3 Cọc Tháp */
+.coc-thap {
+  position: relative; width: 30%; height: 240px; display: flex; flex-direction: column-reverse;
+  align-items: center; cursor: pointer; z-index: 5;
+}
+.coc-thap:hover, .coc-thap.dang-chon {
+  background: rgba(255, 255, 255, 0.04); border-radius: 14px;
+}
+.coc-thap.dang-chon::before {
+  content: "⬇️ CHỌN"; position: absolute; top: -28px; font-size: 11px; font-weight: 800;
+  color: #ffd600; text-shadow: 0 1px 4px #000; animation: bounce 0.8s infinite alternate;
+}
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+.tru-coc {
+  position: absolute; bottom: 0; width: 12px; height: 220px;
+  background: linear-gradient(90deg, #cca066, #e6c594 40%, #8c602a);
+  border-radius: 6px 6px 0 0; box-shadow: 0 2px 8px rgba(0,0,0,.5);
+  pointer-events: none; z-index: 1;
+}
+.ten-coc {
+  position: absolute; bottom: -28px; font-family: "Baloo 2", sans-serif;
+  font-size: 15px; font-weight: 800; color: var(--muted); pointer-events: none;
+}
+
+/* Các Đĩa tròn 3D */
+.dia-tron {
+  position: relative; height: 24px; border-radius: 12px;
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.5), inset 0 -3px 0 rgba(0,0,0,.35),
+              0 4px 8px rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Baloo 2", sans-serif; font-size: 12px; font-weight: 800; color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6); transition: all 0.22s cubic-bezier(.25, 1, .5, 1);
+  z-index: 2; margin-bottom: 2px;
+}
+.dia-tron.nhac-len {
+  transform: translateY(-80px) scale(1.05);
+  box-shadow: 0 16px 28px rgba(0,0,0,.7), 0 0 16px rgba(255, 214, 0, 0.6);
+  z-index: 10;
+}
+
+/* Nút công cụ */
+.thanh-cong-cu {
+  display: flex; gap: 8px; width: 100%; max-width: 580px; justify-content: center; flex-wrap: wrap;
+}
+.btn-cc {
+  padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; gap: 6px; flex: 1; min-width: 100px; justify-content: center;
+}
+
+/* Hướng dẫn ngắn */
+.huong-dan-hop {
+  background: rgba(10, 24, 60, 0.65); border: 1.5px dashed rgba(110, 165, 255, 0.25);
+  border-radius: 14px; padding: 10px 14px; margin-top: 14px; width: 100%; max-width: 580px;
+  font-size: 12px; color: var(--muted); line-height: 1.5; text-align: center;
+}
+
+/* Popup Chiến Thắng */
+.popup-overlay {
+  position: fixed; inset: 0; background: rgba(4, 9, 25, 0.85); backdrop-filter: blur(8px);
+  z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.popup-box {
+  background: linear-gradient(180deg, #142a5c, #0a1738); border: 2.5px solid rgba(255, 214, 0, 0.6);
+  border-radius: 24px; padding: 24px 20px; width: 100%; max-width: 380px; text-align: center;
+  box-shadow: 0 12px 36px rgba(0,0,0,.7), 0 0 24px rgba(255, 214, 0, 0.25);
+  animation: popIn .3s cubic-bezier(.175, .885, .32, 1.275);
+}
+@keyframes popIn {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.popup-sao { font-size: 44px; color: #ffd600; text-shadow: 0 4px 16px rgba(255, 214, 0, 0.6); margin-bottom: 6px; }
+.popup-tieu-de { font-size: 26px; margin: 0 0 10px; }
+.popup-chi-tiet {
+  background: rgba(7, 16, 40, 0.7); border-radius: 14px; padding: 12px; margin-bottom: 18px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.popup-chi-tiet .lbl { font-size: 11px; color: var(--muted); }
+.popup-chi-tiet .val { font-family: "Baloo 2", sans-serif; font-size: 18px; font-weight: 800; color: #fff; }
+.popup-nut { display: flex; gap: 10px; }
+
+#fireworksCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+
+/* Tinh chỉnh đĩa tháp ngọc 3D & cột gỗ */
+.top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dia {
+  transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.5) !important;
+}
+.dia.chon {
+  transform: translateY(-38px) scale(1.05) !important;
+  filter: brightness(1.25) drop-shadow(0 15px 25px rgba(59,130,246,0.6)) !important;
+}
+.cot { cursor: pointer; transition: background 0.2s; }
+.cot:hover { background: rgba(255,255,255,0.04); }
+@media (max-width: 480px) {
+  .khung-chua { padding: 8px 6px; }
+}
+
+
+.dia-tron {
+  position: relative; height: 24px; border-radius: 12px;
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.5), inset 0 -3px 0 rgba(0,0,0,.35),
+              0 4px 8px rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Baloo 2", sans-serif; font-size: 12px; font-weight: 800; color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  z-index: 2; margin-bottom: 2px;
+}
+.dia-tron.nhac-len {
+  transform: translateY(-82px) scale(1.08);
+  box-shadow: 0 20px 32px rgba(0,0,0,.7), 0 0 22px rgba(255, 214, 0, 0.9) !important;
+  z-index: 10;
+}
+.dia-tron.roi-xuong {
+  animation: diskDropBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes diskDropBounce {
+  0% { transform: translateY(-40px) scale(1.05); }
+  65% { transform: translateY(4px) scale(0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* =====================================================================
+   GIAO DIỆN MỚI 11/11 – sân khấu co giãn theo màn hình, đĩa bóng 3D,
+   đĩa bay theo đường vòng, gợi ý cọc đặt được / không được
+   ===================================================================== */
+.thanh-cap-do { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; gap: 4px; }
+.btn-cd { min-width: 0; padding: 7px 2px 6px; font-size: clamp(10.5px, 2.9vw, 13px); line-height: 1.15; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.btn-cd .sao-cd { font-size: 9.5px; letter-spacing: -1px; color: #ffd600; min-height: 11px; }
+.btn-cd.dang-chon .sao-cd { color: #8a5a00; }
+.bang-thong-so { padding: 8px 10px; }
+.item-thong-so .tri { font-size: clamp(16px, 4.6vw, 20px); }
+
+.san-khau-thap {
+  --cao-coc: clamp(190px, 50vw, 250px);
+  height: calc(var(--cao-coc) + 120px); padding: 0 10px 52px; align-items: flex-end; justify-content: space-between;
+  background:
+    radial-gradient(120% 70% at 50% 108%, rgba(255,190,90,.16), transparent 60%),
+    radial-gradient(ellipse at 50% 30%, rgba(40,90,190,.55) 0%, rgba(8,18,48,.95) 100%);
+  overflow: visible;
+}
+.san-khau-thap::before { content: ""; position: absolute; inset: 0; border-radius: 18px; pointer-events: none;
+  background: radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.6), transparent), radial-gradient(1.5px 1.5px at 78% 12%, rgba(255,255,255,.5), transparent),
+              radial-gradient(1.5px 1.5px at 40% 8%, rgba(255,255,255,.4), transparent), radial-gradient(2px 2px at 90% 30%, rgba(255,255,255,.35), transparent); }
+.de-go { bottom: 33px; left: 8px; right: 8px; height: 19px;
+  background: linear-gradient(180deg, #b77a3b 0%, #8d5b28 45%, #5a3714 100%);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.25), 0 10px 18px rgba(0,0,0,.6); }
+.coc-thap { width: 32.5%; height: var(--cao-coc); margin-bottom: 0; border-radius: 16px; transition: background .2s, box-shadow .2s; }
+.coc-thap:hover, .coc-thap.dang-chon { background: transparent; }
+.coc-thap.dang-chon::before { content: none; }
+.tru-coc { width: 12px; height: calc(var(--cao-coc) - 6px); border-radius: 7px 7px 2px 2px;
+  background: linear-gradient(90deg, #8c602a, #f0d3a2 45%, #b98a4c 70%, #7a5222); }
+.tru-coc::before { content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 12px; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe7bd, #b98a4c 70%); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.ten-coc { bottom: -50px; white-space: nowrap; text-align: center; line-height: 1.05; font-size: clamp(12px, 3.4vw, 15px); color: #cfe0ff; }
+.ten-coc small { display: block; font-family: "Be Vietnam Pro", sans-serif; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+#coc2 .ten-coc { color: #ffd600; }
+/* Gợi ý khi đang cầm đĩa: cọc đặt được sáng xanh + mũi tên, cọc không được tối đi */
+.coc-thap.co-the { background: linear-gradient(180deg, rgba(0,230,118,0) 30%, rgba(0,230,118,.14)); box-shadow: inset 0 -3px 0 rgba(0,230,118,.55); }
+.coc-thap.co-the::after { content: "▼"; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); color: #00e676; font-size: 16px;
+  text-shadow: 0 0 8px rgba(0,230,118,.8); animation: muiTen .7s ease-in-out infinite alternate; pointer-events: none; }
+.coc-thap.khong-the { opacity: .55; }
+.coc-thap.dang-chon { background: linear-gradient(180deg, rgba(255,214,0,0) 30%, rgba(255,214,0,.12)); }
+@keyframes muiTen { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 6px); } }
+
+/* Đĩa: bóng 3D, rộng theo % cọc, cao tự co theo số đĩa */
+.dia-tron { height: var(--cao-dia, 24px); border-radius: 999px; margin-bottom: 2px; font-size: clamp(10px, 2.8vw, 12.5px);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.28), inset 0 3px 0 rgba(255,255,255,.45), 0 4px 0 rgba(0,0,0,.25), 0 8px 12px -4px rgba(0,0,0,.6);
+  transition: none; overflow: hidden; }
+.dia-tron::before { content: ""; position: absolute; left: 10%; right: 10%; top: 3px; height: 30%; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events: none; }
+.dia-tron.nhac-len { position: absolute; bottom: calc(var(--cao-coc) + 6px); left: 50%; transform: translateX(-50%); margin: 0; z-index: 12;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.28), inset 0 3px 0 rgba(255,255,255,.45), 0 0 0 3px rgba(255,214,0,.85), 0 0 22px rgba(255,214,0,.75), 0 18px 22px -6px rgba(0,0,0,.6) !important;
+  animation: diaLo 1.1s ease-in-out infinite alternate; }
+@keyframes diaLo { from { transform: translate(-50%, 0); } to { transform: translate(-50%, -6px); } }
+.dia-tron.roi-xuong { animation: none; }
+.dia-tron.thang { animation: diaThang .5s cubic-bezier(.3,1.6,.6,1) both; }
+@keyframes diaThang { 0% { transform: translateY(0); } 40% { transform: translateY(-16px) scale(1.06); filter: brightness(1.35); } 100% { transform: none; } }
+.vet-dap { position: absolute; left: 50%; bottom: 2px; width: 70%; height: 10px; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,214,0,.7), rgba(255,214,0,0)); animation: vetDap .45s ease-out forwards; }
+@keyframes vetDap { from { opacity: 1; transform: translateX(-50%) scale(.4); } to { opacity: 0; transform: translateX(-50%) scale(1.5); } }
+.san-khau-thap.lac { animation: lac .26s; }
+@keyframes lac { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.tien-do-mau { width: 100%; max-width: 580px; height: 6px; margin: -6px 0 12px; border-radius: 9px; background: rgba(0,0,0,.35); overflow: hidden; }
+.tien-do-mau i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd600, #00e676); transition: width .3s; }
+.popup-sao { letter-spacing: 4px; }
+.popup-sao span { display: inline-block; animation: saoNhay .5s cubic-bezier(.3,1.6,.6,1) both; }
+.popup-sao span:nth-child(2) { animation-delay: .12s; } .popup-sao span:nth-child(3) { animation-delay: .24s; }
+@keyframes saoNhay { from { transform: scale(0) rotate(-40deg); opacity: 0; } }
+@media (max-width: 420px) { .btn-cc { min-width: 0; padding: 10px 6px; font-size: 12.5px; } .ten-coc small { font-size: 9.5px; } }
+@media (prefers-reduced-motion: reduce) { .dia-tron.nhac-len, .coc-thap.co-the::after, .dia-tron.thang { animation: none; } }
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/thap-ha-noi">
+  <meta property="og:url" content="https://gochoctap.vn/thap-ha-noi">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tháp Hà Nội", "description": "Chơi Tháp Hà Nội (Tower of Hanoi) miễn phí với 6 cấp 3 đến 8 đĩa. Chuyển hết đĩa từ cọc A sang cọc C, đĩa nhỏ luôn nằm trên đĩa lớn, ít bước nhất.", "url": "https://gochoctap.vn/thap-ha-noi", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tháp Hà Nội", "item": "https://gochoctap.vn/thap-ha-noi"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="scene"></div>
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="wrap">
+  <!-- Top bar -->
+  <div class="top-bar">
+    <button id="btnQuayLai" class="btn-tron g3" title="Quay lại">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <div class="thong-tin-dau">
+      <h1 class="disp title-txt">Tháp Hà Nội</h1>
+    
+    <button id="btnMoHuongDan" class="btn-huong-dan-chung" title="Hướng dẫn cách chơi" aria-label="Hướng dẫn cách chơi">
+  <svg class="icon-help" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+  <span class="btn-text-hd">Luật chơi</span>
+</button>
+  </div>
+    <button id="btnAmThanh" class="btn-tron g3" title="Bật/Tắt âm thanh">
+      <svg id="iconLoa" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </button>
+  </div>
+
+  <!-- Chọn 6 Cấp Độ Đĩa -->
+  <div class="thanh-cap-do">
+    <button class="btn-cd dang-chon" data-disks="3">🟢 3 Đĩa</button>
+    <button class="btn-cd" data-disks="4">🟢 4 Đĩa</button>
+    <button class="btn-cd" data-disks="5">🟡 5 Đĩa</button>
+    <button class="btn-cd" data-disks="6">🟡 6 Đĩa</button>
+    <button class="btn-cd" data-disks="7">🟠 7 Đĩa</button>
+    <button class="btn-cd" data-disks="8">🔴 8 Đĩa</button>
+  </div>
+
+  <!-- Bảng Thông Số -->
+  <div class="bang-thong-so">
+    <div class="item-thong-so">
+      <div class="nhan">Số Đĩa</div>
+      <div class="tri vang" id="hudSoDia">3 Đĩa</div>
+    </div>
+    <div class="item-thong-so">
+      <div class="nhan">Số Bước</div>
+      <div class="tri" id="hudSoBuoc">0</div>
+    </div>
+    <div class="item-thong-so">
+      <div class="nhan">Tối Thiểu</div>
+      <div class="tri xanh" id="hudToiThieu">7</div>
+    </div>
+    <div class="item-thong-so">
+      <div class="nhan">Thời Gian</div>
+      <div class="tri" id="hudThoiGian">00:00</div>
+    </div>
+  </div>
+
+  <div class="tien-do-mau" aria-hidden="true"><i id="tienDo"></i></div>
+  <!-- Sân Khấu Tháp Hà Nội -->
+  <div class="san-khau-thap" id="sanKhau">
+    <div class="de-go"></div>
+
+    <!-- Cọc A (Nguồn) -->
+    <div class="coc-thap" id="coc0" data-coc="0">
+      <div class="tru-coc"></div>
+      <span class="ten-coc">Cọc A<small>Nguồn</small></span>
+    </div>
+
+    <!-- Cọc B (Phụ) -->
+    <div class="coc-thap" id="coc1" data-coc="1">
+      <div class="tru-coc"></div>
+      <span class="ten-coc">Cọc B<small>Trung gian</small></span>
+    </div>
+
+    <!-- Cọc C (Đích) -->
+    <div class="coc-thap" id="coc2" data-coc="2">
+      <div class="tru-coc"></div>
+      <span class="ten-coc">Cọc C ⭐<small>Đích</small></span>
+    </div>
+  </div>
+
+  <!-- Nút Chức Năng -->
+  <div class="thanh-cong-cu">
+    <button id="btnHoanTac" class="btn-cc g3" title="Hoàn tác bước đi">
+      ↩️ <span>Hoàn tác</span>
+    </button>
+    <button id="btnGiaiMau" class="btn-cc g3 yel" title="Tự động giải mẫu">
+      🤖 <span>Giải mẫu</span>
+    </button>
+    <button id="btnLamLai" class="btn-cc g3" title="Xếp lại từ đầu">
+      🔄 <span>Làm lại</span>
+    </button>
+  </div>
+
+  <!-- Hướng dẫn -->
+  <div class="huong-dan-hop">
+    💡 <b>Luật chơi:</b> Chạm cọc để nhấc đĩa trên cùng, sau đó chạm cọc đích để đặt xuống. 
+    <b>Quy tắc bất biến:</b> Đĩa nhỏ hơn luôn phải nằm trên đĩa lớn hơn. Di chuyển toàn bộ đĩa sang <b>Cọc C</b> để chiến thắng!
+  </div>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tháp Hà Nội">
+  <span class="game-seo-guide__badge">Logic Đệ quy · Học sinh Tiểu học &amp; THCS (7–14 tuổi)</span>
+  <h2>Tháp Hà Nội (Tower of Hanoi) – 6 cấp độ từ 3 đến 8 đĩa kinh điển</h2>
+  <p>Tháp Hà Nội là trò chơi toán học – logic kinh điển rèn tư duy đệ quy và lập kế hoạch. Với 6 mức tùy chọn từ 3 đĩa dễ làm quen tới 8 đĩa đầy thách thức, trò chơi phù hợp cho học sinh từ lớp 2 trở lên yêu thích suy luận chiến thuật.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Toàn bộ chồng đĩa ban đầu xếp theo thứ tự đĩa lớn ở dưới, đĩa nhỏ ở trên tại Cọc A. Nhiệm vụ của bé là chuyển toàn bộ chồng đĩa đó sang Cọc C thông qua cọc trung gian B.</p>
+  <ul>
+    <li><strong>Hai quy tắc bất biến:</strong> Mỗi lần chỉ được di chuyển duy nhất <strong>1 đĩa trên cùng</strong> của một cọc, và tuyệt đối không được đặt đĩa lớn hơn đè lên trên đĩa nhỏ hơn.</li>
+    <li><strong>6 mức đĩa &amp; bước tối thiểu:</strong> Chọn nhanh từ <strong>3 đĩa đến 8 đĩa</strong>; bảng HUD tự tính và hiển thị số bước đi thực tế so với số bước tối thiểu chuẩn (<code>2^n − 1</code>: 7 bước cho 3 đĩa, 15 bước cho 4 đĩa, 31 bước cho 5 đĩa... lên tới 255 bước cho 8 đĩa).</li>
+    <li><strong>Thao tác &amp; hỗ trợ:</strong> Chạm vào cột đang chứa đĩa để nhấc đĩa trên cùng lên, rồi chạm vào cột muốn đặt xuống; có nút <strong>Hoàn tác</strong> bước vừa đi và <strong>Làm lại</strong> từ đầu.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Ghi nhớ quy tắc chẵn – lẻ để không bao giờ đi vòng vô ích: nếu tổng số đĩa là <strong>lẻ</strong> (3, 5, 7 đĩa), nước đi đầu tiên luôn đưa đĩa nhỏ nhất sang thẳng <strong>Cọc Đích (C)</strong>; nếu số đĩa là <strong>chẵn</strong> (4, 6, 8 đĩa), bước đầu tiên phải đưa đĩa nhỏ nhất sang <strong>Cọc Trung gian (B)</strong> rồi luân phiên chuyển đĩa nhỏ theo một vòng tròn cố định.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Giúp trẻ hình thành tư duy chia bài toán lớn thành bài toán nhỏ lặp lại (tư duy đệ quy), rèn tính kỷ luật tuân thủ quy tắc và tính toán trước nhiều bước đi.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Làm sao đạt đánh giá 3 sao?</strong> Di chuyển toàn bộ chồng đĩa sang Cọc C với số bước đi sát hoặc bằng đúng số bước tối thiểu <code>2^n − 1</code>.</p>
+  <p><strong>Học sinh lớp 2 nên chọn bao nhiêu đĩa?</strong> Hãy bắt đầu từ mức 3 đĩa (7 bước) để nắm vững luật trước khi nâng lên 4 và 5 đĩa.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/sokoban">Đẩy thùng vào kho</a>
+    <a href="/qua-song">Qua Sông Trí Tuệ</a>
+    <a href="/phan-loai-nuoc-mau">Phân Loại Nước Màu</a>
+    <a href="/xe-canh-sat">Giải Cứu Xe Cảnh Sát</a>
+  </div>
+</section>
+
+<!-- Popup Thắng -->
+<div id="popupThang" class="popup-overlay hidden">
+  <div class="popup-box">
+    <div class="popup-sao" id="popSao">⭐⭐⭐</div>
+    <h2 class="disp title-txt popup-tieu-de" id="popTieuDe">XUẤT SẮC!</h2>
+    <p id="popThongDiep" style="font-size: 13.5px; margin: 0 0 14px; color: var(--muted);"></p>
+    
+    <div class="popup-chi-tiet">
+      <div>
+        <div class="lbl">Thời gian</div>
+        <div class="val" id="popTime">00:15</div>
+      </div>
+      <div>
+        <div class="lbl">Số bước</div>
+        <div class="val" id="popMoves">7</div>
+      </div>
+      <div>
+        <div class="lbl">Tối ưu</div>
+        <div class="val" id="popMin">7</div>
+      </div>
+    </div>
+
+    <div class="popup-nut">
+      <button id="btnChoiLai" class="g3" style="flex: 1; padding: 12px; border-radius: 16px; font-weight: 800;">
+        🔄 Chơi lại
+      </button>
+      <button id="btnCapTiep" class="g3 green" style="flex: 1; padding: 12px; border-radius: 16px; font-weight: 800;">
+        Mức tiếp ➔
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Màu sắc đĩa từ 1 đến 8 (nhỏ đến lớn)
+const DISK_COLORS = [
+  { bg: "linear-gradient(180deg, #ff5e7e, #e01e47)", border: "#ff8fa3" }, // 1
+  { bg: "linear-gradient(180deg, #ff9f43, #d96800)", border: "#ffc285" }, // 2
+  { bg: "linear-gradient(180deg, #ffd32a, #d4a300)", border: "#ffeaa7" }, // 3
+  { bg: "linear-gradient(180deg, #0be881, #05a85c)", border: "#6cf5b8" }, // 4
+  { bg: "linear-gradient(180deg, #00d2d3, #009394)", border: "#80ffff" }, // 5
+  { bg: "linear-gradient(180deg, #48dbfb, #109dc0)", border: "#a4effd" }, // 6
+  { bg: "linear-gradient(180deg, #a55eea, #7826ca)", border: "#cb9fff" }, // 7
+  { bg: "linear-gradient(180deg, #ff4081, #c51162)", border: "#ff80ab" }  // 8
+];
+
+// Âm thanh Web Audio
+class SoundController {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+  }
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+  playPick() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(320, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(540, this.ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.1);
+    } catch(e) {}
+  }
+  playDrop(diskSize = 1) {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "triangle";
+      const freq = Math.max(160, 480 - diskSize * 35);
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.7, this.ctx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.13);
+    } catch(e) {}
+  }
+  playInvalid() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(140, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.16);
+    } catch(e) {}
+  }
+  playWin() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const chord = [523.25, 659.25, 783.99, 1046.50];
+      chord.forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const t = this.ctx.currentTime + idx * 0.08;
+        gain.gain.setValueAtTime(0.18, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.55);
+      });
+    } catch(e) {}
+  }
+}
+const sound = new SoundController();
+
+// Pháo hoa Canvas
+class Firework {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.particles = [];
+    const colors = ["#ffd600", "#ff3b5c", "#00e676", "#0091ff", "#c054ff", "#ffffff"];
+    for (let i = 0; i < 40; i++) {
+      const angle = (Math.PI * 2 / 40) * i + Math.random() * 0.2;
+      const speed = 2 + Math.random() * 5;
+      this.particles.push({
+        x: x, y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        decay: 0.015 + Math.random() * 0.02
+      });
+    }
+  }
+  update() {
+    this.particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.06;
+      p.alpha -= p.decay;
+    });
+    this.particles = this.particles.filter(p => p.alpha > 0);
+  }
+  draw(ctx) {
+    this.particles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+}
+
+let fireworksList = [];
+let fwCanvas, fwCtx, fwAnimId = null;
+
+function initFireworks() {
+  fwCanvas = document.getElementById("fireworksCanvas");
+  fwCtx = fwCanvas.getContext("2d");
+  resizeFw();
+  window.addEventListener("resize", resizeFw);
+}
+function resizeFw() {
+  if (!fwCanvas) return;
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+}
+function triggerWinFireworks() {
+  fireworksList = [];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight * 0.4;
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => {
+      const rx = cx + (Math.random() - 0.5) * 260;
+      const ry = cy + (Math.random() - 0.5) * 160;
+      fireworksList.push(new Firework(rx, ry));
+    }, i * 250);
+  }
+  if (!fwAnimId) loopFireworks();
+}
+function loopFireworks() {
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  fireworksList.forEach(fw => {
+    fw.update();
+    fw.draw(fwCtx);
+  });
+  fireworksList = fireworksList.filter(fw => fw.particles.length > 0);
+  if (fireworksList.length > 0) {
+    fwAnimId = requestAnimationFrame(loopFireworks);
+  } else {
+    fwAnimId = null;
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  }
+}
+
+// Logic Trò Chơi Tháp Hà Nội
+const KHOA_KQ = 'thap-ha-noi-kq-v1', KHOA_AM = 'thap-ha-noi-am';
+class HanoiGame {
+  constructor() {
+    this.numDisks = 3;
+    this.towers = [[], [], []];
+    this.selectedTower = null;   // cọc đang cầm đĩa
+    this.moves = 0;
+    this.minMoves = 7;
+    this.undoStack = [];
+    this.timerInterval = null;
+    this.startTime = 0;
+    this.elapsedSeconds = 0;
+    this.isSolving = false;
+    this.daXemMau = false;       // đã bấm Giải mẫu ở lượt này thì không tính sao
+    this.solveMoves = [];
+    this.daThang = false;
+    try { this.ketQua = JSON.parse(localStorage.getItem(KHOA_KQ) || '{}'); } catch (e) { this.ketQua = {}; }
+    try { sound.enabled = localStorage.getItem(KHOA_AM) !== '0'; } catch (e) { }
+
+    this.initElements();
+    this.bindEvents();
+    this.capNutAm();
+    this.veSaoCapDo();
+    this.startLevel(3);
+  }
+
+  initElements() {
+    this.hudSoDia = document.getElementById("hudSoDia");
+    this.hudSoBuoc = document.getElementById("hudSoBuoc");
+    this.hudToiThieu = document.getElementById("hudToiThieu");
+    this.hudThoiGian = document.getElementById("hudThoiGian");
+    this.sanKhau = document.getElementById("sanKhau");
+    this.tienDo = document.getElementById("tienDo");
+    this.btnQuayLai = document.getElementById("btnQuayLai");
+    this.btnAmThanh = document.getElementById("btnAmThanh");
+    this.iconLoa = document.getElementById("iconLoa");
+    this.btnHoanTac = document.getElementById("btnHoanTac");
+    this.btnGiaiMau = document.getElementById("btnGiaiMau");
+    this.btnLamLai = document.getElementById("btnLamLai");
+    this.popupThang = document.getElementById("popupThang");
+    this.btnChoiLai = document.getElementById("btnChoiLai");
+    this.btnCapTiep = document.getElementById("btnCapTiep");
+  }
+
+  bindEvents() {
+    /* Trò chơi chạy trong khung của Góc học tập: quay lại thì lùi một bước lịch sử
+       của trang mẹ (trước đây mở "index.html" ngay trong khung, ra cả trang chủ lồng vào trò chơi) */
+    this.btnQuayLai.addEventListener("click", () => {
+      try { if (window.parent && window.parent !== window) { window.parent.postMessage({ hanhDong: 'veLai' }, '*'); return; } } catch (e) { }
+      if (history.length > 1) history.back(); else location.href = "/";
+    });
+
+    this.btnAmThanh.addEventListener("click", () => {
+      sound.enabled = !sound.enabled;
+      try { localStorage.setItem(KHOA_AM, sound.enabled ? '1' : '0'); } catch (e) { }
+      this.capNutAm();
+      if (sound.enabled) sound.playPick();
+    });
+
+    document.querySelectorAll(".btn-cd").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (this.isSolving) this.stopAutoSolve();
+        this.chonCapDo(parseInt(btn.dataset.disks));
+      });
+    });
+
+    for (let i = 0; i < 3; i++) {
+      document.getElementById(`coc${i}`).addEventListener("click", () => this.handleTowerClick(i));
+    }
+    /* Bàn phím: 1 2 3 hoặc A B C chọn cọc, Z hoàn tác, Esc thả đĩa */
+    document.addEventListener("keydown", (e) => {
+      if (!this.popupThang.classList.contains("hidden")) return;
+      const k = e.key.toLowerCase(), m = { '1': 0, '2': 1, '3': 2, 'a': 0, 'b': 1, 'c': 2 };
+      if (k in m) { e.preventDefault(); this.handleTowerClick(m[k]); }
+      else if (k === 'z' || (k === 'backspace')) { e.preventDefault(); this.undo(); }
+      else if (k === 'escape' && this.selectedTower !== null) { this.selectedTower = null; sound.playDrop(); this.render(); }
+    });
+
+    this.btnHoanTac.addEventListener("click", () => this.undo());
+    this.btnLamLai.addEventListener("click", () => {
+      if (this.isSolving) this.stopAutoSolve();
+      this.startLevel(this.numDisks);
+    });
+    this.btnGiaiMau.addEventListener("click", () => this.toggleAutoSolve());
+
+    this.btnChoiLai.addEventListener("click", () => {
+      this.popupThang.classList.add("hidden");
+      this.startLevel(this.numDisks);
+    });
+    this.btnCapTiep.addEventListener("click", () => {
+      this.popupThang.classList.add("hidden");
+      this.chonCapDo(Math.min(8, this.numDisks + 1));
+    });
+  }
+
+  capNutAm() {
+    this.iconLoa.style.opacity = sound.enabled ? "1" : "0.35";
+    this.btnAmThanh.setAttribute('aria-label', sound.enabled ? 'Tắt âm thanh' : 'Bật âm thanh');
+  }
+
+  chonCapDo(disks) {
+    document.querySelectorAll(".btn-cd").forEach(b => b.classList.toggle("dang-chon", parseInt(b.dataset.disks) === disks));
+    this.startLevel(disks);
+  }
+
+  /* Số sao tốt nhất của từng mức hiện ngay dưới nút chọn mức */
+  veSaoCapDo() {
+    document.querySelectorAll(".btn-cd").forEach(b => {
+      let o = b.querySelector('.sao-cd');
+      if (!o) { b.innerHTML = '<span>' + b.textContent.trim() + '</span><span class="sao-cd"></span>'; o = b.querySelector('.sao-cd'); }
+      const sao = this.ketQua[b.dataset.disks] || 0;
+      o.textContent = sao ? '★'.repeat(sao) + '☆'.repeat(3 - sao) : '';
+    });
+  }
+
+  startLevel(disks) {
+    this.numDisks = disks;
+    this.minMoves = Math.pow(2, disks) - 1;
+    this.moves = 0;
+    this.selectedTower = null;
+    this.undoStack = [];
+    this.daXemMau = false;
+    this.daThang = false;
+    this.stopAutoSolve();
+
+    this.towers = [[], [], []];
+    for (let d = disks; d >= 1; d--) this.towers[0].push(d);
+
+    /* Đồng hồ chỉ chạy từ nước đi đầu tiên */
+    clearInterval(this.timerInterval); this.timerInterval = null;
+    this.elapsedSeconds = 0;
+    this.hudThoiGian.innerText = "00:00";
+
+    this.hudSoDia.innerText = `${disks} Đĩa`;
+    this.hudToiThieu.innerText = `${this.minMoves}`;
+    this.render();
+  }
+
+  batDongHo() {
+    if (this.timerInterval) return;
+    this.startTime = Date.now() - this.elapsedSeconds * 1000;
+    this.timerInterval = setInterval(() => {
+      this.elapsedSeconds = Math.floor((Date.now() - this.startTime) / 1000);
+      const m = Math.floor(this.elapsedSeconds / 60).toString().padStart(2, '0');
+      const s = (this.elapsedSeconds % 60).toString().padStart(2, '0');
+      this.hudThoiGian.innerText = `${m}:${s}`;
+    }, 1000);
+  }
+
+  render() {
+    /* Chiều cao đĩa tự co để 8 đĩa vẫn vừa trụ */
+    const caoCoc = document.getElementById('coc0').getBoundingClientRect().height || 240;
+    const caoDia = Math.max(14, Math.min(26, Math.floor((caoCoc - 26) / this.numDisks) - 2));
+    this.sanKhau.style.setProperty('--cao-dia', caoDia + 'px');
+    const dangCam = this.selectedTower !== null ? this.towers[this.selectedTower][this.towers[this.selectedTower].length - 1] : null;
+
+    for (let t = 0; t < 3; t++) {
+      const cocEl = document.getElementById(`coc${t}`);
+      cocEl.classList.toggle("dang-chon", this.selectedTower === t);
+      const dich = this.towers[t][this.towers[t].length - 1];
+      cocEl.classList.toggle("co-the", dangCam !== null && t !== this.selectedTower && (dich === undefined || dich > dangCam));
+      cocEl.classList.toggle("khong-the", dangCam !== null && t !== this.selectedTower && dich !== undefined && dich < dangCam);
+
+      cocEl.querySelectorAll(".dia-tron").forEach(d => d.remove());
+      this.towers[t].forEach((diskSize, idx) => {
+        const diskEl = document.createElement("div");
+        diskEl.className = "dia-tron";
+        diskEl.dataset.dia = diskSize;
+        diskEl.innerText = diskSize;
+        /* Rộng theo % bề ngang cọc: nhỏ nhất 34%, lớn nhất 98% */
+        const w = 34 + ((diskSize - 1) / Math.max(1, this.numDisks - 1)) * 64;
+        diskEl.style.width = `${w}%`;
+        const col = DISK_COLORS[(diskSize - 1) % DISK_COLORS.length];
+        diskEl.style.background = col.bg;
+        diskEl.style.border = `2px solid ${col.border}`;
+        if (this.selectedTower === t && idx === this.towers[t].length - 1) diskEl.classList.add("nhac-len");
+        cocEl.appendChild(diskEl);
+      });
+    }
+
+    this.hudSoBuoc.innerText = `${this.moves}`;
+    this.hudSoBuoc.className = (this.moves <= this.minMoves) ? "tri xanh" : "tri";
+    this.tienDo.style.width = (this.towers[2].length / this.numDisks * 100) + '%';
+  }
+
+  /* Đĩa bay từ chỗ cũ lên cao, sang ngang rồi hạ xuống cọc mới (FLIP) */
+  bayDia(disk, rectCu, thoiGian) {
+    const el = this.sanKhau.querySelector(`.dia-tron[data-dia="${disk}"]`);
+    if (!el || !rectCu || !el.animate) return;
+    const moi = el.getBoundingClientRect();
+    const coc = el.parentElement.getBoundingClientRect();
+    const caoBay = coc.bottom - coc.height - moi.height - 14;      // ngang đỉnh trụ
+    const dx = rectCu.left + rectCu.width / 2 - (moi.left + moi.width / 2);
+    const dy0 = rectCu.top - moi.top, dyBay = Math.min(caoBay - moi.top, dy0);
+    el.animate([
+      { transform: `translate(${dx}px, ${dy0}px)` },
+      { transform: `translate(${dx}px, ${dyBay}px)`, offset: Math.abs(dy0 - dyBay) < 4 ? 0.05 : 0.3 },
+      { transform: `translate(0px, ${dyBay}px)`, offset: 0.68 },
+      { transform: `translate(0, 3px) scaleY(.9)`, offset: 0.88 },
+      { transform: `none` }
+    ], { duration: thoiGian, easing: 'ease-in-out' });
+    const cocDich = el.parentElement;
+    setTimeout(() => {
+      if (!cocDich || !cocDich.isConnected) return;
+      const v = document.createElement('i'); v.className = 'vet-dap'; cocDich.appendChild(v);
+      setTimeout(() => v.remove(), 500);
+    }, thoiGian * 0.85);
+  }
+
+  rectDia(t) {
+    const cocEl = document.getElementById(`coc${t}`);
+    const ds = cocEl.querySelectorAll('.dia-tron');
+    return ds.length ? ds[ds.length - 1].getBoundingClientRect() : null;
+  }
+
+  lac() {
+    this.sanKhau.classList.remove('lac'); void this.sanKhau.offsetWidth; this.sanKhau.classList.add('lac');
+  }
+
+  handleTowerClick(targetTower) {
+    if (this.isSolving || this.daThang) return;
+
+    if (this.selectedTower === null) {
+      if (this.towers[targetTower].length === 0) { sound.playInvalid(); this.lac(); return; }
+      this.selectedTower = targetTower;
+      sound.playPick();
+      this.render();
+      return;
+    }
+
+    const sourceTower = this.selectedTower;
+    if (sourceTower === targetTower) {   // chạm lại cọc cũ: thả đĩa xuống
+      const r = this.rectDia(sourceTower);
+      this.selectedTower = null;
+      sound.playDrop();
+      this.render();
+      this.bayDia(this.towers[sourceTower][this.towers[sourceTower].length - 1], r, 220);
+      return;
+    }
+
+    const disk = this.towers[sourceTower][this.towers[sourceTower].length - 1];
+    const targetTop = this.towers[targetTower][this.towers[targetTower].length - 1];
+    if (targetTop !== undefined && targetTop < disk) {
+      sound.playInvalid();
+      document.getElementById(`coc${targetTower}`).animate([
+        { transform: "translateX(-5px)" }, { transform: "translateX(5px)" }, { transform: "translateX(-3px)" }, { transform: "translateX(0)" }
+      ], { duration: 240 });
+      return;
+    }
+
+    const rectCu = this.rectDia(sourceTower);
+    this.saveSnapshot();
+    this.towers[sourceTower].pop();
+    this.towers[targetTower].push(disk);
+    this.moves++;
+    this.selectedTower = null;
+    this.batDongHo();
+    this.render();
+    this.bayDia(disk, rectCu, 340);
+    setTimeout(() => sound.playDrop(disk), 280);
+    if (window.GameFX) {
+      const bcr = document.getElementById(`coc${targetTower}`).getBoundingClientRect();
+      setTimeout(() => window.GameFX.sparkle(bcr.left + bcr.width / 2, bcr.bottom - 30, 8), 300);
+    }
+    this.checkWin();
+  }
+
+  saveSnapshot() {
+    this.undoStack.push({ towers: this.towers.map(t => t.slice()), moves: this.moves });
+    if (this.undoStack.length > 600) this.undoStack.shift();
+  }
+
+  undo() {
+    if (this.isSolving || this.daThang || this.undoStack.length === 0) return;
+    const snap = this.undoStack.pop();
+    /* tìm đĩa vừa đổi chỗ để cho bay ngược về */
+    let tu = -1, den = -1;
+    for (let t = 0; t < 3; t++) {
+      if (this.towers[t].length > snap.towers[t].length) tu = t;
+      if (this.towers[t].length < snap.towers[t].length) den = t;
+    }
+    const rectCu = tu >= 0 ? this.rectDia(tu) : null, disk = tu >= 0 ? this.towers[tu][this.towers[tu].length - 1] : null;
+    this.towers = snap.towers;
+    this.moves = snap.moves;
+    this.selectedTower = null;
+    sound.playPick();
+    this.render();
+    if (disk) this.bayDia(disk, rectCu, 300);
+  }
+
+  checkWin() {
+    if (this.towers[2].length !== this.numDisks || this.daThang) return;
+    this.daThang = true;
+    clearInterval(this.timerInterval); this.timerInterval = null;
+
+    let stars = 1, title = "CHIẾN THẮNG!", msg = "Bé đã chuyển xong cả tháp sang Cọc C!";
+    if (this.daXemMau) {
+      stars = 0; title = "ĐÃ XEM LỜI GIẢI";
+      msg = `Lời giải ngắn nhất là ${this.minMoves} bước. Bấm Chơi lại để tự làm và nhận sao nhé!`;
+    } else if (this.moves === this.minMoves) {
+      stars = 3; title = "HOÀN HẢO TUYỆT ĐỐI!";
+      msg = `Thần kỳ! Bé giải xong với đúng ${this.minMoves} bước tối ưu!`;
+    } else if (this.moves <= this.minMoves * 1.3) {
+      stars = 2; title = "RẤT XUẤT SẮC!";
+      msg = `Chỉ tốn ${this.moves} bước (tối ưu là ${this.minMoves}). Cố thêm chút để đạt 3 sao nhé!`;
+    }
+    if (stars && stars > (this.ketQua[this.numDisks] || 0)) {
+      this.ketQua[this.numDisks] = stars;
+      try { localStorage.setItem(KHOA_KQ, JSON.stringify(this.ketQua)); } catch (e) { }
+      this.veSaoCapDo();
+    }
+
+    /* Các đĩa trên cọc đích nảy lần lượt từ trên xuống rồi bắn pháo hoa */
+    setTimeout(() => {
+      const ds = [...document.getElementById('coc2').querySelectorAll('.dia-tron')].reverse();
+      ds.forEach((d, i) => setTimeout(() => d.classList.add('thang'), i * 70));
+      sound.playWin();
+      triggerWinFireworks();
+    }, 380);
+
+    const sao = '<span>' + (stars >= 1 ? '⭐' : '☆') + '</span><span>' + (stars >= 2 ? '⭐' : '☆') + '</span><span>' + (stars >= 3 ? '⭐' : '☆') + '</span>';
+    document.getElementById("popSao").innerHTML = this.daXemMau ? '<span>🤖</span>' : sao;
+    document.getElementById("popTieuDe").innerText = title;
+    document.getElementById("popThongDiep").innerText = msg;
+    document.getElementById("popTime").innerText = this.hudThoiGian.innerText;
+    document.getElementById("popMoves").innerText = `${this.moves}`;
+    document.getElementById("popMin").innerText = `${this.minMoves}`;
+    this.btnCapTiep.classList.toggle('hidden', this.numDisks >= 8);
+    setTimeout(() => this.popupThang.classList.remove("hidden"), 380 + this.numDisks * 70 + 600);
+  }
+
+  generateSolution(n, from, to, aux) {
+    if (n === 0) return;
+    this.generateSolution(n - 1, from, aux, to);
+    this.solveMoves.push({ from, to });
+    this.generateSolution(n - 1, aux, to, from);
+  }
+
+  toggleAutoSolve() {
+    if (this.isSolving) this.stopAutoSolve(); else this.startAutoSolve();
+  }
+
+  startAutoSolve() {
+    this.startLevel(this.numDisks);
+    this.isSolving = true;
+    this.daXemMau = true;
+    this.btnGiaiMau.innerHTML = "⏹️ <span>Dừng</span>";
+    this.btnGiaiMau.classList.remove("yel");
+    this.btnGiaiMau.classList.add("green");
+    this.solveMoves = [];
+    this.generateSolution(this.numDisks, 0, 2, 1);
+    let stepIndex = 0;
+    const delay = Math.max(170, 760 - this.numDisks * 80);
+    this.batDongHo();
+    this.solveInterval = setInterval(() => {
+      if (stepIndex >= this.solveMoves.length || !this.isSolving) { this.stopAutoSolve(); return; }
+      const move = this.solveMoves[stepIndex++];
+      const rectCu = this.rectDia(move.from);
+      const disk = this.towers[move.from].pop();
+      this.towers[move.to].push(disk);
+      this.moves++;
+      this.render();
+      this.bayDia(disk, rectCu, Math.min(340, delay - 30));
+      sound.playDrop(disk);
+      if (stepIndex >= this.solveMoves.length) { this.stopAutoSolve(); this.checkWin(); }
+    }, delay);
+  }
+
+  stopAutoSolve() {
+    this.isSolving = false;
+    clearInterval(this.solveInterval);
+    this.btnGiaiMau.innerHTML = "🤖 <span>Giải mẫu</span>";
+    this.btnGiaiMau.classList.remove("green");
+    this.btnGiaiMau.classList.add("yel");
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  initFireworks();
+  window.gameApp = new HanoiGame();
+});
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">🗼</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Chiến thuật đệ quy kinh điển</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Tháp Hà Nội (Tower of Hanoi)</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Di chuyển toàn bộ các đĩa từ cột A sang cột C theo nguyên tắc: mỗi lần chỉ chuyển 1 đĩa và đĩa nhỏ luôn phải nằm trên đĩa lớn.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm vào cột có đĩa để nhấc đĩa trên cùng lên, sau đó chạm vào cột muốn đặt đĩa xuống.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Quy tắc chẵn/lẻ: Với số đĩa lẻ, bước đầu tiên chuyển đĩa nhỏ nhất sang cột Đích. Với số đĩa chẵn, bước đầu tiên chuyển sang cột Trung gian.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

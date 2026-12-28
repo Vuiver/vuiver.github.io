@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Xếp Lục Giác Hexa – 30 màn tổ ong | Góc Học Tập</title>
+<meta name="description" content="Chơi Xếp Lục Giác Hexa miễn phí với 30 màn tổ ong từ dễ đến khó. Kéo thả khối lục giác lấp đầy bàn cờ, không cần xoay, rèn tư duy không gian cho bé.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Xếp Lục Giác Hexa Online – 30 màn ghép khối tổ ong cho bé | Góc Học Tập">
+<meta property="og:description" content="Thử thách kéo thả khối tổ ong qua 30 màn chơi tăng dần độ khó giúp trẻ phát triển tư duy hình học không gian.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+
+/* ==================== 5SU GAME PRO DESIGN SYSTEM ==================== */
+:root {
+  --gp-gold: #f59e0b;
+  --gp-gold-light: #fef08a;
+  --gp-blue: #3b82f6;
+  --gp-cyan: #06b6d4;
+  --gp-green: #10b981;
+  --gp-red: #ef4444;
+  --gp-card-bg: rgba(15, 23, 42, 0.75);
+  --gp-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Header Game Pro */
+.game-pro-header {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin: 0 auto 10px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+.gp-btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.gp-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+.gp-btn-icon:active {
+  transform: scale(0.92);
+}
+
+.gp-level-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.3));
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+.gp-level-badge:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(217, 119, 6, 0.45));
+  border-color: #fbbf24;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+.gp-level-badge:active {
+  transform: scale(0.95);
+}
+.gp-level-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fef08a;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.gp-level-arrow {
+  font-size: 11px;
+  color: #fcd34d;
+}
+
+.gp-stars-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+}
+.gp-star-icon {
+  color: #fbbf24;
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.6));
+}
+
+/* Modal Chọn Màn (Level Selector Modal) */
+.gp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gp-modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gp-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid rgba(147, 197, 253, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+.gp-modal-overlay.show .gp-modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.gp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.gp-modal-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gp-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.gp-modal-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.gp-level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 16px 2px;
+  overflow-y: auto;
+  max-height: 55vh;
+  margin: 6px 0;
+}
+@media (max-width: 380px) {
+  .gp-level-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+}
+
+.gp-lvl-item {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+.gp-lvl-item:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+}
+.gp-lvl-item:active {
+  transform: scale(0.92);
+}
+.gp-lvl-item.current {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: #93c5fd;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+  animation: pulseCurrentLvl 2s infinite alternate;
+}
+@keyframes pulseCurrentLvl {
+  0% { transform: scale(1); box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+  100% { transform: scale(1.05); box-shadow: 0 0 25px rgba(96, 165, 250, 0.8); }
+}
+.gp-lvl-item.completed {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35));
+  border-color: #34d399;
+}
+.gp-lvl-item.locked {
+  opacity: 0.45;
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(255, 255, 255, 0.05);
+  cursor: not-allowed;
+}
+.gp-lvl-item.locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+.gp-lvl-num {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.gp-lvl-stars {
+  font-size: 10px;
+  color: #fbbf24;
+}
+
+/* Modal Chiến Thắng Hoành Tráng (Victory Dialog) */
+.gp-victory-box {
+  text-align: center;
+  max-width: 420px;
+  padding: 30px 24px;
+}
+.gp-trophy-anim {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 10px 25px rgba(245, 158, 11, 0.5));
+  animation: bounceTrophy 1.2s infinite alternate ease-in-out;
+}
+@keyframes bounceTrophy {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-8px) scale(1.06); }
+}
+.gp-vic-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gp-vic-sub {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+.gp-vic-stars-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.gp-vic-star {
+  font-size: 38px;
+  color: #fbbf24;
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8));
+  animation: starPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+.gp-vic-star:nth-child(1) { animation-delay: 0.15s; }
+.gp-vic-star:nth-child(2) { animation-delay: 0.35s; }
+.gp-vic-star:nth-child(3) { animation-delay: 0.55s; }
+@keyframes starPop {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  80% { transform: scale(1.25) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.gp-vic-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.gp-btn-vic {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gp-btn-vic.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.gp-btn-vic.secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.gp-btn-vic.primary {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+}
+.gp-btn-vic.primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+}
+.gp-btn-vic:active {
+  transform: scale(0.95);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: radial-gradient(circle at 50% 20%, #4c1d95 0%, #090d16 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px 24px;
+  overflow-x: hidden;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Bàn cờ tổ ong */
+.hexa-board-wrap {
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 40%, #1e1b4b, #090d16);
+  border: 2px solid rgba(168, 85, 247, 0.4);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7), inset 0 0 35px rgba(168, 85, 247, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 16px;
+}
+
+#boardSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hex-cell {
+  fill: rgba(30, 41, 59, 0.6);
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 1.5;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hex-cell.filled {
+  stroke: #ffffff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+}
+
+/* Khay chứa các khối ghép bên dưới */
+.pieces-dock {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+  min-height: 90px;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+}
+
+.dock-piece {
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dock-piece:hover {
+  transform: translateY(-3px) scale(1.08);
+  border-color: #c084fc;
+}
+.dock-piece.selected {
+  border-color: #facc15;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
+  transform: scale(1.12);
+}
+.dock-piece.placed {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.hex-cell {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease !important;
+}
+.hex-cell:hover {
+  transform: scale(1.08);
+}
+.hex-card {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+.hex-card:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+.hex-card:active {
+  transform: scale(0.92);
+}
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/ghep-luc-giac">
+  <meta property="og:url" content="https://gochoctap.vn/ghep-luc-giac">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Lắp ghép mảnh lục giác", "description": "Chơi Xếp Lục Giác Hexa miễn phí với 30 màn tổ ong từ dễ đến khó. Kéo thả khối lục giác lấp đầy bàn cờ, không cần xoay, rèn tư duy không gian cho bé.", "url": "https://gochoctap.vn/ghep-luc-giac", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Lắp ghép mảnh lục giác", "item": "https://gochoctap.vn/ghep-luc-giac"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<div class="game-container">
+  <!-- Header Game Pro -->
+  <header class="game-pro-header">
+    <a href="/tu-duy" class="gp-btn-icon" title="Quay lại">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </a>
+
+    <div class="gp-level-badge" id="btnChonMan" title="Bấm để chọn màn">
+      <span class="gp-level-title" id="txtLevelBadge">Màn 1: Tổ Ong Ngọc Bích</span>
+      <span class="gp-level-arrow">▼</span>
+    </div>
+
+    <div style="display: flex; gap: 6px;">
+      <button class="gp-btn-icon" id="btnSoundToggle" title="Bật/Tắt âm thanh">
+        <svg id="iconSound" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+      <button class="gp-btn-icon" id="btnMoHuongDan" title="Hướng dẫn chơi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bàn cờ tổ ong SVG -->
+  <div class="hexa-board-wrap">
+    <svg id="boardSvg" viewBox="-150 -150 300 300"></svg>
+  </div>
+
+  <!-- Khay chứa các khối ghép -->
+  <div class="pieces-dock" id="piecesDock"></div>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Xếp Lục Giác Hexa">
+  <span class="game-seo-guide__badge">Tư duy Không gian · Học sinh Tiểu học (7–12 tuổi)</span>
+  <h1>Xếp Lục Giác Hexa – Thử thách lấp đầy tổ ong 30 màn cho bé</h1>
+  <p>Xếp Lục Giác Hexa là trò chơi lắp ghép hình học trên bàn cờ tổ ong sáu cạnh độc đáo. Với 30 màn chơi tăng dần độ rộng lưới, trò chơi giúp học sinh từ lớp 2 đến lớp 5 rèn khả năng định vị hình khối đa giác thay vì các ô vuông quen thuộc.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Nhiệm vụ của bé trong mỗi màn là sử dụng toàn bộ các mảnh ghép lục giác ở khay phía dưới để phủ kín mọi ô trống trên bàn tổ ong phía trên, không để sót ô nào và không chồng mảnh lên nhau.</p>
+  <ul>
+    <li><strong>30 màn chơi mở khóa:</strong> Hệ thống chia sẵn bảng chọn 30 màn theo mức độ tăng dần; khi lấp kín hoàn hảo một màn, trò chơi báo chúc mừng và mở nút <strong>Màn tiếp</strong> hoặc <strong>Chơi lại</strong>.</li>
+    <li><strong>Kéo thả tự do, không cần xoay:</strong> Khác với Tangram hay Xếp bi, các khối trong Xếp Lục Giác giữ nguyên hướng chuẩn; bé chỉ cần chạm giữ khối ở khay và kéo thả vào đúng vị trí khớp trên bàn.</li>
+    <li><strong>Thu hồi linh hoạt:</strong> Khi muốn đổi cách xếp, chỉ cần chạm trực tiếp vào khối đã đặt trên bàn tổ ong để đưa nó quay lại khay. Thanh đầu trang cũng tích hợp nút bật/tắt âm thanh và nút hướng dẫn nhanh.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Khi bước vào các màn trên bàn tổ ong lớn, hãy tìm những dải ô nhô ra ngoài rìa hoặc các góc nhọn có ít hướng tiếp xúc để thử đặt các mảnh dáng dài và mảnh gãy góc cồng kềnh vào trước. Tránh chừa lại các ô lục giác đơn lẻ ở giữa bàn vì không có mảnh 1 ô nào lấp được.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Làm quen với cấu trúc lưới tổ ong lục giác giúp trẻ mở rộng tư duy không gian theo 6 hướng thay vì 4 hướng ngang dọc thông thường, nâng cao óc phân tích tổ hợp và sự kiên nhẫn.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Các mảnh ghép trong Hexa Puzzle có xoay được không?</strong> Không cần xoay; mỗi mảnh giữ nguyên hướng cố định nên bé tập trung hoàn toàn vào việc tìm đúng vị trí khớp.</p>
+  <p><strong>Đặt nhầm vị trí trên bàn thì lấy ra thế nào?</strong> Bé chỉ cần chạm nhẹ một lần vào mảnh đã đặt trên bàn để thu hồi lại khay.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tangram">Xếp Hình Tangram</a>
+    <a href="/xep-bi">Xếp Bi Thông Minh</a>
+    <a href="/xep-gach">Xếp Gạch Cổ Điển</a>
+    <a href="/xoay-ong-nuoc">Thợ Sửa Ống Nước</a>
+  </div>
+</section>
+
+<!-- Modal Chọn Màn (30 Màn) -->
+<div class="gp-modal-overlay" id="modalLevelSelect">
+  <div class="gp-modal-box">
+    <div class="gp-modal-header">
+      <h3 class="gp-modal-title">🗺️ Chọn Màn Chơi (30 Màn)</h3>
+      <button class="gp-modal-close" id="btnCloseLvlModal">✕</button>
+    </div>
+    <div class="gp-level-grid" id="lvlGrid"></div>
+  </div>
+</div>
+
+<!-- Modal Chiến Thắng -->
+<div class="gp-modal-overlay" id="modalVictory">
+  <div class="gp-modal-box gp-victory-box">
+    <div class="gp-trophy-anim">
+      <svg viewBox="0 0 100 100" class="svg-obj">
+        <defs>
+          <linearGradient id="gTrophy" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <path d="M25,25 C15,25 15,45 25,52 L28,52 C30,68 45,74 50,74 C55,74 70,68 72,52 L75,52 C85,45 85,25 75,25 Z" fill="url(#gTrophy)" stroke="#78350f" stroke-width="2"/>
+        <path d="M15,30 C8,30 8,42 16,45 L25,45 L25,30 Z" fill="url(#gTrophy)"/>
+        <path d="M85,30 C92,30 92,42 84,45 L75,45 L75,30 Z" fill="url(#gTrophy)"/>
+        <path d="M42,74 L42,86 L32,92 L68,92 L58,86 L58,74 Z" fill="url(#gTrophy)" stroke="#78350f" stroke-width="2"/>
+      </svg>
+    </div>
+    <h2 class="gp-vic-title">LẮP GHÉP HOÀN HẢO!</h2>
+    <p class="gp-vic-sub" id="vicSubText">Bạn đã lấp đầy tổ ong lục giác!</p>
+    <div class="gp-vic-stars-row">
+      <span class="gp-vic-star">⭐</span>
+      <span class="gp-vic-star">⭐</span>
+      <span class="gp-vic-star">⭐</span>
+    </div>
+    <div class="gp-vic-actions">
+      <button class="gp-btn-vic secondary" id="btnReplay">🔄 Chơi lại</button>
+      <button class="gp-btn-vic primary" id="btnNextLevel">▶️ Màn tiếp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// Hệ thống âm thanh Web Audio Synthesizer chất lượng cao 5SU
+const GameSound = (function() {
+  let ctx = null;
+  let muted = false;
+  function getCtx() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume();
+    }
+    return ctx;
+  }
+  return {
+    toggleMute: function() {
+      muted = !muted;
+      return muted;
+    },
+    isMuted: function() { return muted; },
+    tap: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(600, c.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(800, c.currentTime + 0.04);
+      g.gain.setValueAtTime(0.12, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.04);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(); osc.stop(c.currentTime + 0.05);
+    },
+    success: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, i) => {
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        const t = c.currentTime + i * 0.06;
+        g.gain.setValueAtTime(0.15, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(t); osc.stop(t + 0.22);
+      });
+    },
+    error: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, c.currentTime);
+      osc.frequency.linearRampToValueAtTime(140, c.currentTime + 0.15);
+      g.gain.setValueAtTime(0.15, c.currentTime);
+      g.gain.linearRampToValueAtTime(0.01, c.currentTime + 0.15);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(); osc.stop(c.currentTime + 0.16);
+    },
+    win: function() {
+      if (muted) return;
+      const c = getCtx(); if (!c) return;
+      const chord = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+      chord.forEach((freq, i) => {
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const t = c.currentTime + i * 0.08;
+        g.gain.setValueAtTime(0.2, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(t); osc.stop(t + 0.65);
+      });
+    }
+  };
+})();
+
+
+const GEM_COLORS = [
+  '#ef4444', // Ruby
+  '#3b82f6', // Sapphire
+  '#10b981', // Emerald
+  '#f59e0b', // Topaz
+  '#8b5cf6', // Amethyst
+  '#ec4899'  // Rose Quartz
+];
+
+// 30 MÀN CHƠI TỔ ONG PHÂN CẤP TỪ 7 Ô ĐẾN 19 Ô
+const DANH_SACH_30_MAN = [];
+for (let i = 0; i < 30; i++) {
+  const radius = i < 10 ? 1 : (i < 22 ? 2 : 2); // Bán kính tổ ong (1: 7 ô, 2: 19 ô)
+  DANH_SACH_30_MAN.push({
+    ten: `Tổ Ong Cấp ${i + 1}`,
+    radius: radius
+  });
+}
+
+let curLvl = 0;
+let unlockedLvl = 1;
+let selectedPieceIdx = null;
+let boardCells = []; // { q, r, filled, color }
+let pieces = [];     // { cells: [{q, r}], color, placed: bool }
+
+try {
+  const saved = localStorage.getItem('5SU_HEXA_LVL');
+  if (saved) unlockedLvl = Math.max(1, parseInt(saved, 10));
+} catch(e) {}
+
+function saveProgress() {
+  try {
+    localStorage.setItem('5SU_HEXA_LVL', Math.max(unlockedLvl, curLvl + 2));
+  } catch(e) {}
+}
+
+const HEX_SIZE = 26;
+
+function hexToPixel(q, r) {
+  const x = HEX_SIZE * (Math.sqrt(3) * q + Math.sqrt(3) / 2 * r);
+  const y = HEX_SIZE * (3 / 2 * r);
+  return { x, y };
+}
+
+function hexCorner(cx, cy, i, size = HEX_SIZE) {
+  const angleDeg = 60 * i - 30;
+  const angleRad = Math.PI / 180 * angleDeg;
+  return `${cx + size * Math.cos(angleRad)},${cy + size * Math.sin(angleRad)}`;
+}
+
+function getHexPolygonPoints(cx, cy, size = HEX_SIZE) {
+  return [0,1,2,3,4,5].map(i => hexCorner(cx, cy, i, size)).join(' ');
+}
+
+function loadLevel(idx) {
+  curLvl = idx;
+  selectedPieceIdx = null;
+
+  const lvl = DANH_SACH_30_MAN[curLvl];
+  document.getElementById('txtLevelBadge').textContent = `Màn ${curLvl + 1}: ${lvl.ten}`;
+
+  // Tạo các ô cờ tổ ong theo bán kính
+  boardCells = [];
+  const R = lvl.radius;
+  for (let q = -R; q <= R; q++) {
+    const r1 = Math.max(-R, -q - R);
+    const r2 = Math.min(R, -q + R);
+    for (let r = r1; r <= r2; r++) {
+      boardCells.push({ q, r, filled: false, color: null });
+    }
+  }
+
+  // Chia nhỏ các ô thành 3-4 khối ghép (pieces)
+  generatePiecesFromBoard();
+  renderBoard();
+  renderDock();
+}
+
+function generatePiecesFromBoard() {
+  pieces = [];
+  const unassigned = [...boardCells.map(c => ({ q: c.q, r: c.r }))];
+  let colorIdx = 0;
+
+  while (unassigned.length > 0) {
+    const pieceSize = Math.min(unassigned.length, Math.floor(Math.random() * 2) + 3);
+    const pieceCells = [];
+    let cur = unassigned.shift();
+    pieceCells.push(cur);
+
+    for (let k = 1; k < pieceSize && unassigned.length > 0; k++) {
+      // Tìm ô lân cận trong unassigned
+      const nIdx = unassigned.findIndex(u => isNeighbor(cur, u));
+      if (nIdx !== -1) {
+        cur = unassigned.splice(nIdx, 1)[0];
+        pieceCells.push(cur);
+      } else {
+        break;
+      }
+    }
+
+    pieces.push({
+      cells: pieceCells,
+      color: GEM_COLORS[colorIdx % GEM_COLORS.length],
+      placed: false
+    });
+    colorIdx++;
+  }
+}
+
+function isNeighbor(h1, h2) {
+  const dq = Math.abs(h1.q - h2.q);
+  const dr = Math.abs(h1.r - h2.r);
+  const ds = Math.abs((-h1.q - h1.r) - (-h2.q - h2.r));
+  return (dq <= 1 && dr <= 1 && ds <= 1) && !(dq === 0 && dr === 0);
+}
+
+function renderBoard() {
+  const svg = document.getElementById('boardSvg');
+  svg.innerHTML = '';
+
+  boardCells.forEach(cell => {
+    const pos = hexToPixel(cell.q, cell.r);
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', getHexPolygonPoints(pos.x, pos.y, HEX_SIZE - 1.5));
+    poly.setAttribute('class', `hex-cell ${cell.filled ? 'filled' : ''}`);
+    poly.style.fill = cell.filled ? cell.color : 'rgba(30, 41, 59, 0.6)';
+    poly.style.stroke = cell.filled ? 'rgba(255,255,255,0.7)' : 'rgba(148, 163, 184, 0.25)';
+    poly.style.strokeWidth = cell.filled ? '2' : '1.5';
+
+    poly.addEventListener('click', () => onBoardCellClicked(cell));
+    svg.appendChild(poly);
+  });
+}
+
+function renderDock() {
+  const dock = document.getElementById('piecesDock');
+  dock.innerHTML = '';
+
+  pieces.forEach((p, idx) => {
+    const el = document.createElement('div');
+    el.className = `dock-piece ${p.placed ? 'placed' : ''} ${selectedPieceIdx === idx ? 'selected' : ''}`;
+    
+    // Vẽ khối nhỏ bằng mini SVG chuẩn tỷ lệ tổ ong
+    const miniSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    miniSvg.setAttribute('viewBox', '-65 -65 130 130');
+    miniSvg.setAttribute('width', '58');
+    miniSvg.setAttribute('height', '58');
+
+    const scale = 0.52;
+    const avgQ = p.cells.reduce((sum, c) => sum + c.q, 0) / p.cells.length;
+    const avgR = p.cells.reduce((sum, c) => sum + c.r, 0) / p.cells.length;
+    const centerPixel = hexToPixel(avgQ, avgR);
+
+    p.cells.forEach(c => {
+      const pos = hexToPixel(c.q, c.r);
+      const dx = (pos.x - centerPixel.x) * scale;
+      const dy = (pos.y - centerPixel.y) * scale;
+      const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      poly.setAttribute('points', getHexPolygonPoints(dx, dy, (HEX_SIZE - 1) * scale));
+      poly.style.fill = p.color;
+      poly.style.stroke = '#ffffff';
+      poly.style.strokeWidth = '1.5';
+      miniSvg.appendChild(poly);
+    });
+
+    el.appendChild(miniSvg);
+
+    el.addEventListener('click', () => {
+      if (p.placed) return;
+      GameSound.tap();
+      selectedPieceIdx = (selectedPieceIdx === idx) ? null : idx;
+      renderDock();
+    });
+
+    dock.appendChild(el);
+  });
+}
+
+function onBoardCellClicked(targetCell) {
+  if (selectedPieceIdx === null) {
+    // Nếu bấm vào ô đã có khối -> gỡ khối đó ra
+    if (targetCell.filled && targetCell.pieceIdx !== undefined) {
+      GameSound.tap();
+      const pIdx = targetCell.pieceIdx;
+      pieces[pIdx].placed = false;
+      boardCells.forEach(c => {
+        if (c.pieceIdx === pIdx) {
+          c.filled = false;
+          c.color = null;
+          delete c.pieceIdx;
+        }
+      });
+      renderBoard();
+      renderDock();
+    }
+    return;
+  }
+
+  const p = pieces[selectedPieceIdx];
+
+  // Kiểm tra xem targetCell có thể là BẤT KỲ ô nào của khối p
+  let bestDelta = null;
+  for (let candidateAnchor of p.cells) {
+    const deltaQ = targetCell.q - candidateAnchor.q;
+    const deltaR = targetCell.r - candidateAnchor.r;
+    const canPlace = p.cells.every(c => {
+      const bCell = boardCells.find(bc => bc.q === (c.q + deltaQ) && bc.r === (c.r + deltaR));
+      return bCell && !bCell.filled;
+    });
+    if (canPlace) {
+      bestDelta = { deltaQ, deltaR };
+      break;
+    }
+  }
+
+  if (bestDelta) {
+    GameSound.success();
+    const { deltaQ, deltaR } = bestDelta;
+    p.cells.forEach(c => {
+      const bCell = boardCells.find(bc => bc.q === (c.q + deltaQ) && bc.r === (c.r + deltaR));
+      bCell.filled = true;
+      bCell.color = p.color;
+      bCell.pieceIdx = selectedPieceIdx;
+    });
+    p.placed = true;
+    selectedPieceIdx = null;
+    renderBoard();
+    renderDock();
+    checkWin();
+  } else {
+    GameSound.error();
+    if (window.GameFX) window.GameFX.vibrate(20);
+  }
+}
+
+function checkWin() {
+  const allFilled = boardCells.every(c => c.filled);
+  if (allFilled) {
+    setTimeout(onLevelWon, 450);
+  }
+}
+
+function onLevelWon() {
+  GameSound.win();
+  unlockedLvl = Math.max(unlockedLvl, curLvl + 2);
+  saveProgress();
+  document.getElementById('vicSubText').textContent = `Tuyệt vời! Bạn đã hoàn thành Màn ${curLvl + 1}: ${DANH_SACH_30_MAN[curLvl].ten}!`;
+  document.getElementById('modalVictory').classList.add('show');
+}
+
+// BẬT / TẮT ÂM THANH
+document.getElementById('btnSoundToggle').addEventListener('click', function() {
+  const isMuted = GameSound.toggleMute();
+  this.style.opacity = isMuted ? '0.45' : '1';
+});
+
+// BẢNG CHỌN MÀN
+const modalLvl = document.getElementById('modalLevelSelect');
+document.getElementById('btnChonMan').addEventListener('click', function() {
+  GameSound.tap();
+  renderLevelGrid();
+  modalLvl.classList.add('show');
+});
+document.getElementById('btnCloseLvlModal').addEventListener('click', () => modalLvl.classList.remove('show'));
+
+function renderLevelGrid() {
+  const gridEl = document.getElementById('lvlGrid');
+  gridEl.innerHTML = '';
+  DANH_SACH_30_MAN.forEach((lvl, i) => {
+    const item = document.createElement('div');
+    const isLocked = (i + 1) > unlockedLvl;
+    const isCurrent = i === curLvl;
+    item.className = `gp-lvl-item ${isCurrent ? 'current' : ''} ${isLocked ? 'locked' : ''}`;
+    item.innerHTML = `
+      <span class="gp-lvl-num">${i + 1}</span>
+      <span class="gp-lvl-stars">${isLocked ? '🔒' : '⭐⭐⭐'}</span>
+    `;
+    if (!isLocked) {
+      item.addEventListener('click', () => {
+        GameSound.tap();
+        modalLvl.classList.remove('show');
+        loadLevel(i);
+      });
+    }
+    gridEl.appendChild(item);
+  });
+}
+
+// CHIẾN THẮNG ACTIONS
+document.getElementById('btnReplay').addEventListener('click', () => {
+  GameSound.tap();
+  document.getElementById('modalVictory').classList.remove('show');
+  loadLevel(curLvl);
+});
+document.getElementById('btnNextLevel').addEventListener('click', () => {
+  GameSound.tap();
+  document.getElementById('modalVictory').classList.remove('show');
+  if (curLvl + 1 < DANH_SACH_30_MAN.length) {
+    loadLevel(curLvl + 1);
+  } else {
+    loadLevel(0);
+  }
+});
+
+loadLevel(0);
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">⬡</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Lưới lục giác tổ ong</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Lắp Ghép Mảnh Lục Giác</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Kéo các khối lục giác vào bàn cờ sao cho phủ kín mọi ô trống trên lưới tổ ong.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm và giữ khối lục giác bên dưới, kéo thả vào vị trí mong muốn trên bàn cờ. Chạm lại vào khối trên bàn cờ để thu hồi.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Đặt các khối có hình dáng cồng kềnh, phức tạp hoặc kích thước lớn trước vào những vị trí hẹp/góc để tránh bị nghẽn.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

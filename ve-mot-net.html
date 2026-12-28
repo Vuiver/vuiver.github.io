@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Vẽ Hình Một Nét – 45 màn cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Vẽ Hình Một Nét miễn phí: 45 màn chia 3 cấp Dễ, Trung bình, Khó. Nối hết mọi cạnh bằng 1 nét liền không trùng cạnh, có hoàn tác và âm thanh vui.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Vẽ Hình Một Nét Online – 45 màn đồ thị Euler cho bé | Góc Học Tập">
+<meta property="og:description" content="Thử thách vẽ hình bằng một nét liền duy nhất qua 45 màn chơi từ Tam giác đơn giản tới đồ thị đa giác đan chéo.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+:root {
+  --sky1: #060d24; --sky2: #0e2354; --ink: #ffffff; --muted: #9eb9e8;
+  --blue1: #3d8bff; --blue2: #1a56d0; --blue3: #0c3285;
+  --yel1: #ffe15a; --yel2: #f6b512; --yel3: #c27e00;
+  --green1: #2fb45a; --green2: #1c883e;
+  --red1: #ff4d61; --red2: #d41e33;
+  --org1: #ff8a34; --org2: #d95b05;
+  --pur1: #a769ff; --pur2: #7230d4;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; height: auto; margin: 0; }
+body {
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(90% 70% at 50% 30%, var(--sky2), var(--sky1) 85%) fixed;
+  background-color: var(--sky1);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.scene { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.scene::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(61,139,255,.08) 0%, transparent 70%),
+              linear-gradient(115deg, transparent 40%, rgba(120,180,255,.05) 40% 52%, transparent 52%);
+}
+.wrap {
+  position: relative; z-index: 1; max-width: 500px; margin: 0 auto;
+  padding: 12px 14px 28px; min-height: 100%; display: flex; flex-direction: column; align-items: center;
+}
+.disp { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+button { font: inherit; cursor: pointer; color: inherit; border: none; background: none; padding: 0; }
+button:focus-visible { outline: 3px solid var(--yel1); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+/* Nút 3D */
+.g3 {
+  border: 2px solid rgba(255,255,255,.32); background: linear-gradient(180deg, var(--blue1), var(--blue2));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.2),
+              0 5px 0 var(--blue3), 0 10px 18px -6px rgba(0,0,0,.6);
+  color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.25); transition: transform .08s, box-shadow .08s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.g3:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.2),
+              0 1px 0 var(--blue3), 0 4px 8px -4px rgba(0,0,0,.6);
+}
+.g3.yel {
+  background: linear-gradient(180deg, var(--yel1), var(--yel2)); color: #0f2e72;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 5px 0 var(--yel3), 0 10px 18px -6px rgba(0,0,0,.6);
+}
+.g3.yel:not(:disabled):active { box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 1px 0 var(--yel3); }
+.g3.green {
+  background: linear-gradient(180deg, #3bd96c, #25a850);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 5px 0 #156d32, 0 10px 18px -6px rgba(0,0,0,.6);
+}
+.g3.green:not(:disabled):active { box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 1px 0 #156d32; }
+
+.title-txt {
+  color: #fff; -webkit-text-stroke: 1.5px #0d2a6b; paint-order: stroke fill;
+  text-shadow: 0 3px 0 #0d2a6b, 0 6px 14px rgba(0,0,0,.45);
+}
+
+/* Top bar */
+.top-bar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.btn-tron { width: 44px; height: 44px; border-radius: 50%; font-size: 20px; flex: none; }
+.btn-tron svg { width: 22px; height: 22px; fill: currentColor; }
+.thong-tin-dau { text-align: center; flex: 1; min-width: 0; }
+.thong-tin-dau h1 { font-size: clamp(19px, 5vw, 26px); margin: 0; line-height: 1.1; }
+
+/* Tabs Cấp Độ */
+.thanh-cap-do {
+  display: flex; gap: 6px; background: rgba(8,20,55,.75); padding: 4px; border-radius: 20px;
+  border: 1.5px solid rgba(110,165,255,.25); box-shadow: 0 6px 16px rgba(0,0,0,.4);
+  margin-bottom: 12px; width: 100%; justify-content: space-between;
+}
+.btn-cd {
+  flex: 1; padding: 7px 4px; border-radius: 16px; font-size: 13px; font-weight: 800; color: var(--muted);
+  text-align: center; white-space: nowrap; transition: all .15s;
+}
+.btn-cd.dang-chon {
+  background: linear-gradient(180deg, var(--yel1), var(--yel2)); color: #0b2052;
+  box-shadow: 0 4px 12px rgba(246,181,18,.45);
+}
+
+/* Màn chọn màn */
+#manChonMan { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.luoi-chon-man {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: 100%; margin-bottom: 16px;
+}
+.the-man {
+  aspect-ratio: 1; background: rgba(15, 34, 78, 0.75); border: 2px solid rgba(110, 165, 255, 0.35);
+  border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; cursor: pointer; transition: transform .12s, box-shadow .12s;
+}
+.the-man:active { transform: scale(.92); }
+.the-man.hoan-thanh {
+  border-color: #00e676; background: rgba(0, 230, 118, 0.15);
+}
+.the-man .so-man { font-family: "Baloo 2", sans-serif; font-size: 18px; font-weight: 800; color: #fff; }
+.the-man .sao-man { font-size: 10px; color: #ffd600; }
+
+/* Khung Chơi Game */
+#manChoiGame { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.bang-thong-so {
+  display: flex; width: 100%; justify-content: space-between; align-items: center;
+  background: rgba(12, 28, 68, 0.75); border: 1.5px solid rgba(110,165,255,.3); border-radius: 14px;
+  padding: 8px 14px; margin-bottom: 12px;
+}
+.item-thong-so { text-align: center; }
+.item-thong-so .nhan { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.item-thong-so .tri { font-family: "Baloo 2", sans-serif; font-size: 20px; font-weight: 800; color: #fff; }
+.item-thong-so .tri.vang { color: #ffd600; }
+.item-thong-so .tri.xanh { color: #00e676; }
+
+/* Canvas Sân Khấu Vẽ Một Nét */
+.khung-canvas {
+  position: relative; width: 100%; aspect-ratio: 1; max-width: 420px;
+  background: #09132c; border-radius: 20px; border: 3px solid rgba(110, 165, 255, 0.4);
+  box-shadow: inset 0 2px 14px rgba(0,0,0,.8), 0 8px 24px rgba(0,0,0,.5);
+  overflow: hidden; touch-action: none;
+}
+#gameCanvas { width: 100%; height: 100%; display: block; }
+
+/* Nút công cụ */
+.thanh-cong-cu {
+  display: flex; gap: 10px; width: 100%; max-width: 420px; margin-top: 14px; justify-content: center;
+}
+.btn-cc {
+  padding: 10px 16px; border-radius: 14px; font-size: 14px; font-weight: 800;
+  display: flex; align-items: center; gap: 6px; flex: 1; justify-content: center;
+}
+
+/* Popup Thắng */
+.popup-overlay {
+  position: fixed; inset: 0; background: rgba(4, 9, 25, 0.85); backdrop-filter: blur(8px);
+  z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.popup-box {
+  background: linear-gradient(180deg, #142a5c, #0a1738); border: 2.5px solid rgba(255, 214, 0, 0.6);
+  border-radius: 24px; padding: 24px 20px; width: 100%; max-width: 360px; text-align: center;
+  box-shadow: 0 12px 36px rgba(0,0,0,.7), 0 0 24px rgba(255, 214, 0, 0.25);
+}
+
+#fireworksCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+
+/* Tinh chỉnh nét vẽ mượt mà và mobile responsive */
+.top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+canvas { touch-action: none; border-radius: 20px; box-shadow: 0 12px 36px rgba(0,0,0,0.4), inset 0 0 20px rgba(59,130,246,0.08); }
+.btn-dieu-khien button { transition: all 0.2s cubic-bezier(0.16,1,0.3,1); }
+.btn-dieu-khien button:active { transform: scale(0.94); }
+@media (max-width: 480px) {
+  .khung-chua { padding: 10px 8px; }
+  .title-txt { font-size: 18px; }
+}
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/ve-mot-net">
+  <meta property="og:url" content="https://gochoctap.vn/ve-mot-net">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Vẽ hình một nét", "description": "Chơi Vẽ Hình Một Nét miễn phí: 45 màn chia 3 cấp Dễ, Trung bình, Khó. Nối hết mọi cạnh bằng 1 nét liền không trùng cạnh, có hoàn tác và âm thanh vui.", "url": "https://gochoctap.vn/ve-mot-net", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Vẽ hình một nét", "item": "https://gochoctap.vn/ve-mot-net"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="scene"></div>
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="wrap">
+  <!-- Top bar -->
+  <div class="top-bar">
+    <button id="btnQuayLai" class="btn-tron g3" title="Quay lại">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <div class="thong-tin-dau">
+      <h1 class="disp title-txt" id="txtTieuDe">Vẽ Hình Một Nét</h1>
+    
+    <button id="btnMoHuongDan" class="btn-huong-dan-chung" title="Hướng dẫn cách chơi" aria-label="Hướng dẫn cách chơi">
+  <svg class="icon-help" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+  <span class="btn-text-hd">Luật chơi</span>
+</button>
+  </div>
+    <button id="btnAmThanh" class="btn-tron g3" title="Bật/Tắt âm thanh">
+      <svg id="iconLoa" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </button>
+  </div>
+
+  <!-- Màn 1: Chọn Cấp Độ & Màn Chơi -->
+  <div id="manChonMan">
+    <div class="thanh-cap-do">
+      <button class="btn-cd dang-chon" data-capdo="1">🟢 Cơ bản</button>
+      <button class="btn-cd" data-capdo="2">🟡 Nâng cao</button>
+      <button class="btn-cd" data-capdo="3">🟠 Thử thách</button>
+    </div>
+    <div class="luoi-chon-man" id="danhSachTheMan"></div>
+  </div>
+
+  <!-- Màn 2: Chơi Game -->
+  <div id="manChoiGame" class="hidden">
+    <div class="bang-thong-so">
+      <div class="item-thong-so">
+        <div class="nhan">Màn</div>
+        <div class="tri vang" id="hudSoMan">Màn 1</div>
+      </div>
+      <div class="item-thong-so">
+        <div class="nhan">Đã Vẽ</div>
+        <div class="tri xanh" id="hudTienDo">0/5 Cạnh</div>
+      </div>
+    </div>
+
+    <!-- Sân Khấu Canvas -->
+    <div class="khung-canvas">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Nút Điều Khiển -->
+    <div class="thanh-cong-cu">
+      <button id="btnHoanTac" class="btn-cc g3" title="Hoàn tác nét vẽ">
+        ↩️ <span>Hoàn tác</span>
+      </button>
+      <button id="btnLamLai" class="btn-cc g3" title="Vẽ lại từ đầu">
+        🔄 <span>Làm lại</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Vẽ Hình Một Nét">
+  <span class="game-seo-guide__badge">Đồ thị Euler · Học sinh Tiểu học (7–11 tuổi)</span>
+  <h2>Vẽ Hình Một Nét – Thử thách nối đỉnh không nhấc bút cho học sinh</h2>
+  <p>Vẽ Hình Một Nét (One Line Drawing) chuyển thể bài toán đồ thị Euler thành 45 thử thách trực quan sinh động. Phù hợp với học sinh lớp 2–5 yêu thích giải đố đường đi mà không cần tính toán phức tạp.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Mỗi màn chơi gồm các đỉnh tròn nối với nhau bằng nhiều đoạn cạnh. Bé cần nối hết toàn bộ các cạnh chỉ bằng một nét vẽ liên tục, không nhấc tay và không đi trùng cạnh đã vẽ.</p>
+  <ul>
+    <li><strong>45 màn chơi 3 cấp độ:</strong> Chia đều 15 màn Dễ, 15 màn Trung bình và 15 màn Khó — từ Tam giác, Cánh buồm tới đa giác đan chéo phức tạp.</li>
+    <li><strong>Thao tác đơn giản:</strong> Chạm vào điểm đầu rồi vuốt liền qua từng đỉnh kế tiếp trên điện thoại, hoặc nhấn giữ chuột trái và rê dọc theo các cạnh trên máy tính.</li>
+    <li><strong>Hoàn tác &amp; làm lại:</strong> Bấm <strong>Hoàn tác</strong> để lùi lại 1 đoạn nét cuối cùng hoặc <strong>Làm lại</strong> để bắt đầu từ điểm xuất phát mới.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Áp dụng mẹo đồ thị Euler: đếm số cạnh nối vào mỗi đỉnh. Nếu hình có đúng 2 đỉnh mang số lượng cạnh lẻ (đỉnh bậc lẻ), bắt buộc phải xuất phát ở một trong hai đỉnh đó và kết thúc ở đỉnh lẻ còn lại. Nếu mọi đỉnh đều bậc chẵn, có thể bắt đầu từ bất kỳ điểm nào.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Rèn tư duy lập kế hoạch tuyến đường, làm quen tự nhiên với khái niệm đồ thị toán học và nâng cao sự tập trung quan sát toàn cục.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có được đi qua một điểm nút nhiều lần không?</strong> Được. Luật chỉ cấm đi lại đoạn cạnh đã vẽ, còn ghé qua một đỉnh theo cạnh khác là hợp lệ.</p>
+  <p><strong>Đi nhầm một đoạn gần cuối thì phải vẽ lại từ đầu sao?</strong> Không cần, bé chỉ cần bấm nút Hoàn tác để lùi từng đoạn về ngã rẽ đúng.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/me-cung">Tìm Đường Mê Cung</a>
+    <a href="/tangram">Xếp Hình Tangram</a>
+    <a href="/xoay-ong-nuoc">Thợ Sửa Ống Nước</a>
+    <a href="/noi-ong-nuoc">Nối Ống Nước (Flow)</a>
+  </div>
+</section>
+
+<!-- Popup Thắng -->
+<div id="popupThang" class="popup-overlay hidden">
+  <div class="popup-box">
+    <div style="font-size: 40px; margin-bottom: 4px;">🎉</div>
+    <h2 class="disp title-txt" style="font-size: 26px; margin: 0 0 8px;">XUẤT SẮC!</h2>
+    <p style="font-size: 14px; color: var(--muted); margin: 0 0 16px;">Bạn đã hoàn thành hình vẽ một nét hoàn hảo!</p>
+    <button id="btnManTiep" class="g3 green" style="width: 100%; padding: 14px; border-radius: 16px; font-weight: 800;">
+      Màn tiếp theo ➔
+    </button>
+  </div>
+</div>
+
+<script>
+const ALL_LEVELS = [{"id": 1, "capDo": 1, "ten": "Tam giác", "nodes": [[50, 15], [85, 85], [15, 85]], "edges": [[0, 1], [1, 2], [2, 0]]}, {"id": 2, "capDo": 1, "ten": "Cánh buồm", "nodes": [[15, 15], [85, 15], [85, 85], [15, 85]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]]}, {"id": 3, "capDo": 1, "ten": "Ngôi nhà", "nodes": [[50, 15], [15, 45], [85, 45], [15, 85], [85, 85]], "edges": [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [1, 4], [2, 3]]}, {"id": 4, "capDo": 1, "ten": "Ngôi sao may mắn", "nodes": [[50, 10], [90, 40], [75, 90], [25, 90], [10, 40]], "edges": [[0, 2], [2, 4], [4, 1], [1, 3], [3, 0]]}, {"id": 5, "capDo": 1, "ten": "Chiếc nơ", "nodes": [[15, 20], [85, 20], [50, 50], [15, 80], [85, 80]], "edges": [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4], [4, 2]]}, {"id": 6, "capDo": 1, "ten": "Kim cương", "nodes": [[50, 15], [85, 50], [50, 85], [15, 50], [50, 50]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [2, 4]]}, {"id": 7, "capDo": 1, "ten": "Chóp núi", "nodes": [[50, 15], [85, 85], [50, 85], [15, 85]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]]}, {"id": 8, "capDo": 1, "ten": "Chiếc thang", "nodes": [[25, 15], [75, 15], [25, 50], [75, 50], [25, 85], [75, 85]], "edges": [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5]]}, {"id": 9, "capDo": 1, "ten": "Sóng lượn", "nodes": [[20, 20], [80, 20], [20, 80], [80, 80]], "edges": [[0, 1], [1, 2], [2, 3], [0, 2], [1, 3]]}, {"id": 10, "capDo": 1, "ten": "Chiếc lều", "nodes": [[50, 20], [15, 80], [40, 80], [60, 80], [85, 80]], "edges": [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [3, 4], [2, 3]]}, {"id": 11, "capDo": 1, "ten": "Phong thư", "nodes": [[15, 25], [85, 25], [85, 80], [15, 80], [50, 57]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [1, 4]]}, {"id": 12, "capDo": 1, "ten": "Mũi tên", "nodes": [[50, 10], [88, 46], [64, 46], [64, 90], [36, 90], [36, 46], [12, 46]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [2, 5]]}, {"id": 13, "capDo": 1, "ten": "Chú cá", "nodes": [[12, 50], [42, 24], [70, 50], [42, 76], [90, 28], [90, 72]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4], [4, 5], [5, 2]]}, {"id": 14, "capDo": 1, "ten": "Bánh xe", "nodes": [[50.0, 12.0], [82.9, 31.0], [82.9, 69.0], [50.0, 88.0], [17.1, 69.0], [17.1, 31.0], [50, 50]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [6, 3]]}, {"id": 15, "capDo": 1, "ten": "Chiếc cốc", "nodes": [[18, 22], [66, 22], [58, 86], [26, 86], [88, 38], [86, 70]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4], [4, 5], [5, 2]]}, {"id": 16, "capDo": 2, "ten": "Ngũ giác sao", "nodes": [[50.0, 10.0], [88.0, 37.6], [73.5, 82.4], [26.5, 82.4], [12.0, 37.6]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2], [1, 3], [2, 4], [3, 0], [4, 1]]}, {"id": 17, "capDo": 2, "ten": "Lục giác kép", "nodes": [[50.0, 10.0], [84.6, 30.0], [84.6, 70.0], [50.0, 90.0], [15.4, 70.0], [15.4, 30.0]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 2], [2, 4], [4, 0], [1, 3], [3, 5], [5, 1]]}, {"id": 18, "capDo": 2, "ten": "Bông hoa", "nodes": [[50.0, 10.0], [84.6, 30.0], [84.6, 70.0], [50.0, 90.0], [15.4, 70.0], [15.4, 30.0], [50, 50]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [1, 5], [2, 4]]}, {"id": 19, "capDo": 2, "ten": "Ngôi nhà hai tầng", "nodes": [[50, 8], [16, 32], [84, 32], [16, 60], [84, 60], [16, 90], [84, 90]], "edges": [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [3, 5], [4, 6], [5, 6], [1, 4], [3, 6]]}, {"id": 20, "capDo": 2, "ten": "Cánh diều", "nodes": [[50, 8], [82, 40], [50, 92], [18, 40], [50, 40]], "edges": [[1, 2], [2, 3], [3, 0], [0, 4], [4, 2], [1, 4], [4, 3]]}, {"id": 21, "capDo": 2, "ten": "Thuyền buồm", "nodes": [[48, 8], [48, 58], [16, 54], [12, 70], [90, 70], [76, 90], [26, 90], [82, 54]], "edges": [[0, 1], [0, 2], [2, 1], [0, 7], [7, 1], [1, 3], [3, 4], [4, 5], [5, 6], [6, 3]]}, {"id": 22, "capDo": 2, "ten": "Kim tự tháp", "nodes": [[50, 10], [20, 85], [80, 85], [50, 62], [35, 48], [65, 48]], "edges": [[0, 4], [4, 1], [1, 2], [2, 5], [5, 0], [4, 5], [4, 3], [3, 5], [1, 3], [3, 2]]}, {"id": 23, "capDo": 2, "ten": "Chiếc ô", "nodes": [[50, 12], [12, 50], [31, 50], [50, 50], [69, 50], [88, 50], [50, 82], [38, 90]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 2], [0, 4], [0, 3], [3, 6], [6, 7], [2, 7]]}, {"id": 24, "capDo": 2, "ten": "Ô cửa sổ", "nodes": [[20, 20], [50, 20], [80, 20], [20, 50], [50, 50], [80, 50], [20, 80], [50, 80], [80, 80]], "edges": [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [0, 3], [3, 6], [1, 4], [4, 7], [2, 5], [5, 8], [0, 4], [4, 8], [1, 3], [5, 7]]}, {"id": 25, "capDo": 2, "ten": "Cây thông", "nodes": [[50, 8], [28, 36], [72, 36], [16, 64], [84, 64], [42, 64], [58, 64], [42, 90], [58, 90]], "edges": [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 7], [7, 8], [8, 6], [1, 5], [2, 6]]}, {"id": 26, "capDo": 2, "ten": "Con bướm", "nodes": [[50, 30], [50, 70], [14, 14], [14, 50], [86, 14], [86, 50], [22, 86], [78, 86]], "edges": [[0, 1], [0, 2], [2, 3], [3, 0], [0, 4], [4, 5], [5, 0], [1, 6], [6, 3], [1, 7], [7, 5], [1, 3]]}, {"id": 27, "capDo": 2, "ten": "Ngôi sao đôi", "nodes": [[50.0, 10.0], [78.3, 21.7], [90.0, 50.0], [78.3, 78.3], [50.0, 90.0], [21.7, 78.3], [10.0, 50.0], [21.7, 21.7]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 3], [3, 6], [6, 1], [1, 4], [4, 7], [7, 2], [2, 5], [5, 0]]}, {"id": 28, "capDo": 2, "ten": "Chiếc hộp", "nodes": [[18, 34], [62, 34], [62, 84], [18, 84], [38, 14], [82, 14], [82, 64]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [4, 5], [5, 1], [5, 6], [6, 2], [0, 2]]}, {"id": 29, "capDo": 2, "ten": "Robot", "nodes": [[35, 10], [65, 10], [65, 34], [35, 34], [20, 42], [80, 42], [20, 80], [80, 80], [50, 80]], "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [2, 5], [4, 6], [5, 7], [6, 8], [8, 7], [4, 5], [3, 8], [8, 2]]}, {"id": 30, "capDo": 2, "ten": "Mặt trời", "nodes": [[50.0, 30.0], [67.3, 40.0], [67.3, 60.0], [50.0, 70.0], [32.7, 60.0], [32.7, 40.0], [70.0, 15.4], [90.0, 50.0], [70.0, 84.6], [30.0, 84.6], [10.0, 50.0], [30.0, 15.4]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11], [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [0, 11]]}, {"id": 31, "capDo": 3, "ten": "Bàn cờ nhỏ", "nodes": [[14.0, 14.0], [50.0, 14.0], [86.0, 14.0], [14.0, 50.0], [50.0, 50.0], [86.0, 50.0], [14.0, 86.0], [50.0, 86.0], [86.0, 86.0]], "edges": [[0, 1], [0, 3], [1, 2], [1, 4], [2, 5], [3, 4], [3, 6], [4, 5], [4, 7], [5, 8], [6, 7], [7, 8], [1, 3], [5, 7]]}, {"id": 32, "capDo": 3, "ten": "Lục giác thần kỳ", "nodes": [[50.0, 10.0], [84.6, 30.0], [84.6, 70.0], [50.0, 90.0], [15.4, 70.0], [15.4, 30.0], [50, 50]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 2], [2, 4], [4, 0], [1, 3], [3, 5], [5, 1], [0, 6], [6, 3]]}, {"id": 33, "capDo": 3, "ten": "Mạng nhện", "nodes": [[50.0, 10.0], [84.6, 30.0], [84.6, 70.0], [50.0, 90.0], [15.4, 70.0], [15.4, 30.0], [50.0, 30.0], [67.3, 40.0], [67.3, 60.0], [50.0, 70.0], [32.7, 60.0], [32.7, 40.0]], "edges": [[0, 1], [1, 2], [2, 3], [4, 5], [5, 0], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 6], [0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11], [1, 6], [2, 9], [7, 11], [8, 10]]}, {"id": 34, "capDo": 3, "ten": "Pháo hoa", "nodes": [[50.0, 10.0], [78.3, 21.7], [90.0, 50.0], [78.3, 78.3], [50.0, 90.0], [21.7, 78.3], [10.0, 50.0], [21.7, 21.7], [50, 50]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8], [7, 8], [0, 2], [4, 6], [1, 3]]}, {"id": 35, "capDo": 3, "ten": "Lâu đài", "nodes": [[10, 30], [26, 30], [26, 44], [40, 44], [40, 22], [60, 22], [60, 44], [74, 44], [74, 30], [90, 30], [90, 88], [10, 88], [50, 88], [50, 62]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [11, 0], [11, 12], [12, 10], [12, 13], [3, 13], [13, 6], [3, 6]]}, {"id": 36, "capDo": 3, "ten": "Viên kim cương", "nodes": [[30, 14], [70, 14], [90, 36], [10, 36], [50, 90], [36, 36], [64, 36]], "edges": [[0, 1], [1, 2], [2, 6], [6, 5], [5, 3], [3, 0], [3, 4], [4, 2], [0, 5], [5, 4], [4, 6], [6, 1], [0, 2]]}, {"id": 37, "capDo": 3, "ten": "Ngôi sao bảy cánh", "nodes": [[50.0, 10.0], [81.3, 25.1], [89.0, 58.9], [67.4, 86.0], [32.6, 86.0], [11.0, 58.9], [18.7, 25.1]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [0, 3], [1, 4], [2, 5], [3, 6], [4, 0], [5, 1], [6, 2]]}, {"id": 38, "capDo": 3, "ten": "Cửa sổ kép", "nodes": [[14.0, 14.0], [50.0, 14.0], [86.0, 14.0], [14.0, 50.0], [50.0, 50.0], [86.0, 50.0], [14.0, 86.0], [50.0, 86.0], [86.0, 86.0]], "edges": [[0, 1], [0, 3], [1, 2], [1, 4], [2, 5], [3, 4], [3, 6], [4, 5], [4, 7], [5, 8], [6, 7], [7, 8], [2, 4], [4, 6], [1, 3], [5, 7]]}, {"id": 39, "capDo": 3, "ten": "Tổ ong", "nodes": [[30, 12], [70, 12], [88, 36], [70, 60], [30, 60], [12, 36], [50, 36], [88, 84], [50, 84]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [6, 3], [1, 6], [6, 4], [3, 7], [7, 8], [8, 4]]}, {"id": 40, "capDo": 3, "ten": "Con mèo", "nodes": [[24, 10], [38, 28], [62, 28], [76, 10], [80, 50], [64, 72], [36, 72], [20, 50], [50, 52], [50, 92]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [1, 8], [8, 2], [7, 8], [8, 4], [6, 9], [9, 5], [1, 7], [2, 4]]}, {"id": 41, "capDo": 3, "ten": "Bát giác thần tốc", "nodes": [[50.0, 10.0], [78.3, 21.7], [90.0, 50.0], [78.3, 78.3], [50.0, 90.0], [21.7, 78.3], [10.0, 50.0], [21.7, 21.7]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 7], [6, 0], [7, 1], [0, 3], [1, 4], [2, 5], [3, 6], [4, 7], [5, 0], [6, 1], [7, 2]]}, {"id": 42, "capDo": 3, "ten": "Lưới 4×3", "nodes": [[14.0, 14.0], [38.0, 14.0], [62.0, 14.0], [86.0, 14.0], [14.0, 50.0], [38.0, 50.0], [62.0, 50.0], [86.0, 50.0], [14.0, 86.0], [38.0, 86.0], [62.0, 86.0], [86.0, 86.0]], "edges": [[0, 1], [0, 4], [1, 2], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 8], [5, 6], [5, 9], [6, 7], [6, 10], [7, 11], [8, 9], [9, 10], [10, 11], [1, 4], [7, 2], [5, 8], [11, 6], [5, 10], [6, 9]]}, {"id": 43, "capDo": 3, "ten": "Ngôi sao trong vòng", "nodes": [[50.0, 10.0], [88.0, 37.6], [73.5, 82.4], [26.5, 82.4], [12.0, 37.6], [60.0, 36.2], [66.2, 55.3], [50.0, 67.0], [33.8, 55.3], [40.0, 36.2]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 5], [1, 6], [2, 7], [3, 8], [4, 9], [5, 6], [6, 7], [7, 8], [8, 9], [9, 5], [0, 9], [1, 5], [2, 6], [3, 7], [4, 8]]}, {"id": 44, "capDo": 3, "ten": "Mê cung tròn", "nodes": [[50.0, 10.0], [73.5, 17.6], [88.0, 37.6], [88.0, 62.4], [73.5, 82.4], [50.0, 90.0], [26.5, 82.4], [12.0, 62.4], [12.0, 37.6], [26.5, 17.6]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 0], [0, 4], [1, 5], [2, 6], [3, 7], [4, 8], [5, 9], [6, 0], [7, 1], [8, 2], [9, 3]]}, {"id": 45, "capDo": 3, "ten": "Bông tuyết", "nodes": [[50.0, 10.0], [84.6, 30.0], [84.6, 70.0], [50.0, 90.0], [15.4, 70.0], [15.4, 30.0], [60.5, 31.8], [71.0, 50.0], [60.5, 68.2], [39.5, 68.2], [29.0, 50.0], [39.5, 31.8]], "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 6], [0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11], [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [0, 11]]}];
+
+// Web Audio
+class SoundController {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+  }
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+  playLine() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(440, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(660, this.ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.09);
+    } catch(e) {}
+  }
+  playWin() {
+    if (!this.enabled) return;
+    this.init();
+    try {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const t = this.ctx.currentTime + i * 0.08;
+        gain.gain.setValueAtTime(0.2, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.55);
+      });
+    } catch(e) {}
+  }
+}
+const sound = new SoundController();
+
+// Pháo hoa Canvas
+class Firework {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.particles = [];
+    const colors = ["#ffd600", "#ff3b5c", "#00e676", "#0091ff", "#c054ff", "#ffffff"];
+    for (let i = 0; i < 40; i++) {
+      const angle = (Math.PI * 2 / 40) * i + Math.random() * 0.2;
+      const speed = 2 + Math.random() * 5;
+      this.particles.push({
+        x: x, y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        decay: 0.015 + Math.random() * 0.02
+      });
+    }
+  }
+  update() {
+    this.particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.06; p.alpha -= p.decay;
+    });
+    this.particles = this.particles.filter(p => p.alpha > 0);
+  }
+  draw(ctx) {
+    this.particles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+}
+
+let fireworksList = [];
+let fwCanvas, fwCtx, fwAnimId = null;
+
+function initFireworks() {
+  fwCanvas = document.getElementById("fireworksCanvas");
+  fwCtx = fwCanvas.getContext("2d");
+  resizeFw();
+  window.addEventListener("resize", resizeFw);
+}
+function resizeFw() {
+  if (!fwCanvas) return;
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+}
+function triggerWinFireworks() {
+  fireworksList = [];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight * 0.4;
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => {
+      const rx = cx + (Math.random() - 0.5) * 260;
+      const ry = cy + (Math.random() - 0.5) * 160;
+      fireworksList.push(new Firework(rx, ry));
+    }, i * 250);
+  }
+  if (!fwAnimId) loopFireworks();
+}
+function loopFireworks() {
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  fireworksList.forEach(fw => {
+    fw.update();
+    fw.draw(fwCtx);
+  });
+  fireworksList = fireworksList.filter(fw => fw.particles.length > 0);
+  if (fireworksList.length > 0) {
+    fwAnimId = requestAnimationFrame(loopFireworks);
+  } else {
+    fwAnimId = null;
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  }
+}
+
+// Quản lý Trò Chơi Vẽ Một Nét
+class OneLineGame {
+  constructor() {
+    this.capDo = 1;
+    this.manHienTai = null;
+    this.visitedEdges = []; // danh sách các cạnh đã vẽ [ [u, v], ... ]
+    this.pathNodes = []; // danh sách các đỉnh đã đi qua
+    this.isDragging = false;
+    this.currentPointer = null;
+    this.storageKey = "5su_oneline_progress";
+    this.progress = this.loadProgress();
+
+    this.initElements();
+    this.bindEvents();
+    this.renderLevelSelect();
+  }
+
+  loadProgress() {
+    try {
+      const d = localStorage.getItem(this.storageKey);
+      return d ? JSON.parse(d) : {};
+    } catch(e) { return {}; }
+  }
+  saveProgress() {
+    try {
+      localStorage.setItem(this.storageKey, JSON.stringify(this.progress));
+    } catch(e) {}
+  }
+
+  initElements() {
+    this.manChonMan = document.getElementById("manChonMan");
+    this.manChoiGame = document.getElementById("manChoiGame");
+    this.txtTieuDe = document.getElementById("txtTieuDe");
+    this.danhSachTheMan = document.getElementById("danhSachTheMan");
+    this.hudSoMan = document.getElementById("hudSoMan");
+    this.hudTienDo = document.getElementById("hudTienDo");
+    this.canvas = document.getElementById("gameCanvas");
+    this.ctx = this.canvas.getContext("2d");
+
+    this.btnQuayLai = document.getElementById("btnQuayLai");
+    this.btnAmThanh = document.getElementById("btnAmThanh");
+    this.iconLoa = document.getElementById("iconLoa");
+    this.btnHoanTac = document.getElementById("btnHoanTac");
+    this.btnLamLai = document.getElementById("btnLamLai");
+
+    this.popupThang = document.getElementById("popupThang");
+    this.btnManTiep = document.getElementById("btnManTiep");
+  }
+
+  bindEvents() {
+    this.btnQuayLai.addEventListener("click", () => {
+      if (!this.manChoiGame.classList.contains("hidden")) {
+        this.veManHinhChonMan();
+      } else {
+        try { if (window.parent && window.parent !== window) { window.parent.postMessage({ hanhDong: 'veLai' }, '*'); return; } } catch (e) {} window.location.href = '/';
+      }
+    });
+
+    this.btnAmThanh.addEventListener("click", () => {
+      sound.enabled = !sound.enabled;
+      this.iconLoa.style.opacity = sound.enabled ? "1" : "0.35";
+    });
+
+    document.querySelectorAll(".btn-cd").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-cd").forEach(b => b.classList.remove("dang-chon"));
+        btn.classList.add("dang-chon");
+        this.capDo = parseInt(btn.dataset.capdo);
+        this.renderLevelSelect();
+      });
+    });
+
+    this.btnHoanTac.addEventListener("click", () => this.undo());
+    this.btnLamLai.addEventListener("click", () => this.resetLevel());
+
+    this.btnManTiep.addEventListener("click", () => {
+      this.popupThang.classList.add("hidden");
+      this.chuyenManTiepTheo();
+    });
+
+    // Kéo vẽ (Pointer)
+    const cv = this.canvas;
+    cv.addEventListener("pointerdown", (e) => this.onPointerDown(e));
+    window.addEventListener("pointermove", (e) => this.onPointerMove(e));
+    window.addEventListener("pointerup", (e) => this.onPointerUp(e));
+    window.addEventListener("pointercancel", (e) => this.onPointerUp(e));
+
+    window.addEventListener("resize", () => this.resizeCanvas());
+  }
+
+  veManHinhChonMan() {
+    this.manChoiGame.classList.add("hidden");
+    this.popupThang.classList.add("hidden");
+    this.manChonMan.classList.remove("hidden");
+    this.txtTieuDe.innerText = "Vẽ Hình Một Nét";
+    this.renderLevelSelect();
+  }
+
+  renderLevelSelect() {
+    const levelsInCap = ALL_LEVELS.filter(m => m.capDo === this.capDo);
+    this.danhSachTheMan.innerHTML = "";
+
+    levelsInCap.forEach(m => {
+      const isDone = this.progress[m.id];
+      const card = document.createElement("div");
+      card.className = "the-man";
+      if (isDone) card.classList.add("hoan-thanh");
+
+      card.innerHTML = `
+        <div class="so-man">${m.id}</div>
+        <div class="sao-man">${isDone ? "⭐ Hoàn thành" : ""}</div>
+      `;
+      card.addEventListener("click", () => this.startLevel(m));
+      this.danhSachTheMan.appendChild(card);
+    });
+  }
+
+  startLevel(level) {
+    this.manHienTai = level;
+    this.visitedEdges = [];
+    this.pathNodes = [];
+    this.isDragging = false;
+    this.currentPointer = null;
+
+    this.manChonMan.classList.add("hidden");
+    this.manChoiGame.classList.remove("hidden");
+    this.popupThang.classList.add("hidden");
+
+    this.hudSoMan.innerText = `Màn ${level.id} - ${level.ten}`;
+    this.resizeCanvas();
+    this._banKinh = this.banKinhBat();
+    this.updateHUD();
+  }
+
+  resizeCanvas() {
+    if (!this.manHienTai) return;
+    const rect = this.canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    this.canvas.width = rect.width * dpr;
+    this.canvas.height = rect.height * dpr;
+    this.ctx.scale(dpr, dpr);
+    this.canvasWidth = rect.width;
+    this.canvasHeight = rect.height;
+    this._banKinh = this.banKinhBat();
+    this.draw();
+  }
+
+  getNodeCoords(nodeIdx) {
+    const [px, py] = this.manHienTai.nodes[nodeIdx];
+    return {
+      x: (px / 100) * this.canvasWidth,
+      y: (py / 100) * this.canvasHeight
+    };
+  }
+
+  /* Bán kính bắt điểm: tối đa 42px nhưng không quá 40% khoảng cách 2 điểm gần nhau nhất,
+     để màn nhiều điểm không bắt nhầm điểm bên cạnh khi vuốt dọc một cạnh */
+  banKinhBat() {
+    const N = this.manHienTai.nodes; let m = Infinity;
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const a = this.getNodeCoords(i), b = this.getNodeCoords(j);
+      m = Math.min(m, Math.hypot(a.x - b.x, a.y - b.y));
+    }
+    return Math.max(16, Math.min(42, m * 0.4));
+  }
+
+  findNearestNode(x, y, maxDist = this.banKinhBat()) {
+    let best = null;
+    let minDist = maxDist;
+    this.manHienTai.nodes.forEach((_, idx) => {
+      const pos = this.getNodeCoords(idx);
+      const dist = Math.hypot(pos.x - x, pos.y - y);
+      if (dist < minDist) {
+        minDist = dist;
+        best = idx;
+      }
+    });
+    return best;
+  }
+
+  hasEdge(u, v) {
+    return this.manHienTai.edges.some(([a, b]) => (a === u && b === v) || (a === v && b === u));
+  }
+
+  isEdgeVisited(u, v) {
+    return this.visitedEdges.some(([a, b]) => (a === u && b === v) || (a === v && b === u));
+  }
+
+  onPointerDown(e) {
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const node = this.findNearestNode(x, y);
+    if (node !== null) {
+      if (this.pathNodes.length === 0) {
+        this.pathNodes.push(node);
+        this.isDragging = true;
+        sound.playLine();
+        this.draw();
+      } else if (node === this.pathNodes[this.pathNodes.length - 1]) {
+        this.isDragging = true;
+      }
+    }
+  }
+
+  onPointerMove(e) {
+    if (!this.isDragging) return;
+    const rect = this.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    /* Vuốt nhanh thì giữa hai lần báo chuột đi được một đoạn dài, có thể lướt qua cả một điểm.
+       Lấy mẫu dọc đoạn đó (mỗi 6px) để không bỏ sót điểm nào. */
+    const truoc = this.currentPointer || this.getNodeCoords(this.pathNodes[this.pathNodes.length - 1]);
+    const buoc = Math.max(1, Math.ceil(Math.hypot(x - truoc.x, y - truoc.y) / 6));
+    for (let k = 1; k <= buoc && this.isDragging; k++) {
+      this.xetDiem(truoc.x + (x - truoc.x) * k / buoc, truoc.y + (y - truoc.y) * k / buoc);
+    }
+    this.currentPointer = this.isDragging ? { x, y } : null;
+    this.draw();
+  }
+
+  xetDiem(x, y) {
+    const targetNode = this.findNearestNode(x, y, this._banKinh);
+    if (targetNode !== null && this.pathNodes.length > 0) {
+      const lastNode = this.pathNodes[this.pathNodes.length - 1];
+      if (targetNode !== lastNode && this.hasEdge(lastNode, targetNode)) {
+        if (!this.isEdgeVisited(lastNode, targetNode)) {
+          // Thêm cạnh mới
+          this.visitedEdges.push([lastNode, targetNode]);
+          this.pathNodes.push(targetNode);
+          sound.playLine();
+          this.updateHUD();
+          this.checkWin();
+          this.kiemTraBeTac();
+        }
+      }
+    }
+  }
+
+  /* Đi vào ngõ cụt (không còn cạnh nào chưa vẽ từ điểm đang đứng) thì nhắc bé */
+  kiemTraBeTac() {
+    if (this.visitedEdges.length === this.manHienTai.edges.length) return;
+    const u = this.pathNodes[this.pathNodes.length - 1];
+    const conDuong = this.manHienTai.edges.some(([a, b]) => (a === u || b === u) && !this.isEdgeVisited(a, b));
+    if (!conDuong) {
+      this.isDragging = false; this.currentPointer = null;
+      this.baoNhanh('🚧 Hết đường rồi! Bấm Hoàn tác hoặc Vẽ lại. Mẹo: bắt đầu ở điểm có số cạnh lẻ.');
+    }
+  }
+
+  baoNhanh(chu) {
+    let b = document.getElementById('baoNhanhVMN');
+    if (!b) {
+      b = document.createElement('div'); b.id = 'baoNhanhVMN'; b.setAttribute('role', 'status');
+      b.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,420px);padding:12px 18px;border-radius:16px;'
+        + 'background:rgba(10,30,80,.94);color:#fff;font:700 14px/1.45 "Be Vietnam Pro",system-ui,sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4);'
+        + 'border:1.5px solid rgba(255,214,0,.7);transition:opacity .25s;opacity:0;pointer-events:none';
+      document.body.appendChild(b);
+    }
+    b.textContent = chu; b.style.opacity = '1';
+    clearTimeout(this._hBao); this._hBao = setTimeout(() => { b.style.opacity = '0'; }, 3200);
+  }
+
+  onPointerUp(e) {
+    this.isDragging = false;
+    this.currentPointer = null;
+    if (this.manHienTai) this.draw();   /* chưa vào màn thì không có gì để vẽ lại */
+  }
+
+  undo() {
+    if (this.visitedEdges.length === 0) return;
+    this.visitedEdges.pop();
+    this.pathNodes.pop();
+    this.draw();
+    this.updateHUD();
+  }
+
+  resetLevel() {
+    this.visitedEdges = [];
+    this.pathNodes = [];
+    this.isDragging = false;
+    this.currentPointer = null;
+    this.draw();
+    this.updateHUD();
+  }
+
+  updateHUD() {
+    const total = this.manHienTai.edges.length;
+    const cur = this.visitedEdges.length;
+    this.hudTienDo.innerText = `${cur}/${total} Cạnh`;
+    this.hudTienDo.className = (cur === total) ? "tri xanh" : "tri";
+  }
+
+  checkWin() {
+    if (this.visitedEdges.length === this.manHienTai.edges.length) {
+      this.isDragging = false;
+      this.currentPointer = null;
+      this.progress[this.manHienTai.id] = true;
+      this.saveProgress();
+
+      sound.playWin();
+      triggerWinFireworks();
+
+      setTimeout(() => {
+        this.popupThang.classList.remove("hidden");
+      }, 350);
+    }
+  }
+
+  chuyenManTiepTheo() {
+    const curId = this.manHienTai.id;
+    const nextLevel = ALL_LEVELS.find(m => m.id === curId + 1);
+    if (nextLevel) {
+      if (nextLevel.capDo !== this.capDo) {
+        this.capDo = nextLevel.capDo;
+        document.querySelectorAll(".btn-cd").forEach(b => {
+          b.classList.toggle("dang-chon", parseInt(b.dataset.capdo) === this.capDo);
+        });
+      }
+      this.startLevel(nextLevel);
+    } else {
+      this.veManHinhChonMan();
+    }
+  }
+
+  draw() {
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, this.canvasWidth, this.canvasHeight);
+
+    // 1. Vẽ các cạnh chưa đi (nét đứt mờ)
+    this.manHienTai.edges.forEach(([u, v]) => {
+      const p1 = this.getNodeCoords(u);
+      const p2 = this.getNodeCoords(v);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "rgba(203, 213, 225, 0.75)";
+      ctx.lineCap = "round";
+      ctx.stroke();
+    });
+
+    // 2. Vẽ các cạnh đã đi (nét phát sáng Neon vàng)
+    this.visitedEdges.forEach(([u, v]) => {
+      const p1 = this.getNodeCoords(u);
+      const p2 = this.getNodeCoords(v);
+
+      // Glow
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = "rgba(255, 214, 0, 0.35)";
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Main line
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#ffd600";
+      ctx.lineCap = "round";
+      ctx.stroke();
+    });
+
+    // 3. Nét đang kéo từ đỉnh hiện tại đến con trỏ
+    if (this.isDragging && this.currentPointer && this.pathNodes.length > 0) {
+      const lastPos = this.getNodeCoords(this.pathNodes[this.pathNodes.length - 1]);
+      ctx.beginPath();
+      ctx.moveTo(lastPos.x, lastPos.y);
+      ctx.lineTo(this.currentPointer.x, this.currentPointer.y);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.7)";
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    // 4. Vẽ các đỉnh tròn
+    this.manHienTai.nodes.forEach((_, idx) => {
+      const pos = this.getNodeCoords(idx);
+      const isCurrent = (this.pathNodes.length > 0 && this.pathNodes[this.pathNodes.length - 1] === idx);
+
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, isCurrent ? 12 : 9, 0, Math.PI * 2);
+      ctx.fillStyle = isCurrent ? "#00e5ff" : "#38bdf8";
+      ctx.fill();
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      if (isCurrent) {
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 16, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.5)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    });
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  initFireworks();
+  window.gameApp = new OneLineGame();
+});
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">✏️</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Đồ thị Euler</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Vẽ Hình Một Nét</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Vẽ hoàn thiện tất cả các cạnh của hình mẫu chỉ bằng một nét vẽ duy nhất mà không nhấc ngón tay hay đi trùng lại cạnh đã đi.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm vào điểm xuất phát và vuốt liền mạch qua các điểm tiếp theo. Trên máy tính click chuột giữ và rê.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Định lý Euler: Nếu hình có 2 đỉnh bậc lẻ (nối với số lẻ cạnh), bạn BẮT BUỘC phải xuất phát tại một trong hai đỉnh bậc lẻ này và kết thúc ở đỉnh còn lại.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

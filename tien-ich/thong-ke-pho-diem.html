@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thống kê phổ điểm kiểm tra, tỷ lệ giỏi khá | Góc Học Tập</title>
+<meta name="description" content="Thống kê phổ điểm bài kiểm tra: dán cột điểm từ Excel để tính điểm trung bình, cao nhất, thấp nhất, tỷ lệ Tốt – Khá – Đạt và vẽ biểu đồ phổ điểm.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/thong-ke-pho-diem">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Thống kê phổ điểm kiểm tra, tỷ lệ giỏi khá | Góc Học Tập">
+<meta property="og:description" content="Thống kê phổ điểm bài kiểm tra: dán cột điểm từ Excel để tính điểm trung bình, cao nhất, thấp nhất, tỷ lệ Tốt – Khá – Đạt và vẽ biểu đồ phổ điểm.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/thong-ke-pho-diem">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/thong-ke-pho-diem#app", "name": "Thống kê phổ điểm bài kiểm tra", "url": "https://gochoctap.vn/tien-ich/thong-ke-pho-diem", "description": "Thống kê phổ điểm bài kiểm tra: dán cột điểm từ Excel để tính điểm trung bình, cao nhất, thấp nhất, tỷ lệ Tốt – Khá – Đạt và vẽ biểu đồ phổ điểm.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "thống kê phổ điểm kiểm tra, tính tỷ lệ giỏi khá trung bình", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Thống kê phổ điểm", "item": "https://gochoctap.vn/tien-ich/thong-ke-pho-diem"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Các mức Tốt, Khá, Đạt, Chưa đạt được tính thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tốt từ 8,0 trở lên, Khá từ 6,5 đến dưới 8,0, Đạt từ 5,0 đến dưới 6,5, Chưa đạt dưới 5,0 (thang 10). Đây là các mốc thường dùng khi tổng hợp kết quả bài kiểm tra."}}, {"@type": "Question", "name": "Dữ liệu điểm của học sinh có bị gửi lên mạng không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Mọi phép tính chạy trong trình duyệt; danh sách chỉ được lưu tạm trên chính máy bạn để lần sau mở lại, và bạn có thể bấm Xóa hết bất cứ lúc nào."}}, {"@type": "Question", "name": "Điểm trung vị khác điểm trung bình ở chỗ nào?", "acceptedAnswer": {"@type": "Answer", "text": "Trung vị là điểm đứng giữa khi xếp các bài từ thấp đến cao, ít bị ảnh hưởng bởi vài điểm quá cao hoặc quá thấp, nên phản ánh trình độ phổ biến của lớp sát hơn."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="ti-hero"><div class="ti-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/thong-ke-pho-diem">Thống kê phổ điểm</a></nav><span class="ti-hero-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M6 8h8M6 11.5h5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="12" r="3.2" fill="#1e40af"/><path d="M16.5 22c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5z" fill="#1e40af"/></svg>Giáo viên</span><h1>Thống kê phổ điểm bài kiểm tra</h1><p>Dán cột điểm từ Excel hoặc sổ điểm, công cụ tính ngay điểm trung bình, cao nhất, thấp nhất, trung vị, độ lệch chuẩn, tỉ lệ Tốt, Khá, Đạt, Chưa đạt và vẽ biểu đồ phổ điểm theo từng khoảng; xử lý trên máy, không gửi dữ liệu đi đâu.</p></div><div class="ti-hero-hinh" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Minh họa Thống kê phổ điểm" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ccgvMan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#e1edff"/></linearGradient><linearGradient id="ccgvVo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset="1" stop-color="#1d3fb8"/></linearGradient><linearGradient id="ccgvDe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cf7"/><stop offset="1" stop-color="#2346c2"/></linearGradient><linearGradient id="ccgvNhan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#ee6a12"/></linearGradient><linearGradient id="ccgvCoc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><filter id="ccgvBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1e3a8a" flood-opacity=".18"/></filter></defs><circle cx="300" cy="140" r="128" fill="#e6f1ff" opacity=".85"/><circle cx="120" cy="190" r="70" fill="#e9f3ff" opacity=".9"/><ellipse cx="270" cy="288" rx="236" ry="12" fill="#c6dcfb" opacity=".75"/><g transform="translate(108 238) rotate(-118)"><path d="M0 0C21.0 -23.520000000000003 63.0 -23.520000000000003 84 0C63.0 23.520000000000003 21.0 23.520000000000003 0 0Z" fill="#34d399"/><path d="M0 0C33.6 -3.36 58.8 -3.36 79.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(112 240) rotate(-92)"><path d="M0 0C24.0 -26.880000000000003 72.0 -26.880000000000003 96 0C72.0 26.880000000000003 24.0 26.880000000000003 0 0Z" fill="#34d399"/><path d="M0 0C38.400000000000006 -3.84 67.19999999999999 -3.84 91.19999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(116 240) rotate(-62)"><path d="M0 0C20.0 -22.400000000000002 60.0 -22.400000000000002 80 0C60.0 22.400000000000002 20.0 22.400000000000002 0 0Z" fill="#34d399"/><path d="M0 0C32.0 -3.2 56.0 -3.2 76.0 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 242) rotate(-150)"><path d="M0 0C16.0 -17.92 48.0 -17.92 64 0C48.0 17.92 16.0 17.92 0 0Z" fill="#34d399"/><path d="M0 0C25.6 -2.56 44.8 -2.56 60.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="34" y="250" width="160" height="28" rx="9" fill="#fbbf24"/><rect x="42" y="256" width="140" height="16" rx="5" fill="#fff7e0"/><rect x="48" y="220" width="150" height="30" rx="9" fill="#3b82f6"/><rect x="56" y="226" width="132" height="17" rx="5" fill="#eaf2ff"/><rect x="160" y="58" width="250" height="178" rx="18" fill="url(#ccgvVo)"/><rect x="172" y="70" width="226" height="154" rx="11" fill="url(#ccgvMan)"/><path d="M142 238h286l-14 22H156z" fill="url(#ccgvDe)"/><rect x="252" y="238" width="66" height="6" rx="3" fill="#1b3596"/><rect x="186" y="84" width="104" height="104" rx="22" fill="#fff" filter="url(#ccgvBong)"/><rect x="186" y="84" width="104" height="104" rx="22" fill="none" stroke="#fff1e2" stroke-width="3"/><text x="238" y="152" text-anchor="middle" font-size="60" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">📈</text><rect x="304" y="90" width="80" height="16" rx="8" fill="url(#ccgvNhan)"/><rect x="304" y="116" width="72" height="10" rx="5" fill="#c9d9f2"/><rect x="304" y="134" width="56" height="10" rx="5" fill="#dbe6f6"/><rect x="304" y="158" width="36" height="28" rx="8" fill="#fff1e2"/><rect x="346" y="158" width="38" height="28" rx="8" fill="#eef3fb"/><rect x="186" y="200" width="198" height="12" rx="6" fill="#e3ecf9"/><rect x="186" y="200" width="120" height="12" rx="6" fill="url(#ccgvNhan)"/><g transform="translate(466 246) rotate(-70)"><path d="M0 0C18.5 -20.720000000000002 55.5 -20.720000000000002 74 0C55.5 20.720000000000002 18.5 20.720000000000002 0 0Z" fill="#34d399"/><path d="M0 0C29.6 -2.96 51.8 -2.96 70.3 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(470 248) rotate(-40)"><path d="M0 0C20.5 -22.96 61.5 -22.96 82 0C61.5 22.96 20.5 22.96 0 0Z" fill="#34d399"/><path d="M0 0C32.800000000000004 -3.2800000000000002 57.4 -3.2800000000000002 77.89999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(462 250) rotate(-105)"><path d="M0 0C14.5 -16.240000000000002 43.5 -16.240000000000002 58 0C43.5 16.240000000000002 14.5 16.240000000000002 0 0Z" fill="#34d399"/><path d="M0 0C23.200000000000003 -2.32 40.599999999999994 -2.32 55.099999999999994 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="420" y="180" width="9" height="72" rx="3" fill="#ef4444" transform="rotate(-12 424 216)"/><path d="M412 176l9-17 8 19z" fill="#fde68a" transform="rotate(-12 424 216)"/><rect x="438" y="172" width="9" height="78" rx="3" fill="#f59e0b"/><path d="M438 172l4.5-17 4.5 17z" fill="#fde68a"/><rect x="454" y="180" width="9" height="72" rx="3" fill="#22c55e" transform="rotate(12 458 216)"/><path d="M454 180l4.5-17 4.5 17z" fill="#fde68a" transform="rotate(12 458 216)"/><path d="M410 216h68l-6 64h-56z" fill="url(#ccgvCoc)"/><rect x="408" y="210" width="72" height="12" rx="6" fill="#60a5fa"/><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M142 74l8 12M128 98l14 3M152 56l2 13"/></g><path d="M430 58C433.36 66.64 433.36 66.64 442 70C433.36 73.36 433.36 73.36 430 82C426.64 73.36 426.64 73.36 418 70C426.64 66.64 426.64 66.64 430 58Z" fill="#fbbf24"/><path d="M470 123C471.96 128.04 471.96 128.04 477 130C471.96 131.96 471.96 131.96 470 137C468.04 131.96 468.04 131.96 463 130C468.04 128.04 468.04 128.04 470 123Z" fill="#93c5fd"/><path d="M120 134C121.68 138.32 121.68 138.32 126 140C121.68 141.68 121.68 141.68 120 146C118.32 141.68 118.32 141.68 114 140C118.32 138.32 118.32 138.32 120 134Z" fill="#93c5fd"/><path d="M496 34C497.68 38.32 497.68 38.32 502 40C497.68 41.68 497.68 41.68 496 46C494.32 41.68 494.32 41.68 490 40C494.32 38.32 494.32 38.32 496 34Z" fill="#fbbf24"/></svg></div></div>
+<style>
+.pd-khung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}
+@media(max-width:900px){.pd-khung{grid-template-columns:1fr}}
+#pdVao{min-height:320px;font-size:15px;tab-size:24}
+.pd-so{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.pd-so{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pd-so div{background:#fff;border:1.5px solid #e1ecfb;border-radius:14px;padding:10px 12px}
+.pd-so small{display:block;font-size:12.5px;color:#64748b;font-weight:600}.pd-so b{font-size:24px;color:#10326b}
+.pd-cot{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:220px;padding:10px 6px 0;border-bottom:2px solid #94a3b8}
+.pd-cot div{position:relative;background:linear-gradient(180deg,#60a5fa,#1668e3);border-radius:8px 8px 0 0;min-height:2px;transition:height .4s}
+.pd-cot div span{position:absolute;top:-21px;left:0;right:0;text-align:center;font-size:13px;font-weight:800;color:#10326b}
+.pd-nhan{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;padding:4px 6px 0;font-size:11.5px;color:#475569;text-align:center}
+.pd-muc{display:flex;height:34px;border-radius:12px;overflow:hidden;margin:6px 0 10px}
+.pd-muc span{display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;min-width:0;overflow:hidden;white-space:nowrap}
+.pd-chu{display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px}.pd-chu i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media print{body{background:#fff!important}main>*:not(#pdTool),#pdTool>.ti-tool-dau,#pdTool label,#pdVao,#pdDoc,.ti-hang{display:none!important}.pd-khung{grid-template-columns:1fr}.pd-cot{break-inside:avoid}#pdTool .ti-bang-cuon{max-height:none!important;overflow:visible!important}}
+.ti-in-dau{display:none}@media print{.ti-tool{box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}.ti-in-dau{display:flex!important;align-items:center;gap:2mm;margin:0 0 3.2mm;padding:0 0 1.4mm;border-bottom:.35mm solid #1e3a6e;font:800 11.4pt/1.05 'Baloo 2','Be Vietnam Pro',Arial,sans-serif;color:#10326b;text-align:left}.ti-in-dau svg{width:7.2mm;height:7.2mm;flex:none}.ti-in-dau small{display:block;font:600 6.2pt/1.25 'Be Vietnam Pro',Arial,sans-serif;color:#5b6b86}.ti-in-dau span{margin-left:auto;font:700 9.2pt/1.2 'Be Vietnam Pro',Arial,sans-serif}}@page{size:A4;margin:8mm 10mm 12.6mm;@top-left{content:""}@top-center{content:""}@top-right{content:""}@bottom-center{content:""}@bottom-left{content:"gochoctap.vn/tien-ich/thong-ke-pho-diem";font:600 7.6pt 'Be Vietnam Pro',Arial,sans-serif;color:#5b6b86;vertical-align:top;padding-top:1.3mm;border-top:.2mm solid #b9c8de}@bottom-right{content:"Trang " counter(page) "/" counter(pages);font:600 7.6pt 'Be Vietnam Pro',Arial,sans-serif;color:#5b6b86;vertical-align:top;padding-top:1.3mm;border-top:.2mm solid #b9c8de}}
+</style>
+<section class="ti-tool" id="pdTool" aria-labelledby="tdPd"><div class="ti-in-dau" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/></svg><b>gochoctap.vn<small>GÓC HỌC TẬP · TIỆN ÍCH</small></b><span>Thống kê phổ điểm</span></div>
+  <div class="ti-tool-dau"><div class="ti-tool-trai"><span class="ti-tool-ic" aria-hidden="true">📈</span><h2 id="tdPd">Thống kê phổ điểm</h2></div><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div>
+  <div class="pd-khung">
+    <div>
+      <label class="ti-nhan" for="pdVao">Danh sách điểm (mỗi dòng một học sinh “Tên ⇥ điểm”, hoặc chỉ ghi điểm cách nhau bằng dấu cách)</label>
+      <textarea id="pdVao" class="ti-o" spellcheck="false">Nguyễn Văn An	8,5
+Trần Thị Bình	7
+Lê Hoàng Cường	9,25
+Phạm Minh Dũng	5,5
+Võ Thị Hà	6,75
+Đặng Quốc Huy	4,5
+Bùi Thanh Lam	8
+Hồ Ngọc Mai	10
+Ngô Gia Nam	6
+Dương Thu Phương	7,5
+Lý Đức Quang	3,75
+Đỗ Bảo Trâm	8,75</textarea>
+      <p class="ti-ghi-chu" id="pdDoc" style="margin:6px 0 0"></p>
+      <div class="ti-hang" style="margin-top:10px"><label class="ti-nhan" for="pdThang" style="margin:0">Thang điểm</label><select id="pdThang" class="ti-o" style="width:auto"><option value="10" selected>10</option><option value="100">100</option></select>
+        <label class="ti-nhan" for="pdChe" style="margin:0">Chia mức</label><select id="pdChe" class="ti-o" style="width:auto"><option value="tt22">THCS – THPT (Tốt, Khá…)</option><option value="th">Tiểu học (9–10, 7–8…)</option></select>
+        <button type="button" class="ti-btn nho" id="pdXoa">Xóa hết</button><button type="button" class="ti-btn nho" id="pdMau">Dùng dữ liệu mẫu</button></div>
+    </div>
+    <div>
+      <div class="pd-so" id="pdSo"></div>
+      <h3 style="margin:16px 0 4px;font-size:16px;color:#10326b">Tỉ lệ theo mức</h3>
+      <div class="pd-muc" id="pdMuc"></div>
+      <div class="pd-chu"><span><i style="background:#16a34a"></i><span id="pdL0">Tốt (≥ 8,0)</span>: <b id="pdM0">0</b></span><span><i style="background:#2563eb"></i><span id="pdL1">Khá (6,5 – dưới 8,0)</span>: <b id="pdM1">0</b></span><span><i style="background:#f59e0b"></i><span id="pdL2">Đạt (5,0 – dưới 6,5)</span>: <b id="pdM2">0</b></span><span><i style="background:#dc2626"></i><span id="pdL3">Chưa đạt (dưới 5,0)</span>: <b id="pdM3">0</b></span></div>
+      <h3 style="margin:18px 0 26px;font-size:16px;color:#10326b">Biểu đồ phổ điểm</h3>
+      <div class="pd-cot" id="pdCot" role="img" aria-label="Biểu đồ số học sinh theo khoảng điểm"></div>
+      <div class="pd-nhan" id="pdNhan"></div>
+      <div class="ti-hang" style="margin-top:14px"><button type="button" class="ti-btn nho" id="pdCsv">⬇ Tải bảng thống kê CSV</button><button type="button" class="ti-btn nho" id="pdIn1">🖨 In kết quả</button></div>
+      <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Danh sách đã sắp xếp theo điểm</summary><div class="ti-bang-cuon" style="max-height:340px;margin-top:8px"><table class="ti-bang" id="pdDs"></table></div></details>
+    </div>
+  </div>
+</section>
+<section class="ti-tool tin" data-ten="Thống kê phổ điểm" data-duong="gochoctap.vn/tien-ich/thong-ke-pho-diem" id="pkIn" aria-labelledby="pkInTd">
+  <div class="tin-dau"><span class="ti-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg></span><div><h2 id="pkInTd">Tải và in báo cáo phổ điểm</h2><p>Báo cáo phổ điểm một trang A4 có số liệu, biểu đồ và tỉ lệ các mức đánh giá, kèm danh sách xếp hạng học sinh để lưu hồ sơ chuyên môn.</p></div></div>
+  <div class="tin-khung">
+    <div>
+      <p class="tin-buoc"><i>1</i>Chọn mẫu</p>
+      <div class="tin-mau" role="radiogroup" aria-label="Mẫu in"><button type="button" role="radio" aria-checked="false" data-mau="bao-cao"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Báo cáo phổ điểm</b><small>Số liệu + biểu đồ</small></button><button type="button" role="radio" aria-checked="false" data-mau="xep-hang"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Danh sách xếp hạng</b><small>Có mức đánh giá</small></button><button type="button" role="radio" aria-checked="false" data-mau="phieu"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Phiếu báo điểm cắt rời</b><small>8 phiếu mỗi trang</small></button></div>
+      <p class="tin-buoc"><i>2</i>Tùy chỉnh</p>
+      <div class="tin-tc"><div class="tin-dong"><span>Lớp</span><div><input type="text" id="pkLop" maxlength="20" placeholder="Ví dụ: 7A2" autocomplete="off"></div></div><div class="tin-dong"><span>Môn / bài</span><div><input type="text" id="pkBai" maxlength="50" placeholder="Ví dụ: Toán – Kiểm tra giữa kỳ I" autocomplete="off"></div></div><div class="tin-dong" data-cho="bao-cao"><span>Người lập</span><div><input type="text" id="pkNguoi" maxlength="40" placeholder="Không bắt buộc" autocomplete="off"></div></div><div class="tin-dong"><span>Màu in</span><div><div class="tin-phan" id="pkMauIn" role="group"><button type="button" data-v="mau" aria-pressed="true">In màu</button><button type="button" data-v="den" aria-pressed="false">Đen trắng</button></div></div></div><p class="tin-ghi" id="pkGhiMau"></p></div>
+    </div>
+    <div class="tin-xem">
+      <div class="tin-xem-dau"><p class="tin-buoc" style="margin:0"><i>3</i>Xem trước và in</p>
+        <span class="tin-trang"><button type="button" id="pkTruoc" aria-label="Trang trước">‹</button><span id="pkSo">Trang 1/1</span><button type="button" id="pkSau" aria-label="Trang sau">›</button></span></div>
+      <div class="tin-giay"><canvas id="pkXem" width="840" height="1188" role="img" aria-label="Xem trước trang in"></canvas></div>
+      <div class="tin-nut"><button type="button" class="chinh" id="pkInNgay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg>In ngay</button><button type="button" class="phu" id="pkPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải PDF</button><button type="button" class="phu" id="pkPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải ảnh PNG</button></div>
+      <p class="tin-ghi" style="margin-top:10px">Khi in: chọn khổ A4, tỉ lệ 100% (kích thước thực), tắt mục “Đầu trang và chân trang” của trình duyệt. Ảnh PNG tải trang đang xem.</p>
+    </div>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-in.js?v=5"></script>
+<section class="ti-seo" aria-labelledby="tdMuc"><h2 id="tdMuc">Các mức đánh giá dùng trong thống kê</h2>
+<div class="ti-bang-cuon"><table class="ti-bang"><thead><tr><th>Mức</th><th>Khoảng điểm (thang 10)</th><th>Ý nghĩa thường dùng</th></tr></thead><tbody>
+<tr><td>Tốt</td><td>từ 8,0 đến 10</td><td>Nắm vững kiến thức, vận dụng tốt</td></tr>
+<tr><td>Khá</td><td>từ 6,5 đến dưới 8,0</td><td>Nắm được phần lớn kiến thức</td></tr>
+<tr><td>Đạt</td><td>từ 5,0 đến dưới 6,5</td><td>Đạt yêu cầu cơ bản</td></tr>
+<tr><td>Chưa đạt</td><td>dưới 5,0</td><td>Cần ôn tập, bổ sung</td></tr></tbody></table></div>
+<p class="ti-ghi-chu">Với thang 100, công cụ tự quy đổi các mốc thành 80, 65 và 50 điểm.</p></section>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Cách đọc phổ điểm để đánh giá bài kiểm tra</h2><p>Sau mỗi bài kiểm tra, giáo viên cần biết nhanh lớp làm bài ra sao: điểm trung bình bao nhiêu, bao nhiêu em đạt mức Tốt, bao nhiêu em chưa đạt và điểm tập trung ở khoảng nào. Phổ điểm giúp nhận ra đề quá dễ, quá khó hay phân loại tốt, từ đó điều chỉnh kế hoạch ôn tập.</p><p>Công cụ đọc được cả cột điểm chép từ Excel lẫn danh sách gõ tay, chấp nhận dấu phẩy thập phân kiểu Việt Nam như 8,5 hay 7,25.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Dán điểm:</b> chọn hai cột Họ tên và Điểm trong Excel, sao chép rồi dán vào khung; hoặc chỉ gõ các điểm, mỗi điểm cách nhau bằng dấu cách hay xuống dòng.</li><li><b>Xem thống kê:</b> các chỉ số, tỉ lệ bốn mức và biểu đồ cột cập nhật ngay khi bạn sửa dữ liệu; chọn thang 100 nếu bài chấm theo thang trăm.</li><li><b>Lưu kết quả:</b> tải tệp CSV mở bằng Excel để đưa vào báo cáo, hoặc bấm In để có trang kết quả gọn gàng gửi tổ chuyên môn.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Độ lệch chuẩn lớn cho thấy lớp phân hóa mạnh; nên chia nhóm ôn tập theo mức thay vì ôn chung.</li><li>Nếu phần lớn điểm dồn ở khoảng 9–10, đề có thể đang dễ; dồn ở 3–5 thì nên xem lại độ khó hoặc thời lượng.</li><li>Khi chỉ ghi điểm, đừng dùng dấu phẩy để ngăn cách các điểm vì dấu phẩy được hiểu là phần thập phân.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Các mức Tốt, Khá, Đạt, Chưa đạt được tính thế nào?</summary><p>Tốt từ 8,0 trở lên, Khá từ 6,5 đến dưới 8,0, Đạt từ 5,0 đến dưới 6,5, Chưa đạt dưới 5,0 (thang 10). Đây là các mốc thường dùng khi tổng hợp kết quả bài kiểm tra.</p></details><details><summary>Dữ liệu điểm của học sinh có bị gửi lên mạng không?</summary><p>Không. Mọi phép tính chạy trong trình duyệt; danh sách chỉ được lưu tạm trên chính máy bạn để lần sau mở lại, và bạn có thể bấm Xóa hết bất cứ lúc nào.</p></details><details><summary>Điểm trung vị khác điểm trung bình ở chỗ nào?</summary><p>Trung vị là điểm đứng giữa khi xếp các bài từ thấp đến cao, ít bị ảnh hưởng bởi vài điểm quá cao hoặc quá thấp, nên phản ánh trình độ phổ biến của lớp sát hơn.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/tinh-diem-trung-binh"><span class="bieu" aria-hidden="true">📊</span><span><b>Tính điểm trung bình môn</b><small>Tính ĐTB môn theo Thông tư 22 và điểm cuối kỳ tối thiểu cần đạt để có 8,0 hoặc 6,5.</small></span></a><a class="ti-lq" href="/tien-ich/tron-de-trac-nghiem"><span class="bieu" aria-hidden="true">🔀</span><span><b>Trộn đề trắc nghiệm</b><small>Dán câu hỏi, chọn 2/4/6 mã đề, đảo câu và đáp án A/B/C/D, xuất bảng đáp án và bản in.</small></span></a><a class="ti-lq" href="/tien-ich/cham-diem-thi-dua"><span class="bieu" aria-hidden="true">🏆</span><span><b>Bảng chấm điểm thi đua</b><small>Tạo tổ, nhóm; cộng trừ điểm nhanh trên lớp, biểu đồ cột so sánh và lịch sử chấm điểm.</small></span></a><a class="ti-lq" href="/phieu-bai-tap"><span class="bieu" aria-hidden="true">🖨️</span><span><b>Phiếu bài tập in A4</b><small>Tạo và in phiếu tính nhẩm, Tiếng Việt, bảng cửu chương, từ vựng Tiếng Anh lớp 1–5 có đáp án.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MUC = [['Tốt', '#16a34a'], ['Khá', '#2563eb'], ['Đạt', '#f59e0b'], ['Chưa đạt', '#dc2626']], MAU = $('pdVao').value, DL = null;
+  var luu = TI.doc('pho-diem', null); if (luu) { $('pdVao').value = luu.v; $('pdThang').value = luu.t || '10'; }
+  /* cách chia mức (20/12/2026): THCS – THPT theo Thông tư 22 hoặc tiểu học theo khoảng điểm 9–10, 7–8, 5–6, dưới 5 */
+  var CHE = { tt22: { t: [8, 6.5, 5], l: [['Tốt', '≥ 8,0'], ['Khá', '6,5 – dưới 8,0'], ['Đạt', '5,0 – dưới 6,5'], ['Chưa đạt', 'dưới 5,0']] },
+              th: { t: [9, 7, 5], l: [['Điểm 9–10', '9 – 10'], ['Điểm 7–8', '7 – dưới 9'], ['Điểm 5–6', '5 – dưới 7'], ['Dưới 5', 'dưới 5']] } };
+  var PD3 = window.PD_MUC3 = [];
+  function datChe() {
+    var c = CHE[$('pdChe').value] || CHE.tt22; window.PD_NGUONG = c.t; PD3.length = 0;
+    c.l.forEach(function (x, i) { PD3.push([x[0], x[1], MUC[i][1]]); MUC[i][0] = x[0]; var el = $('pdL' + i); if (el) el.textContent = x[0] + ' (' + x[1] + ')'; });
+  }
+  window.PD_MUC_CUA = function (x, k) { var t = window.PD_NGUONG || [8, 6.5, 5]; return x >= t[0] * k ? 0 : x >= t[1] * k ? 1 : x >= t[2] * k ? 2 : 3; };
+  $('pdChe').value = (luu && luu.c) || 'tt22'; datChe();
+  $('pdChe').addEventListener('change', function () { datChe(); tinh(); });
+  function so(t) { t = t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN; }
+  function fm(x, k) { return (Math.round(x * Math.pow(10, k)) / Math.pow(10, k)).toLocaleString('vi-VN', { maximumFractionDigits: k }); }
+  function doc() {
+    var max = +$('pdThang').value, ds = [], bo = 0;
+    $('pdVao').value.replace(/\r/g, '').split('\n').forEach(function (d, i) {
+      d = d.trim(); if (!d) return;
+      if (/[A-Za-zÀ-ỹ]/.test(d)) {
+        var m = /(\d+(?:[.,]\d+)?)\s*$/.exec(d), ten = d.replace(/(\d+(?:[.,]\d+)?)\s*$/, '').replace(/[\t;:,|-]+\s*$/, '').trim();
+        var x = m ? so(m[1]) : NaN; if (!isNaN(x) && x <= max) ds.push({ ten: ten || ('Dòng ' + (i + 1)), d: x }); else bo++;
+      } else d.split(/[\s;|]+/).forEach(function (t) { var x = so(t); if (!isNaN(x) && x <= max) ds.push({ ten: '', d: x }); else if (t) bo++; });
+    });
+    return { ds: ds, bo: bo, max: max };
+  }
+  function tinh() {
+    TI.luu('pho-diem', { v: $('pdVao').value, t: $('pdThang').value, c: $('pdChe').value });
+    var r = doc(), a = r.ds.map(function (x) { return x.d; }), n = a.length, k = r.max / 10;
+    $('pdDoc').textContent = 'Đọc được ' + n + ' điểm' + (r.bo ? ', bỏ qua ' + r.bo + ' giá trị không hợp lệ hoặc vượt thang điểm.' : '.');
+    $('pdDoc').style.color = r.bo ? '#b45309' : '#15803d';
+    var tb = 0, sd = 0, tv = 0, mo = '–', cot = new Array(10).fill(0), muc = [0, 0, 0, 0];
+    if (n) {
+      tb = a.reduce(function (s, x) { return s + x; }, 0) / n;
+      sd = Math.sqrt(a.reduce(function (s, x) { return s + (x - tb) * (x - tb); }, 0) / n);
+      var sx = a.slice().sort(function (x, y) { return x - y; }); tv = n % 2 ? sx[(n - 1) / 2] : (sx[n / 2 - 1] + sx[n / 2]) / 2;
+      var dem = {}, best = 0; a.forEach(function (x) { dem[x] = (dem[x] || 0) + 1; });
+      Object.keys(dem).forEach(function (x) { if (dem[x] > best) { best = dem[x]; mo = [x]; } else if (dem[x] === best) mo.push(x); });
+      mo = best > 1 ? mo.map(function (x) { return fm(+x, 2); }).join('; ') : 'không có';
+      a.forEach(function (x) {
+        cot[Math.min(9, Math.floor(x / k))]++;
+        muc[PD_MUC_CUA(x, k)]++;
+      });
+    }
+    var tren = n ? a.filter(function (x) { return x >= 5 * k; }).length : 0;
+    var o = [['Số bài', n], ['Điểm trung bình', n ? fm(tb, 2) : '–'], ['Cao nhất', n ? fm(Math.max.apply(null, a), 2) : '–'], ['Thấp nhất', n ? fm(Math.min.apply(null, a), 2) : '–'],
+      ['Trung vị', n ? fm(tv, 2) : '–'], ['Độ lệch chuẩn', n ? fm(sd, 2) : '–'], ['Điểm xuất hiện nhiều nhất', mo], ['Từ ' + fm(5 * k, 1) + ' trở lên', n ? fm(tren * 100 / n, 1) + '%' : '–']];
+    $('pdSo').innerHTML = o.map(function (x) { return '<div><small>' + x[0] + '</small><b' + (String(x[1]).length > 8 ? ' style="font-size:16px"' : '') + '>' + x[1] + '</b></div>'; }).join('');
+    $('pdMuc').innerHTML = n ? muc.map(function (c, i) { var p = c * 100 / n; return c ? '<span style="width:' + p + '%;background:' + MUC[i][1] + '" title="' + MUC[i][0] + ': ' + c + '">' + (p >= 9 ? fm(p, 1) + '%' : '') + '</span>' : ''; }).join('') : '<span style="width:100%;background:#e2e8f0;color:#64748b">Chưa có dữ liệu</span>';
+    muc.forEach(function (c, i) { $('pdM' + i).textContent = c + (n ? ' (' + fm(c * 100 / n, 1) + '%)' : ''); });
+    var cao = Math.max.apply(null, cot) || 1;
+    $('pdCot').innerHTML = cot.map(function (c) { return '<div style="height:' + (c / cao * 100) + '%"><span>' + (c || '') + '</span></div>'; }).join('');
+    $('pdNhan').innerHTML = cot.map(function (_, i) { return '<span>' + fm(i * k, 0) + (i === 9 ? '–' + fm(10 * k, 0) : '–<' + fm((i + 1) * k, 0)) + '</span>'; }).join('');
+    var xep = r.ds.slice().sort(function (x, y) { return y.d - x.d; });
+    window.PD_KQ = { n: n, max: r.max, k: k, tb: tb, sd: sd, tv: tv, mo: mo, cot: cot, muc: muc, tren: tren, o: o, xep: xep, a: a }; document.dispatchEvent(new Event('pd-tinh'));
+    $('pdDs').innerHTML = '<thead><tr><th>Hạng</th><th>Học sinh</th><th>Điểm</th></tr></thead><tbody>' + xep.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + TI.e(x.ten || '—') + '</td><td>' + fm(x.d, 2) + '</td></tr>'; }).join('') + '</tbody>';
+    DL = { o: o, cot: cot, muc: muc, n: n, k: k, xep: xep };
+  }
+  $('pdVao').addEventListener('input', tinh); $('pdThang').addEventListener('change', tinh);
+  $('pdXoa').addEventListener('click', function () { $('pdVao').value = ''; tinh(); $('pdVao').focus(); });
+  $('pdMau').addEventListener('click', function () { $('pdVao').value = MAU; $('pdThang').value = '10'; tinh(); });
+  $('pdCsv').addEventListener('click', function () {
+    var d = [['Chỉ số', 'Giá trị']].concat(DL.o.map(function (x) { return [x[0], x[1]]; }));
+    d.push([]); d.push(['Mức', 'Số bài', 'Tỉ lệ (%)']); DL.muc.forEach(function (c, i) { d.push([MUC[i][0], c, DL.n ? fm(c * 100 / DL.n, 1) : 0]); });
+    d.push([]); d.push(['Khoảng điểm', 'Số bài']); DL.cot.forEach(function (c, i) { d.push([fm(i * DL.k, 0) + (i === 9 ? '-' + fm(10 * DL.k, 0) : '-<' + fm((i + 1) * DL.k, 0)), c]); });
+    d.push([]); d.push(['Hạng', 'Học sinh', 'Điểm']); DL.xep.forEach(function (x, i) { d.push([i + 1, x.ten, fm(x.d, 2)]); });
+    TI.taiXuong(new Blob(['﻿' + d.map(function (r) { return r.map(function (v) { v = String(v == null ? '' : v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'thong-ke-pho-diem.csv');
+  });
+  tinh();
+})();
+
+(function () {
+  var MUC = window.PD_MUC3 && window.PD_MUC3.length ? window.PD_MUC3 : [["Tốt", "≥ 8,0", "#16a34a"], ["Khá", "6,5 – dưới 8,0", "#2563eb"], ["Đạt", "5,0 – dưới 6,5", "#f59e0b"], ["Chưa đạt", "dưới 5,0", "#dc2626"]];
+  function fm(x, k) { return (Math.round(x * Math.pow(10, k)) / Math.pow(10, k)).toLocaleString('vi-VN', { maximumFractionDigits: k }); }
+  function phu(o) { return [o.lop ? 'Lớp ' + o.lop : '', o.bai].filter(Boolean).join(' · ') || 'Thống kê kết quả bài kiểm tra'; }
+  function homNay() { var d = new Date(); return 'Ngày ' + d.getDate() + ' tháng ' + (d.getMonth() + 1) + ' năm ' + d.getFullYear(); }
+  function trong(K, o) { K.hop(25, 80, 160, 40, 6, '#fff8f0', '#fdba74', .5); K.T('Chưa có điểm để thống kê', 105, 98, 6, { c: '#c2410c', a: 'center' }); K.T('Hãy dán danh sách điểm vào công cụ phía trên.', 105, 108, 4, { w: 500, f: 'v', c: '#334155', a: 'center' }); }
+  function baoCao(K, t, o) {
+    var den = o.den, kq = window.PD_KQ, xanh = den ? '#374151' : '#1f5fd9'; K.nen();
+    var y = K.dauTrang('BÁO CÁO PHỔ ĐIỂM', phu(o), { den: den, co: 14, m1: '#3b8cff', m2: '#1f5fd9' });
+    if (!kq || !kq.n) { trong(K, o); K.chan(null, den); return; }
+    /* ô số liệu 4 x 2 */
+    var w = 43.5, h = 17;
+    kq.o.forEach(function (x, i) {
+      var bx = 14 + (i % 4) * (w + 2.67), by = y + Math.floor(i / 4) * (h + 3), p = den ? K.XAM : K.P[i % 6];
+      K.hop(bx, by, w, h, 3.5, den ? '#fff' : p[2], den ? '#9ca3af' : null, .35);
+      K.T(x[0], bx + 4, by + 6, 2.9, { w: 600, f: 'v', c: '#475569', max: w - 8 });
+      K.T(x[1], bx + 4, by + 13.6, String(x[1]).length > 9 ? 4.2 : 6, { c: den ? '#111' : p[1], max: w - 8 });
+    });
+    y += 2 * h + 3 + 7;
+    K.T('Thang điểm ' + kq.max + (kq.max === 10 ? '' : ' (các mức quy đổi theo tỉ lệ thang 10)'), 14, y - 1, 3, { w: 600, f: 'v', c: '#64748b' });
+    /* biểu đồ cột */
+    y += 3; var ch = 64, cw = 182, cao = Math.max.apply(null, kq.cot.concat([1])), bw = cw / 10;
+    K.hop(14, y, cw, ch + 16, 4, '#fff', '#dbe7f7', .35);
+    K.T('Số bài theo khoảng điểm', 19, y + 7, 4, { c: '#10326b' });
+    var nen = y + ch + 6;
+    for (var g = 0; g <= 4; g++) { var gy = nen - (ch - 14) * g / 4; K.duong(18, gy, 192, gy, '#eef2f7', .25); }
+    kq.cot.forEach(function (c, i) {
+      var hh = c / cao * (ch - 14), bx = 14 + i * bw + 3, mau = den ? '#9ca3af' : K.gradDoc(nen - hh, hh, '#5aa2ff', '#1f5fd9');
+      if (c) { K.hop(bx, nen - hh, bw - 6, hh, 1.6, mau); K.T(c, bx + (bw - 6) / 2, nen - hh - 1.6, 3.6, { c: '#0f172a', a: 'center' }); }
+      K.T(fm(i * kq.k, 1) + (i === 9 ? '–' + fm(10 * kq.k, 1) : '–<' + fm((i + 1) * kq.k, 1)), bx + (bw - 6) / 2, nen + 5, 2.5, { w: 600, f: 'v', c: '#475569', a: 'center', max: bw - 1 });
+    });
+    y += ch + 22;
+    /* mức đánh giá */
+    K.T('Tỉ lệ theo mức đánh giá', 14, y + 2, 4, { c: '#10326b' }); y += 6;
+    var x = 14; kq.muc.forEach(function (c, i) { var ww = c / kq.n * 182; if (ww > 0) { K.hop(x, y, ww, 9, 0, den ? ['#374151', '#6b7280', '#9ca3af', '#d1d5db'][i] : MUC[i][2]); if (ww > 14) K.T(fm(c * 100 / kq.n, 1) + '%', x + ww / 2, y + 6.3, 3.3, { c: '#fff', a: 'center' }); } x += ww; });
+    K.R(14, y, 182, 9, 2); K.c.lineWidth = .3; K.c.strokeStyle = '#cbd5e1'; K.c.stroke();
+    y += 13;
+    var cot = [['Mức', 40], ['Khoảng điểm (thang 10)', 62], ['Số bài', 36], ['Tỉ lệ', 44]];
+    x = 14; K.hop(14, y, 182, 7.5, 2, den ? '#e5e7eb' : '#1f5fd9'); cot.forEach(function (c) { K.T(c[0], x + c[1] / 2, y + 5.2, 3.2, { c: den ? '#111' : '#fff', a: 'center' }); x += c[1]; }); y += 7.5;
+    MUC.forEach(function (m, i) {
+      var yy = y + i * 7.5; if (i % 2) K.hop(14, yy, 182, 7.5, 0, '#f6f9ff');
+      K.tron(22, yy + 3.75, 1.8, den ? ['#374151', '#6b7280', '#9ca3af', '#d1d5db'][i] : m[2]); K.T(m[0], 26, yy + 5, 3.4, { c: '#0f172a' });
+      K.T(m[1], 54 + 31, yy + 5, 3.2, { w: 600, f: 'v', c: '#334155', a: 'center' });
+      K.T(kq.muc[i], 116 + 18, yy + 5, 3.6, { c: '#0f172a', a: 'center' });
+      K.T(fm(kq.muc[i] * 100 / kq.n, 1) + '%', 152 + 22, yy + 5, 3.6, { c: den ? '#111' : m[2], a: 'center' });
+    });
+    y += 4 * 7.5 + 5;
+    var hg = Math.max(20, 279 - y);
+    K.ghiChu(14, y, 118, hg, 'Nhận xét, hướng điều chỉnh dạy học');
+    K.T(homNay(), 164, y + 6, 3.4, { w: 500, f: 'v', i: 1, c: '#475569', a: 'center' });
+    K.T('Người lập', 164, y + 13, 4, { c: '#10326b', a: 'center' });
+    if (o.nguoi) K.T(o.nguoi, 164, y + hg - 3, 4.2, { c: '#10326b', a: 'center', max: 60 });
+    K.chan(null, den);
+  }
+  var MOI = 40;
+  function xepHang(K, t, o) {
+    var den = o.den, kq = window.PD_KQ; K.nen();
+    var y = K.dauTrang('DANH SÁCH XẾP HẠNG', phu(o), { den: den, co: 13, m1: '#2fcf93', m2: '#0c9a6c' });
+    if (!kq || !kq.n) { trong(K, o); K.chan(null, den); return; }
+    var ds = kq.xep.slice(t.i * MOI * 2, t.i * MOI * 2 + MOI * 2), rh = 5.6, rong = ds.length <= MOI, w = rong ? 150 : 89, f = w / 89;
+    for (var c = 0; c < 2; c++) {
+      var x = rong ? 30 : 12 + c * (w + 8), yy = y, phan = ds.slice(c * MOI, c * MOI + MOI); if (!phan.length) break;
+      K.hop(x, yy, w, 7, 2, den ? '#e5e7eb' : '#0c9a6c');
+      [['Hạng', 7], ['Học sinh', 16], ['Điểm', 64], ['Mức', 80]].forEach(function (h) { K.T(h[0], x + (h[1] === 7 ? 7 : h[1] === 16 ? 16 : w - 89 + h[1]), yy + 4.9, 3.1, { c: den ? '#111' : '#fff', a: h[0] === 'Học sinh' ? 'left' : 'center' }); }); yy += 7;
+      phan.forEach(function (r, i) {
+        var hang = 1 + kq.xep.filter(function (z) { return z.d > r.d; }).length, mi = PD_MUC_CUA(r.d, kq.k);
+        if (i % 2) K.hop(x, yy, w, rh, 0, den ? '#f7f7f7' : '#f0fbf6');
+        K.T(hang, x + 7, yy + 4, 3.2, { c: '#64748b', a: 'center' });
+        K.T(r.ten || '—', x + 16, yy + 4, 3.2, { w: 600, f: 'v', c: '#0f172a', max: w - 49 });
+        K.T(fm(r.d, 2), x + w - 25, yy + 4, 3.6, { c: '#0f172a', a: 'center' });
+        K.hop(x + w - 17, yy + 1.1, 16, 3.6, 1.8, den ? '#fff' : MUC[mi][2], den ? '#6b7280' : null, .25); K.T(MUC[mi][0], x + w - 9, yy + 3.9, 2.5, { w: 700, f: 'v', c: den ? '#111' : '#fff', a: 'center' });
+        yy += rh;
+      });
+    }
+    K.chan(null, den);
+  }
+  /* ---------- Phiếu báo điểm cắt rời (10/12): 8 phiếu mỗi trang, gửi về gia đình ---------- */
+  function phieuDiem(K, t, o) {
+    var den = o.den, kq = window.PD_KQ, c = K.c; K.nen();
+    if (!kq || !kq.n) { K.T('Chưa có điểm. Dán danh sách “Tên – điểm” ở công cụ phía trên.', 105, 60, 4.4, { w: 600, f: 'v', c: '#94a3b8', a: 'center' }); return; }
+    var ds = kq.xep.slice(t.i * 8, t.i * 8 + 8), W = 93, H = 68, X0 = 8, Y0 = 8;
+    K.duong(105, 4, 105, 293, '#9ca3af', .25, [2, 1.5]);
+    for (var r = 1; r < 4; r++) K.duong(4, Y0 + r * (H + 4) - 2, 206, Y0 + r * (H + 4) - 2, '#9ca3af', .25, [2, 1.5]);
+    ds.forEach(function (rr, k) {
+      var X = X0 + (k % 2) * (W + 8), Y = Y0 + Math.floor(k / 2) * (H + 4), hang = 1 + kq.xep.filter(function (z) { return z.d > rr.d; }).length, mi = PD_MUC_CUA(rr.d, kq.k), m = den ? ['#555', '#eee'] : [MUC[mi][2], '#f0fbf6'];
+      K.hop(X, Y, W, H, 4, '#fff', den ? '#777' : '#9ad9c4', .5); K.hop(X, Y, W, 9, 4, den ? '#e5e7eb' : '#0c9a6c'); K.hop(X, Y + 5, W, 4, 0, den ? '#e5e7eb' : '#0c9a6c');
+      K.T('PHIẾU BÁO ĐIỂM', X + 4, Y + 6.3, 3.6, { c: den ? '#111' : '#fff' }); K.T(o.lop ? 'Lớp ' + o.lop : '', X + W - 4, Y + 6.3, 3.2, { w: 700, f: 'v', c: den ? '#111' : '#d1fae5', a: 'right', max: 36 });
+      K.T(o.bai || 'Bài kiểm tra', X + 4, Y + 15, 3, { w: 700, f: 'v', c: '#475569', max: W - 8 });
+      K.T('Họ và tên:', X + 4, Y + 22, 3.2, { w: 700, f: 'v', c: '#1f2937' }); K.T(rr.ten || '………………………', X + 22, Y + 22, 4, { c: den ? '#111' : '#1d4ed8', max: W - 28 });
+      K.hop(X + 4, Y + 27, 34, 22, 3, den ? '#f3f3f3' : m[1], den ? '#999' : m[0], .4);
+      K.T('Điểm', X + 21, Y + 32.5, 2.8, { w: 700, f: 'v', c: '#64748b', a: 'center' }); K.T(fm(rr.d, 2), X + 21, Y + 45, 10, { c: den ? '#111' : m[0], a: 'center' });
+      K.T('Mức: ' + MUC[mi][0], X + 42, Y + 33, 3.3, { w: 700, f: 'v', c: den ? '#111' : m[0] });
+      K.T('Xếp hạng: ' + hang + '/' + kq.n, X + 42, Y + 39.5, 3.1, { w: 600, f: 'v', c: '#334155' });
+      K.T('Điểm TB lớp: ' + fm(kq.tb, 2) + '   ·   Cao nhất: ' + fm(kq.max, 2), X + 42, Y + 46, 2.9, { w: 600, f: 'v', c: '#334155', max: W - 46 });
+      K.T('Nhận xét:', X + 4, Y + 55, 3, { w: 700, f: 'v', c: '#1f2937' }); K.duong(X + 20, Y + 56, X + W - 4, Y + 56, '#cbd5e1', .22, [.8, .9]); K.duong(X + 4, Y + 61.5, X + W - 4, Y + 61.5, '#cbd5e1', .22, [.8, .9]);
+      K.T('Phụ huynh kí: ……………………', X + W - 4, Y + 66, 2.8, { w: 600, f: 'v', c: '#475569', a: 'right' });
+    });
+    K.chan('Cắt theo nét đứt');
+  }
+  var dk = TIIN.tao({
+    ma: 'pk',
+    mau: [
+      { id: 'bao-cao', trang: function () { return [{}]; }, ve: baoCao, ghi: 'Số liệu lấy từ danh sách điểm đang nhập ở trên và tự cập nhật khi sửa.' },
+      { id: 'phieu', khung: [3.5, 293.5], trang: function () { var n = window.PD_KQ ? Math.max(1, Math.ceil(window.PD_KQ.n / 8)) : 1; return Array.from({ length: n }, function (_, i) { return { i: i, n: n }; }); }, ve: phieuDiem, ghi: 'Mỗi em một phiếu nhỏ ghi điểm, mức, xếp hạng và điểm trung bình lớp; cắt rời gửi về gia đình.' },
+      { id: 'xep-hang', trang: function () { var n = window.PD_KQ ? Math.max(1, Math.ceil(window.PD_KQ.n / (MOI * 2))) : 1; return Array.from({ length: n }, function (_, i) { return { i: i, n: n }; }); }, ve: xepHang, ghi: 'Học sinh bằng điểm cùng hạng. 80 em mỗi trang.' }
+    ],
+    doc: function () { var kq = window.PD_KQ; return { lop: (TIIN.gt('pkLop') || '').trim(), bai: (TIIN.gt('pkBai') || '').trim(), nguoi: (TIIN.gt('pkNguoi') || '').trim(), den: TIIN.gt('pkMauIn') === 'den', kq: kq ? kq.n + ':' + kq.tb : '' }; },
+    tenTep: function (o, m) { return { 'bao-cao': 'bao-cao-pho-diem', phieu: 'phieu-bao-diem' }[m] || 'danh-sach-xep-hang'; }
+  });
+  var hen; document.addEventListener('pd-tinh', function () { clearTimeout(hen); hen = setTimeout(dk.ve, 400); });
+  /* nút In kết quả ở khung công cụ: in mẫu Báo cáo phổ điểm của khối này (một tờ A4), không in cả trang web */
+  document.getElementById('pdIn1').addEventListener('click', function () { document.querySelector('#pkIn [data-mau="bao-cao"]').click(); document.getElementById('pkInNgay').click(); });
+})();
+
+</script>
+</body>
+</html>

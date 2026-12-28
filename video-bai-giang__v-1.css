@@ -1,0 +1,111 @@
+/* Góc Học Tập – hộp "Video bài giảng" dùng chung (19/12/2026), đi kèm video-bai-giang.js */
+
+/* ---------- Nút "Video bài giảng" ở dòng bài Toán 1–5 (cùng cỡ nút "Làm bài tập ngay") ---------- */
+.t1-btn-vid{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 5px;border-radius:999px;
+  border:1.5px solid #fecdd3;background:linear-gradient(180deg,#fff,#fff1f2);color:#be123c;cursor:pointer;
+  font-family:"Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:700;white-space:nowrap;transition:.14s}
+.t1-btn-vid:hover{border-color:#fb7185;background:#ffe4e6;color:#9f1239}
+.t1-btn-vid:focus-visible{outline:3px solid #fda4af;outline-offset:2px}
+.t1-btn-vid-ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:linear-gradient(180deg,#fb7185,#e11d48);color:#fff;box-shadow:0 2px 5px rgba(225,29,72,.35)}
+.t1-btn-vid-ic svg{width:12px;height:12px;margin-left:1.5px}
+.t1-vid-ngan{display:none}
+@media (min-width:1440px){
+  .t1-btn-vid{height:36px;padding:0 15px 0 6px;font-size:13px}
+  .t1-btn-vid-ic{width:25px;height:25px}
+}
+/* Điện thoại: ngôi sao yêu thích lên góc phải dòng bài, ba nút còn lại xếp một hàng, nút làm bài giãn ra lấp chỗ trống */
+@media (max-width:540px){
+  .t1-vid-dai{display:none}
+  .t1-vid-ngan{display:inline}
+  .t1-btn-vid{padding:0 11px 0 5px}
+  .t1-row{position:relative}
+  .t1-row-act .t1-yt{position:absolute;top:7px;right:7px;width:30px;height:30px;font-size:16px}
+  .t1-row-nd{padding-right:30px}
+  .t1-row-act .t1-btn-hoc[data-bai]{flex:1 1 auto;min-width:0}
+  .t1-row-act .t1-btn-vid,.t1-row-act .t1-btn-nc{flex:none}
+}
+@media (max-width:380px){
+  .t1-vid-ngan{display:none}
+  .t1-btn-vid{width:34px;padding:0;justify-content:center}
+}
+@media (max-width:340px){
+  .t1-row-act .t1-btn-hoc[data-bai],.t1-row-act .t1-btn-nc{padding:0 8px}
+}
+
+/* ---------- Hộp xem video ---------- */
+html.vbg-dang-mo,html.vbg-dang-mo body{overflow:hidden}
+.vbg-phu{position:fixed;inset:0;z-index:100030;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(10,24,52,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:vbgHien .16s ease-out}
+@keyframes vbgHien{from{opacity:0}to{opacity:1}}
+.vbg-hop{width:min(980px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:24px;
+  box-shadow:0 24px 60px rgba(8,30,70,.35);padding:16px 18px 16px;font-family:"Be Vietnam Pro",sans-serif;color:#10264d;
+  animation:vbgLen .2s cubic-bezier(.2,.8,.3,1)}
+@keyframes vbgLen{from{transform:translateY(14px) scale(.985);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.vbg-phu,.vbg-hop{animation:none}}
+
+.vbg-dau{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.vbg-dau-ic{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(180deg,#fb7185,#e11d48);box-shadow:0 4px 10px rgba(225,29,72,.3)}
+.vbg-dau-ic svg{width:24px;height:24px}
+.vbg-dau-chu{flex:1;min-width:0}
+.vbg-dau-chu small{display:block;font-size:12.5px;font-weight:700;color:#e11d48;letter-spacing:.2px}
+.vbg-dau-chu b{display:block;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-size:clamp(19px,2.2vw,25px);font-weight:800;
+  line-height:1.2;color:#0f2a5f;overflow-wrap:anywhere}
+.vbg-dong{width:40px;height:40px;border-radius:50%;flex:none;border:1.5px solid #dbe6f3;background:#f4f8fd;color:#334a6e;
+  font-size:17px;font-weight:800;cursor:pointer;transition:.14s}
+.vbg-dong:hover{background:#e7f0fb;border-color:#b9cfe9}
+
+.vbg-khung{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0f172a;
+  box-shadow:0 10px 26px rgba(15,23,42,.2)}
+.vbg-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbg-bia{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#0f172a;display:block}
+.vbg-bia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .15s,transform .3s}
+.vbg-bia:hover img{opacity:1;transform:scale(1.015)}
+.vbg-play{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#fb7185,#e11d48);color:#fff;border:5px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .15s}
+.vbg-play svg{width:38px;height:38px;margin-left:4px}
+.vbg-bia:hover .vbg-play{transform:scale(1.06)}
+.vbg-bia:focus-visible{outline:4px solid #fda4af;outline-offset:-4px}
+.vbg-bia-ten{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;text-align:left;color:#fff;font-weight:700;font-size:15px;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))}
+
+.vbg-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vbg-chip{min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid #cfdbea;background:#fff;color:#334155;cursor:pointer;
+  font:700 13.5px/1.25 "Be Vietnam Pro",sans-serif;text-align:left;transition:.14s}
+.vbg-chip:hover{border-color:#fb7185;color:#be123c}
+.vbg-chip.on,.vbg-chip.on:hover{background:#e11d48;border-color:#e11d48;color:#fff;box-shadow:0 3px 9px rgba(225,29,72,.3)}
+
+.vbg-chan{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:12px}
+.vbg-dem{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 220px}
+.vbg-dem b{font-size:15px;color:#0f2a5f}
+.vbg-dem span{font-size:12.5px;font-weight:700;color:#64748b;white-space:nowrap}
+.vbg-nut{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.vbg-btn{height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #cfdbea;background:#fff;color:#1e3a6e;cursor:pointer;
+  font:700 14px/1 "Be Vietnam Pro",sans-serif;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:.14s}
+.vbg-btn:hover:not(:disabled){background:#eff6ff;border-color:#93c5fd}
+.vbg-btn:disabled{opacity:.4;cursor:default}
+.vbg-lam{border:0;color:#fff;background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 4px 12px rgba(2,132,199,.35);padding:0 20px}
+.vbg-lam:hover:not(:disabled){background:linear-gradient(180deg,#38bdf8,#0284c7);filter:brightness(1.07)}
+.vbg-lam svg{width:18px;height:18px}
+
+/* Điện thoại: hộp sát mép, hàng tiết kéo ngang, nút dưới cùng chia đều */
+@media (max-width:600px){
+  .vbg-phu{padding:0;align-items:flex-end}
+  .vbg-hop{border-radius:22px 22px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));max-height:96%}
+  .vbg-dau{gap:10px;margin-bottom:10px}
+  .vbg-dau-ic{width:36px;height:36px;border-radius:12px}
+  .vbg-dau-ic svg{width:20px;height:20px}
+  .vbg-dau-chu b{font-size:19px}
+  .vbg-dong{width:36px;height:36px}
+  .vbg-khung{border-radius:14px}
+  .vbg-play{width:68px;height:68px;margin:-34px 0 0 -34px;border-width:4px}
+  .vbg-play svg{width:30px;height:30px}
+  .vbg-chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin;margin-top:10px}
+  .vbg-chip{flex:none;white-space:nowrap}
+  .vbg-chan{margin-top:10px}
+  .vbg-dem{flex-basis:100%}
+  .vbg-nut{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vbg-btn{justify-content:center;padding:0 10px;font-size:13.5px}
+  .vbg-lam{grid-column:1/-1;height:46px;font-size:15px}
+}

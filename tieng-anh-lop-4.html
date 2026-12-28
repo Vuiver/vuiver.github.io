@@ -1,0 +1,3994 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>/* Chuẩn hoá số điện thoại VN: bỏ dấu cách, chấm, gạch; +84/84 → 0 (dùng chung mọi môn) */
+function chuanSdtVN(v){var s=String(v||'').replace(/[^0-9]/g,'');if(/^84\d{9}$/.test(s))s='0'+s.slice(2);else if(/^840\d{9}$/.test(s))s=s.slice(2);else if(/^\d{9}$/.test(s)&&s.charAt(0)!=='0')s='0'+s;return s;}</script>
+<meta charset="utf-8">
+<script>/* CHẾ ĐỘ NHẸ CHO MÁY YẾU (25/11): bật lớp html.may-yeu để tắt kính mờ và hiệu ứng lặp vô hạn.
+   Dùng chung khoá 'toan-may-yeu' với Toán và Luyện nghe: máy đã đo yếu ở trang nào thì mọi trang đều nhẹ.
+   Bật khi: ?nhe=1 | máy đã đo yếu lần trước | CPU<=2 nhân | RAM<=2GB | trình duyệt cũ (không hỗ trợ :has).
+   ?nhe=0 để ép chế độ đầy đủ. Sau khi tải xong còn đo FPS 2 giây, dưới 40 hình/giây thì tự bật. */
+(function(){try{var d=document.documentElement,n=navigator,K='toan-may-yeu',q=(location.search.match(/[?&]nhe=([01])/)||[])[1];
+if(q){localStorage.setItem(K,q);}var ls=localStorage.getItem(K);
+var cu=!(window.CSS&&CSS.supports&&CSS.supports('selector(:has(*))'));
+var yeu=ls==='1'||(ls!=='0'&&((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceMemory<=2)||cu));
+if(yeu){d.classList.add('may-yeu');return;}if(ls==='0')return;
+addEventListener('load',function(){setTimeout(function(){if(document.visibilityState!=='visible')return;
+var dem=0,bd=performance.now();function f(t){dem++;if(t-bd<2000){requestAnimationFrame(f);return;}
+if(document.visibilityState!=='visible')return;var fps=dem*1000/(t-bd);
+if(fps<40){d.classList.add('may-yeu');try{localStorage.setItem(K,'1')}catch(e){}}}requestAnimationFrame(f);},800);});
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Anh lớp 4 Global Success – 20 Unit | Góc Học Tập</title>
+<meta name="description" content="Học Tiếng Anh lớp 4 Global Success: 20 Unit và các bài Review, video từng Unit, luyện nghe từ vựng, mẫu câu, bài tập chấm sao ngay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nen1:#0a46c9; --nen2:#0631a0; --nen3:#041c66;
+  --vien:rgba(120,200,255,.55); --vien-sang:rgba(160,225,255,.9);
+  --kinh:linear-gradient(180deg,rgba(40,120,255,.55),rgba(8,50,160,.75));
+  --the:linear-gradient(180deg,rgba(16,60,170,.75),rgba(6,35,115,.88));
+  --chu:#fff; --mo:#cfe2ff; --vang:#ffd84d; --vang2:#ffb000;
+  --xanh:#1e6bff; --xanh-nhat:#38bdf8; --la:#16a34a; --la-sang:#22c55e;
+  --do:#ef4444; --tim:#a855f7;
+  --bo-goc:18px;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;color:var(--chu);min-height:100vh;
+  background:
+    radial-gradient(60% 40% at 50% 0%,rgba(80,170,255,.45),transparent 70%),
+    radial-gradient(120% 90% at 50% 10%,#0d5cf0 0%,var(--nen1) 35%,var(--nen2) 70%,var(--nen3) 100%) fixed;
+  background-color:var(--nen2);
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.disp{font-family:"Baloo 2",sans-serif;font-weight:800}
+.an{display:none!important}
+img{max-width:100%;height:auto;display:block}
+
+/* ============ ĐẦU TRANG ============ */
+.dau{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);background:rgba(4,28,102,.85);border-bottom:1.5px solid var(--vien);box-shadow:0 8px 24px rgba(0,10,50,.4)}
+.dau-trong{max-width:1440px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.dau-trai{display:flex;align-items:center;gap:12px;flex:none}
+.nut-ve{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1.5px solid var(--vien);font-weight:700;font-size:13.5px;
+  color:#fff;text-decoration:none;transition:all .2s;
+}
+.nut-ve:hover{background:rgba(255,255,255,.24);border-color:var(--vang);transform:translateX(-2px)}
+.ten-app{display:flex;align-items:center;gap:8px;font-size:22px;letter-spacing:.3px;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.ten-app .not{font-size:24px;filter:drop-shadow(0 0 6px var(--xanh-nhat))}
+.ten-app .badge-gs{
+  font-size:11px;font-weight:800;background:linear-gradient(135deg,#ff5252,#ff7b00);
+  color:#fff;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;
+}
+.dau-giua{margin:0 auto;display:flex;align-items:center;gap:10px}
+.tong-sao-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,216,77,.25),rgba(255,176,0,.15));
+  border:1.5px solid var(--vang);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;color:var(--vang);
+  box-shadow:0 0 16px rgba(255,216,77,.3);
+}
+.tong-sao-badge .sao-icon{font-size:18px;filter:drop-shadow(0 0 4px var(--vang2))}
+
+.dau-phai{display:flex;align-items:center;gap:10px;flex:none}
+.nut-am{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);border:1.5px solid var(--vien);font-size:18px;transition:all .2s;
+}
+.nut-am:hover{background:rgba(255,255,255,.2);transform:scale(1.08)}
+.nut-am.tat{opacity:.55;filter:grayscale(1)}
+.nut-menu-dt{display:none;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);border:1.5px solid var(--vien);align-items:center;justify-content:center}
+.nut-menu-dt svg{width:22px;height:22px;stroke:#fff}
+
+/* ============ KHUNG CHÍNH (2 CỘT) ============ */
+.khung{max-width:1440px;margin:18px auto 0;padding:0 18px;display:grid;grid-template-columns:350px 1fr;gap:20px;align-items:start}
+
+/* ============ CỘT TRÁI: DANH SÁCH UNIT ============ */
+.cot-trai{
+  background:var(--the);border:1.5px solid var(--vien);border-radius:var(--bo-goc);
+  padding:14px;box-shadow:0 12px 30px rgba(0,10,50,.5);backdrop-filter:blur(10px);
+  position:sticky;top:74px;max-height:calc(100vh - 94px);display:flex;flex-direction:column;gap:10px;
+}
+.ct-tieu-de{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 8px;border-bottom:1px solid rgba(160,225,255,.2)}
+.ct-tieu-de h2{margin:0;font-size:17px;font-weight:800;color:var(--vang);display:flex;align-items:center;gap:8px}
+.ct-tieu-de .so-bai{font-size:12px;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:99px;color:var(--mo)}
+
+.ct-loc{display:flex;gap:6px}
+.tab-hk{
+  flex:1;padding:6px 0;text-align:center;border-radius:8px;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.08);color:var(--mo);transition:all .2s;
+}
+.tab-hk.active{background:linear-gradient(180deg,#1e6bff,#0b3fb8);color:#fff;box-shadow:0 2px 8px rgba(30,107,255,.5)}
+
+.ds-unit{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:7px;padding-right:4px;max-height:100%}
+.ds-unit::-webkit-scrollbar{width:5px}
+.ds-unit::-webkit-scrollbar-thumb{background:rgba(120,200,255,.35);border-radius:4px}
+
+.the-unit{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  background:rgba(6,30,100,.55);border:1.5px solid rgba(120,200,255,.2);
+  transition:all .2s cubic-bezier(.2,.8,.4,1);position:relative;text-align:left;
+}
+.the-unit:hover{
+  background:rgba(14,60,180,.6);border-color:var(--vien-sang);transform:translateX(3px);
+}
+.the-unit.active{
+  background:linear-gradient(135deg,rgba(30,107,255,.7),rgba(11,63,184,.9));
+  border-color:var(--vang);box-shadow:0 4px 18px rgba(30,107,255,.4),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.the-unit.da-xong{
+  border-color:rgba(74,222,128,.5);
+}
+.the-unit .so-tron{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,#0a46c9,#041c66);border:1.5px solid var(--vien);
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;color:#fff;
+}
+.the-unit.active .so-tron{background:linear-gradient(135deg,#ffd84d,#ff9900);color:#041c66;border-color:#fff}
+.the-unit .tt-unit{flex:1;min-width:0}
+.the-unit .ten{font-weight:700;font-size:13.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.the-unit .phu{font-size:11.5px;color:var(--mo);display:flex;align-items:center;gap:6px;margin-top:2px}
+.the-unit .phu .phonics{
+  background:rgba(255,216,77,.2);color:var(--vang);padding:1px 5px;border-radius:4px;font-weight:700;font-size:10.5px;
+}
+.the-unit .sao-unit{display:flex;gap:2px;font-size:12px;color:rgba(255,255,255,.25);flex:none}
+.the-unit .sao-unit .on{color:var(--vang);filter:drop-shadow(0 0 3px var(--vang2))}
+
+/* ============ CỘT PHẢI: KHU VỰC HỌC TẬP ============ */
+.cot-phai{display:flex;flex-direction:column;gap:18px}
+
+/* Thanh chuyển tab */
+.thanh-tab{
+  display:flex;gap:10px;background:var(--the);border:1.5px solid var(--vien);
+  border-radius:var(--bo-goc);padding:8px;box-shadow:0 8px 20px rgba(0,10,50,.35);
+}
+.tab-nut{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;border-radius:12px;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:16px;
+  color:var(--mo);background:transparent;transition:all .25s ease;
+}
+.tab-nut:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab-nut.active{
+  background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff;
+  box-shadow:0 4px 14px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.tab-nut .badge-tab{
+  font-size:12px;font-weight:800;background:var(--vang);color:#041c66;
+  padding:2px 8px;border-radius:99px;
+}
+
+/* ============ TAB 1: KHUNG VIDEO ============ */
+.video-wrap { position: relative; }
+.video-cho { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 18px; background: linear-gradient(135deg, #0f2e72, #1e6bff); color: #fff; border-radius: inherit; z-index: 3; }
+.video-cho.an { display: none; }
+.video-cho .vc-icon { font-size: 46px; line-height: 1; }
+.video-cho b { font-size: 18px; color: #ffd84d; }
+.video-cho p { margin: 0; font-size: 14px; opacity: .92; }
+.khung-video-card{
+  background:var(--the);border:1.5px solid var(--vien);border-radius:var(--bo-goc);
+  overflow:hidden;box-shadow:0 14px 34px rgba(0,10,50,.5);backdrop-filter:blur(10px);
+}
+.video-header{
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(120,200,255,.2);background:rgba(6,30,100,.5);
+}
+.vh-trai h1{margin:0;font-size:20px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px}
+.vh-trai .vh-sub{margin-top:3px;font-size:13px;color:var(--mo)}
+.vh-phai{display:flex;align-items:center;gap:10px}
+.nut-lam-ngay{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(180deg,#ffd84d,#f59e0b);color:#041c66;font-family:"Baloo 2",sans-serif;
+  font-weight:800;font-size:15px;box-shadow:0 4px 16px rgba(245,158,11,.4);
+  transition:all .2s cubic-bezier(.2,.8,.4,1);animation:pulsate 2s infinite;
+}
+@keyframes pulsate{0%,100%{transform:scale(1)}50%{transform:scale(1.05);box-shadow:0 0 20px rgba(255,216,77,.7)}}
+.nut-lam-ngay:hover{transform:scale(1.08);background:linear-gradient(180deg,#ffe17d,#fbbf24)}
+
+.video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000}
+.video-wrap iframe, .video-wrap #playerContainer{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+
+/* Thanh điều khiển video */
+.video-controls-bar{
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(4,20,70,.8);border-top:1px solid rgba(120,200,255,.15);flex-wrap:wrap;
+}
+.vc-trai{display:flex;align-items:center;gap:10px}
+.btn-ctrl{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1.5px solid var(--vien);font-size:13px;font-weight:700;
+  transition:all .2s;color:#fff;
+}
+.btn-ctrl:hover{background:rgba(255,255,255,.2);border-color:var(--vang);transform:translateY(-1px)}
+.vc-phai{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vc-time{font-size:13px;color:var(--mo);font-weight:600}
+.vc-che-do-nghe{
+  display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;
+  background:rgba(2,14,55,.85);border:1.5px solid var(--vien);
+}
+.nut-che-do-nghe{
+  padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
+  color:var(--mo);background:transparent;transition:all .2s;white-space:nowrap;
+}
+.nut-che-do-nghe:hover{color:#fff}
+.nut-che-do-nghe.active{
+  background:linear-gradient(180deg,#ffd84d,#f59e0b);color:#041c66;
+  box-shadow:0 2px 10px rgba(245,158,11,.45);font-weight:800;
+}
+
+/* Hộp thông báo hoàn thành video */
+.modal-xong-video{
+  margin:14px 18px 0;padding:14px 18px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(22,163,74,.3),rgba(6,35,115,.7));
+  border:1.5px solid var(--la-sang);display:flex;align-items:center;justify-content:space-between;gap:14px;
+  animation:fadeDown .35s ease-out;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.mxv-trai{display:flex;align-items:center;gap:12px}
+.mxv-icon{font-size:32px;filter:drop-shadow(0 0 8px var(--la-sang))}
+.mxv-chu b{font-size:15px;color:#fff;display:block}
+.mxv-chu p{margin:2px 0 0;font-size:12.5px;color:var(--mo)}
+
+/* Từ vựng nhanh của Unit */
+.tu-vung-box{padding:18px;background:rgba(6,30,100,.35)}
+.tv-tieu-de{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;color:var(--vang);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.tv-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.the-tu{
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  border:1.5px solid rgba(120,200,255,.25);border-radius:14px;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  transition:all .2s;cursor:pointer;
+}
+.the-tu:hover{background:rgba(255,255,255,.15);border-color:var(--vang);transform:translateY(-2px)}
+.the-tu .tu-anh{font-family:"Baloo 2",sans-serif;font-size:18px;font-weight:800;color:#fff}
+.the-tu .tu-viet{font-size:12px;color:var(--mo)}
+.the-tu .nut-doc{
+  width:32px;height:32px;border-radius:50%;background:rgba(30,107,255,.4);
+  border:1px solid var(--vien);display:grid;place-items:center;font-size:14px;color:#fff;flex:none;
+}
+.the-tu:hover .nut-doc{background:var(--vang);color:#041c66}
+
+/* ============ TAB 2: KHU VỰC BÀI TẬP SGK ============ */
+.khung-bai-tap{
+  background:var(--the);border:1.5px solid var(--vien);border-radius:var(--bo-goc);
+  padding:22px;box-shadow:0 14px 34px rgba(0,10,50,.5);backdrop-filter:blur(10px);
+  position:relative;min-height:540px;display:flex;flex-direction:column;
+}
+.bt-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:16px;border-bottom:1.5px solid rgba(120,200,255,.2);margin-bottom:20px;
+}
+.bth-trai h2{margin:0;font-size:22px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.bth-trai p{margin:4px 0 0;font-size:13px;color:var(--mo)}
+.tien-do-cau{display:flex;align-items:center;gap:6px}
+.cham-cau{
+  width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.2);
+  border:1.5px solid var(--vien);transition:all .3s ease;
+}
+.cham-cau.active{background:var(--vang);border-color:#fff;box-shadow:0 0 10px var(--vang);transform:scale(1.2)}
+.cham-cau.dung{background:var(--la-sang);border-color:#fff;box-shadow:0 0 8px var(--la-sang)}
+.cham-cau.sai{background:var(--do);border-color:#fff}
+
+/* Hộp câu hỏi */
+.hop-cau-hoi{flex:1;display:flex;flex-direction:column;gap:18px}
+
+@keyframes popSuccess{0%{transform:scale(.95)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ============ MÀN HÌNH KẾT QUẢ / CHẤM SAO ============ */
+.man-ket-qua{
+  text-align:center;padding:30px 20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;animation:fadeDown .4s ease-out;
+}
+.mq-vuong-mien{font-size:52px;filter:drop-shadow(0 0 16px var(--vang2));animation:bounce 1.5s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.mq-tieu-de{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:32px;color:var(--vang);margin:0}
+.mq-sao-hang{display:flex;gap:12px;font-size:54px;margin:8px 0}
+.mq-sao-hang span{
+  color:rgba(255,255,255,.2);filter:grayscale(1);transform:scale(.7);
+  transition:all .5s cubic-bezier(.175,.885,.32,1.275);
+}
+.mq-sao-hang span.on{
+  color:var(--vang);filter:drop-shadow(0 0 14px var(--vang2)) grayscale(0);
+  transform:scale(1.15);animation:saoNo .6s ease-out;
+}
+@keyframes saoNo{0%{transform:scale(0) rotate(-60deg)}80%{transform:scale(1.3) rotate(15deg)}100%{transform:scale(1.15) rotate(0)}}
+
+.mq-thong-ke{
+  background:rgba(6,30,100,.6);border:1.5px solid var(--vien);border-radius:16px;
+  padding:14px 28px;display:flex;gap:24px;font-size:15px;color:var(--mo);
+}
+.mq-thong-ke b{color:#fff;font-size:18px;display:block}
+.mq-cac-nut{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.btn-action{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;transition:all .2s;
+}
+.btn-action.lam-lai{background:rgba(255,255,255,.15);border:1.5px solid var(--vien);color:#fff}
+.btn-action.lam-lai:hover{background:rgba(255,255,255,.25);transform:scale(1.05)}
+.btn-action.tiep-theo{
+  background:linear-gradient(180deg,#ffd84d,#f59e0b);color:#041c66;
+  box-shadow:0 4px 18px rgba(245,158,11,.5);
+}
+.btn-action.tiep-theo:hover{transform:scale(1.06);background:linear-gradient(180deg,#ffe17d,#fbbf24)}
+
+/* Canvas pháo hoa / confetti */
+#canvasConfetti{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:999}
+
+/* ============ RESPONSIVE (MÀN HÌNH NHỎ) ============ */
+@media(max-width:1024px){
+  .khung{grid-template-columns:300px 1fr;padding:0 12px;gap:14px}
+}
+@media(max-width:820px){
+  .dau-giua{display:none}
+  .nut-menu-dt{display:flex}
+  .khung{grid-template-columns:1fr;margin-top:12px}
+  .cot-trai{
+    position:fixed;top:60px;left:0;width:86%;max-width:340px;height:calc(100vh - 60px);
+    z-index:150;transform:translateX(-105%);transition:transform .3s ease-out;box-shadow:8px 0 24px rgba(0,0,0,.6);
+  }
+  .cot-trai.mo{transform:translateX(0)}
+  .overlay-dt{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:140;display:none}
+  .overlay-dt.mo{display:block}
+  .the-cd-dt{display:flex}
+}
+
+@keyframes nhapNhayFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.03); }
+}
+
+/* =====================================================================
+   MOBILE RESPONSIVE CHO TOÀN BỘ GIAO DIỆN VÀ VIEW BÀI GIẢNG / BÀI TẬP
+   ===================================================================== */
+html, body {
+  overflow-x: hidden !important;
+  width: 100%;
+}
+.tab-chu-ngan { display: none; }
+.nut-dong-sidebar { display: none; }
+.thanh-unit-dt { display: none; }
+
+/* ============ TỐI ƯU VỪA KHÍT MÀN HÌNH MÁY TÍNH (DESKTOP / LAPTOP) ============ */
+@media (min-width: 861px) {
+  body { padding-bottom: 10px; }
+  .dau-trong { max-width: 1440px; padding: 6px 18px; }
+  .ten-app { font-size: 19px; }
+  .tong-sao-badge { padding: 4px 12px; font-size: 14px; }
+  .nut-am { width: 34px; height: 34px; font-size: 16px; }
+
+  .khung {
+    max-width: 1440px;
+    margin: 8px auto 0;
+    padding: 0 18px;
+    grid-template-columns: 300px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .cot-trai {
+    top: 54px;
+    height: calc(100vh - 64px);
+    max-height: calc(100vh - 64px);
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .ct-tieu-de { padding: 2px 4px 6px; }
+  .ct-tieu-de h2 { font-size: 15.5px; }
+  .tab-hk { padding: 5px 0; font-size: 11.5px; }
+  .the-unit { padding: 7px 10px; gap: 8px; border-radius: 10px; }
+  .the-unit .so-tron { width: 32px; height: 32px; font-size: 14px; border-radius: 8px; }
+  .the-unit .ten { font-size: 13px; }
+  .the-unit .phu { font-size: 11px; }
+
+  .cot-phai { gap: 8px; }
+  .thanh-tab { padding: 4px; gap: 8px; border-radius: 13px; }
+  .tab-nut { padding: 6px 14px; font-size: 14.5px; border-radius: 9px; }
+
+  /* Tab 1: Video bài giảng vừa khít màn hình máy tính */
+  .video-header { padding: 8px 16px; }
+  .vh-trai h1 { font-size: 17px; }
+  .vh-trai .vh-sub { font-size: 12px; margin-top: 1px; }
+  .nut-lam-ngay { padding: 6px 14px; font-size: 13.5px; }
+  .video-wrap {
+    padding-top: 0;
+    height: calc(100vh - 285px);
+    min-height: 240px;
+    max-height: 490px;
+  }
+  .video-controls-bar { padding: 7px 16px; gap: 10px; }
+  .btn-ctrl { padding: 5px 12px; font-size: 12.5px; }
+  .tu-vung-box { padding: 8px 16px; }
+  .tv-tieu-de { font-size: 13.5px; margin-bottom: 6px; }
+  .tv-luoi { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .the-tu { padding: 6px 10px; border-radius: 10px; }
+  .the-tu .tu-anh { font-size: 15px; }
+  .the-tu .tu-viet { font-size: 11px; }
+  .the-tu .nut-doc { width: 26px; height: 26px; font-size: 12px; }
+
+  /* Tab 2: Bài tập SGK vừa khít 1 màn hình máy tính */
+  .khung-bai-tap {
+    padding: 12px 18px;
+    min-height: 0;
+    height: calc(100vh - 110px);
+    max-height: 840px;
+    justify-content: space-between;
+  }
+  .bt-header { padding-bottom: 6px; margin-bottom: 6px; }
+  .bth-trai h2 { font-size: 17.5px; }
+  .bth-trai p { margin-top: 1px; font-size: 12px; }
+  .cham-cau { width: 12px; height: 12px; }
+  .hop-cau-hoi { gap: 6px; justify-content: space-between; min-height: 0; }
+}
+
+/* Câu có 4 đáp án (khớp nhãn a–d trong tranh): xếp 4 cột trên máy tính */
+
+@media (max-width: 860px) {
+  /* 1. Header */
+  .dau { position: sticky; top: 0; z-index: 120; }
+  .dau-trong { padding: 8px 12px; gap: 8px; justify-content: space-between; }
+  .dau-trai { gap: 8px; flex: 1 1 auto; min-width: 0; }
+  .nut-ve { padding: 6px 10px; font-size: 13px; flex-shrink: 0; }
+  .nut-ve span { display: none; }
+  .ten-app { font-size: 15px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ten-app .badge-gs { display: none; }
+  .dau-giua { display: none; }
+  .dau-phai { gap: 6px; flex: 0 0 auto; }
+  .nut-chuyen-app { display: none; }
+  .nut-am { width: 38px; height: 38px; font-size: 16px; flex-shrink: 0; }
+  .nut-menu-dt {
+    display: flex !important;
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(180deg, #1e6bff, #0b3fb8);
+    border: 1.5px solid var(--vang);
+    box-shadow: 0 2px 10px rgba(0,0,0,.35);
+    align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+
+  /* 2. Khung & Sidebar */
+  .khung { grid-template-columns: 1fr; margin: 8px auto 20px; padding: 0 10px; gap: 10px; width: 100%; box-sizing: border-box; }
+  .cot-phai { min-width: 0; width: 100%; }
+  .cot-trai {
+    position: fixed; top: 0; left: 0; width: 86%; max-width: 320px; height: 100vh; height: 100dvh;
+    background: #072169 !important;
+    border-right: 2px solid var(--vang); border-radius: 0 20px 20px 0;
+    z-index: 300; padding: 16px 14px; box-shadow: 12px 0 36px rgba(0,0,0,.8);
+    transform: translateX(-105%); transition: transform .28s cubic-bezier(.2,.8,.4,1);
+    display: flex; flex-direction: column; box-sizing: border-box;
+  }
+  .cot-trai.mo { transform: translateX(0); }
+  .nut-dong-sidebar {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,.15); border: 1.5px solid rgba(255,255,255,.3);
+    color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; margin-left: auto;
+  }
+  .nut-dong-sidebar:active { background: rgba(239,68,68,.7); }
+  .ct-tieu-de .so-bai { display: none; }
+  .ds-unit { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
+  .overlay-dt {
+    position: fixed; inset: 0; background: rgba(0,10,40,.75);
+    backdrop-filter: blur(4px); z-index: 280; display: none;
+  }
+  .overlay-dt.mo { display: block; }
+
+  /* 3. Thanh Unit Mobile */
+  .thanh-unit-dt {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: linear-gradient(135deg, rgba(6,30,100,.95), rgba(10,70,201,.9));
+    border: 1.5px solid var(--vien-sang); border-radius: 14px;
+    padding: 8px 12px; margin-bottom: 8px; box-shadow: 0 4px 14px rgba(0,10,40,.35);
+  }
+  .tud-trai { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+  .tud-tag {
+    background: var(--vang); color: #041c66; font-family: "Baloo 2", sans-serif;
+    font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 999px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .tud-ten {
+    font-size: 13px; font-weight: 700; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tud-btn-doi {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+    color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px;
+    border-radius: 8px; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }
+  .tud-btn-doi:active { background: rgba(255,255,255,.3); }
+
+  /* 4. Tabs Mobile */
+  .tab-chu-dai { display: none !important; }
+  .tab-chu-ngan { display: inline !important; }
+  .thanh-tab { padding: 5px; gap: 5px; border-radius: 14px; margin-bottom: 10px; }
+  .tab-nut { padding: 9px 4px; font-size: 13px; gap: 4px; border-radius: 10px; }
+  .badge-tab { padding: 1px 5px; font-size: 10.5px; margin-left: 2px; }
+
+  /* 5. View Bài Giảng */
+  .khung-video-card { border-radius: 16px; overflow: hidden; }
+  .video-header { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+  .vh-trai h1 { font-size: 17px; line-height: 1.3; }
+  .vh-trai .vh-sub { font-size: 12px; }
+  .vh-phai { width: 100%; }
+  .vh-phai .nut-lam-ngay { width: 100%; justify-content: center; padding: 10px 14px; font-size: 14.5px; }
+  .video-controls-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px; }
+  .vc-trai { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .btn-ctrl { justify-content: center; padding: 8px 6px; font-size: 12px; white-space: nowrap; }
+  .vc-time { text-align: center; font-size: 12px; }
+  .tu-vung-box { padding: 12px; }
+  .tv-tieu-de { font-size: 12.5px; }
+  .tv-luoi { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .the-tu-nhanh { padding: 8px 10px; }
+  .the-tu-nhanh .tt-anh { font-size: 13.5px; }
+  .the-tu-nhanh .tt-viet { font-size: 11px; }
+  .modal-xong-video { flex-direction: column; align-items: stretch; padding: 14px; gap: 12px; }
+  .modal-xong-video .nut-lam-ngay { width: 100%; justify-content: center; }
+
+  /* 6. View Bài Tập SGK */
+  .khung-bai-tap { border-radius: 16px; padding: 14px 12px; }
+  .bt-header { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; }
+  .bth-trai h2 { font-size: 17.5px; line-height: 1.3; }
+  .bth-trai p { font-size: 12px; }
+  .tien-do-cau {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 5px;
+    padding: 8px 10px; background: rgba(0,15,60,.45); border-radius: 12px;
+    border: 1px solid rgba(120,200,255,.2);
+  }
+  .cham-cau { width: 18px; height: 18px; }
+  .hop-cau-hoi { gap: 10px; }
+  .man-ket-qua { padding: 20px 14px; }
+  .mq-vuong-mien { font-size: 48px; }
+  .mq-tieu-de { font-size: 18.5px; }
+  .mq-sao-hang { font-size: 40px; gap: 10px; margin: 10px 0; }
+  .mq-thong-ke { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; }
+  .mq-thong-ke div { padding: 8px 4px; }
+  .mq-thong-ke div span { font-size: 16px; }
+  .mq-thong-ke div b { font-size: 10.5px; }
+  .mq-cac-nut { flex-direction: column; width: 100%; gap: 8px; }
+  .mq-cac-nut .btn-action { width: 100%; justify-content: center; padding: 11px; font-size: 14px; }
+}
+
+@media (max-width: 400px) {
+  .dau-trong { padding: 6px 8px; }
+  .ten-app { font-size: 13.5px; }
+  .thanh-tab { gap: 3px; padding: 4px; }
+  .tab-nut { font-size: 12px; padding: 8px 3px; }
+  .cham-cau { width: 15px; height: 15px; }
+}
+
+/* ============ TÀI KHOẢN HỌC SINH & HỘP THOẠI ĐĂNG NHẬP / HỌC THỬ ============ */
+#vungNguoi { min-width: 0; display: flex; align-items: center; }
+.the-nguoi {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px;
+  padding: 0 6px 0 12px; border-radius: 999px;
+  background: rgba(6, 28, 95, 0.85);
+  border: 1.5px solid rgba(255, 216, 77, 0.75);
+  color: #fff; font-size: 13px; font-weight: 700;
+  cursor: pointer; user-select: none; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform .15s, border-color .15s;
+}
+.the-nguoi:hover { transform: translateY(-1px); border-color: var(--vang); }
+.the-nguoi .vuong { font-size: 17px; line-height: 1; }
+.the-nguoi .ten { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.the-nguoi .thu {
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14); font-size: 11.5px; color: #fde68a;
+}
+.the-nguoi .ngay {
+  padding: 5px 11px; border-radius: 999px;
+  background: linear-gradient(180deg, #ffe36b, #f5b301);
+  color: #3a2a00; font-weight: 800; font-size: 12px;
+}
+.the-unit.khoa-unit { opacity: 0.82; }
+.the-unit .khoa-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 216, 77, 0.35);
+  padding: 3px 8px; border-radius: 999px; font-size: 11px; color: #fde68a; font-weight: 700;
+}
+
+.hop-thoai {
+  position: fixed; inset: 0; z-index: 500; display: none;
+  align-items: center; justify-content: center; padding: 16px;
+  background: rgba(2, 10, 40, 0.76); backdrop-filter: blur(8px);
+}
+.hop-thoai.hien { display: flex; }
+.ht {
+  position: relative; width: 100%; max-width: 420px; border-radius: 24px;
+  padding: 22px 20px 20px; background: linear-gradient(180deg, #0e3a9e, #072672);
+  border: 2px solid rgba(120, 200, 255, 0.65);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+  color: #fff; animation: htVao .25s cubic-bezier(.34, 1.56, .64, 1);
+}
+@keyframes htVao { from { transform: scale(.92); opacity: 0; } }
+.ht .dong {
+  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px;
+  border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.14); border: none; color: #fff;
+  font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.ht .bieu-lon { font-size: 40px; text-align: center; }
+.ht h3 {
+  margin: 4px 0 2px; text-align: center;
+  font-family: "Baloo 2", sans-serif; font-size: 22px; color: var(--vang);
+}
+.ht .mo-ta { text-align: center; font-size: 13px; color: #cfe2ff; margin: 0 0 6px; }
+.ht label { display: block; font-size: 13px; font-weight: 700; color: #dbeafe; margin: 12px 0 5px; }
+.ht .sao-do { color: #ff6b6b; font-weight: 800; margin-left: 2px; }
+.ht input[type=text], .ht input[type=tel], .ht input[type=email] {
+  width: 100%; height: 44px; border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(3, 20, 70, 0.6); color: #fff; padding: 0 14px;
+  font: 600 14px "Be Vietnam Pro", sans-serif; outline: none; box-sizing: border-box;
+}
+.ht input:focus { border-color: var(--vang); }
+.ht .nho { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #cfe2ff; margin-top: 12px; cursor: pointer; }
+.ht .nho input { accent-color: #f5b301; width: 16px; height: 16px; }
+.ht .loi { color: #ffb3bd; font-size: 13px; font-weight: 700; text-align: center; margin-top: 10px; min-height: 1px; }
+.ht .nut-chinh {
+  width: 100%; height: 48px; margin-top: 14px; border-radius: 14px; border: none;
+  font-weight: 800; font-size: 15px; cursor: pointer;
+  background: linear-gradient(180deg, #ffe36b, #f5b301); color: #3a2a00;
+  box-shadow: 0 4px 0 #b07c00;
+}
+.ht .nut-phu {
+  width: 100%; height: 42px; margin-top: 10px; border-radius: 14px;
+  font-weight: 700; font-size: 13.5px; color: #fff; cursor: pointer;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.ht .gioi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ht .gioi button {
+  height: 42px; border-radius: 12px; border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06); color: #fff; font-weight: 700; cursor: pointer;
+}
+.ht .gioi button.chon { border-color: var(--vang); background: rgba(255, 216, 77, 0.18); color: var(--vang); }
+.ht .hang { display: flex; justify-content: space-between; font-size: 13.5px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.ht .hang span { color: #a9c4f5; }
+
+.bao-nhanh {
+  position: fixed; left: 50%; top: 16px; z-index: 600;
+  transform: translate(-50%, -200%); visibility: hidden;
+  padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13.5px;
+  background: #0e3a9e; color: #fff; border: 1.5px solid var(--vang);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1); max-width: calc(100% - 24px);
+}
+.bao-nhanh.hien { transform: translate(-50%, 0); visibility: visible; }
+
+/* Thẻ 2 khung Tranh a / Tranh b chuẩn SGK cho câu Listen and tick không cắt ảnh */
+
+@media (max-width: 860px) {
+  .the-nguoi { height: 36px; padding: 0 4px 0 9px; font-size: 12px; gap: 5px; }
+  .the-nguoi .ten { max-width: 95px; }
+  .the-nguoi .thu { display: none; }
+  . the-nguoi .ngay { padding: 4px 8px; font-size: 11px; }
+}
+
+</style>
+<style>
+/* Hiệu năng (25/11): nút "Làm ngay" nhấp nháy bằng box-shadow làm trình duyệt vẽ lại mỗi khung hình suốt lúc mở trang
+   (đo được: hơn nửa sức máy dù bé không bấm gì). Nay nút phóng to/thu nhỏ bằng transform, quầng sáng là lớp riêng
+   chỉ đổi độ mờ: máy chỉ ghép hình, không vẽ lại. Nhìn vẫn như cũ. */
+.nut-lam-ngay{position:relative;animation:pulsateNhe 2s infinite}
+.nut-lam-ngay::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 20px rgba(255,216,77,.7);opacity:0;pointer-events:none;animation:pulsateSang 2s infinite}
+@keyframes pulsateNhe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes pulsateSang{0%,100%{opacity:0}50%{opacity:1}}
+/* Ảnh bìa thay trình phát YouTube (25/11): mở trang chỉ hiện ảnh bìa của video (i.ytimg.com, ~20 KB),
+   bấm ▶ mới tải trình phát YouTube (nặng nhất trang, nhất là trên máy cũ). */
+.bia-video{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;padding:0;margin:0;border:0;cursor:pointer;background:#0b1f5c;overflow:hidden}
+.bia-video img{width:100%;height:100%;object-fit:cover;display:block}
+.bia-video .bia-nut{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(230,0,18,.92);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;padding-left:6px;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .15s}
+.bia-video:hover .bia-nut,.bia-video:focus-visible .bia-nut{transform:scale(1.08)}
+.bia-video .bia-ten{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;text-align:left;color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.6);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))}
+.bia-video.dang-tai .bia-nut{font-size:0;padding:0}
+.bia-video.dang-tai .bia-nut::after{content:"";width:30px;height:30px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:biaQuay .8s linear infinite}
+@keyframes biaQuay{to{transform:rotate(360deg)}}
+@media (max-width:600px){.bia-video .bia-nut{width:60px;height:60px;margin:-30px 0 0 -30px;font-size:24px}.bia-video .bia-ten{font-size:13px}}
+/* ===== CHẾ ĐỘ NHẸ CHO MÁY YẾU (25/11) — chỉ áp khi html có lớp may-yeu =====
+   Bỏ kính mờ (đầu trang dính khi cuộn, cột Unit, khung video, khung bài tập, hộp thoại); dừng nút nhấp nháy,
+   vương miện nảy, hình minh hoạ bồng bềnh. Các khung đã đục 85% trở lên nên bỏ kính mờ gần như không đổi hình. */
+html.may-yeu *,html.may-yeu *::before,html.may-yeu *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.may-yeu .nut-lam-ngay,html.may-yeu .nut-lam-ngay::after,html.may-yeu .mq-vuong-mien,html.may-yeu .the-icon-minh-hoa{animation:none!important}
+html.may-yeu .mq-vuong-mien{filter:none!important}
+/* ===== HẾT CHẾ ĐỘ NHẸ ===== */
+</style>
+<link rel="stylesheet" href="/bo-suu-tap.css?v=8">
+<link rel="stylesheet" href="/tai-khoan-hs.css?v=3">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/tieng-anh-lop-4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Góc Học Tập">
+  <meta property="og:title" content="Tiếng Anh lớp 4 Global Success – 20 Unit | Góc Học Tập">
+  <meta property="og:description" content="Học Tiếng Anh lớp 4 Global Success: 20 Unit và các bài Review, video từng Unit, luyện nghe từ vựng, mẫu câu, bài tập chấm sao ngay.">
+  <meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://gochoctap.vn/tieng-anh-lop-4">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://gochoctap.vn/tieng-anh-lop-4#khoa-hoc", "name": "Tiếng Anh lớp 4 Global Success", "description": "Học Tiếng Anh lớp 4 Global Success: 20 Unit và các bài Review, video từng Unit, luyện nghe từ vựng, mẫu câu, bài tập chấm sao ngay.", "url": "https://gochoctap.vn/tieng-anh-lop-4", "inLanguage": "vi-VN", "educationalLevel": "Lớp 4", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT30M"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Học tập", "item": "https://gochoctap.vn/hoc-tap"}, {"@type": "ListItem", "position": 3, "name": "Lớp 4", "item": "https://gochoctap.vn/lop-4"}, {"@type": "ListItem", "position": 4, "name": "Tiếng Anh lớp 4", "item": "https://gochoctap.vn/tieng-anh-lop-4"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<canvas id="canvasConfetti"></canvas>
+<div class="overlay-dt" id="overlayDt"></div>
+
+<!-- ============ ĐẦU TRANG ============ -->
+<header class="dau">
+  <div class="dau-trong">
+    <div class="dau-trai">
+      <div class="ten-app disp">
+        <span class="not">⭐</span>
+        <span>Tiếng Anh Lớp 4</span>
+        <span class="badge-gs">Global Success</span>
+      </div>
+    </div>
+
+    <div class="dau-giua">
+      <div class="tong-sao-badge">
+        <span class="sao-icon">⭐</span>
+        <span id="tongSaoText">0 / 60 sao</span>
+      </div>
+    </div>
+
+    <div class="dau-phai">
+      <button type="button" class="bst-nut bst-nut-tasgk" id="nutBoSuuTap" aria-label="Xem Sticker và Huy hiệu"></button>
+      <div id="vungNguoi"></div>
+      <a href="/tieng-anh-nghe" class="nut-ve" style="border-color:rgba(255,216,77,.5)" title="Luyện nghe Tiếng Anh">
+        <span>🎧 Luyện nghe</span>
+      </a>
+      <button class="nut-am" id="nutAm" aria-label="Bật/Tắt âm thanh" title="Âm thanh">🔊</button>
+      <button class="nut-menu-dt" id="nutMenuDt" aria-label="Mở danh sách Unit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ KHUNG NỘI DUNG ============ -->
+<div class="khung">
+  <!-- CỘT TRÁI: DANH SÁCH 16 UNIT -->
+  <aside class="cot-trai" id="cotTrai">
+    <div class="ct-tieu-de">
+      <h2><span>📚</span> 20 Unit Sách GK</h2>
+      <button class="nut-dong-sidebar" id="btnDongSidebar" aria-label="Đóng danh sách">✕</button>
+      <span class="so-bai" id="tienDoTong">0/20 hoàn thành</span>
+    </div>
+
+    <div class="ct-loc">
+      <button class="tab-hk active" data-hk="all">Tất cả (25)</button>
+      <button class="tab-hk" data-hk="1">Học kỳ 1</button>
+      <button class="tab-hk" data-hk="2">Học kỳ 2</button>
+    </div>
+
+    <div class="ds-unit" id="dsUnit">
+      <!-- Sinh động danh sách các Unit ở đây -->
+    </div>
+  </aside>
+
+  <!-- CỘT PHẢI: XEM VIDEO VÀ BÀI TẬP SGK -->
+  <main class="cot-phai">
+    <!-- Thanh Unit hiển thị trên Mobile với nút Đổi bài -->
+    <div class="thanh-unit-dt" id="thanhUnitDt">
+      <div class="tud-trai">
+        <span class="tud-tag" id="tudBadge">Unit 1</span>
+        <span class="tud-ten" id="tudTen">At my birthday party</span>
+      </div>
+      <button class="tud-btn-doi" id="btnDoiUnitMobile" type="button" aria-label="Đổi Unit khác">
+        <span>Đổi bài</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- Thanh chuyển Tab: Video vs Bài tập SGK -->
+    <div class="thanh-tab" role="tablist">
+      <button class="tab-nut active" id="tabVideo" role="tab" aria-selected="true">
+        <span>🎬</span> <span class="tab-chu-dai">Video bài giảng</span><span class="tab-chu-ngan">Video</span>
+      </button>
+      <button class="tab-nut" id="tabBaiTap" role="tab" aria-selected="false">
+        <span>📝</span> <span class="tab-chu-dai">Bài tập theo sách</span><span class="tab-chu-ngan">Bài tập</span>
+        <span class="badge-tab" id="badgeSaoTab">0 ⭐</span>
+      </button>
+      <button class="tab-nut" id="tabTuVung" role="tab" aria-selected="false">
+        <span>🔤</span> <span class="tab-chu-dai">Từ vựng & Mẫu câu</span><span class="tab-chu-ngan">Từ vựng</span>
+      </button>
+    </div>
+
+    <!-- KHU VỰC 1: XEM VIDEO THEO UNIT -->
+    <section class="khung-video-card" id="khuVideo">
+      <div class="video-header">
+        <div class="vh-trai">
+          <h1 class="disp" id="vhTieuDe">Starter: Hello again!</h1>
+          <div class="vh-sub" id="vhPhu"><b>Starter</b> • Chào hỏi • Hoạt động trong lớp • Hoạt động ngoài trời</div>
+        </div>
+        <div class="vh-phai">
+          <button class="nut-lam-ngay" id="btnLamNgayTop">
+            <span>📝</span> <span>Làm bài tập ngay</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Iframe YouTube Player -->
+      <div class="video-wrap">
+        <div id="playerContainer"></div>
+        <div class="video-cho an" id="videoCho">
+          <div class="vc-icon">🎬</div>
+          <b>Video bài này đang được cập nhật</b>
+          <p>Bé có thể học <b>Từ vựng</b> và làm <b>Bài tập theo sách</b> ngay bên dưới nhé!</p>
+          <button class="nut-lam-ngay" type="button" onclick="moTab('baitap')"><span>📝</span> <span>Làm bài tập ngay</span></button>
+        </div>
+      </div>
+
+      <!-- Thanh điều khiển mốc thời gian -->
+      <div class="video-controls-bar">
+        <div class="vc-trai">
+          <button class="btn-ctrl" id="btnReplayUnit" title="Tua lại đầu Unit">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Tua lại đầu Unit</span>
+          </button>
+          <button class="btn-ctrl" id="btnNextUnit" title="Unit kế tiếp">
+            <span>Unit kế tiếp</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="vc-phai">
+          <div class="vc-time" id="vcTimeInfo">
+            Thời lượng: Video trọn bài
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Thông báo khi kết thúc video của Unit -->
+      <div class="modal-xong-video an" id="hopXongVideo">
+        <div class="mxv-trai">
+          <span class="mxv-icon">🎉</span>
+          <div class="mxv-chu">
+            <b>Bé đã xem xong bài giảng Unit này rồi!</b>
+            <p>Bây giờ cùng mở sách làm bài tập và rinh trọn 3 ngôi sao vàng nhé!</p>
+          </div>
+        </div>
+        <button class="nut-lam-ngay" id="btnLamNgayModal">
+          <span>⭐</span> <span>Làm bài tập ngay</span>
+        </button>
+      </div>
+
+      <!-- Thẻ từ vựng tương tác nhanh dưới video -->
+      <div class="tu-vung-box">
+        <div class="tv-tieu-de">
+          <span>🔊</span> <span>Từ vựng trọng tâm trong bài (bấm để nghe phát âm):</span>
+        </div>
+        <div class="tv-luoi" id="luoiTuVungNhanh">
+          <!-- Tạo danh sách thẻ từ bấm nghe phát âm -->
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: BÀI TẬP SGK VÀ CHẤM SAO -->
+    <section class="khung-bai-tap an" id="khuBaiTap">
+      <div class="bt-header">
+        <div class="bth-trai">
+          <h2 class="disp" id="btTieuDe">Bài tập</h2>
+          <p id="btPhu">Luyện nghe, từ vựng, mẫu câu, đọc, viết để đạt 3 sao ⭐⭐⭐</p>
+        </div>
+        <div class="tien-do-cau" id="thanhChamCau">
+          <!-- Các chấm tròn câu hỏi -->
+        </div>
+      </div>
+
+      <!-- Thân câu hỏi -->
+      <div class="hop-cau-hoi" id="hopCauHoi"></div>
+
+      <!-- Màn hình chúc mừng kết thúc bài tập -->
+      <div class="man-ket-qua an" id="manKetQua">
+        <div class="mq-vuong-mien">👑</div>
+        <h3 class="mq-tieu-de" id="mqTieuDe">XUẤT SẮC! BÉ ĐÃ HOÀN THÀNH!</h3>
+        <div class="mq-sao-hang" id="mqSaoHang">
+          <span id="sao1">⭐</span>
+          <span id="sao2">⭐</span>
+          <span id="sao3">⭐</span>
+        </div>
+        <div class="mq-thong-ke">
+          <div><span id="mqDung">5</span> / <span id="mqTong">5</span><b>Câu đúng</b></div>
+          <div><span id="mqTiLe">100%</span><b>Chính xác</b></div>
+          <div><span id="mqSaoNhan">+3 ⭐</span><b>Sao đạt được</b></div>
+        </div>
+        <div class="mq-cac-nut">
+          <button class="btn-action lam-lai" id="btnLamLai">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Làm lại bài này</span>
+          </button>
+          <button class="btn-action lam-lai" id="btnXemLaiVideo">
+            <span>🎬 Xem lại video</span>
+          </button>
+          <button class="btn-action tiep-theo" id="btnSangUnitSau">
+            <span>Học tiếp Unit tiếp theo</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: TỪ VỰNG & MẪU CÂU CHI TIẾT -->
+    <section class="khung-bai-tap an" id="khuTuVungChiTiet">
+      <div class="bt-header">
+        <div class="bth-trai">
+          <h2 class="disp" id="tvChiTietTieuDe">Unit 1: Từ vựng & Mẫu câu trọng tâm</h2>
+          <p>Luyện phát âm chuẩn và ghi nhớ mẫu câu giao tiếp tự nhiên</p>
+        </div>
+      </div>
+      <div id="noiDungTuVungChiTiet" style="display:flex;flex-direction:column;gap:18px;"></div>
+    </section>
+  </main>
+</div>
+
+
+<!-- Đăng nhập, đăng ký, bảng tài khoản, mời học thử, hết hạn: hộp chung TaiKhoanHS (tai-khoan-hs.js) như mọi môn -->
+<div class="bao-nhanh" id="baoNhanh" role="status"></div>
+
+<script src="/tai-khoan-hs.js?v=5"></script>
+<script src="/bo-suu-tap.js?v=20"></script>
+<script src="/tieng-anh-dang-chung.js?v=1"></script>
+<script src="/tieng-anh-dang-lop-4.js?v=1"></script>
+<script src="/tieng-anh-bai-tap.js?v=1"></script>
+<script>
+
+/* =====================================================================
+   LINK VIDEO YOUTUBE CHO TỪNG BÀI — DÁN LINK VÀO ĐÂY
+   Dán nguyên link YouTube (https://www.youtube.com/watch?v=..., https://youtu.be/...,
+   link có &t=, link Shorts) hoặc chỉ mã video 11 ký tự. Để trống thì trang hiện
+   khung "Video đang được cập nhật", phần Bài tập SGK và Từ vựng vẫn dùng bình thường.
+   ===================================================================== */
+const LINK_VIDEO = {
+  'starter': 'https://youtu.be/CCtGW0qFGM0',   // Starter: Hello again!
+  'unit-1': 'https://youtu.be/LL0XD7-HCQU',   // Unit 1: My friends
+  'unit-2': 'https://youtu.be/R4FxjYq3Omo',   // Unit 2: Time and daily routines
+  'unit-3': 'https://youtu.be/CKNH-YSohLM',   // Unit 3: My week
+  'unit-4': 'https://youtu.be/N-AnqN-E57I',   // Unit 4: My birthday party
+  'unit-5': 'https://youtu.be/XGCnNdJD_6g',   // Unit 5: Things we can do
+  'review-1': 'https://youtu.be/YdDDESLcZoo',   // Review 1: Ôn tập Unit 1 – 5
+  'unit-6': 'https://youtu.be/0wFlbW_ApdM',   // Unit 6: Our school facilities
+  'unit-7': 'https://youtu.be/LhaI9zIkNcg',   // Unit 7: Our timetable
+  'unit-8': 'https://youtu.be/hOXGcS0Mvj8',   // Unit 8: My favourite subjects
+  'unit-9': 'https://youtu.be/C0xm_WOgUK8',   // Unit 9: Our sports day
+  'unit-10': 'https://youtu.be/jsPEBiFXnos',   // Unit 10: Our summer holidays
+  'review-2': 'https://youtu.be/KQRNT7-P0MU',   // Review 2: Ôn tập Unit 6 – 10
+  'unit-11': 'https://youtu.be/ugMYI_Z9npY',   // Unit 11: My home
+  'unit-12': 'https://youtu.be/Kz999Tbjkko',   // Unit 12: Jobs
+  'unit-13': 'https://youtu.be/qbNrukVoNFE',   // Unit 13: Appearance
+  'unit-14': 'https://youtu.be/1S5bw-MB2y8',   // Unit 14: Daily activities
+  'unit-15': 'https://youtu.be/LzBu-_qissk',   // Unit 15: My family\'s weekends
+  'review-3': 'https://youtu.be/bGm-8yAj5do',   // Review 3: Ôn tập Unit 11 – 15
+  'unit-16': 'https://youtu.be/AztioDwwOx0',   // Unit 16: Weather
+  'unit-17': 'https://youtu.be/8ohYLY0C2tg',   // Unit 17: In the city
+  'unit-18': 'https://youtu.be/dGaM2wiyTWg',   // Unit 18: At the shopping centre
+  'unit-19': 'https://youtu.be/R8ADZAH6Tdg',   // Unit 19: The animal world
+  'unit-20': 'https://youtu.be/_MYFCCVjOwg',   // Unit 20: At summer camp
+  'review-4': 'https://youtu.be/t8LikBbR34A',   // Review 4: Ôn tập Unit 16 – 20
+};
+function layMaVideo(link) {
+  link = String(link || '').trim();
+  if (!link) return '';
+  if (/^[\w-]{11}$/.test(link)) return link;
+  const m = link.match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+  return m ? m[1] : '';
+}
+function layGiayBatDau(link) {
+  const m = String(link || '').match(/[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)s?/);
+  return m ? (Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0)) : 0;
+}
+const DS_BAI_HOC = [
+  {
+    "id": 100,
+    "hk": 1,
+    "ma": "starter",
+    "ten": "Starter: Hello again!",
+    "sub": "Chào hỏi • Hoạt động trong lớp • Hoạt động ngoài trời",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "Starter",
+    "tuVung": [
+      {
+        "en": "hello",
+        "vi": "xin chào",
+        "icon": "👋"
+      },
+      {
+        "en": "Nice to see you.",
+        "vi": "Rất vui được gặp bạn.",
+        "icon": "😊"
+      },
+      {
+        "en": "open your books",
+        "vi": "mở sách ra",
+        "icon": "📖"
+      },
+      {
+        "en": "read aloud",
+        "vi": "đọc to",
+        "icon": "🗣️"
+      },
+      {
+        "en": "stand up",
+        "vi": "đứng lên",
+        "icon": "🧍"
+      },
+      {
+        "en": "say goodbye",
+        "vi": "chào tạm biệt",
+        "icon": "👋"
+      },
+      {
+        "en": "swimming",
+        "vi": "bơi",
+        "icon": "🏊"
+      },
+      {
+        "en": "jump",
+        "vi": "nhảy",
+        "icon": "🦘"
+      },
+      {
+        "en": "kick",
+        "vi": "đá",
+        "icon": "⚽"
+      },
+      {
+        "en": "fly",
+        "vi": "bay, thả",
+        "icon": "🪁"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "How are you? – I'm fine, thank you.",
+        "vi": "Bạn khỏe không? – Mình khỏe, cảm ơn."
+      },
+      {
+        "en": "This is Mary. – Nice to see you.",
+        "vi": "Đây là Mary. – Rất vui được gặp bạn."
+      },
+      {
+        "en": "What are they doing? – They're swimming.",
+        "vi": "Họ đang làm gì? – Họ đang bơi."
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "hk": 1,
+    "ma": "unit-1",
+    "ten": "Unit 1: My friends",
+    "sub": "Âm a, ia • Viet Nam, England, America, Australia, Singapore, Malaysia, Thailand, Japan",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "a · ia",
+    "tuVung": [
+      {
+        "en": "friend",
+        "vi": "bạn",
+        "icon": "🧒"
+      },
+      {
+        "en": "Viet Nam",
+        "vi": "Việt Nam",
+        "icon": "🇻🇳"
+      },
+      {
+        "en": "England",
+        "vi": "nước Anh",
+        "icon": "🇬🇧"
+      },
+      {
+        "en": "America",
+        "vi": "nước Mỹ",
+        "icon": "🇺🇸"
+      },
+      {
+        "en": "Australia",
+        "vi": "nước Úc",
+        "icon": "🇦🇺"
+      },
+      {
+        "en": "Singapore",
+        "vi": "Xin-ga-po",
+        "icon": "🇸🇬"
+      },
+      {
+        "en": "Malaysia",
+        "vi": "Ma-lai-xi-a",
+        "icon": "🇲🇾"
+      },
+      {
+        "en": "Thailand",
+        "vi": "Thái Lan",
+        "icon": "🇹🇭"
+      },
+      {
+        "en": "Japan",
+        "vi": "Nhật Bản",
+        "icon": "🇯🇵"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Where are you from? – I'm from Viet Nam.",
+        "vi": "Bạn đến từ đâu? – Mình đến từ Việt Nam."
+      },
+      {
+        "en": "Who's that? – It's my new friend.",
+        "vi": "Kia là ai? – Đó là bạn mới của mình."
+      },
+      {
+        "en": "Where's she from? – She's from Japan.",
+        "vi": "Bạn ấy đến từ đâu? – Bạn ấy đến từ Nhật Bản."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "hk": 1,
+    "ma": "unit-2",
+    "ten": "Unit 2: Time and daily routines",
+    "sub": "Âm t, d • What time is it? • get up, have breakfast, go to school, go to bed",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "t · d",
+    "tuVung": [
+      {
+        "en": "time",
+        "vi": "thời gian, giờ",
+        "icon": "⏰"
+      },
+      {
+        "en": "o'clock",
+        "vi": "giờ đúng",
+        "icon": "🕐"
+      },
+      {
+        "en": "fifteen",
+        "vi": "mười lăm (phút)",
+        "icon": "🕒"
+      },
+      {
+        "en": "thirty",
+        "vi": "ba mươi (phút)",
+        "icon": "🕧"
+      },
+      {
+        "en": "forty-five",
+        "vi": "bốn mươi lăm (phút)",
+        "icon": "🕘"
+      },
+      {
+        "en": "get up",
+        "vi": "thức dậy",
+        "icon": "🛏️"
+      },
+      {
+        "en": "have breakfast",
+        "vi": "ăn sáng",
+        "icon": "🍳"
+      },
+      {
+        "en": "go to school",
+        "vi": "đi học",
+        "icon": "🏫"
+      },
+      {
+        "en": "go to bed",
+        "vi": "đi ngủ",
+        "icon": "😴"
+      },
+      {
+        "en": "have dinner",
+        "vi": "ăn tối",
+        "icon": "🍽️"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What time is it? – It's eight thirty.",
+        "vi": "Mấy giờ rồi? – 8 giờ 30."
+      },
+      {
+        "en": "What time do you get up? – I get up at six o'clock.",
+        "vi": "Bạn thức dậy lúc mấy giờ? – Mình thức dậy lúc 6 giờ."
+      },
+      {
+        "en": "What time do you go to bed? – At nine forty-five.",
+        "vi": "Bạn đi ngủ lúc mấy giờ? – Lúc 9 giờ 45."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "hk": 1,
+    "ma": "unit-3",
+    "ten": "Unit 3: My week",
+    "sub": "Âm u • Monday … Sunday • study at school, do housework, listen to music",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "u",
+    "tuVung": [
+      {
+        "en": "Monday",
+        "vi": "thứ Hai",
+        "icon": "📅"
+      },
+      {
+        "en": "Tuesday",
+        "vi": "thứ Ba",
+        "icon": "📅"
+      },
+      {
+        "en": "Wednesday",
+        "vi": "thứ Tư",
+        "icon": "📅"
+      },
+      {
+        "en": "Thursday",
+        "vi": "thứ Năm",
+        "icon": "📅"
+      },
+      {
+        "en": "Friday",
+        "vi": "thứ Sáu",
+        "icon": "📅"
+      },
+      {
+        "en": "Saturday",
+        "vi": "thứ Bảy",
+        "icon": "📅"
+      },
+      {
+        "en": "Sunday",
+        "vi": "Chủ nhật",
+        "icon": "📅"
+      },
+      {
+        "en": "study at school",
+        "vi": "học ở trường",
+        "icon": "🏫"
+      },
+      {
+        "en": "do housework",
+        "vi": "làm việc nhà",
+        "icon": "🧹"
+      },
+      {
+        "en": "listen to music",
+        "vi": "nghe nhạc",
+        "icon": "🎧"
+      },
+      {
+        "en": "weekend",
+        "vi": "cuối tuần",
+        "icon": "🏖️"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What day is it today? – It's Monday.",
+        "vi": "Hôm nay là thứ mấy? – Hôm nay là thứ Hai."
+      },
+      {
+        "en": "What do you do on Saturdays? – I do housework.",
+        "vi": "Bạn làm gì vào các ngày thứ Bảy? – Mình làm việc nhà."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "hk": 1,
+    "ma": "unit-4",
+    "ten": "Unit 4: My birthday party",
+    "sub": "Âm j, w • January … May • chips, grapes, jam, juice, lemonade, water",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "j · w",
+    "tuVung": [
+      {
+        "en": "birthday",
+        "vi": "sinh nhật",
+        "icon": "🎂"
+      },
+      {
+        "en": "party",
+        "vi": "bữa tiệc",
+        "icon": "🎉"
+      },
+      {
+        "en": "January",
+        "vi": "tháng Một",
+        "icon": "📅"
+      },
+      {
+        "en": "February",
+        "vi": "tháng Hai",
+        "icon": "📅"
+      },
+      {
+        "en": "March",
+        "vi": "tháng Ba",
+        "icon": "📅"
+      },
+      {
+        "en": "April",
+        "vi": "tháng Tư",
+        "icon": "📅"
+      },
+      {
+        "en": "May",
+        "vi": "tháng Năm",
+        "icon": "📅"
+      },
+      {
+        "en": "chips",
+        "vi": "khoai tây chiên",
+        "icon": "🍟"
+      },
+      {
+        "en": "grapes",
+        "vi": "nho",
+        "icon": "🍇"
+      },
+      {
+        "en": "jam",
+        "vi": "mứt",
+        "icon": "🍓"
+      },
+      {
+        "en": "juice",
+        "vi": "nước ép",
+        "icon": "🧃"
+      },
+      {
+        "en": "lemonade",
+        "vi": "nước chanh",
+        "icon": "🍋"
+      },
+      {
+        "en": "water",
+        "vi": "nước",
+        "icon": "💧"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "When's your birthday? – It's in May.",
+        "vi": "Sinh nhật bạn vào khi nào? – Vào tháng Năm."
+      },
+      {
+        "en": "What do you want to eat? – I want some chips.",
+        "vi": "Bạn muốn ăn gì? – Mình muốn ăn khoai tây chiên."
+      },
+      {
+        "en": "What do you want to drink? – I want some juice.",
+        "vi": "Bạn muốn uống gì? – Mình muốn uống nước ép."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "hk": 1,
+    "ma": "unit-5",
+    "ten": "Unit 5: Things we can do",
+    "sub": "Âm y, n • Can you …? • ride a bike, ride a horse, play the piano, swim, cook, draw, roller skate",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "y · n",
+    "tuVung": [
+      {
+        "en": "skip",
+        "vi": "nhảy dây",
+        "icon": "🪢"
+      },
+      {
+        "en": "ride a bike",
+        "vi": "đi xe đạp",
+        "icon": "🚲"
+      },
+      {
+        "en": "ride a horse",
+        "vi": "cưỡi ngựa",
+        "icon": "🐎"
+      },
+      {
+        "en": "play the piano",
+        "vi": "chơi đàn pi-a-nô",
+        "icon": "🎹"
+      },
+      {
+        "en": "play the guitar",
+        "vi": "chơi đàn ghi-ta",
+        "icon": "🎸"
+      },
+      {
+        "en": "swim",
+        "vi": "bơi",
+        "icon": "🏊"
+      },
+      {
+        "en": "cook",
+        "vi": "nấu ăn",
+        "icon": "🍳"
+      },
+      {
+        "en": "draw",
+        "vi": "vẽ",
+        "icon": "🎨"
+      },
+      {
+        "en": "roller skate",
+        "vi": "trượt pa-tanh",
+        "icon": "🛼"
+      },
+      {
+        "en": "play badminton",
+        "vi": "chơi cầu lông",
+        "icon": "🏸"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Can you ride a bike? – Yes, I can. / No, I can't.",
+        "vi": "Bạn có biết đi xe đạp không? – Có, mình biết. / Không, mình không biết."
+      },
+      {
+        "en": "Can she cook? – No, she can't, but she can swim.",
+        "vi": "Bạn ấy có biết nấu ăn không? – Không, nhưng bạn ấy biết bơi."
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "hk": 1,
+    "ma": "review-1",
+    "ten": "Review 1: Ôn tập Unit 1 – 5",
+    "sub": "My friends · Time and daily routines · My week · My birthday party · Things we can do • Extension",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "Review 1",
+    "tuVung": [
+      {
+        "en": "country",
+        "vi": "đất nước",
+        "icon": "🌏"
+      },
+      {
+        "en": "Viet Nam",
+        "vi": "Việt Nam",
+        "icon": "🇻🇳"
+      },
+      {
+        "en": "Australia",
+        "vi": "nước Úc",
+        "icon": "🇦🇺"
+      },
+      {
+        "en": "time",
+        "vi": "giờ",
+        "icon": "⏰"
+      },
+      {
+        "en": "Tuesday",
+        "vi": "thứ Ba",
+        "icon": "📅"
+      },
+      {
+        "en": "April",
+        "vi": "tháng Tư",
+        "icon": "📅"
+      },
+      {
+        "en": "grapes",
+        "vi": "nho",
+        "icon": "🍇"
+      },
+      {
+        "en": "cook",
+        "vi": "nấu ăn",
+        "icon": "🍳"
+      },
+      {
+        "en": "near",
+        "vi": "gần",
+        "icon": "📍"
+      },
+      {
+        "en": "far",
+        "vi": "xa",
+        "icon": "🛫"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Where's she from? – She's from Malaysia.",
+        "vi": "Bạn ấy đến từ đâu? – Bạn ấy đến từ Ma-lai-xi-a."
+      },
+      {
+        "en": "What time is it? – It's twelve o'clock.",
+        "vi": "Mấy giờ rồi? – 12 giờ."
+      },
+      {
+        "en": "What day is it today? – It's Tuesday.",
+        "vi": "Hôm nay thứ mấy? – Thứ Ba."
+      },
+      {
+        "en": "When's your birthday? – It's in April.",
+        "vi": "Sinh nhật bạn khi nào? – Tháng Tư."
+      },
+      {
+        "en": "Can you cook? – Yes, I can.",
+        "vi": "Bạn biết nấu ăn không? – Có, mình biết."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "hk": 1,
+    "ma": "unit-6",
+    "ten": "Unit 6: Our school facilities",
+    "sub": "Âm s, es • city, town, village, mountains • playground, garden, building, computer room",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "s · es",
+    "tuVung": [
+      {
+        "en": "school",
+        "vi": "trường học",
+        "icon": "🏫"
+      },
+      {
+        "en": "city",
+        "vi": "thành phố",
+        "icon": "🏙️"
+      },
+      {
+        "en": "town",
+        "vi": "thị trấn",
+        "icon": "🏘️"
+      },
+      {
+        "en": "village",
+        "vi": "làng",
+        "icon": "🛖"
+      },
+      {
+        "en": "mountains",
+        "vi": "vùng núi",
+        "icon": "⛰️"
+      },
+      {
+        "en": "playground",
+        "vi": "sân chơi",
+        "icon": "🛝"
+      },
+      {
+        "en": "garden",
+        "vi": "khu vườn",
+        "icon": "🌳"
+      },
+      {
+        "en": "building",
+        "vi": "tòa nhà",
+        "icon": "🏢"
+      },
+      {
+        "en": "computer room",
+        "vi": "phòng máy tính",
+        "icon": "💻"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Where's your school? – It's in the city.",
+        "vi": "Trường bạn ở đâu? – Ở thành phố."
+      },
+      {
+        "en": "How many buildings are there at your school? – There are three.",
+        "vi": "Trường bạn có bao nhiêu tòa nhà? – Có ba tòa."
+      },
+      {
+        "en": "How many gardens are there? – There is one.",
+        "vi": "Có bao nhiêu khu vườn? – Có một."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "hk": 1,
+    "ma": "unit-7",
+    "ten": "Unit 7: Our timetable",
+    "sub": "Âm se, ce • What subjects do you have today? • Vietnamese, English, maths, science, art, music",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "se · ce",
+    "tuVung": [
+      {
+        "en": "timetable",
+        "vi": "thời khóa biểu",
+        "icon": "🗓️"
+      },
+      {
+        "en": "subject",
+        "vi": "môn học",
+        "icon": "📚"
+      },
+      {
+        "en": "Vietnamese",
+        "vi": "môn Tiếng Việt",
+        "icon": "📕"
+      },
+      {
+        "en": "English",
+        "vi": "môn Tiếng Anh",
+        "icon": "📘"
+      },
+      {
+        "en": "maths",
+        "vi": "môn Toán",
+        "icon": "➗"
+      },
+      {
+        "en": "science",
+        "vi": "môn Khoa học",
+        "icon": "🔬"
+      },
+      {
+        "en": "art",
+        "vi": "môn Mĩ thuật",
+        "icon": "🎨"
+      },
+      {
+        "en": "music",
+        "vi": "môn Âm nhạc",
+        "icon": "🎵"
+      },
+      {
+        "en": "every day",
+        "vi": "hằng ngày",
+        "icon": "📆"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What subjects do you have today? – I have English and maths.",
+        "vi": "Hôm nay bạn có những môn gì? – Mình có môn Tiếng Anh và Toán."
+      },
+      {
+        "en": "When do you have maths? – I have it on Mondays and Fridays.",
+        "vi": "Khi nào bạn có môn Toán? – Mình có vào thứ Hai và thứ Sáu."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "hk": 1,
+    "ma": "unit-8",
+    "ten": "Unit 8: My favourite subjects",
+    "sub": "Âm ke, te • What's your favourite subject? • art, music, PE, IT • singer, painter, teacher",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "ke · te",
+    "tuVung": [
+      {
+        "en": "favourite",
+        "vi": "yêu thích nhất",
+        "icon": "❤️"
+      },
+      {
+        "en": "subject",
+        "vi": "môn học",
+        "icon": "📚"
+      },
+      {
+        "en": "art",
+        "vi": "môn Mĩ thuật",
+        "icon": "🎨"
+      },
+      {
+        "en": "music",
+        "vi": "môn Âm nhạc",
+        "icon": "🎵"
+      },
+      {
+        "en": "PE",
+        "vi": "môn Giáo dục thể chất",
+        "icon": "🏃"
+      },
+      {
+        "en": "IT",
+        "vi": "môn Tin học",
+        "icon": "💻"
+      },
+      {
+        "en": "singer",
+        "vi": "ca sĩ",
+        "icon": "🎤"
+      },
+      {
+        "en": "painter",
+        "vi": "họa sĩ",
+        "icon": "🖌️"
+      },
+      {
+        "en": "teacher",
+        "vi": "giáo viên",
+        "icon": "👩‍🏫"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What's your favourite subject? – It's English.",
+        "vi": "Môn học yêu thích của bạn là gì? – Là môn Tiếng Anh."
+      },
+      {
+        "en": "Why do you like English? – Because I want to be an English teacher.",
+        "vi": "Vì sao bạn thích môn Tiếng Anh? – Vì mình muốn làm giáo viên Tiếng Anh."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "hk": 1,
+    "ma": "unit-9",
+    "ten": "Unit 9: Our sports day",
+    "sub": "Âm y • Is your sports day in May? • June, July, August … December",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "y",
+    "tuVung": [
+      {
+        "en": "sports day",
+        "vi": "ngày hội thể thao",
+        "icon": "🏅"
+      },
+      {
+        "en": "June",
+        "vi": "tháng Sáu",
+        "icon": "📅"
+      },
+      {
+        "en": "July",
+        "vi": "tháng Bảy",
+        "icon": "📅"
+      },
+      {
+        "en": "August",
+        "vi": "tháng Tám",
+        "icon": "📅"
+      },
+      {
+        "en": "September",
+        "vi": "tháng Chín",
+        "icon": "📅"
+      },
+      {
+        "en": "October",
+        "vi": "tháng Mười",
+        "icon": "📅"
+      },
+      {
+        "en": "November",
+        "vi": "tháng Mười Một",
+        "icon": "📅"
+      },
+      {
+        "en": "December",
+        "vi": "tháng Mười Hai",
+        "icon": "📅"
+      },
+      {
+        "en": "sports",
+        "vi": "các môn thể thao",
+        "icon": "⚽"
+      },
+      {
+        "en": "games",
+        "vi": "trò chơi",
+        "icon": "🎲"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Is your sports day in May? – Yes, it is. / No, it isn't. It's in April.",
+        "vi": "Ngày hội thể thao của bạn vào tháng Năm phải không? – Đúng vậy. / Không phải. Vào tháng Tư."
+      },
+      {
+        "en": "When's your sports day? – It's in October.",
+        "vi": "Ngày hội thể thao của bạn vào khi nào? – Vào tháng Mười."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "hk": 1,
+    "ma": "unit-10",
+    "ten": "Unit 10: Our summer holidays",
+    "sub": "Âm ere • Were you …? Where were you last summer? • zoo, beach, campsite, countryside, London, Sydney, Tokyo, Bangkok",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "ere",
+    "tuVung": [
+      {
+        "en": "summer holiday",
+        "vi": "kì nghỉ hè",
+        "icon": "🏖️"
+      },
+      {
+        "en": "beach",
+        "vi": "bãi biển",
+        "icon": "🏖️"
+      },
+      {
+        "en": "zoo",
+        "vi": "sở thú",
+        "icon": "🦒"
+      },
+      {
+        "en": "campsite",
+        "vi": "khu cắm trại",
+        "icon": "⛺"
+      },
+      {
+        "en": "countryside",
+        "vi": "vùng nông thôn",
+        "icon": "🌾"
+      },
+      {
+        "en": "mountains",
+        "vi": "vùng núi",
+        "icon": "⛰️"
+      },
+      {
+        "en": "last weekend",
+        "vi": "cuối tuần trước",
+        "icon": "📅"
+      },
+      {
+        "en": "yesterday",
+        "vi": "hôm qua",
+        "icon": "⏮️"
+      },
+      {
+        "en": "last summer",
+        "vi": "mùa hè năm ngoái",
+        "icon": "☀️"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Were you on the beach yesterday? – Yes, I was. / No, I wasn't.",
+        "vi": "Hôm qua bạn ở bãi biển phải không? – Đúng vậy. / Không phải."
+      },
+      {
+        "en": "Where were you last summer? – I was in Tokyo.",
+        "vi": "Mùa hè năm ngoái bạn ở đâu? – Mình ở Tô-ki-ô."
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "hk": 1,
+    "ma": "review-2",
+    "ten": "Review 2: Ôn tập Unit 6 – 10",
+    "sub": "Our school facilities · Our timetable · My favourite subjects · Our sports day · Our summer holidays • Extension",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "Review 2",
+    "tuVung": [
+      {
+        "en": "village",
+        "vi": "làng",
+        "icon": "🛖"
+      },
+      {
+        "en": "computer room",
+        "vi": "phòng máy tính",
+        "icon": "💻"
+      },
+      {
+        "en": "music",
+        "vi": "môn Âm nhạc",
+        "icon": "🎵"
+      },
+      {
+        "en": "sing",
+        "vi": "hát",
+        "icon": "🎤"
+      },
+      {
+        "en": "sports day",
+        "vi": "ngày hội thể thao",
+        "icon": "🏅"
+      },
+      {
+        "en": "November",
+        "vi": "tháng Mười Một",
+        "icon": "📅"
+      },
+      {
+        "en": "beach",
+        "vi": "bãi biển",
+        "icon": "🏖️"
+      },
+      {
+        "en": "city",
+        "vi": "thành phố",
+        "icon": "🏙️"
+      },
+      {
+        "en": "countryside",
+        "vi": "nông thôn",
+        "icon": "🌾"
+      },
+      {
+        "en": "traffic",
+        "vi": "xe cộ",
+        "icon": "🚗"
+      },
+      {
+        "en": "quiet",
+        "vi": "yên tĩnh",
+        "icon": "🤫"
+      },
+      {
+        "en": "noisy",
+        "vi": "ồn ào",
+        "icon": "📢"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What subjects do you have today? – I have English, maths and Vietnamese.",
+        "vi": "Hôm nay bạn có những môn gì? – Mình có Tiếng Anh, Toán và Tiếng Việt."
+      },
+      {
+        "en": "When do you have art? – I have it on Wednesdays.",
+        "vi": "Khi nào bạn có môn Mĩ thuật? – Vào thứ Tư."
+      },
+      {
+        "en": "Where were you last summer? – I was in Sydney.",
+        "vi": "Mùa hè năm ngoái bạn ở đâu? – Mình ở Xít-ni."
+      },
+      {
+        "en": "Is your sports day in April? – Yes, it is.",
+        "vi": "Ngày hội thể thao vào tháng Tư phải không? – Đúng vậy."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "hk": 2,
+    "ma": "unit-11",
+    "ten": "Unit 11: My home",
+    "sub": "Âm i, ee • Where do you live? What's the street like? • road, street, busy, quiet, noisy, big",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "i · ee",
+    "tuVung": [
+      {
+        "en": "home",
+        "vi": "nhà",
+        "icon": "🏠"
+      },
+      {
+        "en": "street",
+        "vi": "đường phố",
+        "icon": "🛣️"
+      },
+      {
+        "en": "road",
+        "vi": "con đường",
+        "icon": "🛤️"
+      },
+      {
+        "en": "live",
+        "vi": "sống",
+        "icon": "🏡"
+      },
+      {
+        "en": "busy",
+        "vi": "đông đúc, nhộn nhịp",
+        "icon": "🚦"
+      },
+      {
+        "en": "quiet",
+        "vi": "yên tĩnh",
+        "icon": "🤫"
+      },
+      {
+        "en": "noisy",
+        "vi": "ồn ào",
+        "icon": "📢"
+      },
+      {
+        "en": "big",
+        "vi": "to, lớn",
+        "icon": "🏙️"
+      },
+      {
+        "en": "village",
+        "vi": "làng",
+        "icon": "🛖"
+      },
+      {
+        "en": "city",
+        "vi": "thành phố",
+        "icon": "🌆"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Where do you live? – I live in Tran Hung Dao Street.",
+        "vi": "Bạn sống ở đâu? – Mình sống ở phố Trần Hưng Đạo."
+      },
+      {
+        "en": "Where do you live? – I live at 81 Tran Hung Dao Street.",
+        "vi": "Bạn sống ở đâu? – Mình sống ở số 81 phố Trần Hưng Đạo."
+      },
+      {
+        "en": "What's the street like? – It's a busy street.",
+        "vi": "Con phố đó như thế nào? – Đó là một con phố đông đúc."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "hk": 2,
+    "ma": "unit-12",
+    "ten": "Unit 12: Jobs",
+    "sub": "Âm ar, ur • What does he / she do? Where does he / she work? • farmer, nurse, policeman, actor, office worker, factory, farm, hospital",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "ar · ur",
+    "tuVung": [
+      {
+        "en": "job",
+        "vi": "nghề nghiệp",
+        "icon": "💼"
+      },
+      {
+        "en": "farmer",
+        "vi": "nông dân",
+        "icon": "👨‍🌾"
+      },
+      {
+        "en": "nurse",
+        "vi": "y tá",
+        "icon": "👩‍⚕️"
+      },
+      {
+        "en": "policeman",
+        "vi": "cảnh sát",
+        "icon": "👮"
+      },
+      {
+        "en": "actor",
+        "vi": "diễn viên",
+        "icon": "🎭"
+      },
+      {
+        "en": "office worker",
+        "vi": "nhân viên văn phòng",
+        "icon": "💼"
+      },
+      {
+        "en": "worker",
+        "vi": "công nhân",
+        "icon": "👷"
+      },
+      {
+        "en": "factory",
+        "vi": "nhà máy",
+        "icon": "🏭"
+      },
+      {
+        "en": "farm",
+        "vi": "trang trại",
+        "icon": "🌾"
+      },
+      {
+        "en": "hospital",
+        "vi": "bệnh viện",
+        "icon": "🏥"
+      },
+      {
+        "en": "nursing home",
+        "vi": "viện dưỡng lão",
+        "icon": "🏠"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What does he do? – He's a policeman.",
+        "vi": "Ông ấy làm nghề gì? – Ông ấy là cảnh sát."
+      },
+      {
+        "en": "Where does she work? – She works at a nursing home.",
+        "vi": "Bà ấy làm việc ở đâu? – Bà ấy làm việc ở viện dưỡng lão."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "hk": 2,
+    "ma": "unit-13",
+    "ten": "Unit 13: Appearance",
+    "sub": "Âm l, r • What does he / she look like? • tall, short, slim, big • eyes, face, hair, long, round",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "l · r",
+    "tuVung": [
+      {
+        "en": "appearance",
+        "vi": "ngoại hình",
+        "icon": "🪞"
+      },
+      {
+        "en": "tall",
+        "vi": "cao",
+        "icon": "🧍"
+      },
+      {
+        "en": "short",
+        "vi": "thấp; ngắn",
+        "icon": "🧒"
+      },
+      {
+        "en": "slim",
+        "vi": "mảnh khảnh",
+        "icon": "🧍‍♀️"
+      },
+      {
+        "en": "big",
+        "vi": "to lớn",
+        "icon": "🧔"
+      },
+      {
+        "en": "hair",
+        "vi": "tóc",
+        "icon": "💇"
+      },
+      {
+        "en": "long",
+        "vi": "dài",
+        "icon": "📏"
+      },
+      {
+        "en": "face",
+        "vi": "khuôn mặt",
+        "icon": "🙂"
+      },
+      {
+        "en": "round",
+        "vi": "tròn",
+        "icon": "⚪"
+      },
+      {
+        "en": "eyes",
+        "vi": "đôi mắt",
+        "icon": "👀"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What does he look like? – He's tall.",
+        "vi": "Anh ấy trông như thế nào? – Anh ấy cao."
+      },
+      {
+        "en": "What does she look like? – She has long hair.",
+        "vi": "Cô ấy trông như thế nào? – Cô ấy có mái tóc dài."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "hk": 2,
+    "ma": "unit-14",
+    "ten": "Unit 14: Daily activities",
+    "sub": "Âm tch, sh • When do you watch TV? What do you do in the morning? • at noon, in the afternoon, in the evening",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "tch · sh",
+    "tuVung": [
+      {
+        "en": "in the morning",
+        "vi": "vào buổi sáng",
+        "icon": "🌅"
+      },
+      {
+        "en": "at noon",
+        "vi": "vào buổi trưa",
+        "icon": "☀️"
+      },
+      {
+        "en": "in the afternoon",
+        "vi": "vào buổi chiều",
+        "icon": "🌇"
+      },
+      {
+        "en": "in the evening",
+        "vi": "vào buổi tối",
+        "icon": "🌙"
+      },
+      {
+        "en": "watch TV",
+        "vi": "xem ti vi",
+        "icon": "📺"
+      },
+      {
+        "en": "clean the floor",
+        "vi": "lau nhà",
+        "icon": "🧹"
+      },
+      {
+        "en": "help with the cooking",
+        "vi": "phụ nấu ăn",
+        "icon": "🍳"
+      },
+      {
+        "en": "wash the clothes",
+        "vi": "giặt quần áo",
+        "icon": "👕"
+      },
+      {
+        "en": "wash the dishes",
+        "vi": "rửa bát",
+        "icon": "🍽️"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "When do you watch TV? – I watch TV in the evening.",
+        "vi": "Bạn xem ti vi khi nào? – Mình xem ti vi vào buổi tối."
+      },
+      {
+        "en": "What do you do in the morning? – I clean the floor.",
+        "vi": "Bạn làm gì vào buổi sáng? – Mình lau nhà."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "hk": 2,
+    "ma": "unit-15",
+    "ten": "Unit 15: My family's weekends",
+    "sub": "Âm g, s • Where does he / she go on Saturdays? What does he / she do on Sundays? • cinema, shopping centre, sports centre, swimming pool",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "g · s",
+    "tuVung": [
+      {
+        "en": "weekend",
+        "vi": "cuối tuần",
+        "icon": "🏖️"
+      },
+      {
+        "en": "cinema",
+        "vi": "rạp chiếu phim",
+        "icon": "🎬"
+      },
+      {
+        "en": "shopping centre",
+        "vi": "trung tâm mua sắm",
+        "icon": "🛍️"
+      },
+      {
+        "en": "sports centre",
+        "vi": "trung tâm thể thao",
+        "icon": "🏟️"
+      },
+      {
+        "en": "swimming pool",
+        "vi": "bể bơi",
+        "icon": "🏊"
+      },
+      {
+        "en": "gym",
+        "vi": "phòng tập thể dục",
+        "icon": "🏋️"
+      },
+      {
+        "en": "cook meals",
+        "vi": "nấu ăn",
+        "icon": "🍳"
+      },
+      {
+        "en": "do yoga",
+        "vi": "tập yoga",
+        "icon": "🧘"
+      },
+      {
+        "en": "play tennis",
+        "vi": "chơi quần vợt",
+        "icon": "🎾"
+      },
+      {
+        "en": "watch films",
+        "vi": "xem phim",
+        "icon": "🎥"
+      },
+      {
+        "en": "television",
+        "vi": "ti vi",
+        "icon": "📺"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Where does he go on Saturdays? – He goes to the sports centre.",
+        "vi": "Vào thứ Bảy anh ấy đi đâu? – Anh ấy đến trung tâm thể thao."
+      },
+      {
+        "en": "What does she do on Sundays? – She does yoga.",
+        "vi": "Vào Chủ nhật cô ấy làm gì? – Cô ấy tập yoga."
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "hk": 2,
+    "ma": "review-3",
+    "ten": "Review 3: Ôn tập Unit 11 – 15",
+    "sub": "My home · Jobs · Appearance · Daily activities · My family's weekends • Extension",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "Review 3",
+    "tuVung": [
+      {
+        "en": "street",
+        "vi": "đường phố",
+        "icon": "🛣️"
+      },
+      {
+        "en": "factory",
+        "vi": "nhà máy",
+        "icon": "🏭"
+      },
+      {
+        "en": "pupil",
+        "vi": "học sinh",
+        "icon": "🧒"
+      },
+      {
+        "en": "slim",
+        "vi": "mảnh khảnh",
+        "icon": "🧍‍♀️"
+      },
+      {
+        "en": "works",
+        "vi": "làm việc",
+        "icon": "💼"
+      },
+      {
+        "en": "watch",
+        "vi": "xem",
+        "icon": "📺"
+      },
+      {
+        "en": "nursing home",
+        "vi": "viện dưỡng lão",
+        "icon": "🏠"
+      },
+      {
+        "en": "housework",
+        "vi": "việc nhà",
+        "icon": "🧹"
+      },
+      {
+        "en": "elephant",
+        "vi": "con voi",
+        "icon": "🐘"
+      },
+      {
+        "en": "monkey",
+        "vi": "con khỉ",
+        "icon": "🐒"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Where do you live? – I live at 25 Le Lai Street.",
+        "vi": "Bạn sống ở đâu? – Mình sống ở số 25 phố Lê Lai."
+      },
+      {
+        "en": "What does your sister look like? – She has short hair.",
+        "vi": "Chị gái bạn trông thế nào? – Chị ấy có tóc ngắn."
+      },
+      {
+        "en": "What do you do in the morning? – I do the housework.",
+        "vi": "Bạn làm gì vào buổi sáng? – Mình làm việc nhà."
+      },
+      {
+        "en": "Where does your father work? – He works at a nursing home.",
+        "vi": "Bố bạn làm việc ở đâu? – Bố làm ở viện dưỡng lão."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "hk": 2,
+    "ma": "unit-16",
+    "ten": "Unit 16: Weather",
+    "sub": "Trọng âm 'sunny, 'rainy • What was the weather like …? Do you want to go to the …? • bakery, bookshop, food stall, water park",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "'sunny · 'rainy",
+    "tuVung": [
+      {
+        "en": "weather",
+        "vi": "thời tiết",
+        "icon": "🌤️"
+      },
+      {
+        "en": "sunny",
+        "vi": "có nắng",
+        "icon": "☀️"
+      },
+      {
+        "en": "rainy",
+        "vi": "có mưa",
+        "icon": "🌧️"
+      },
+      {
+        "en": "cloudy",
+        "vi": "nhiều mây",
+        "icon": "☁️"
+      },
+      {
+        "en": "windy",
+        "vi": "có gió",
+        "icon": "🌬️"
+      },
+      {
+        "en": "bakery",
+        "vi": "tiệm bánh",
+        "icon": "🥐"
+      },
+      {
+        "en": "bookshop",
+        "vi": "hiệu sách",
+        "icon": "📚"
+      },
+      {
+        "en": "food stall",
+        "vi": "quầy đồ ăn",
+        "icon": "🍢"
+      },
+      {
+        "en": "supermarket",
+        "vi": "siêu thị",
+        "icon": "🛒"
+      },
+      {
+        "en": "water park",
+        "vi": "công viên nước",
+        "icon": "🌊"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What was the weather like last weekend? – It was sunny.",
+        "vi": "Thời tiết cuối tuần trước thế nào? – Trời nắng."
+      },
+      {
+        "en": "Do you want to go to the bakery? – Great! Let's go. / Sorry, I can't.",
+        "vi": "Bạn có muốn đi tiệm bánh không? – Tuyệt! Đi thôi. / Xin lỗi, mình không đi được."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "hk": 2,
+    "ma": "unit-17",
+    "ten": "Unit 17: In the city",
+    "sub": "Trọng âm 'bookshop, 'campsite • What does it say? How can I get to the …? • stop, go straight, turn left, turn right, turn round",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "'bookshop · 'campsite",
+    "tuVung": [
+      {
+        "en": "city",
+        "vi": "thành phố",
+        "icon": "🏙️"
+      },
+      {
+        "en": "go",
+        "vi": "đi",
+        "icon": "🟢"
+      },
+      {
+        "en": "stop",
+        "vi": "dừng lại",
+        "icon": "🛑"
+      },
+      {
+        "en": "go straight",
+        "vi": "đi thẳng",
+        "icon": "⬆️"
+      },
+      {
+        "en": "turn left",
+        "vi": "rẽ trái",
+        "icon": "⬅️"
+      },
+      {
+        "en": "turn right",
+        "vi": "rẽ phải",
+        "icon": "➡️"
+      },
+      {
+        "en": "turn round",
+        "vi": "quay lại",
+        "icon": "🔄"
+      },
+      {
+        "en": "road sign",
+        "vi": "biển báo",
+        "icon": "🪧"
+      },
+      {
+        "en": "cross the road",
+        "vi": "sang đường",
+        "icon": "🚸"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What does it say? – It says 'stop'.",
+        "vi": "Biển báo nói gì? – Biển báo nói \"dừng lại\"."
+      },
+      {
+        "en": "How can I get to the bookshop? – Go straight and turn left.",
+        "vi": "Mình đến hiệu sách bằng cách nào? – Đi thẳng rồi rẽ trái."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "hk": 2,
+    "ma": "unit-18",
+    "ten": "Unit 18: At the shopping centre",
+    "sub": "Trọng âm be'hind, be'tween • Where's the …? How much is the …? • near, opposite, behind, between • thousand dong",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "be'hind · be'tween",
+    "tuVung": [
+      {
+        "en": "shopping centre",
+        "vi": "trung tâm mua sắm",
+        "icon": "🛍️"
+      },
+      {
+        "en": "gift shop",
+        "vi": "cửa hàng quà tặng",
+        "icon": "🎁"
+      },
+      {
+        "en": "pet shop",
+        "vi": "cửa hàng thú cưng",
+        "icon": "🐶"
+      },
+      {
+        "en": "near",
+        "vi": "gần",
+        "icon": "📍"
+      },
+      {
+        "en": "opposite",
+        "vi": "đối diện",
+        "icon": "↔️"
+      },
+      {
+        "en": "behind",
+        "vi": "phía sau",
+        "icon": "🔙"
+      },
+      {
+        "en": "between",
+        "vi": "ở giữa",
+        "icon": "↕️"
+      },
+      {
+        "en": "skirt",
+        "vi": "chân váy",
+        "icon": "👗"
+      },
+      {
+        "en": "T-shirt",
+        "vi": "áo phông",
+        "icon": "👕"
+      },
+      {
+        "en": "school bag",
+        "vi": "cặp sách",
+        "icon": "🎒"
+      },
+      {
+        "en": "thousand",
+        "vi": "nghìn",
+        "icon": "💵"
+      },
+      {
+        "en": "dong",
+        "vi": "đồng",
+        "icon": "💰"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "Where's the bakery? – It's near the gift shop.",
+        "vi": "Tiệm bánh ở đâu? – Ở gần cửa hàng quà tặng."
+      },
+      {
+        "en": "How much is the T-shirt? – It's sixty thousand dong.",
+        "vi": "Cái áo phông giá bao nhiêu? – 60 nghìn đồng."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "hk": 2,
+    "ma": "unit-19",
+    "ten": "Unit 19: The animal world",
+    "sub": "Trọng âm 'loudly, 'quickly • What are these animals? Why do you like …? • giraffes, hippos, lions, crocodiles, peacocks",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "'loudly · 'quickly",
+    "tuVung": [
+      {
+        "en": "animal",
+        "vi": "con vật",
+        "icon": "🐾"
+      },
+      {
+        "en": "giraffe",
+        "vi": "hươu cao cổ",
+        "icon": "🦒"
+      },
+      {
+        "en": "hippo",
+        "vi": "hà mã",
+        "icon": "🦛"
+      },
+      {
+        "en": "lion",
+        "vi": "sư tử",
+        "icon": "🦁"
+      },
+      {
+        "en": "crocodile",
+        "vi": "cá sấu",
+        "icon": "🐊"
+      },
+      {
+        "en": "peacock",
+        "vi": "con công",
+        "icon": "🦚"
+      },
+      {
+        "en": "dance beautifully",
+        "vi": "múa đẹp",
+        "icon": "💃"
+      },
+      {
+        "en": "run quickly",
+        "vi": "chạy nhanh",
+        "icon": "🏃"
+      },
+      {
+        "en": "roar loudly",
+        "vi": "gầm to",
+        "icon": "📢"
+      },
+      {
+        "en": "sing merrily",
+        "vi": "hót vui vẻ",
+        "icon": "🎶"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What are these animals? – They're giraffes.",
+        "vi": "Đây là những con vật gì? – Chúng là hươu cao cổ."
+      },
+      {
+        "en": "Why do you like peacocks? – Because they dance beautifully.",
+        "vi": "Vì sao bạn thích con công? – Vì chúng múa rất đẹp."
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "hk": 2,
+    "ma": "unit-20",
+    "ten": "Unit 20: At summer camp",
+    "sub": "Trọng âm 'visit, 'email • What's he / she doing? What are they doing? • building a campfire, putting up a tent, telling a story, taking a photo",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "'visit · 'email",
+    "tuVung": [
+      {
+        "en": "summer camp",
+        "vi": "trại hè",
+        "icon": "🏕️"
+      },
+      {
+        "en": "campsite",
+        "vi": "khu cắm trại",
+        "icon": "⛺"
+      },
+      {
+        "en": "put up a tent",
+        "vi": "dựng lều",
+        "icon": "⛺"
+      },
+      {
+        "en": "build a campfire",
+        "vi": "đốt lửa trại",
+        "icon": "🔥"
+      },
+      {
+        "en": "tell a story",
+        "vi": "kể chuyện",
+        "icon": "📖"
+      },
+      {
+        "en": "take a photo",
+        "vi": "chụp ảnh",
+        "icon": "📷"
+      },
+      {
+        "en": "play tug of war",
+        "vi": "chơi kéo co",
+        "icon": "🪢"
+      },
+      {
+        "en": "play card games",
+        "vi": "chơi bài",
+        "icon": "🃏"
+      },
+      {
+        "en": "dance",
+        "vi": "nhảy múa",
+        "icon": "💃"
+      },
+      {
+        "en": "sing songs",
+        "vi": "hát",
+        "icon": "🎤"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What's he doing? – He's building a campfire.",
+        "vi": "Bạn ấy đang làm gì? – Bạn ấy đang đốt lửa trại."
+      },
+      {
+        "en": "What are they doing? – They're playing card games.",
+        "vi": "Các bạn ấy đang làm gì? – Các bạn đang chơi bài."
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "hk": 2,
+    "ma": "review-4",
+    "ten": "Review 4: Ôn tập Unit 16 – 20",
+    "sub": "Weather · In the city · At the shopping centre · The animal world · At summer camp • Extension",
+    "batDau": 0,
+    "ketThuc": 0,
+    "videoId": "",
+    "phonics": "Review 4",
+    "tuVung": [
+      {
+        "en": "windy",
+        "vi": "có gió",
+        "icon": "🌬️"
+      },
+      {
+        "en": "library",
+        "vi": "thư viện",
+        "icon": "📚"
+      },
+      {
+        "en": "pencil case",
+        "vi": "hộp bút",
+        "icon": "✏️"
+      },
+      {
+        "en": "run quickly",
+        "vi": "chạy nhanh",
+        "icon": "🏃"
+      },
+      {
+        "en": "tug of war",
+        "vi": "kéo co",
+        "icon": "🪢"
+      },
+      {
+        "en": "nest",
+        "vi": "tổ chim",
+        "icon": "🪺"
+      },
+      {
+        "en": "web",
+        "vi": "mạng nhện",
+        "icon": "🕸️"
+      },
+      {
+        "en": "den",
+        "vi": "hang (thú lớn)",
+        "icon": "🕳️"
+      },
+      {
+        "en": "burrow",
+        "vi": "hang đất",
+        "icon": "🐇"
+      }
+    ],
+    "mauCau": [
+      {
+        "en": "What was the weather like yesterday? – It was windy.",
+        "vi": "Thời tiết hôm qua thế nào? – Trời có gió."
+      },
+      {
+        "en": "How can I get to the library? – Go straight and turn right.",
+        "vi": "Mình đến thư viện bằng cách nào? – Đi thẳng rồi rẽ phải."
+      },
+      {
+        "en": "How much is this pencil case? – It's 40,000 dong.",
+        "vi": "Hộp bút này giá bao nhiêu? – 40.000 đồng."
+      },
+      {
+        "en": "What's he doing at the campsite? – He's playing tug of war.",
+        "vi": "Bạn ấy đang làm gì ở khu cắm trại? – Bạn ấy đang chơi kéo co."
+      }
+    ]
+  }
+];
+DS_BAI_HOC.forEach(function (u) {
+  const link = LINK_VIDEO[u.ma] || '';
+  u.videoId = layMaVideo(link);
+  u.batDau = layGiayBatDau(link);
+});
+
+let currentUnitIndex = 0;
+let ytPlayer = null;
+let ytReady = false;
+let checkTimeInterval = null;
+let amThanhOn = true;
+
+// Trạng thái bài tập
+
+// Lưu trữ sao trong localStorage (tách riêng theo học sinh)
+const KEY_STORAGE = "tieng_anh_4_global_success_stars_v1";
+let duLieuSao = {};
+var thongKeBST = { ngayHoc: [], soDiemToiDa: 0 };
+var _bstDaKhoiTao = false;
+
+function khoaSaoHS() {
+  if (typeof taiKhoan === 'undefined' || !taiKhoan || !taiKhoan.sdt || !taiKhoan.pass) return KEY_STORAGE;
+  return KEY_STORAGE + '_' + String(taiKhoan.sdt).replace(/\D/g, '').replace(/^0+/, '') + '_' + String(taiKhoan.pass).trim().toUpperCase();
+}
+function napSaoTheoTK() {
+  duLieuSao = {};
+  try {
+    const luu = localStorage.getItem(khoaSaoHS());
+    if (luu) duLieuSao = JSON.parse(luu) || {};
+  } catch (e) { duLieuSao = {}; }
+}
+try {
+  localStorage.removeItem("tieng_anh_4_global_success_stars_v1");
+  const luu = localStorage.getItem(KEY_STORAGE);
+  if (luu) duLieuSao = JSON.parse(luu);
+} catch (e) {
+  duLieuSao = {};
+}
+
+function capNhatBST(imLang) {
+  if (!window.BoSuuTap) return;
+  let tongSao = 0, soBaSao = 0, soUnitXong = 0;
+  DS_BAI_HOC.forEach(u => {
+    const s = laySao(u.id);
+    tongSao += s;
+    if (s > 0) soUnitXong++;
+    if (s === 3) soBaSao++;
+  });
+  const dl = {
+    tk: typeof taiKhoan !== 'undefined' ? taiKhoan : null,
+    sao: tongSao,
+    maxSao: DS_BAI_HOC.length * 3,
+    soBaSao: soBaSao,
+    soUnitXong: soUnitXong,
+    thongKe: thongKeBST
+  };
+  if (!_bstDaKhoiTao) {
+    _bstDaKhoiTao = true;
+    BoSuuTap.khoiTao({ mon: 'ta-sgk-4', nutId: 'nutBoSuuTap', tk: dl.tk, duLieu: dl });
+  } else {
+    BoSuuTap.capNhat(dl, { imLang: !!imLang });
+  }
+}
+
+function luuSao(unitId, soSao) {
+  duLieuSao[unitId] = Math.max(duLieuSao[unitId] || 0, soSao);
+  try {
+    localStorage.setItem(khoaSaoHS(), JSON.stringify(duLieuSao));
+  } catch (e) {}
+  capNhatGiaoDienSao();
+}
+
+function laySao(unitId) {
+  return duLieuSao[unitId] || 0;
+}
+
+/* =====================================================================
+   ÂM THANH TỔNG HỢP WEB AUDIO (KHÔNG CẦN TẢI TỆP NGOÀI)
+   ===================================================================== */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) audioCtx = new AudioContext();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function phatTiengDung() {
+  if (!amThanhOn) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+  notes.forEach((freq, idx) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+    gain.gain.setValueAtTime(0, now + idx * 0.08);
+    gain.gain.linearRampToValueAtTime(0.25, now + idx * 0.08 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + idx * 0.08);
+    osc.stop(now + idx * 0.08 + 0.36);
+  });
+}
+
+function phatTiengSai() {
+  if (!amThanhOn) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(220, now);
+  osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+  gain.gain.setValueAtTime(0.2, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.29);
+}
+
+function phatTiengFanfare() {
+  if (!amThanhOn) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const chord = [
+    { f: 523.25, t: 0, d: 0.15 },
+    { f: 659.25, t: 0.15, d: 0.15 },
+    { f: 783.99, t: 0.3, d: 0.18 },
+    { f: 1046.50, t: 0.5, d: 0.6 }
+  ];
+  chord.forEach(c => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(c.f, now + c.t);
+    gain.gain.setValueAtTime(0.3, now + c.t);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + c.t + c.d);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + c.t);
+    osc.stop(now + c.t + c.d + 0.02);
+  });
+}
+
+
+function dangOTabVideo() {
+  const kv = document.getElementById('khuVideo');
+  const tv = document.getElementById('tabVideo');
+  if (tv && tv.classList && tv.classList.contains('active')) return true;
+  if (kv && kv.classList && typeof kv.classList.contains === 'function') {
+    const kbt = document.getElementById('khuBaiTap');
+    const ktv = document.getElementById('khuTuVungChiTiet');
+    const btMo = kbt && kbt.classList && !kbt.classList.contains('an');
+    const tvMo = ktv && ktv.classList && !ktv.classList.contains('an');
+    if (btMo || tvMo) return false;
+    return !kv.classList.contains('an');
+  }
+  return true;
+}
+
+function dangOTabBaiTap() {
+  const tbt = document.getElementById('tabBaiTap');
+  if (tbt && tbt.classList && tbt.classList.contains('active')) return true;
+  const kbt = document.getElementById('khuBaiTap');
+  if (kbt && kbt.classList && typeof kbt.classList.contains === 'function') {
+    const tv = document.getElementById('tabVideo');
+    if (tv && tv.classList && tv.classList.contains('active')) return false;
+    return !kbt.classList.contains('an');
+  }
+  return false;
+}
+
+function dangOTabTuVung() {
+  const ttv = document.getElementById('tabTuVung');
+  if (ttv && ttv.classList && ttv.classList.contains('active')) return true;
+  return false;
+}
+
+function dungDocTiengAnh() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+// Phát âm tiếng Anh (Web Speech Synthesis)
+function docTiengAnh(text) {
+  if (!amThanhOn) return;
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.82; // hơi chậm để bé nghe rõ từng âm
+  utter.pitch = 1.1; // giọng tươi vui
+  window.speechSynthesis.speak(utter);
+}
+
+// Đọc câu hỏi tiếng Anh nổi bật (What is this?, Bye, Bill, etc.)
+const BAN_ASSET_TA4 = '2';
+/* =====================================================================
+   KHỞI TẠO VÀ ĐIỀU KHIỂN YOUTUBE PLAYER (2 CHẾ ĐỘ: CHƯƠNG TRÌNH & THEO SÁCH)
+   ===================================================================== */
+const VIDEO_CHUONG_TRINH = {};
+let cheDoNghe = 'chuong-trinh';
+
+function layThongTinVideoUnit(unit) {
+  return {
+    videoId: (unit && unit.videoId) || '',
+    batDau: (unit && unit.batDau) || 0,
+    ketThuc: null,
+    coGioiHan: false,
+    theoSach: false
+  };
+}
+
+function capNhatKhungVideo(vInfo) {
+  const cho = document.getElementById('videoCho');
+  if (!cho) return;
+  const coVideo = !!(vInfo && vInfo.videoId);
+  cho.classList.toggle('an', coVideo);
+  if (!coVideo && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+}
+
+function capNhatThoiLuongHienThi() {
+  const el = document.getElementById('vcTimeInfo');
+  if (!el) return;
+  const unit = DS_BAI_HOC[currentUnitIndex];
+  if (!unit) return;
+  const vInfo = layThongTinVideoUnit(unit);
+  if (vInfo.coGioiHan) {
+    el.textContent = `Thời lượng: ${formatTime(vInfo.batDau)} – ${formatTime(vInfo.ketThuc)}`;
+  } else {
+    const dur = (ytPlayer && ytPlayer.getDuration) ? Math.floor(ytPlayer.getDuration() || 0) : 0;
+    if (dur > 0) {
+      el.textContent = `Thời lượng: 00:00 – ${formatTime(dur)}`;
+    } else {
+      el.textContent = `Thời lượng: Video trọn bài`;
+    }
+  }
+}
+
+function doiCheDoNghe(mode, tuDongPhat = true) {
+  if (mode !== 'chuong-trinh' && mode !== 'theo-sach') return;
+  cheDoNghe = mode;
+  const btnCT = document.getElementById('btnNgheChuongTrinh');
+  const btnTS = document.getElementById('btnNgheTheoSach');
+  if (btnCT) btnCT.classList.toggle('active', cheDoNghe === 'chuong-trinh');
+  if (btnTS) btnTS.classList.toggle('active', cheDoNghe === 'theo-sach');
+  chuyenUnit(currentUnitIndex, tuDongPhat);
+}
+
+window.onYouTubeIframeAPIReady = function() {
+  const initUnit = DS_BAI_HOC[currentUnitIndex] || DS_BAI_HOC[0];
+  const vInfo = layThongTinVideoUnit(initUnit);
+  const pVars = {
+    playsinline: 1,
+    rel: 0,
+    modestbranding: 1
+  };
+  if (vInfo.batDau > 0) pVars.start = vInfo.batDau;
+  capNhatKhungVideo(vInfo);
+  /* Bài đầu chưa có video thì nạp tạm bằng video bài đầu tiên có link */
+  const vDau = (DS_BAI_HOC.find(function (u) { return u.videoId; }) || {}).videoId || '';
+  ytPlayer = new YT.Player('playerContainer', {
+    videoId: vInfo.videoId || vDau,
+    playerVars: pVars,
+    events: {
+      onReady: onPlayerReady,
+      onStateChange: onPlayerStateChange
+    }
+  });
+};
+
+// Tải script YouTube Iframe API
+/* =====================================================================
+   ẢNH BÌA THAY TRÌNH PHÁT (25/11): trước đây trình phát YouTube (vài MB, nặng nhất trang) tải ngay khi mở trang.
+   Nay mở trang chỉ hiện ảnh bìa video + nút ▶; bé bấm ▶ (hoặc nút Tua lại / Xem lại video) mới tải trình phát.
+   Ảnh bìa: https://i.ytimg.com/vi/<mã video>/hqdefault.jpg (YouTube cung cấp sẵn cho mọi video).
+   ===================================================================== */
+let ytDaGoiNap = false, ytPhatKhiSan = false;
+function anhBiaVideo(id) { return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
+function napYouTube(phat) {
+  if (phat) ytPhatKhiSan = true;
+  if (ytDaGoiNap) return;
+  ytDaGoiNap = true;
+  const b = document.getElementById('biaVideo');
+  if (b) b.classList.add('dang-tai');
+  const tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  tag.onerror = function () {
+    ytDaGoiNap = false; tag.remove();
+    if (b) b.classList.remove('dang-tai');
+    if (typeof baoNhanh === 'function') baoNhanh('Chưa tải được video, kiểm tra mạng rồi bấm lại nhé');
+  };
+  document.head.appendChild(tag);
+}
+function veBiaVideo() {
+  const b = document.getElementById('biaVideo');
+  if (!b || ytPlayer) return;
+  const unit = DS_BAI_HOC[currentUnitIndex];
+  if (!unit) return;
+  const v = layThongTinVideoUnit(unit), img = b.querySelector('img'), src = anhBiaVideo(v.videoId);
+  if (img.getAttribute('src') !== src) { img.style.display = ''; img.src = src; }
+  b.querySelector('.bia-ten').textContent = unit.ten;
+}
+function anBiaVideo() { const b = document.getElementById('biaVideo'); if (b) b.remove(); }
+(function () {
+  const khung = document.getElementById('playerContainer');
+  if (!khung || !khung.parentNode) { napYouTube(false); return; }
+  const b = document.createElement('button');
+  b.type = 'button'; b.id = 'biaVideo'; b.className = 'bia-video'; b.setAttribute('aria-label', 'Phát video bài giảng');
+  b.innerHTML = '<img alt="" decoding="async" onerror="this.style.display=\'none\'"><span class="bia-nut">▶</span><span class="bia-ten"></span>';
+  b.onclick = function () { napYouTube(true); };
+  khung.parentNode.appendChild(b);
+  veBiaVideo();
+})();
+
+function onPlayerReady() {
+  ytReady = true;
+  /* Trình phát chỉ tải khi bé bấm ▶: nạp đúng video của Unit đang chọn, phát luôn nếu đang ở tab Video.
+     Không gọi lại chuyenUnit như trước để không làm mới bài tập bé đang làm dở. */
+  const unit = DS_BAI_HOC[currentUnitIndex];
+  const v = layThongTinVideoUnit(unit);
+  const phat = ytPhatKhiSan && dangOTabVideo();
+  ytPhatKhiSan = false;
+  if (phat && ytPlayer.loadVideoById) ytPlayer.loadVideoById({ videoId: v.videoId, startSeconds: v.batDau });
+  else if (ytPlayer.cueVideoById) ytPlayer.cueVideoById({ videoId: v.videoId, startSeconds: v.batDau });
+  capNhatThoiLuongHienThi();
+  anBiaVideo();
+}
+
+function onPlayerStateChange(event) {
+  const curUnit = DS_BAI_HOC[currentUnitIndex];
+  const vInfo = curUnit ? layThongTinVideoUnit(curUnit) : null;
+  if (event.data === YT.PlayerState.PLAYING) {
+    if (vInfo && vInfo.coGioiHan && ytPlayer && ytPlayer.getCurrentTime) {
+      const curTime = ytPlayer.getCurrentTime();
+      if (curTime < vInfo.batDau - 2 || curTime >= vInfo.ketThuc) {
+        ytPlayer.seekTo(vInfo.batDau, true);
+      }
+    }
+    capNhatThoiLuongHienThi();
+    batDauKiemTraThoiGian();
+  } else if (event.data === YT.PlayerState.CUED) {
+    capNhatThoiLuongHienThi();
+    dungKiemTraThoiGian();
+  } else if (event.data === YT.PlayerState.ENDED) {
+    dungKiemTraThoiGian();
+    hienHopXongVideo();
+  } else {
+    dungKiemTraThoiGian();
+  }
+}
+
+function batDauKiemTraThoiGian() {
+  if (checkTimeInterval) clearInterval(checkTimeInterval);
+  checkTimeInterval = setInterval(() => {
+    if (!ytPlayer || !ytPlayer.getCurrentTime) return;
+    const curUnit = DS_BAI_HOC[currentUnitIndex];
+    if (!curUnit) return;
+    const vInfo = layThongTinVideoUnit(curUnit);
+    capNhatThoiLuongHienThi();
+    if (!vInfo.coGioiHan) return;
+    const curTime = ytPlayer.getCurrentTime();
+    if (curTime < vInfo.batDau - 2) {
+      ytPlayer.seekTo(vInfo.batDau, true);
+      return;
+    }
+    if (curTime >= vInfo.ketThuc - 1) {
+      ytPlayer.pauseVideo();
+      dungKiemTraThoiGian();
+      hienHopXongVideo();
+    }
+  }, 500);
+}
+
+function dungKiemTraThoiGian() {
+  if (checkTimeInterval) {
+    clearInterval(checkTimeInterval);
+    checkTimeInterval = null;
+  }
+}
+
+function hienHopXongVideo() {
+  const box = document.getElementById('hopXongVideo');
+  if (box) box.classList.remove('an');
+  phatTiengFanfare();
+  banPhaoHoa();
+}
+
+function anHopXongVideo() {
+  const box = document.getElementById('hopXongVideo');
+  if (box) box.classList.add('an');
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m < 10 ? '0' : ''}${m}:${sec < 10 ? '0' : ''}${sec}`;
+}
+
+/* =====================================================================
+   CHUYỂN ĐỔI UNIT VÀ RENDER GIAO DIỆN
+   ===================================================================== */
+/* 25/12: khách học thử SO_BAI_THU bài tự chọn (trước: chỉ bài đầu danh sách). Bài đã chọn nhớ trong máy theo id bài.
+   Bài đang bày sẵn lúc mới vào trang chưa tính; bấm sang bài khác mới tính một lượt chọn. */
+const SO_BAI_THU = 5, KHOA_BAI_THU = "ta4_bai_thu";
+let baiThu = [];
+try { baiThu = JSON.parse(localStorage.getItem(KHOA_BAI_THU) || "[]"); if (!Array.isArray(baiThu)) baiThu = []; } catch (e) { baiThu = []; }
+baiThu = baiThu.filter((id, i) => baiThu.indexOf(id) === i && DS_BAI_HOC.some(u => u.id === id)).slice(0, SO_BAI_THU);
+function laBaiThu(index) { const u = DS_BAI_HOC[index]; return !!u && baiThu.indexOf(u.id) >= 0; }
+function ghiBaiThu(index) {
+  baiThu.push(DS_BAI_HOC[index].id);
+  try { localStorage.setItem(KHOA_BAI_THU, JSON.stringify(baiThu)); } catch (e) { }
+  veNguoi(); renderDanhSachUnit(locHkHienTai);
+  baoNhanh("🎁 Bé đã chọn " + baiThu.length + "/" + SO_BAI_THU + " bài học thử");
+}
+/* Bài mở lúc vào trang ở chế độ khách: bài học thử đầu tiên đã chọn, chưa chọn bài nào thì bài đầu danh sách */
+function baiMoDau() {
+  if (taiKhoan || docNhoDN() || !baiThu.length || laBaiThu(0)) return 0;   /* máy đã nhớ đăng nhập: vào bài đầu như trước */
+  const i = DS_BAI_HOC.findIndex(u => baiThu.indexOf(u.id) >= 0);
+  return i < 0 ? 0 : i;
+}
+function laUnitMoKhoa(index) {
+  return !!taiKhoan || laBaiThu(index) || baiThu.length < SO_BAI_THU;
+}
+
+function chuyenUnit(index, tuDongPhat = true, khongTinhThu = false) {
+  dungDocTiengAnh();
+  if (!laUnitMoKhoa(index)) {
+    if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+    moiDangKyTA();
+    return;
+  }
+  if (!BaiTapTA.choRoi()) return; /* đang thi dở: hỏi trước khi đổi bài */
+  const moiChonThu = !taiKhoan && !khongTinhThu && index !== currentUnitIndex && !laBaiThu(index);
+  currentUnitIndex = index;
+  if (moiChonThu) ghiBaiThu(index);
+  const unit = DS_BAI_HOC[currentUnitIndex];
+  const vInfo = layThongTinVideoUnit(unit);
+  anHopXongVideo();
+
+  // Đổi tiêu đề video
+  document.getElementById('vhTieuDe').textContent = unit.ten;
+  document.getElementById('vhPhu').innerHTML = `<b>${unit.phonics}</b> • ${unit.sub}`;
+  capNhatThoiLuongHienThi();
+  const tudParts = unit.ten.split(':');
+  const elTudBadge = document.getElementById('tudBadge');
+  const elTudTen = document.getElementById('tudTen');
+  if (elTudBadge) elTudBadge.textContent = (tudParts[0] || '').trim();
+  if (elTudTen) elTudTen.textContent = (tudParts.slice(1).join(':') || unit.ten).trim();
+
+  // Nạp hoặc tua video theo chế độ nghe hiện tại (chỉ tự phát khi đang mở tab Video)
+  const phatVideo = tuDongPhat && dangOTabVideo();
+  capNhatKhungVideo(vInfo);
+  if (ytReady && ytPlayer && vInfo.videoId) {
+    if (phatVideo) {
+      if (ytPlayer.loadVideoById) {
+        ytPlayer.loadVideoById({
+          videoId: vInfo.videoId,
+          startSeconds: vInfo.batDau
+        });
+      } else if (ytPlayer.seekTo) {
+        ytPlayer.seekTo(vInfo.batDau, true);
+        if (ytPlayer.playVideo) ytPlayer.playVideo();
+      }
+    } else {
+      if (ytPlayer.cueVideoById) {
+        ytPlayer.cueVideoById({
+          videoId: vInfo.videoId,
+          startSeconds: vInfo.batDau
+        });
+      } else if (ytPlayer.seekTo) {
+        ytPlayer.seekTo(vInfo.batDau, true);
+        if (ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+      }
+    }
+  }
+
+  veBiaVideo(); /* chưa tải trình phát: đổi ảnh bìa theo Unit */
+
+  // Render thẻ từ vựng nhanh dưới video
+  renderTuVungNhanh(unit);
+
+  // Chuẩn bị bài tập cho Unit (chỉ tự động đọc đề bài khi đang mở tab Bài tập)
+  chuanBiBaiTap(unit, dangOTabBaiTap());
+
+  // Nếu đang ở tab Từ vựng chi tiết thì cập nhật luôn
+  if (dangOTabTuVung()) {
+    renderTuVungChiTiet();
+  }
+
+  // Cập nhật sidebar active
+  document.querySelectorAll('.the-unit').forEach(el => {
+    el.classList.toggle('active', el.dataset.i === String(currentUnitIndex));
+  });
+
+  // Tự động đóng sidebar trên di động
+  dongSidebarMobile();
+}
+
+function renderTuVungNhanh(unit) {
+  const luoi = document.getElementById('luoiTuVungNhanh');
+  luoi.innerHTML = '';
+  unit.tuVung.forEach(tv => {
+    const card = document.createElement('div');
+    card.className = 'the-tu';
+    card.innerHTML = `
+      ${BaiTapTA.tuKemTranh(tv, unit.id)}
+      <button class="nut-doc" title="Nghe phát âm">🔊</button>
+    `;
+    card.onclick = () => {
+      docTiengAnh(tv.en);
+    };
+    luoi.appendChild(card);
+  });
+}
+
+function renderDanhSachUnit(locHk = 'all') {
+  const dsContainer = document.getElementById('dsUnit');
+  dsContainer.innerHTML = '';
+
+  DS_BAI_HOC.forEach((unit, idx) => {
+    if (locHk !== 'all' && unit.hk.toString() !== locHk) return;
+
+    const sao = laySao(unit.id);
+    const moKhoa = laUnitMoKhoa(idx);
+    const item = document.createElement('button');
+    item.className = `the-unit ${idx === currentUnitIndex ? 'active' : ''} ${sao === 3 ? 'da-xong' : ''} ${!moKhoa ? 'khoa-unit' : ''}`;
+    item.innerHTML = `
+      <div class="so-tron">${unit.id === 100 ? 'S' : (unit.id > 100 ? 'R' : unit.id)}</div>
+      <div class="tt-unit">
+        <div class="ten">${unit.ten}</div>
+        <div class="phu">
+          <span class="phonics">${unit.phonics}</span>
+          <span>${!taiKhoan && laBaiThu(idx) ? '🎁 Học thử' : (unit.videoId ? '🎬 Video' : '⏳ Chờ video')}</span>
+        </div>
+      </div>
+      ${moKhoa ? `
+      <div class="sao-unit">
+        <span class="${sao >= 1 ? 'on' : ''}">⭐</span>
+        <span class="${sao >= 2 ? 'on' : ''}">⭐</span>
+        <span class="${sao >= 3 ? 'on' : ''}">⭐</span>
+      </div>` : `
+      <div class="sao-unit">
+        <span class="khoa-badge">🔒 Khóa</span>
+      </div>`}
+    `;
+    item.onclick = () => chuyenUnit(idx, true);
+    item.dataset.i = idx;
+    dsContainer.appendChild(item);
+    if (unit.ma === 'review-2') dsContainer.appendChild(BaiTapTA.theThi(1));
+    if (unit.ma === 'review-4') dsContainer.appendChild(BaiTapTA.theThi(2));
+  });
+
+  capNhatGiaoDienSao();
+}
+
+function capNhatGiaoDienSao(boQuaBST) {
+  let tongSao = 0;
+  let daXong = 0;
+  DS_BAI_HOC.forEach(u => {
+    const s = laySao(u.id);
+    tongSao += s;
+    if (s > 0) daXong++;
+  });
+  const maxSao = DS_BAI_HOC.length * 3;
+  document.getElementById('tongSaoText').textContent = `${tongSao} / ${maxSao} sao`;
+  document.getElementById('tienDoTong').textContent = `${daXong}/${DS_BAI_HOC.length} hoàn thành`;
+  if (!boQuaBST) capNhatBST(true);
+
+  const saoHienTai = laySao(DS_BAI_HOC[currentUnitIndex].id);
+  document.getElementById('badgeSaoTab').textContent = `${saoHienTai} ⭐`;
+}
+
+/* =====================================================================
+   BÀI TẬP SGK VÀ CHẤM SAO GIỐNG TOÁN LỚP 1
+   ===================================================================== */
+function chuanBiBaiTap(unit, tuDongDoc = true) {
+  BaiTapTA.moUnit(unit, tuDongDoc); /* câu hỏi sinh từ kho dạng bài, vẽ và chấm ở tieng-anh-bai-tap.js */
+}
+
+/* =====================================================================
+   HIỆU ỨNG PHÁO HOA CONFETTI RỰC RỠ
+   ===================================================================== */
+const canvas = document.getElementById('canvasConfetti');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let animId = null;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function banPhaoHoa() {
+  const colors = ['#ffd84d', '#ff5252', '#38bdf8', '#22c55e', '#a855f7', '#ffffff'];
+  const soPhao = document.documentElement.classList.contains('may-yeu') ? 40 : 90; /* máy yếu bắn ít giấy hơn */
+  for (let i = 0; i < soPhao; i++) {
+    particles.push({
+      x: canvas.width * 0.5 + (Math.random() - 0.5) * 200,
+      y: canvas.height * 0.4 + (Math.random() - 0.5) * 100,
+      vx: (Math.random() - 0.5) * 16,
+      vy: (Math.random() - 0.8) * 18,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 1,
+      rotation: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 12
+    });
+  }
+  if (!animId) loopConfetti();
+}
+
+function loopConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, idx) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.38; // gravity
+    p.rotation += p.rotSpeed;
+    p.alpha -= 0.012;
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.translate(p.x, p.y);
+    ctx.rotate((p.rotation * Math.PI) / 180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+    ctx.restore();
+
+    if (p.alpha <= 0) particles.splice(idx, 1);
+  });
+
+  if (particles.length > 0) {
+    animId = requestAnimationFrame(loopConfetti);
+  } else {
+    animId = null;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+/* =====================================================================
+   TAB TỪ VỰNG & MẪU CÂU CHI TIẾT
+   ===================================================================== */
+function renderTuVungChiTiet() {
+  const unit = DS_BAI_HOC[currentUnitIndex];
+  document.getElementById('tvChiTietTieuDe').textContent = `${unit.ten}: Từ vựng & Mẫu câu`;
+  const container = document.getElementById('noiDungTuVungChiTiet');
+  container.innerHTML = `
+    <div style="background:rgba(6,30,100,.5);padding:18px;border-radius:16px;border:1.5px solid var(--vien)">
+      <h3 style="margin:0 0 12px;font-family:'Baloo 2',sans-serif;color:var(--vang);font-size:18px">🔤 Từ vựng ${unit.ten.split(':')[0]}</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">
+        ${unit.tuVung.map(tv => `
+          <div class="the-tu" data-doc="${tv.en.replace(/"/g, '&quot;')}" onclick="docTiengAnh(this.dataset.doc)">
+            ${BaiTapTA.tuKemTranh(tv, unit.id)}
+            <button class="nut-doc">🔊</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    ${unit.mauCau && unit.mauCau.length > 0 ? `
+    <div style="background:rgba(6,30,100,.5);padding:18px;border-radius:16px;border:1.5px solid var(--vien)">
+      <h3 style="margin:0 0 12px;font-family:'Baloo 2',sans-serif;color:var(--xanh-nhat);font-size:18px">💬 Mẫu câu giao tiếp trong bài</h3>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${unit.mauCau.map(mc => `
+          <div style="background:rgba(255,255,255,.08);padding:12px 16px;border-radius:12px;border:1px solid rgba(120,200,255,.2);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer" data-doc="${mc.en.replace(/"/g, '&quot;')}" onclick="docTiengAnh(this.dataset.doc)">
+            <div>
+              <div style="font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:700;color:#fff">${mc.en}</div>
+              <div style="font-size:13px;color:var(--mo)">${mc.vi}</div>
+            </div>
+            <button class="nut-doc">🔊</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    ` : ''}
+  `;
+}
+
+/* =====================================================================
+   SỰ KIỆN GIAO DIỆN & NAVIGATION
+   ===================================================================== */
+const tabVideo = document.getElementById('tabVideo');
+const tabBaiTap = document.getElementById('tabBaiTap');
+const tabTuVung = document.getElementById('tabTuVung');
+const khuVideo = document.getElementById('khuVideo');
+const khuBaiTap = document.getElementById('khuBaiTap');
+const khuTuVungChiTiet = document.getElementById('khuTuVungChiTiet');
+
+function moTab(tabName) {
+  if (tabName !== 'baitap' && !BaiTapTA.choRoi()) return;
+  dungDocTiengAnh();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  [tabVideo, tabBaiTap, tabTuVung].forEach(t => t.classList.remove('active'));
+  [khuVideo, khuBaiTap, khuTuVungChiTiet].forEach(k => k.classList.add('an'));
+
+  if (tabName === 'video') {
+    tabVideo.classList.add('active');
+    khuVideo.classList.remove('an');
+  } else if (tabName === 'baitap') {
+    tabBaiTap.classList.add('active');
+    khuBaiTap.classList.remove('an');
+    if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+    BaiTapTA.vaoTab(); /* câu nghe đang dở thì đọc lại */
+  } else if (tabName === 'tuvung') {
+    tabTuVung.classList.add('active');
+    khuTuVungChiTiet.classList.remove('an');
+    renderTuVungChiTiet();
+    if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+  }
+}
+
+tabVideo.onclick = () => moTab('video');
+tabBaiTap.onclick = () => moTab('baitap');
+tabTuVung.onclick = () => moTab('tuvung');
+
+document.getElementById('btnLamNgayTop').onclick = () => moTab('baitap');
+document.getElementById('btnLamNgayModal').onclick = () => moTab('baitap');
+
+const btnNgheCT = document.getElementById('btnNgheChuongTrinh');
+const btnNgheTS = document.getElementById('btnNgheTheoSach');
+if (btnNgheCT) btnNgheCT.onclick = () => doiCheDoNghe('chuong-trinh', true);
+if (btnNgheTS) btnNgheTS.onclick = () => doiCheDoNghe('theo-sach', true);
+
+document.getElementById('btnReplayUnit').onclick = () => {
+  const unit = DS_BAI_HOC[currentUnitIndex];
+  const vInfo = layThongTinVideoUnit(unit);
+  if (!ytPlayer) { napYouTube(true); return; } /* chưa tải trình phát: tải rồi phát */
+  if (ytPlayer && ytPlayer.seekTo) {
+    ytPlayer.seekTo(vInfo.batDau, true);
+    ytPlayer.playVideo();
+  }
+};
+
+document.getElementById('btnNextUnit').onclick = () => {
+  if (currentUnitIndex < DS_BAI_HOC.length - 1) {
+    chuyenUnit(currentUnitIndex + 1, true);
+  } else {
+    chuyenUnit(0, true);
+  }
+};
+
+document.getElementById('btnLamLai').onclick = () => BaiTapTA.lamLai();
+document.getElementById('btnXemLaiVideo').onclick = () => {
+  moTab('video');
+  const unit = DS_BAI_HOC[currentUnitIndex];
+  const vInfo = layThongTinVideoUnit(unit);
+  if (!ytPlayer) { napYouTube(true); return; } /* chưa tải trình phát: tải rồi phát */
+  if (ytPlayer && ytPlayer.seekTo) {
+    ytPlayer.seekTo(vInfo.batDau, true);
+    ytPlayer.playVideo();
+  }
+};
+document.getElementById('btnSangUnitSau').onclick = () => {
+  if (currentUnitIndex < DS_BAI_HOC.length - 1) {
+    chuyenUnit(currentUnitIndex + 1, true);
+    moTab('video');
+  } else {
+    alert("🎉 Bé đã xuất sắc hoàn thành toàn bộ các bài của chương trình Tiếng Anh Lớp 4!");
+  }
+};
+
+document.querySelectorAll('.tab-hk').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-hk').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    locHkHienTai = btn.dataset.hk;
+    renderDanhSachUnit(locHkHienTai);
+  };
+});
+
+const nutAm = document.getElementById('nutAm');
+nutAm.onclick = () => {
+  amThanhOn = !amThanhOn;
+  if (!amThanhOn) dungDocTiengAnh();
+  nutAm.textContent = amThanhOn ? '🔊' : '🔇';
+  nutAm.classList.toggle('tat', !amThanhOn);
+};
+
+const nutMenuDt = document.getElementById('nutMenuDt');
+const cotTrai = document.getElementById('cotTrai');
+const overlayDt = document.getElementById('overlayDt');
+
+function moSidebarMobile() {
+  cotTrai.classList.add('mo');
+  overlayDt.classList.add('mo');
+}
+function dongSidebarMobile() {
+  cotTrai.classList.remove('mo');
+  overlayDt.classList.remove('mo');
+}
+if (nutMenuDt) nutMenuDt.onclick = moSidebarMobile;
+const btnDongSidebar = document.getElementById('btnDongSidebar');
+if (btnDongSidebar) btnDongSidebar.onclick = dongSidebarMobile;
+const btnDoiUnitMobile = document.getElementById('btnDoiUnitMobile');
+if (btnDoiUnitMobile) btnDoiUnitMobile.onclick = moSidebarMobile;
+if (overlayDt) overlayDt.onclick = dongSidebarMobile;
+
+
+/* =====================================================================
+   ĐĂNG NHẬP DÙNG CHUNG TÀI KHOẢN TOÁN & NGHE TIẾNG ANH + LƯU SHEET RIÊNG
+   ===================================================================== */
+const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbwzZKqLzO2A5pX-25h36nSwihcVWDOxYy-K5TiSvgEaXenEjsnXv2PoilWx6JDYnkdTMQ/exec';
+const KHOA_NHO_DN = 'toan_dn';
+let taiKhoan = null;
+let gioiTinh = 'nam';
+let locHkHienTai = 'all';
+
+function docNhoDN() {
+  try {
+    const v = JSON.parse(localStorage.getItem(KHOA_NHO_DN) || sessionStorage.getItem(KHOA_NHO_DN) || 'null');
+    return v && v.sdt && v.pass ? v : null;
+  } catch (e) { return null; }
+}
+function ghiNhoDN(sdt, pass, lauDai) {
+  const v = JSON.stringify({ sdt: sdt, pass: pass });
+  try { sessionStorage.setItem(KHOA_NHO_DN, v); } catch (e) {}
+  try {
+    if (lauDai === false) localStorage.removeItem(KHOA_NHO_DN);
+    else localStorage.setItem(KHOA_NHO_DN, v);
+  } catch (e) {}
+}
+function xoaNhoDN() {
+  try { localStorage.removeItem('gc_hoc_sinh'); } catch (e) { }
+  try { localStorage.removeItem(KHOA_NHO_DN); } catch (e) {}
+  try { sessionStorage.removeItem(KHOA_NHO_DN); } catch (e) {}
+}
+function goiMay(viec, d) {
+  return fetch(URL_APPS_SCRIPT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ viec: viec, action: viec }, d || {}))
+  }).then(r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+let baoTimer = null;
+function baoNhanh(chu) {
+  const b = document.getElementById('baoNhanh');
+  if (!b) return;
+  b.textContent = chu;
+  b.classList.add('hien');
+  clearTimeout(baoTimer);
+  baoTimer = setTimeout(() => b.classList.remove('hien'), 2800);
+}
+
+/* Trạng thái đăng nhập: dangVaoTA khi máy đã nhớ, đang hỏi máy chủ; tkHetHan khi tài khoản đã hết hạn */
+var dangVaoTA = null, tkHetHan = null;
+/* Nút tài khoản góc phải đầu trang: nút chung (TaiKhoanHS trong tai-khoan-hs.js: luồng vào học dùng chung mọi môn, theo mẫu trang chủ) */
+function veNguoi() {
+  var v = document.getElementById('vungNguoi');
+  if (!v || !window.TaiKhoanHS) return;
+  v.innerHTML = '<button type="button" id="theNguoi"></button>';
+  var tk = taiKhoan ? { tenHs: taiKhoan.tenHs, gioiTinh: taiKhoan.gioiTinh, hanDen: taiKhoan.hanDen, conNgay: taiKhoan.conNgay }
+    : dangVaoTA ? { tenHs: dangVaoTA.tenHs, gioiTinh: dangVaoTA.gioiTinh, dangVao: true }
+    : tkHetHan ? { tenHs: tkHetHan.tenHs, gioiTinh: tkHetHan.gioiTinh, hanDen: tkHetHan.hanDen, hetHan: true } : null;
+  var nut = document.getElementById('theNguoi');
+  window.TaiKhoanHS.veNutTK(nut, tk, { thu: 'Học thử ' + baiThu.length + '/' + SO_BAI_THU + ' bài', toi: true });
+  nut.onclick = (taiKhoan || tkHetHan) ? moTaiKhoan : function () { if (!dangVaoTA) moDangNhap(false); };
+}
+
+function dongBoSaoTuSheet(lsSGK, tuSauLuu) {
+  if (!lsSGK) return;
+  if (lsSGK.thongKe) {
+    if (Array.isArray(lsSGK.thongKe.ngayHoc)) {
+      lsSGK.thongKe.ngayHoc.forEach(ng => { if (ng && thongKeBST.ngayHoc.indexOf(ng) < 0) thongKeBST.ngayHoc.push(ng); });
+    }
+    if (Number(lsSGK.thongKe.soDiemToiDa) > thongKeBST.soDiemToiDa) thongKeBST.soDiemToiDa = Number(lsSGK.thongKe.soDiemToiDa);
+  }
+  if (!lsSGK.saoUnit) { capNhatGiaoDienSao(!!tuSauLuu); return; }
+  let coThayDoi = false;
+  DS_BAI_HOC.forEach(u => {
+    const s = Number(lsSGK.saoUnit[u.ma]) || 0;
+    if (s > (duLieuSao[u.id] || 0)) {
+      duLieuSao[u.id] = s;
+      coThayDoi = true;
+    }
+  });
+  if (coThayDoi) {
+    try { localStorage.setItem(khoaSaoHS(), JSON.stringify(duLieuSao)); } catch (e) {}
+  }
+  capNhatGiaoDienSao(!!tuSauLuu);
+}
+
+function nhanTaiKhoan(sdt, pass, d) {
+  taiKhoan = {
+    sdt: sdt,
+    pass: pass,
+    tenHs: d.tenHs,
+    tenPh: d.tenPh,
+    email: d.email || '',
+    hanDen: d.hanDen,
+    conNgay: d.conNgay,
+    gioiTinh: d.gioiTinh
+  };
+  try { if (d && d.tenHs) localStorage.setItem('gc_hoc_sinh', JSON.stringify({ sdt: sdt, ten: d.tenHs || '', gt: d.gioiTinh || '', ph: d.tenPh || '', email: d.email || '', han: d.hanDen || '', con: d.conNgay })); } catch (e) {}
+  thongKeBST = { ngayHoc: [], soDiemToiDa: 0 };
+  napSaoTheoTK();
+  capNhatGiaoDienSao();
+  if (d.lichSuTiengAnhSGK) {
+    dongBoSaoTuSheet(d.lichSuTiengAnhSGK);
+  } else {
+    goiMay('layLichSuTiengAnhSGK', { sdt: sdt, pass: pass, lop: 4 }).then(kq => {
+      if (kq && kq.ok) dongBoSaoTuSheet(kq);
+    }).catch(() => {});
+  }
+  veNguoi();
+  renderDanhSachUnit(locHkHienTai);
+}
+
+function luuKetQuaLenSheet(unit, diem, tongCau, soSao) {
+  if (!taiKhoan || !taiKhoan.sdt || !taiKhoan.pass) return;
+  goiMay('luuLichSuTiengAnhSGK', {
+    sdt: taiKhoan.sdt,
+    pass: taiKhoan.pass,
+    lop: 4,
+    maUnit: unit.ma,
+    tenUnit: unit.ten,
+    diem: diem,
+    tongCau: tongCau,
+    soSao: soSao
+  }).then(kq => {
+    if (kq && kq.ok) dongBoSaoTuSheet(kq, true);
+  }).catch(() => {});
+}
+
+function moThoai(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('hien');
+}
+function dongThoai(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('hien');
+}
+document.querySelectorAll('.hop-thoai').forEach(h => {
+  h.addEventListener('click', e => {
+    if (e.target === h || e.target.closest('[data-dong]')) h.classList.remove('hien');
+  });
+});
+
+/* Hộp đăng nhập / đăng ký dùng chung mọi môn (TaiKhoanHS trong tai-khoan-hs.js: luồng vào học dùng chung mọi môn, theo mẫu trang chủ) */
+function luaChonDangNhap() {
+  return {
+    mayChu: URL_APPS_SCRIPT, lop: 4, can: 'ta-sgk',
+    chao: 'Đã mở khóa toàn bộ 20 Unit.<br>Bé vào học thôi nào!',
+    onHetHan: function (d, sdt) { dangVaoTA = null; tkHetHan = { sdt: sdt, tenHs: d.tenHs || '', hanDen: d.hanDen || '', gioiTinh: d.gioiTinh || '' }; veNguoi(); },
+    onThanhCong: function (sdt, pass, d) { tkHetHan = null; nhanTaiKhoan(sdt, pass, d); }
+  };
+}
+function moDangNhap(dk, sdtSan, loiNhan) {
+  if (!window.TaiKhoanHS || !window.TaiKhoanHS.moDangNhapHS) return;
+  window.TaiKhoanHS.moDangNhapHS(Object.assign(luaChonDangNhap(), { dangKy: !!dk, sdtSan: sdtSan, loiNhan: loiNhan }));
+}
+/* Hết lượt học thử: hộp mời đăng ký chung */
+function moiDangKyTA() {
+  if (!window.TaiKhoanHS || !window.TaiKhoanHS.moiDangKy) return;
+  window.TaiKhoanHS.moiDangKy({ loi: 'Khách được học thử <b>' + SO_BAI_THU + ' bài tự chọn</b>.<br>Đăng ký cho con (hoàn toàn miễn phí) để mở khóa toàn bộ 20 Unit, phần ôn tập và lưu sao trên mọi máy.', dangNhap: luaChonDangNhap() });
+}
+
+function ngayVN(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+  return m ? (m[3] + '/' + m[2] + '/' + m[1]) : String(s || '');
+}
+
+/* Bảng tài khoản chung; HD_TK: việc của trang khi bấm Cập nhật thông tin, Đổi passcode, Đăng xuất */
+var HD_TK = {};
+function moTaiKhoan() {
+  if (!window.TaiKhoanHS || !window.TaiKhoanHS.moBangTK) return;
+  if (!taiKhoan && !tkHetHan) { moDangNhap(false); return; }
+  if (!taiKhoan) { window.TaiKhoanHS.moBangTK({ tk: Object.assign({ hetHan: true }, tkHetHan), onDangXuat: HD_TK.thoat }); return; }
+  var tongSao = 0, daXong = 0;
+  DS_BAI_HOC.forEach(function (u) { var sao = laySao(u.id); tongSao += sao; if (sao > 0) daXong++; });
+  window.TaiKhoanHS.moBangTK({
+    tk: taiKhoan,
+    tienDo: 'Tiếng Anh 4: <b>' + daXong + '/' + DS_BAI_HOC.length + ' bài</b> · <b>' + tongSao + '/' + (DS_BAI_HOC.length * 3) + ' ⭐</b>',
+    onCapNhat: HD_TK.suaTT, onDoiPass: HD_TK.doiPass, onDangXuat: HD_TK.thoat
+  });
+}
+
+HD_TK.thoat = function () {
+  tkHetHan = null;
+  xoaNhoDN();
+  taiKhoan = null;
+  thongKeBST = { ngayHoc: [], soDiemToiDa: 0 };
+  napSaoTheoTK();
+  capNhatGiaoDienSao();
+  veNguoi();
+  if (currentUnitIndex !== baiMoDau()) {
+    chuyenUnit(baiMoDau(), false, true);
+  }
+  renderDanhSachUnit(locHkHienTai);
+  baoNhanh('Đã đăng xuất tài khoản');
+};
+
+if (window.TaiKhoanHS) {
+  HD_TK.suaTT = function () {
+    if (!taiKhoan) return;
+    window.TaiKhoanHS.moCapNhatThongTin({
+      mayChu: URL_APPS_SCRIPT,
+      sdt: taiKhoan.sdt,
+      pass: taiKhoan.pass,
+      tenPh: taiKhoan.tenPh || '',
+      tenHs: taiKhoan.tenHs || '',
+      email: taiKhoan.email,
+      onThanhCong: function (d) {
+        taiKhoan.tenHs = d.tenHs;
+        taiKhoan.tenPh = d.tenPh;
+        taiKhoan.email = d.email;
+        veNguoi();
+        moTaiKhoan();
+        capNhatBST(true);
+      }
+    });
+  };
+}
+
+if (window.TaiKhoanHS) {
+  HD_TK.doiPass = function () {
+    if (!taiKhoan) return;
+    window.TaiKhoanHS.moDoiPasscode({
+      mayChu: URL_APPS_SCRIPT,
+      sdt: taiKhoan.sdt,
+      pass: taiKhoan.pass,
+      tenHs: taiKhoan.tenHs || '',
+      onThanhCong: function (passMoi) {
+        taiKhoan.pass = passMoi;
+        try { localStorage.setItem(khoaSaoHS(), JSON.stringify(duLieuSao)); } catch (e) {}
+        capNhatBST(true);
+      }
+    });
+  };
+}
+
+/* Máy đã nhớ đăng nhập: nút tài khoản báo "đang vào" rồi tự vào, lời chào nhỏ. Hết hạn: nút đỏ và hộp gia hạn
+   (một lần mỗi phiên). Máy chủ từ chối: quên thông tin đã nhớ, mở hộp đăng nhập kèm lời báo. Mất mạng: học như khách. */
+function tuDangNhap() {
+  var nho = docNhoDN();
+  if (!nho) { veNguoi(); capNhatBST(true); return; }
+  dangVaoTA = window.TaiKhoanHS ? window.TaiKhoanHS.tenDaNho(nho.sdt) : { tenHs: '' };
+  veNguoi();
+  goiMay('dangNhapHoc', { sdt: nho.sdt, pass: nho.pass, lop: 4, can: 'ta-sgk' }).then(function (d) {
+    dangVaoTA = null;
+    if (d && d.ok && !d.hetHan) { nhanTaiKhoan(nho.sdt, nho.pass, d); if (window.TaiKhoanHS) window.TaiKhoanHS.chaoBe(d.tenHs); return; }
+    if (d && d.ok && d.hetHan) {
+      tkHetHan = { sdt: nho.sdt, tenHs: d.tenHs || '', hanDen: d.hanDen || '', gioiTinh: d.gioiTinh || '', tenPh: d.tenPh || '', email: d.email || '' };
+      veNguoi(); capNhatBST(true);
+      if (window.TaiKhoanHS) window.TaiKhoanHS.baoHetHanMotLan(d, nho.sdt);
+      return;
+    }
+    xoaNhoDN(); veNguoi(); capNhatBST(true);
+    moDangNhap(false, nho.sdt, (d && d.loi) || 'Cần đăng nhập lại (passcode đã thay đổi)');
+  }).catch(function () {
+    dangVaoTA = null; veNguoi(); capNhatBST(true);
+    baoNhanh('📶 Chưa kết nối được máy chủ – bé học thử trước nhé');
+  });
+}
+// Khởi chạy
+tuDangNhap();
+/* Phần bài tập, bài thi (tieng-anh-bai-tap.js) dùng các hàm sẵn có của trang */
+BaiTapTA.gan({
+  lop: 4,
+  layUnit: () => DS_BAI_HOC[currentUnitIndex],
+  coAm: () => amThanhOn, bao: baoNhanh, dangMo: dangOTabBaiTap, laKhach: () => !taiKhoan, moiDangKy: moiDangKyTA,
+  tiengDung: phatTiengDung, tiengSai: phatTiengSai, fanfare: phatTiengFanfare, phaoHoa: banPhaoHoa,
+  luuSao: luuSao, khoaSao: khoaSaoHS, luuKetQua: luuKetQuaLenSheet, capNhatBST: () => capNhatBST(false),
+  ghiNhan: diemToiDa => { if (window.BoSuuTap) BoSuuTap.ghiNhanLuotHoc({ diemToiDa: diemToiDa }); },
+  veDanhSach: () => renderDanhSachUnit(locHkHienTai), dongDanhSach: dongSidebarMobile, moTab: () => { if (!dangOTabBaiTap()) moTab('baitap'); }
+});
+renderDanhSachUnit('all');
+/* Nạp ngay tiêu đề, từ vựng, bài tập của bài đầu, không chờ YouTube (bài chưa có video vẫn học được) */
+currentUnitIndex = baiMoDau();
+chuyenUnit(currentUnitIndex, false, true);
+</script>
+  <script defer src="/gioi-thieu-mon.js?v=2"></script>
+<style>.seo-mon{position:relative;z-index:2;box-sizing:border-box;max-width:1100px;margin:28px auto 36px;padding:24px 28px 26px;background:rgba(255,255,255,.97);border:1.5px solid #e2ecfb;border-radius:24px;box-shadow:0 12px 32px rgba(15,40,90,.12);font:500 15px/1.65 'Be Vietnam Pro',system-ui,sans-serif;color:#24395f;text-align:left}.seo-mon *{box-sizing:border-box}.seo-mon h2{margin:0 0 10px;font:800 25px/1.25 'Baloo 2','Be Vietnam Pro',sans-serif;color:#0f2a5c}.seo-mon h3{display:inline-flex;align-items:center;margin:22px 0 12px;padding:5px 16px;border-radius:999px;background:#e8f1ff;font:800 16.5px/1.3 'Baloo 2','Be Vietnam Pro',sans-serif;color:#1559c9}.seo-mon h4{margin:0 0 8px;padding-bottom:8px;border-bottom:1px dashed #d4e3fa;font:800 15px/1.4 'Be Vietnam Pro',sans-serif;color:#0f2a5c}.seo-mon p{margin:0 0 10px}.seo-mon a{color:#1559c9;font-weight:700}.seo-mon .seo-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.seo-mon .seo-cd{background:#f6faff;border:1.5px solid #dfeafb;border-radius:16px;padding:14px 16px}.seo-mon ul,.seo-mon ol{margin:0;padding-left:20px}.seo-mon li{margin:3px 0;line-height:1.5}.seo-mon .seo-cd ul{list-style:none;padding:0}.seo-mon .seo-cd ul>li{position:relative;padding-left:16px}.seo-mon .seo-cd ul>li::before{content:'';position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:#5b9af7}.seo-mon .seo-lk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 0;padding-top:16px;border-top:1px dashed #d4e3fa;font-size:14px}.seo-mon .seo-lk+.seo-lk{margin-top:10px;padding-top:0;border-top:0}.seo-mon .seo-lk b{margin-right:2px;color:#0f2a5c}.seo-mon .seo-lk a{display:inline-flex;align-items:center;min-height:32px;padding:4px 13px;border-radius:999px;background:#eef5ff;border:1px solid #d6e6fd;color:#1559c9;text-decoration:none;font-weight:700;white-space:nowrap;transition:background .15s}.seo-mon .seo-lk a:hover{background:#e1eeff}body:has(#manChoi:not(.hidden)) .seo-mon{display:none}@media(max-width:680px){.seo-mon{margin:18px 10px 28px;padding:18px 16px;border-radius:20px}.seo-mon h2{font-size:21px}.seo-mon .seo-lk a{white-space:normal}}@media print{.seo-mon{display:none!important}}</style><style>.seo-mon{max-width:1404px;width:calc(100% - 36px);margin:22px auto 30px;background:var(--the,linear-gradient(180deg,rgba(16,60,170,.75),rgba(6,35,115,.88)));border:1.5px solid var(--vien,rgba(120,200,255,.55));border-radius:var(--bo-goc,18px);box-shadow:0 12px 30px rgba(0,10,50,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--mo,#cfe2ff)}.seo-mon h2,.seo-mon b,.seo-mon i{color:#fff}.seo-mon>p{max-width:110ch}.seo-mon a{color:var(--vang,#ffd84d)}.seo-mon .seo-cd{background:rgba(255,255,255,.06);border-color:rgba(160,225,255,.25)}.seo-mon .seo-cd ol{columns:4 240px;column-gap:28px;color:#e6f0ff}.seo-mon .seo-cd li{break-inside:avoid}.seo-mon .seo-cd li::marker{color:var(--vang,#ffd84d);font-weight:800}.seo-mon .seo-lk{border-top-color:rgba(160,225,255,.25)}.seo-mon .seo-lk a{background:rgba(255,255,255,.1);border-color:rgba(160,225,255,.35);color:#fff}.seo-mon .seo-lk a:hover{background:rgba(255,255,255,.18)}@media(max-width:860px){.seo-mon{width:calc(100% - 20px);margin:18px auto 28px;padding:18px 16px}}</style>
+<section class="seo-mon" aria-label="Giới thiệu Tiếng Anh lớp 4">
+<h2>Tiếng Anh lớp 4 Global Success: danh sách 20 Unit</h2>
+<p>Trang <b>Tiếng Anh lớp 4</b> trên Góc Học Tập bám sát sách <i>Tiếng Anh 4 Global Success</i>. Mỗi Unit có video bài học, phần từ vựng và mẫu câu trọng tâm để bé nghe và nhắc lại, cùng bài tập theo dạng bài của sách (nghe, nhìn tranh, đọc, viết), chấm sao ngay. Các bài Review giúp ôn lại sau mỗi nhóm Unit; có bài thi Cuối học kỳ 1 và Cuối học kỳ 2.</p>
+<div class="seo-cd"><ol><li>Starter: Hello again!</li><li>Unit 1: My friends</li><li>Unit 2: Time and daily routines</li><li>Unit 3: My week</li><li>Unit 4: My birthday party</li><li>Unit 5: Things we can do</li><li>Review 1: Ôn tập Unit 1 – 5</li><li>Unit 6: Our school facilities</li><li>Unit 7: Our timetable</li><li>Unit 8: My favourite subjects</li><li>Unit 9: Our sports day</li><li>Unit 10: Our summer holidays</li><li>Review 2: Ôn tập Unit 6 – 10</li><li>Unit 11: My home</li><li>Unit 12: Jobs</li><li>Unit 13: Appearance</li><li>Unit 14: Daily activities</li><li>Unit 15: My family&#x27;s weekends</li><li>Review 3: Ôn tập Unit 11 – 15</li><li>Unit 16: Weather</li><li>Unit 17: In the city</li><li>Unit 18: At the shopping centre</li><li>Unit 19: The animal world</li><li>Unit 20: At summer camp</li><li>Review 4: Ôn tập Unit 16 – 20</li></ol></div>
+<p class="seo-lk"><b>Luyện thêm:</b> <a href="/tieng-anh-nghe">Luyện nghe Tiếng Anh</a> <a href="/tieng-anh-pre-a1">Pre A1 Starters</a> <a href="/luyen-giao-tiep-tieng-anh">Luyện giao tiếp</a></p>
+<p class="seo-lk"><b>Học thêm lớp 4:</b> <a href="/lop-4">Trang học tập Lớp 4</a> <a href="/toan-lop-4">Toán lớp 4</a> <a href="/tieng-viet-lop-4">Tiếng Việt lớp 4</a> <a href="/de-thi">Đề kiểm tra</a> <a href="/de-cuong-on-tap">Đề cương ôn tập</a> <a href="/phieu-bai-tap">Phiếu bài tập A4</a> <a href="/huong-dan">Hướng dẫn ôn tập</a></p>
+</section>
+</body>
+</html>
+

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Đoán từ tiếng Anh – Ôn từ vựng lớp 1–5 | Góc Học Tập</title>
+<meta name="description" content="Trò chơi đoán từ tiếng Anh cứu bóng bay: xem hình, đọc nghĩa, nghe phát âm rồi chọn chữ cái. Hơn 500 từ vựng sách Global Success lớp 1–5, ôn theo Unit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đoán từ tiếng Anh – Ôn từ vựng lớp 1–5 | Góc Học Tập">
+<meta property="og:description" content="Xem hình, đọc nghĩa tiếng Việt, chọn chữ cái để ghép thành từ tiếng Anh trước khi bóng bay vỡ hết.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.dt { width: min(100%, 600px); margin: 0 auto; }
+.dt-troi { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; border-radius: 20px; box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
+.dt-bong { transform-box: fill-box; transform-origin: 50% 40%; }
+.dt-bong.vo { animation: dtVo .32s ease-out forwards; }
+@keyframes dtVo { 0% { transform: scale(1); opacity: 1; } 45% { transform: scale(1.35); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+.dt-day.vo { opacity: 0; transition: opacity .2s; }
+.dt-no { transform-box: fill-box; transform-origin: center; animation: dtNo .45s ease-out forwards; }
+@keyframes dtNo { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+#dtBay { transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+#dtBay.bay { transform: translateY(-12px); }
+#dtHop.roi { animation: dtRoi .7s cubic-bezier(.5, 0, .7, 1) forwards; }
+@keyframes dtRoi { 0% { transform: translateY(0); } 70% { transform: translateY(20px); } 85% { transform: translateY(15px); } 100% { transform: translateY(20px); } }
+.dt-nghia { display: flex; align-items: center; gap: 12px; margin: 12px auto 0; width: min(100%, 420px); padding: 10px 12px; border-radius: 18px;
+  background: rgba(15, 23, 42, .6); border: 1px solid rgba(148, 163, 184, .25); }
+.dt-hinh { flex: 0 0 auto; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; background: #fff; font-size: 42px; line-height: 1; }
+.dt-nghia-chu { flex: 1; min-width: 0; }
+.dt-nghia-chu small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #94a3b8; }
+.dt-nghia-chu b { display: block; font: 800 20px/1.3 'Be Vietnam Pro', sans-serif; color: #fff; }
+.dt-loa { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 22px;
+  background: linear-gradient(180deg, var(--m1), var(--m2)); box-shadow: 0 6px 16px var(--m1-35); }
+.dt-loa:active { transform: scale(.94); }
+.dt-tu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 16px 0 4px; }
+.dt-nhom { display: flex; gap: 5px; }
+.dt-o { width: 34px; height: 44px; display: grid; place-items: center; border-radius: 10px; font: 800 26px/1 'Baloo 2', sans-serif; color: #0f172a;
+  background: #f8fafc; box-shadow: inset 0 -4px 0 #cbd5e1; }
+.dt-o.dau { background: none; box-shadow: none; color: #e2e8f0; width: 14px; }
+.dt-o.mo { animation: dtLat .25s ease; }
+@keyframes dtLat { from { transform: rotateX(90deg); } to { transform: none; } }
+.dt-o.lo { color: #b91c1c; background: #fee2e2; box-shadow: inset 0 -4px 0 #fca5a5; }
+.dt-tu.xong .dt-o:not(.dau):not(.lo) { background: #dcfce7; box-shadow: inset 0 -4px 0 #86efac; color: #166534; }
+.dt-phim { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 6px; width: min(100%, 470px); margin: 14px auto 0; }
+.dt-phim button { grid-column: span 2; min-height: 46px; border-radius: 12px; font: 800 21px/1 'Baloo 2', sans-serif; color: #0f172a;
+  background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 4px 0 #94a3b8; }
+.dt-phim button:active { transform: translateY(2px); box-shadow: 0 2px 0 #94a3b8; }
+.dt-phim button.co { color: #fff; background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 4px 0 #166534; }
+.dt-phim button.khong { color: #94a3b8; background: #1e293b; box-shadow: none; }
+.dt-phim button:disabled { cursor: default; transform: none; }
+.dt-phim .dt-p19 { grid-column: 2 / span 2; }
+.dt-kq { width: min(100%, 470px); margin: 12px auto 0; padding: 12px 14px; border-radius: 16px; font-size: 15.5px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; text-align: center; }
+.dt-kq b.ok { color: #4ade80; } .dt-kq b.no { color: #fca5a5; } .dt-kq q { quotes: none; font-weight: 800; color: #fde68a; }
+.dt-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.dt-unit-ds { display: grid; gap: 6px; text-align: left; }
+.dt-unit-ds button { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 48px; padding: 6px 10px; border-radius: 14px;
+  background: rgba(148, 163, 184, .1); border: 1px solid rgba(148, 163, 184, .22); }
+.dt-unit-ds button:hover { background: var(--m1-14); border-color: var(--m1-45); }
+.dt-unit-ds .so { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font: 800 17px/1 'Baloo 2', sans-serif;
+  background: linear-gradient(180deg, var(--m1), var(--m2)); color: #fff; }
+.dt-unit-ds .ten { flex: 1; min-width: 0; font-weight: 700; font-size: 14.5px; line-height: 1.3; color: #f1f5f9; }
+.dt-unit-ds .ten small { display: block; font-weight: 600; font-size: 12px; color: #94a3b8; }
+.dt-unit-ds .sao { flex: 0 0 auto; color: #facc15; font-size: 13px; letter-spacing: 1px; }
+.dt-unit-ds .sao span { opacity: .28; }
+@media (max-width: 520px) {
+  .dt-phim { gap: 5px; } .dt-phim button { min-height: 44px; font-size: 19px; border-radius: 10px; }
+  .dt-o { width: 28px; height: 40px; font-size: 23px; } .dt-nhom { gap: 4px; }
+  .dt-hinh { width: 54px; height: 54px; font-size: 36px; } .dt-nghia-chu b { font-size: 17.5px; } .dt-loa { width: 44px; height: 44px; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/doan-tu-tieng-anh">
+  <meta property="og:url" content="https://gochoctap.vn/doan-tu-tieng-anh">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Đoán từ tiếng Anh", "description": "Trò chơi đoán từ tiếng Anh cứu bóng bay: xem hình, đọc nghĩa, nghe phát âm rồi chọn chữ cái. Hơn 500 từ vựng sách Global Success lớp 1–5, ôn theo Unit.", "url": "https://gochoctap.vn/doan-tu-tieng-anh", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Đoán từ tiếng Anh", "item": "https://gochoctap.vn/doan-tu-tieng-anh"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Đoán từ tiếng Anh">
+  <span class="game-seo-guide__badge">Ngôn ngữ · Tiếng Anh lớp 1–5</span>
+  <h1>Đoán từ tiếng Anh – Trò chơi cứu bóng bay ôn từ vựng tiểu học</h1>
+  <p><strong>Đoán từ tiếng Anh</strong> giúp bé ôn từ vựng theo cách vui như trò đoán chữ: màn hình hiện hình minh họa và nghĩa tiếng Việt, bé chọn từng chữ cái để ghép thành từ tiếng Anh. Món quà được giữ trên trời bằng sáu quả bóng bay, mỗi chữ cái chọn sai làm vỡ một quả. Kho hơn 500 từ được lấy theo từng Unit của sách Global Success, giống phần từ vựng trong các bài <a href="/tieng-anh-lop-1">Tiếng Anh lớp 1</a>, <a href="/tieng-anh-lop-3">Tiếng Anh lớp 3</a> và <a href="/tieng-anh-lop-5">Tiếng Anh lớp 5</a> trên Góc Học Tập.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn lớp và phạm vi ôn: cả năm, từng học kỳ hoặc một Unit cụ thể.</li>
+    <li>Chạm chữ cái trên bàn phím của trò chơi (máy tính có thể gõ phím chữ). Chữ đúng hiện vào ô, chữ sai làm vỡ một quả bóng.</li>
+    <li>Ghép đủ từ trước khi vỡ hết 6 quả bóng là cứu được món quà. Mỗi lượt có tối đa 10 từ.</li>
+    <li>Nút 🔊 đọc từ bằng giọng tiếng Anh, nút Gợi ý mở giúp một chữ cái.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Bấm 🔊 nghe phát âm trước, rồi đoán các nguyên âm <em>a, e, i, o, u</em> vì từ nào cũng có.</li>
+    <li>Để ý độ dài từ và dấu gạch nối, dấu cách giữa các ô: <em>T-shirt</em>, <em>teddy bear</em>.</li>
+    <li>Từ chưa thuộc sẽ hiện ở bảng kết quả, bé đọc lại vài lần rồi chơi lượt mới.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi kết hợp nhìn hình, đọc nghĩa, nghe phát âm và đánh vần, giúp bé nhớ mặt chữ tiếng Anh chắc hơn so với chỉ đọc danh sách từ. Ôn theo Unit giúp bé củng cố đúng bài đang học trên lớp.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Vì sao nút 🔊 không có tiếng?</strong> Phát âm dùng giọng đọc có sẵn của trình duyệt. Nếu máy chưa có giọng tiếng Anh hoặc đang tắt âm thanh, hãy bật âm lượng hoặc thử trình duyệt Chrome, Safari bản mới.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/noi-tu">Nối từ</a>
+    <a href="/ghep-tu-thanh-cau">Ghép từ thành câu</a>
+    <a href="/nhin-hinh-doan-chu">Nhìn hình đoán chữ</a>
+    <a href="/o-chu">Ô chữ</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Từ vựng theo lớp: [số Unit (0 = Starter, -1 = Review), học kỳ, tên bài, [[từ, nghĩa, hình]]] — lấy từ bài học Tiếng Anh lớp 1–5 của trang */
+  var TU = {"1":[[1,1,"Unit 1: In the school playground",[["ball","quả bóng / quả banh","⚽"],["bike","xe đạp","🚲"],["book","quyển sách","📖"]]],[2,1,"Unit 2: In the dining room",[["cake","bánh ngọt / bánh kem","🍰"],["car","ô tô / xe hơi đồ chơi","🚗"],["cat","con mèo","🐱"],["cup","cái tách / cái cốc","☕"]]],[3,1,"Unit 3: At the street market",[["apple","quả táo","🍎"],["bag","túi xách / cặp sách","🎒"],["can","lon nước ngọt / đồ hộp","🥫"],["hat","chiếc mũ / nón","👒"]]],[4,1,"Unit 4: In the bedroom",[["desk","bàn học","🪵"],["dog","con chó / chú cún","🐶"],["door","cửa ra vào","🚪"],["duck","con vịt","🦆"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 4",[["ball","quả bóng","⚽"],["cat","con mèo","🐱"],["apple","quả táo","🍎"],["dog","con chó","🐶"]]],[5,1,"Unit 5: At the fish and chip shop",[["chicken","thịt gà / gà rán","🍗"],["chips","khoai tây chiên","🍟"],["fish","cá / món cá chiên","🐟"],["milk","sữa tươi","🥛"]]],[6,1,"Unit 6: In the classroom",[["bell","cái chuông","🔔"],["pen","cây bút mực","🖊️"],["pencil","cây bút chì","✏️"],["red","màu đỏ","🔴"]]],[7,1,"Unit 7: In the garden",[["garden","khu vườn","🏡"],["gate","cánh cổng rào","🚪"],["girl","bé gái / bạn gái","👧"],["goat","con dê","🐐"]]],[8,1,"Unit 8: In the park",[["hair","mái tóc","💇‍♀️"],["hand","bàn tay","✋"],["head","cái đầu","👦"],["horse","con ngựa gỗ","🎠"]]],[-1,1,"Review 2: Ôn tập Unit 5 – 8",[["fish","con cá","🐟"],["pen","bút mực","🖊️"],["gate","cánh cổng","🚪"],["hand","bàn tay","✋"]]],[9,2,"Unit 9: In the shop",[["clocks","những chiếc đồng hồ","⏰"],["locks","những chiếc ổ khóa","🔒"],["mops","những cây chổi lau nhà","🧹"],["pots","những cái nồi","🍲"]]],[10,2,"Unit 10: At the zoo",[["mango","quả xoài","🥭"],["monkey","con khỉ","🐒"],["mother","người mẹ","👩"],["mouse","con chuột","🐭"]]],[11,2,"Unit 11: At the bus stop",[["bus","xe buýt","🚌"],["truck","xe tải","🚚"],["sun","ông mặt trời","☀️"],["running","đang chạy bộ","🏃"]]],[12,2,"Unit 12: At the lake",[["lake","hồ nước","🏞️"],["leaf","chiếc lá","🍃"],["lemons","những quả chanh","🍋"]]],[-1,2,"Review 3: Ôn tập Unit 9 – 12",[["clocks","những chiếc đồng hồ","⏰"],["monkey","chú khỉ","🐒"],["bus","xe buýt","🚌"],["lemons","những quả chanh","🍋"]]],[13,2,"Unit 13: In the school canteen",[["bananas","những quả chuối","🍌"],["noodles","tô mì","🍜"],["nuts","các loại hạt","🥜"]]],[14,2,"Unit 14: In the toy shop",[["teddy bear","chú gấu bông","🧸"],["tiger","con hổ đồ chơi","🐯"],["top","con quay đồ chơi","🪀"],["turtle","chú rùa đồ chơi","🐢"]]],[15,2,"Unit 15: At the football match",[["face","khuôn mặt","😀"],["father","người bố","👨"],["foot","bàn chân","🦶"],["football","quả bóng đá / môn bóng đá","⚽"]]],[16,2,"Unit 16: At home",[["window","khung cửa sổ","🪟"],["washing","đang lau rửa","🧽"],["water","nước","💧"]]],[-1,2,"Review 4: Ôn tập Unit 13 – 16",[["noodles","tô mì","🍜"],["teddy bear","chú gấu bông","🧸"],["father","người bố","👨"],["window","khung cửa sổ","🪟"]]]],"2":[[1,1,"Unit 1: At my birthday party",[["pasta","mì ống, mì sợi","🍝"],["popcorn","bỏng ngô","🍿"],["pizza","bánh pizza","🍕"]]],[2,1,"Unit 2: In the backyard",[["kite","con diều","🪁"],["bike","xe đạp","🚲"],["kitten","mèo con","🐱"]]],[3,1,"Unit 3: At the seaside",[["sail","cánh buồm","⛵"],["sand","bãi cát","🏖️"],["sea","biển, bờ biển","🌊"]]],[4,1,"Unit 4: In the countryside",[["rainbow","cầu vồng","🌈"],["river","dòng sông","🏞️"],["road","con đường","🛣️"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 4",[["pasta","mì ống","🍝"],["pizza","bánh pizza","🍕"],["kite","con diều","🪁"],["rainbow","cầu vồng","🌈"]]],[5,1,"Unit 5: In the classroom",[["question","câu hỏi","❓"],["square","hình vuông","⏹️"],["quiz","câu đố, bài kiểm tra nhanh","📝"]]],[6,1,"Unit 6: On the farm",[["box","chiếc hộp, cái thùng","📦"],["fox","con cáo","🦊"]]],[7,1,"Unit 7: In the kitchen",[["juice","nước ép hoa quả","🧃"],["jelly","thạch","🍮"],["jam","mứt hoa quả","🍓"]]],[8,1,"Unit 8: In the village",[["village","ngôi làng, làng quê","🏘️"],["van","xe van, xe tải nhỏ","🚐"],["volleyball","quả bóng chuyền","🏐"]]],[-1,1,"Review 2: Ôn tập Unit 5 – 8",[["square","hình vuông","⏹️"],["box","chiếc hộp","📦"],["juice","nước ép","🧃"],["van","xe van","🚐"]]],[9,2,"Unit 9: In the grocery store",[["yogurt","sữa chua","🥣"],["yams","khoai mỡ, củ từ","🍠"],["yo-yos","con quay yo-yo","🪀"]]],[10,2,"Unit 10: At the zoo",[["zoo","vườn thú, sở thú","🦁"],["zebu","bò u zebu","🐂"],["zebra","ngựa vằn","🦓"]]],[11,2,"Unit 11: In the playground",[["sliding","đang chơi cầu trượt","🛝"],["riding","đang đi xe đạp","🚴"],["driving","đang lái ô tô đồ chơi","🚗"]]],[12,2,"Unit 12: At the café",[["grapes","quả nho, chùm nho","🍇"],["cake","bánh ngọt","🍰"],["table","cái bàn","🪵"]]],[-1,2,"Review 3: Ôn tập Unit 9 – 12",[["grapes","chùm nho","🍇"],["cake","bánh ngọt","🍰"],["riding","đạp xe","🚴"],["zebra","ngựa vằn","🦓"]]],[13,2,"Unit 13: In the maths class",[["eleven","số 11","1️⃣1️⃣"],["thirteen","số 13","1️⃣3️⃣"],["fourteen","số 14","1️⃣4️⃣"],["fifteen","số 15","1️⃣5️⃣"]]],[14,2,"Unit 14: At home",[["brother","anh trai, em trai","👦"],["sister","chị gái, em gái","👧"],["grandmother","bà","👵"]]],[15,2,"Unit 15: In the clothes shop",[["shirts","những chiếc áo sơ mi","👔"],["shoes","những đôi giày","👟"],["shorts","những chiếc quần đùi / soóc","🩳"]]],[16,2,"Unit 16: At the campsite",[["tent","cái lều cắm trại","⛺"],["teapot","ấm trà","🫖"],["blanket","cái chăn, mền ấm","🛋️"]]],[-1,2,"Review 4: Ôn tập Unit 13 – 16",[["thirteen","số 13","1️⃣3️⃣"],["brother","anh trai","👦"],["shirts","áo sơ mi","👔"],["tent","cái lều","⛺"]]]],"3":[[0,1,"Starter: Numbers & The alphabet",[["one","số một","1️⃣"],["two","số hai","2️⃣"],["three","số ba","3️⃣"],["four","số bốn","4️⃣"],["five","số năm","5️⃣"],["six","số sáu","6️⃣"],["seven","số bảy","7️⃣"],["eight","số tám","8️⃣"],["nine","số chín","9️⃣"],["ten","số mười","🔟"]]],[1,1,"Unit 1: Hello",[["hello","xin chào","👋"],["goodbye","tạm biệt","👋"],["bye","tạm biệt (thân mật)","🖐️"],["fine","khỏe","😊"],["thank you","cảm ơn","🙏"]]],[2,1,"Unit 2: Our names",[["name","tên","📛"],["your","của bạn","👉"],["how old","bao nhiêu tuổi","🎂"],["years old","tuổi","🎈"],["seven","bảy","7️⃣"],["eight","tám","8️⃣"],["nine","chín","9️⃣"],["ten","mười","🔟"]]],[3,1,"Unit 3: Our friends",[["this","đây (gần)","👇"],["that","kia (xa)","👉"],["friend","bạn","🧒"],["teacher","giáo viên","🧑‍🏫"],["yes","vâng, đúng","✅"]]],[4,1,"Unit 4: Our bodies",[["face","khuôn mặt","🙂"],["hand","bàn tay","✋"],["ear","tai","👂"],["eye","mắt","👁️"],["nose","mũi","👃"],["mouth","miệng","👄"],["hair","tóc","💇"],["touch","chạm vào","👆"],["open","mở","👐"]]],[5,1,"Unit 5: My hobbies",[["hobby","sở thích","⭐"],["singing","hát","🎤"],["dancing","nhảy múa","💃"],["drawing","vẽ (bằng bút)","✏️"],["swimming","bơi","🏊"],["running","chạy","🏃"],["painting","vẽ tranh (tô màu)","🎨"],["walking","đi bộ","🚶"],["cooking","nấu ăn","🍳"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 5",[["hello","xin chào","👋"],["name","tên","📛"],["friend","bạn","🧒"],["hand","bàn tay","✋"],["ear","tai","👂"],["hobby","sở thích","⭐"],["singing","ca hát","🎤"],["drawing","vẽ","✏️"]]],[6,1,"Unit 6: Our school",[["school","trường học","🏫"],["classroom","lớp học","🧑‍🏫"],["library","thư viện","📚"],["playground","sân chơi","🛝"],["art room","phòng mĩ thuật","🎨"],["music room","phòng âm nhạc","🎵"],["computer room","phòng máy tính","💻"],["gym","phòng thể dục","🤸"]]],[7,1,"Unit 7: Classroom instructions",[["open your book","mở sách ra","📖"],["stand up","đứng lên","🧍"],["sit down","ngồi xuống","🪑"],["come in","đi vào","🚪"],["go out","đi ra ngoài","🚶"],["speak","nói","🗣️"]]],[8,1,"Unit 8: My school things",[["pen","bút mực","🖊️"],["ruler","thước kẻ","📏"],["book","quyển sách","📖"],["school bag","cặp sách","🎒"],["pencil","bút chì","✏️"],["pencil case","hộp bút","👝"],["notebook","quyển vở","📓"],["eraser","cục tẩy","🧽"]]],[9,1,"Unit 9: Colours",[["colour","màu sắc","🎨"],["blue","xanh dương","🔵"],["brown","nâu","🟤"],["red","đỏ","🔴"],["yellow","vàng","🟡"],["orange","cam","🟠"],["green","xanh lá","🟢"],["white","trắng","⚪"],["black","đen","⚫"]]],[10,1,"Unit 10: Break time activities",[["break time","giờ ra chơi","🔔"],["chess","cờ vua","♟️"],["volleyball","bóng chuyền","🏐"],["basketball","bóng rổ","🏀"],["badminton","cầu lông","🏸"],["football","bóng đá","⚽"],["table tennis","bóng bàn","🏓"],["word puzzles","trò chơi ô chữ","🧩"]]],[-1,1,"Review 2: Ôn tập Unit 6 – 10",[["classroom","lớp học","🧑‍🏫"],["computer room","phòng máy tính","💻"],["school bag","cặp sách","🎒"],["pencil","bút chì","✏️"],["blue","xanh dương","🔵"],["orange","cam","🟠"],["green","xanh lá","🟢"],["football","bóng đá","⚽"]]],[11,2,"Unit 11: My family",[["mother","mẹ","👩"],["father","bố","👨"],["brother","anh/em trai","👦"],["sister","chị/em gái","👧"],["eleven","mười một","1️⃣1️⃣"],["twelve","mười hai","1️⃣2️⃣"],["thirteen","mười ba","1️⃣3️⃣"],["fifteen","mười lăm","1️⃣5️⃣"],["eighteen","mười tám","1️⃣8️⃣"],["twenty","hai mươi","2️⃣0️⃣"]]],[12,2,"Unit 12: Jobs",[["job","nghề nghiệp","💼"],["doctor","bác sĩ","🧑‍⚕️"],["teacher","giáo viên","🧑‍🏫"],["driver","tài xế","🚗"],["worker","công nhân","👷"],["cook","đầu bếp","🧑‍🍳"],["farmer","nông dân","🧑‍🌾"],["singer","ca sĩ","🎤"],["nurse","y tá","👩‍⚕️"]]],[13,2,"Unit 13: My house",[["house","ngôi nhà","🏠"],["living room","phòng khách","🛋️"],["bedroom","phòng ngủ","🛏️"],["kitchen","nhà bếp","🍳"],["bathroom","phòng tắm","🛁"],["chair","cái ghế","🪑"],["table","cái bàn","🟫"],["lamp","cái đèn","💡"]]],[14,2,"Unit 14: My bedroom",[["bedroom","phòng ngủ","🛏️"],["desk","bàn học","🪑"],["bed","giường","🛏️"],["door","cửa ra vào","🚪"],["window","cửa sổ","🪟"],["big","to","🐘"],["small","nhỏ","🐭"],["new","mới","✨"],["old","cũ","📦"]]],[15,2,"Unit 15: At the dining table",[["rice","cơm","🍚"],["juice","nước ép","🧃"],["beans","đậu","🫘"],["fish","cá","🐟"],["meat","thịt","🥩"],["eggs","trứng","🥚"],["chicken","thịt gà","🍗"],["water","nước lọc","💧"],["milk","sữa","🥛"],["bread","bánh mì","🍞"]]],[-1,2,"Review 3: Ôn tập Unit 11 – 15",[["mother","mẹ","👩"],["doctor","bác sĩ","🧑‍⚕️"],["teacher","giáo viên","🧑‍🏫"],["kitchen","nhà bếp","🍳"],["lamp","cái đèn","💡"],["desk","bàn học","🪑"],["milk","sữa","🥛"],["juice","nước ép","🧃"]]],[16,2,"Unit 16: My pets",[["pet","thú cưng","🐾"],["dog","con chó","🐶"],["cat","con mèo","🐱"],["bird","con chim","🐦"],["parrot","con vẹt","🦜"],["rabbit","con thỏ","🐰"],["goldfish","cá vàng","🐠"],["many","nhiều","➕"],["some","một vài","🔢"]]],[17,2,"Unit 17: Our toys",[["toy","đồ chơi","🧸"],["car","ô tô","🚗"],["kite","con diều","🪁"],["train","tàu hỏa","🚂"],["plane","máy bay","✈️"],["doll","búp bê","🪆"],["truck","xe tải","🚚"],["bus","xe buýt","🚌"],["ship","tàu thủy","🚢"],["teddy bear","gấu bông","🧸"]]],[18,2,"Unit 18: Playing and doing",[["dancing","nhảy múa","💃"],["writing","viết","✍️"],["singing","hát","🎤"],["reading","đọc","📖"],["watching TV","xem ti vi","📺"]]],[19,2,"Unit 19: Outdoor activities",[["running","chạy","🏃"],["painting","vẽ tranh","🎨"],["walking","đi bộ","🚶"],["skating","trượt pa-tanh","⛸️"],["cycling","đạp xe","🚴"],["flying a kite","thả diều","🪁"],["skipping","nhảy dây","🪢"],["park","công viên","🌳"]]],[20,2,"Unit 20: At the zoo",[["zoo","sở thú","🦁"],["tiger","con hổ","🐯"],["horse","con ngựa","🐴"],["monkey","con khỉ","🐒"],["peacock","con công","🦚"],["elephant","con voi","🐘"],["parrot","con vẹt","🦜"],["counting","đếm","🔢"],["swinging","đu","🌿"],["climbing","leo trèo","🧗"]]],[-1,2,"Review 4: Ôn tập Unit 16 – 20",[["goldfish","cá vàng","🐠"],["peacock","con công","🦚"],["skipping","nhảy dây","🪢"],["writing","viết","✍️"],["teddy bear","gấu bông","🧸"],["watching TV","xem ti vi","📺"],["puppy","chó con","🐶"],["kitten","mèo con","🐱"]]]],"4":[[0,1,"Starter: Hello again!",[["hello","xin chào","👋"],["read aloud","đọc to","🗣️"],["stand up","đứng lên","🧍"],["say goodbye","chào tạm biệt","👋"],["swimming","bơi","🏊"],["jump","nhảy","🦘"],["kick","đá","⚽"],["fly","bay, thả","🪁"]]],[1,1,"Unit 1: My friends",[["friend","bạn","🧒"],["Viet Nam","Việt Nam","🇻🇳"],["England","nước Anh","🇬🇧"],["America","nước Mỹ","🇺🇸"],["Australia","nước Úc","🇦🇺"],["Singapore","Xin-ga-po","🇸🇬"],["Malaysia","Ma-lai-xi-a","🇲🇾"],["Thailand","Thái Lan","🇹🇭"],["Japan","Nhật Bản","🇯🇵"]]],[2,1,"Unit 2: Time and daily routines",[["time","thời gian, giờ","⏰"],["o'clock","giờ đúng","🕐"],["fifteen","mười lăm (phút)","🕒"],["thirty","ba mươi (phút)","🕧"],["forty-five","bốn mươi lăm (phút)","🕘"],["get up","thức dậy","🛏️"],["go to school","đi học","🏫"],["go to bed","đi ngủ","😴"],["have dinner","ăn tối","🍽️"]]],[3,1,"Unit 3: My week",[["Monday","thứ Hai","📅"],["Tuesday","thứ Ba","📅"],["Wednesday","thứ Tư","📅"],["Thursday","thứ Năm","📅"],["Friday","thứ Sáu","📅"],["Saturday","thứ Bảy","📅"],["Sunday","Chủ nhật","📅"],["do housework","làm việc nhà","🧹"],["weekend","cuối tuần","🏖️"]]],[4,1,"Unit 4: My birthday party",[["birthday","sinh nhật","🎂"],["party","bữa tiệc","🎉"],["January","tháng Một","📅"],["February","tháng Hai","📅"],["March","tháng Ba","📅"],["April","tháng Tư","📅"],["May","tháng Năm","📅"],["chips","khoai tây chiên","🍟"],["grapes","nho","🍇"],["jam","mứt","🍓"],["juice","nước ép","🧃"],["lemonade","nước chanh","🍋"],["water","nước","💧"]]],[5,1,"Unit 5: Things we can do",[["skip","nhảy dây","🪢"],["ride a bike","đi xe đạp","🚲"],["ride a horse","cưỡi ngựa","🐎"],["play the piano","chơi đàn pi-a-nô","🎹"],["swim","bơi","🏊"],["cook","nấu ăn","🍳"],["draw","vẽ","🎨"],["roller skate","trượt pa-tanh","🛼"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 5",[["country","đất nước","🌏"],["Viet Nam","Việt Nam","🇻🇳"],["Australia","nước Úc","🇦🇺"],["time","giờ","⏰"],["Tuesday","thứ Ba","📅"],["April","tháng Tư","📅"],["grapes","nho","🍇"],["cook","nấu ăn","🍳"],["near","gần","📍"],["far","xa","🛫"]]],[6,1,"Unit 6: Our school facilities",[["school","trường học","🏫"],["city","thành phố","🏙️"],["town","thị trấn","🏘️"],["village","làng","🛖"],["mountains","vùng núi","⛰️"],["playground","sân chơi","🛝"],["garden","khu vườn","🌳"],["building","tòa nhà","🏢"],["computer room","phòng máy tính","💻"]]],[7,1,"Unit 7: Our timetable",[["timetable","thời khóa biểu","🗓️"],["subject","môn học","📚"],["Vietnamese","môn Tiếng Việt","📕"],["English","môn Tiếng Anh","📘"],["maths","môn Toán","➗"],["science","môn Khoa học","🔬"],["art","môn Mĩ thuật","🎨"],["music","môn Âm nhạc","🎵"],["every day","hằng ngày","📆"]]],[8,1,"Unit 8: My favourite subjects",[["favourite","yêu thích nhất","❤️"],["subject","môn học","📚"],["art","môn Mĩ thuật","🎨"],["music","môn Âm nhạc","🎵"],["singer","ca sĩ","🎤"],["painter","họa sĩ","🖌️"],["teacher","giáo viên","👩‍🏫"]]],[9,1,"Unit 9: Our sports day",[["sports day","ngày hội thể thao","🏅"],["June","tháng Sáu","📅"],["July","tháng Bảy","📅"],["August","tháng Tám","📅"],["September","tháng Chín","📅"],["October","tháng Mười","📅"],["November","tháng Mười Một","📅"],["December","tháng Mười Hai","📅"],["sports","các môn thể thao","⚽"],["games","trò chơi","🎲"]]],[10,1,"Unit 10: Our summer holidays",[["beach","bãi biển","🏖️"],["zoo","sở thú","🦒"],["campsite","khu cắm trại","⛺"],["countryside","vùng nông thôn","🌾"],["mountains","vùng núi","⛰️"],["last weekend","cuối tuần trước","📅"],["yesterday","hôm qua","⏮️"],["last summer","mùa hè năm ngoái","☀️"]]],[-1,1,"Review 2: Ôn tập Unit 6 – 10",[["village","làng","🛖"],["computer room","phòng máy tính","💻"],["music","môn Âm nhạc","🎵"],["sing","hát","🎤"],["sports day","ngày hội thể thao","🏅"],["November","tháng Mười Một","📅"],["beach","bãi biển","🏖️"],["city","thành phố","🏙️"],["countryside","nông thôn","🌾"],["traffic","xe cộ","🚗"],["quiet","yên tĩnh","🤫"],["noisy","ồn ào","📢"]]],[11,2,"Unit 11: My home",[["home","nhà","🏠"],["street","đường phố","🛣️"],["road","con đường","🛤️"],["live","sống","🏡"],["busy","đông đúc, nhộn nhịp","🚦"],["quiet","yên tĩnh","🤫"],["noisy","ồn ào","📢"],["big","to, lớn","🏙️"],["village","làng","🛖"],["city","thành phố","🌆"]]],[12,2,"Unit 12: Jobs",[["job","nghề nghiệp","💼"],["farmer","nông dân","👨‍🌾"],["nurse","y tá","👩‍⚕️"],["policeman","cảnh sát","👮"],["actor","diễn viên","🎭"],["office worker","nhân viên văn phòng","💼"],["worker","công nhân","👷"],["factory","nhà máy","🏭"],["farm","trang trại","🌾"],["hospital","bệnh viện","🏥"],["nursing home","viện dưỡng lão","🏠"]]],[13,2,"Unit 13: Appearance",[["appearance","ngoại hình","🪞"],["tall","cao","🧍"],["short","thấp; ngắn","🧒"],["slim","mảnh khảnh","🧍‍♀️"],["big","to lớn","🧔"],["hair","tóc","💇"],["long","dài","📏"],["face","khuôn mặt","🙂"],["round","tròn","⚪"],["eyes","đôi mắt","👀"]]],[14,2,"Unit 14: Daily activities",[["in the morning","vào buổi sáng","🌅"],["at noon","vào buổi trưa","☀️"],["in the evening","vào buổi tối","🌙"],["watch TV","xem ti vi","📺"]]],[15,2,"Unit 15: My family's weekends",[["weekend","cuối tuần","🏖️"],["cinema","rạp chiếu phim","🎬"],["sports centre","trung tâm thể thao","🏟️"],["swimming pool","bể bơi","🏊"],["gym","phòng tập thể dục","🏋️"],["cook meals","nấu ăn","🍳"],["do yoga","tập yoga","🧘"],["play tennis","chơi quần vợt","🎾"],["watch films","xem phim","🎥"],["television","ti vi","📺"]]],[-1,2,"Review 3: Ôn tập Unit 11 – 15",[["street","đường phố","🛣️"],["factory","nhà máy","🏭"],["pupil","học sinh","🧒"],["slim","mảnh khảnh","🧍‍♀️"],["works","làm việc","💼"],["watch","xem","📺"],["nursing home","viện dưỡng lão","🏠"],["housework","việc nhà","🧹"],["elephant","con voi","🐘"],["monkey","con khỉ","🐒"]]],[16,2,"Unit 16: Weather",[["weather","thời tiết","🌤️"],["sunny","có nắng","☀️"],["rainy","có mưa","🌧️"],["cloudy","nhiều mây","☁️"],["windy","có gió","🌬️"],["bakery","tiệm bánh","🥐"],["bookshop","hiệu sách","📚"],["food stall","quầy đồ ăn","🍢"],["supermarket","siêu thị","🛒"],["water park","công viên nước","🌊"]]],[17,2,"Unit 17: In the city",[["city","thành phố","🏙️"],["stop","dừng lại","🛑"],["go straight","đi thẳng","⬆️"],["turn left","rẽ trái","⬅️"],["turn right","rẽ phải","➡️"],["turn round","quay lại","🔄"],["road sign","biển báo","🪧"],["cross the road","sang đường","🚸"]]],[18,2,"Unit 18: At the shopping centre",[["gift shop","cửa hàng quà tặng","🎁"],["pet shop","cửa hàng thú cưng","🐶"],["near","gần","📍"],["opposite","đối diện","↔️"],["behind","phía sau","🔙"],["between","ở giữa","↕️"],["skirt","chân váy","👗"],["T-shirt","áo phông","👕"],["school bag","cặp sách","🎒"],["thousand","nghìn","💵"],["dong","đồng","💰"]]],[19,2,"Unit 19: The animal world",[["animal","con vật","🐾"],["giraffe","hươu cao cổ","🦒"],["hippo","hà mã","🦛"],["lion","sư tử","🦁"],["crocodile","cá sấu","🐊"],["peacock","con công","🦚"],["run quickly","chạy nhanh","🏃"],["roar loudly","gầm to","📢"],["sing merrily","hót vui vẻ","🎶"]]],[20,2,"Unit 20: At summer camp",[["summer camp","trại hè","🏕️"],["campsite","khu cắm trại","⛺"],["tell a story","kể chuyện","📖"],["take a photo","chụp ảnh","📷"],["dance","nhảy múa","💃"],["sing songs","hát","🎤"]]],[-1,2,"Review 4: Ôn tập Unit 16 – 20",[["windy","có gió","🌬️"],["library","thư viện","📚"],["pencil case","hộp bút","✏️"],["run quickly","chạy nhanh","🏃"],["tug of war","kéo co","🪢"],["nest","tổ chim","🪺"],["web","mạng nhện","🕸️"],["den","hang (thú lớn)","🕳️"],["burrow","hang đất","🐇"]]]],"5":[[0,1,"Starter: Back to school",[["back to school","trở lại trường","🏫"],["friend","bạn","🧒"],["teacher","thầy cô giáo","👩‍🏫"],["last summer","mùa hè năm ngoái","☀️"],["game","trò chơi","🎲"],["song","bài hát","🎵"],["together","cùng nhau","🤝"],["birthday","sinh nhật","🎂"]]],[1,1,"Unit 1: All about me!",[["class","lớp học","🏫"],["city","thành phố","🏙️"],["countryside","nông thôn","🌾"],["favourite","yêu thích nhất","❤️"],["sport","môn thể thao","⚽"],["table tennis","bóng bàn","🏓"],["colour","màu sắc","🎨"],["pink","màu hồng","🩷"],["animal","con vật","🐾"],["dolphin","cá heo","🐬"],["food","đồ ăn","🍔"],["sandwich","bánh mì kẹp","🥪"]]],[2,1,"Unit 2: Our homes",[["home","nhà","🏠"],["house","ngôi nhà","🏡"],["flat","căn hộ","🏢"],["building","tòa nhà","🏬"],["tower","tòa tháp","🗼"],["address","địa chỉ","📮"],["street","đường phố","🛣️"],["near","gần","📍"],["far","xa","🛫"],["fifteen","mười lăm","1️⃣"],["sixteen","mười sáu","1️⃣"]]],[3,1,"Unit 3: My foreign friends",[["nationality","quốc tịch","🪪"],["American","người Mỹ","🇺🇸"],["Australian","người Úc","🇦🇺"],["Japanese","người Nhật","🇯🇵"],["Malaysian","người Ma-lai-xi-a","🇲🇾"],["British","người Anh","🇬🇧"],["active","năng động","🏃"],["clever","thông minh","💡"],["friendly","thân thiện","😊"],["helpful","hay giúp đỡ","🤝"]]],[4,1,"Unit 4: Our free-time activities",[["free time","thời gian rảnh","🕒"],["weekend","cuối tuần","🏖️"],["always","luôn luôn","🔁"],["usually","thường xuyên","📅"],["often","thường","🔂"],["sometimes","thỉnh thoảng","⏳"],["never","không bao giờ","🚫"]]],[5,1,"Unit 5: My future job",[["future","tương lai","🔮"],["job","nghề nghiệp","💼"],["doctor","bác sĩ","🧑‍⚕️"],["firefighter","lính cứu hỏa","🧑‍🚒"],["reporter","phóng viên","🎤"],["gardener","người làm vườn","🧑‍🌾"],["writer","nhà văn","✍️"],["teacher","giáo viên","👩‍🏫"],["dentist","nha sĩ","🦷"],["grow flowers","trồng hoa","🌸"],["write stories","viết truyện","📖"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 5",[["address","địa chỉ","📮"],["nationality","quốc tịch","🪪"],["Malaysian","người Ma-lai-xi-a","🇲🇾"],["free time","thời gian rảnh","🕒"],["reporter","phóng viên","🎤"],["theatre","nhà hát","🎭"],["firefighter","lính cứu hỏa","🧑‍🚒"],["hospital","bệnh viện","🏥"],["garden","khu vườn","🌳"]]],[6,1,"Unit 6: Our school rooms",[["school room","phòng học","🏫"],["library","thư viện","📚"],["computer room","phòng máy tính","💻"],["music room","phòng âm nhạc","🎵"],["art room","phòng mĩ thuật","🎨"],["ground floor","tầng trệt","🏠"],["first floor","tầng một","1️⃣"],["second floor","tầng hai","2️⃣"],["third floor","tầng ba","3️⃣"],["go upstairs","đi lên tầng","⬆️"],["go downstairs","đi xuống tầng","⬇️"],["corridor","hành lang","🚪"]]],[7,1,"Unit 7: Our favourite school activities",[["do projects","làm dự án","📋"],["play games","chơi trò chơi","🎲"],["read books","đọc sách","📖"],["fun","vui","😄"],["useful","có ích","👍"],["interesting","thú vị","🤩"],["difficult","khó","😓"],["easy","dễ","🙂"]]],[8,1,"Unit 8: In our classroom",[["classroom","lớp học","🏫"],["map","bản đồ","🗺️"],["above","phía trên","⬆️"],["beside","bên cạnh","↔️"],["in front of","phía trước","⏩"],["under","bên dưới","⬇️"],["crayon","bút sáp màu","🖍️"],["glue stick","keo dán","🧴"],["set square","thước ê-ke","📐"],["eraser","cục tẩy","🧽"]]],[9,1,"Unit 9: Our outdoor activities",[["theatre","nhà hát","🎭"],["aquarium","thủy cung","🐠"],["campsite","khu cắm trại","⛺"],["funfair","hội chợ vui chơi","🎡"],["watch the fish","ngắm cá","🐟"],["play chess","chơi cờ","♟️"],["cinema","rạp chiếu phim","🎬"],["bakery","tiệm bánh","🥐"]]],[10,1,"Unit 10: Our school trip",[["school trip","chuyến đi dã ngoại","🚌"],["plant trees","trồng cây","🌳"],["November","tháng Mười Một","📅"],["December","tháng Mười Hai","📅"]]],[-1,1,"Review 2: Ôn tập Unit 6 – 10",[["art room","phòng mĩ thuật","🎨"],["set square","thước ê-ke","📐"],["do projects","làm dự án","📋"],["wax museum","bảo tàng sáp","🗿"],["holiday","kì nghỉ","🧳"],["adventure","phiêu lưu","🧗"],["sightseeing","tham quan","🏛️"],["beach","bãi biển","🏖️"],["winter","mùa đông","⛄"]]],[11,2,"Unit 11: Family time",[["family time","thời gian bên gia đình","👨‍👩‍👧"],["swim","bơi","🏊"],["take photos","chụp ảnh","📷"],["eat seafood","ăn hải sản","🦐"],["buy souvenirs","mua quà lưu niệm","🛍️"],["bay","vịnh","🌊"]]],[12,2,"Unit 12: Our Tet holiday",[["Tet","Tết","🧧"],["buy roses","mua hoa hồng","🌹"],["New Year party","tiệc mừng năm mới","🎉"],["good luck","may mắn","🍀"]]],[13,2,"Unit 13: Our special days",[["special day","ngày đặc biệt","📅"],["Sports Day","Ngày hội thể thao","🏅"],["have a party","tổ chức tiệc","🎉"],["pizza","bánh pizza","🍕"],["burger","bánh mì kẹp thịt","🍔"],["milk tea","trà sữa","🧋"],["apple juice","nước táo","🧃"],["fruit juice","nước hoa quả","🥤"]]],[14,2,"Unit 14: Staying healthy",[["stay healthy","giữ sức khỏe","💪"],["play sports","chơi thể thao","🏀"],["do yoga","tập yoga","🧘"],["once a week","một lần một tuần","1️⃣"],["twice a week","hai lần một tuần","2️⃣"],["every day","hằng ngày","📆"],["swimmer","người bơi","🏊"]]],[15,2,"Unit 15: Our health",[["health","sức khỏe","❤️"],["toothache","đau răng","🦷"],["headache","đau đầu","🤕"],["sore throat","đau họng","😷"],["stomach ache","đau bụng","🤢"],["have a rest","nghỉ ngơi","🛌"],["advice","lời khuyên","💬"]]],[-1,2,"Review 3: Ôn tập Unit 11 – 15",[["take photos","chụp ảnh","📷"],["decorate","trang trí","🏮"],["vegetables","rau","🥦"],["sore throat","đau họng","😷"],["pizza","bánh pizza","🍕"],["grains","ngũ cốc","🌾"],["protein","chất đạm","🍗"],["dairy","sản phẩm từ sữa","🥛"],["cheese","phô mai","🧀"],["meat","thịt","🥩"]]],[16,2,"Unit 16: Seasons and the weather",[["season","mùa","🗓️"],["spring","mùa xuân","🌸"],["summer","mùa hè","☀️"],["autumn","mùa thu","🍂"],["winter","mùa đông","❄️"],["warm","ấm áp","🌤️"],["hot","nóng","🔥"],["cool","mát mẻ","🍃"],["cold","lạnh","🥶"],["dry","khô","🏜️"],["blouse","áo cánh","👚"],["trousers","quần dài","👖"],["jeans","quần bò","👖"],["jumper","áo len","🧶"]]],[17,2,"Unit 17: Stories for children",[["story","câu chuyện","📖"],["fairy tale","truyện cổ tích","🧚"],["dwarf","chú lùn","🧔"],["ant","con kiến","🐜"],["grasshopper","châu chấu","🦗"],["tortoise","con rùa","🐢"],["hare","thỏ rừng","🐇"],["fox","con cáo","🦊"],["crow","con quạ","🐦‍⬛"],["work hard","làm việc chăm chỉ","💪"],["run fast","chạy nhanh","🏃"]]],[18,2,"Unit 18: Means of transport",[["trip","chuyến đi","🧳"],["visit","tham quan","🗺️"],["bridge","cây cầu","🌉"],["square","quảng trường","🏯"],["museum","bảo tàng","🏛️"],["by bus","bằng xe buýt","🚌"],["by bicycle","bằng xe đạp","🚲"],["by taxi","bằng taxi","🚕"],["on foot","đi bộ","🚶"],["by boat","bằng thuyền","⛵"]]],[19,2,"Unit 19: Places of interest",[["waterfall","thác nước","🌊"],["old town","phố cổ","🏮"],["tower","tòa tháp","🗼"],["beautiful","đẹp","🌸"],["exciting","sôi động, thú vị","🤩"],["fantastic","tuyệt vời","✨"],["peaceful","yên bình","🕊️"],["far","xa","🛫"],["kilometre","ki-lô-mét","📏"]]],[20,2,"Unit 20: Our summer holidays",[["river","dòng sông","🌊"],["cave","hang động","🕳️"],["island","hòn đảo","🏝️"],["aquarium","thủy cung","🐠"],["go camping","đi cắm trại","⛺"]]],[-1,2,"Review 4: Ôn tập Unit 16 – 20",[["autumn","mùa thu","🍂"],["visit","tham quan","🗺️"],["fantastic","tuyệt vời","✨"],["ferry","phà","⛴️"],["cable car","cáp treo","🚡"],["mystery story","truyện trinh thám","🔍"],["history story","truyện lịch sử","📜"],["spooky story","truyện ma","👻"]]]]};
+  var SO_TU = 10, SO_BONG = 6, HANG = ['abcdefghi', 'jklmnopqr', 'stuvwxyz'];
+  var MAU_BONG = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7'], THU_TU_VO = [0, 5, 1, 4, 2, 3];
+  var PV = { ca: 'Cả năm', hk1: 'Học kỳ 1', hk2: 'Học kỳ 2', unit: 'Chọn Unit' };
+
+  /* Phát âm bằng giọng đọc của trình duyệt */
+  var coDoc = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined', giong = null;
+  function chonGiong() {
+    try {
+      var v = speechSynthesis.getVoices();
+      giong = v.filter(function (x) { return /^en[-_]US/i.test(x.lang); })[0] || v.filter(function (x) { return /^en/i.test(x.lang); })[0] || null;
+    } catch (e) { }
+  }
+  if (coDoc) { chonGiong(); try { speechSynthesis.addEventListener('voiceschanged', chonGiong); } catch (e) { } }
+  function doc(tu) {
+    if (!coDoc) return;
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(tu); u.lang = 'en-US'; if (giong) u.voice = giong; u.rate = .82; u.pitch = 1.05; speechSynthesis.speak(u); } catch (e) { }
+  }
+  function amBat() { return !(window.GameFX && GameFX.sound && GameFX.sound.enabled === false); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* Che từ tiếng Anh nếu nghĩa có nhắc lại chính từ đó (vd: "bánh pizza") để không lộ đáp án */
+  function che(vi, en) {
+    [en, en.replace(/e?s$/i, '')].forEach(function (b, i, a) {
+      if (b.length < 3 || a.indexOf(b) !== i) return;
+      var re = new RegExp('(^|[^A-Za-z\\u00C0-\\u1EF9])' + b.replace(/[-']/g, '\\$&') + '(?=$|[^A-Za-z\\u00C0-\\u1EF9])', 'gi');
+      vi = vi.replace(re, '$1…');
+    });
+    return vi;
+  }
+  function boTien(ten) { return ten.replace(/^(Unit\s+\d+|Starter|Review\s+\d+)\s*:\s*/i, ''); }
+  function kho(lop, pv, so) {
+    var thay = {}, ds = [];
+    TU[lop].forEach(function (u) {
+      if (pv === 'unit' ? u[0] !== so : (pv === 'hk1' && u[1] !== 1) || (pv === 'hk2' && u[1] !== 2)) return;
+      u[3].forEach(function (t) { var k = t[0].toLowerCase(); if (!thay[k]) { thay[k] = 1; ds.push(t); } });
+    });
+    return ds;
+  }
+  function saoTu(dung, tong) { var r = dung / tong; return r >= .9 ? 3 : r >= .7 ? 2 : r >= .5 ? 1 : 0; }
+
+  var T = KTC.tao({
+    ma: 'doan-tu-tieng-anh', ten: 'Đoán từ tiếng Anh', bieu: '🎈', mau: ['#f472b6', '#6366f1'],
+    huongDan: {
+      mucTieu: 'Ghép đúng từ tiếng Anh theo hình và nghĩa tiếng Việt trước khi 6 quả bóng bay giữ món quà vỡ hết.',
+      cachChoi: 'Chạm chữ cái trên bàn phím (máy tính gõ được phím chữ). Chữ đúng hiện vào ô, chữ sai làm vỡ một quả bóng. Nút 🔊 đọc từ, nút <b>Gợi ý</b> mở một chữ cái.',
+      meo: 'Nghe phát âm trước, rồi thử các nguyên âm a, e, i, o, u. Để ý số ô và dấu gạch nối giữa các ô.'
+    },
+    khiThoat: function () { if (coDoc) try { speechSynthesis.cancel(); } catch (e) { } }
+  });
+  T.datSo([['tu', 'Từ', '–'], ['dung', 'Cứu được', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null;
+
+  function moBatDau() {
+    if (coDoc) try { speechSynthesis.cancel(); } catch (e) { }
+    T.dat('tu', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0);
+    T.san.innerHTML = '';
+    T.batDau({
+      moTa: 'Nhìn hình và nghĩa tiếng Việt, chọn từng chữ cái để ghép thành từ tiếng Anh. Mỗi chữ sai làm vỡ một quả bóng bay.',
+      mac: { lop: 3, pv: 'ca' },
+      luaChon: [
+        { ma: 'lop', nhan: 'Lớp', cac: [[1, 'Lớp 1'], [2, 'Lớp 2'], [3, 'Lớp 3'], [4, 'Lớp 4'], [5, 'Lớp 5']] },
+        { ma: 'pv', nhan: 'Ôn từ', cac: [['ca', 'Cả năm'], ['hk1', 'Học kỳ 1'], ['hk2', 'Học kỳ 2'], ['unit', 'Chọn Unit']] }
+      ],
+      kyLuc: function (c) {
+        if (c.pv === 'unit') return 'Lớp ' + c.lop + ' có ' + TU[c.lop].filter(function (u) { return u[0] > 0; }).length + ' Unit, bấm Bắt đầu để chọn Unit';
+        var n = kho(c.lop, c.pv).length, k = T.doc('kyLuc', {})[c.lop + '-' + c.pv];
+        return n + ' từ · ' + (k != null ? '🏆 Tốt nhất: cứu được ' + k + '/' + Math.min(SO_TU, n) + ' từ' : 'chưa chơi phần này');
+      },
+      khiBatDau: function (c) { if (c.pv === 'unit') chonUnit(c.lop); else batDauLuot(c.lop, c.pv); }
+    });
+  }
+  /* Hộp chọn Unit: danh sách theo học kỳ, có tên bài và số sao đã đạt */
+  function chonUnit(lop) {
+    var phu = document.getElementById('ktcPhu'), saoU = T.doc('unit', {}), html = '';
+    [1, 2].forEach(function (hk) {
+      var ds = TU[lop].filter(function (u) { return u[0] > 0 && u[1] === hk; });
+      html += '<div class="ktc-man-nhom">Học kỳ ' + hk + '</div><div class="dt-unit-ds">' + ds.map(function (u) {
+        var s = saoU[lop + '-' + u[0]] || 0;
+        return '<button type="button" data-u="' + u[0] + '"><span class="so">' + u[0] + '</span><span class="ten">' + esc(boTien(u[2])) + '<small>' + u[3].length + ' từ</small></span>'
+          + '<span class="sao" aria-label="' + s + ' sao">' + '★★★'.slice(0, s) + '<span>' + '★★★'.slice(0, 3 - s) + '</span></span></button>';
+      }).join('') + '</div>';
+    });
+    phu.innerHTML = '<div class="ktc-the" role="dialog" aria-modal="true" aria-labelledby="dtUnitTd"><span class="ktc-bieu">🎈</span>'
+      + '<h2 id="dtUnitTd">Lớp ' + lop + ' · Chọn Unit</h2><p>Chọn bài muốn ôn từ vựng.</p>' + html
+      + '<div class="ktc-hang-nut" style="margin-top:14px"><button type="button" class="ktc-nut" id="dtUnitLui">← Đổi lớp, phạm vi</button></div></div>';
+    phu.hidden = false;
+    phu.querySelectorAll('[data-u]').forEach(function (b) {
+      b.onclick = function () { T.am('cham'); T.dong(); batDauLuot(lop, 'unit', Number(b.getAttribute('data-u'))); };
+    });
+    document.getElementById('dtUnitLui').onclick = function () { T.am('cham'); T.dong(); moBatDau(); };
+    var dau = phu.querySelector('[data-u]'); if (dau) dau.focus();
+  }
+  function batDauLuot(lop, pv, so) {
+    var ds = KTC.tron(kho(lop, pv, so).slice());
+    st = { lop: lop, pv: pv, so: so, ds: ds.slice(0, Math.min(SO_TU, ds.length)), i: 0, dung: 0, chuoi: 0, chuoiMax: 0, truot: [] };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    moTu();
+  }
+  function veTroi() {
+    var bong = '', day = '';
+    for (var i = 0; i < SO_BONG; i++) {
+      var x = 150 + (i - 2.5) * 34, y = 42 + Math.abs(i - 2.5) * 9, m = MAU_BONG[i];
+      day += '<path class="dt-day" data-b="' + i + '" d="M' + x + ' ' + (y + 19) + ' Q' + ((x + 150) / 2) + ' ' + (y + 52) + ' 150 107" fill="none" stroke="#475569" stroke-width="1.2"/>';
+      bong += '<g class="dt-bong" data-b="' + i + '"><ellipse cx="' + x + '" cy="' + y + '" rx="15" ry="18.5" fill="' + m + '"/>'
+        + '<ellipse cx="' + (x - 5) + '" cy="' + (y - 7) + '" rx="4" ry="6" fill="#fff" opacity=".45" transform="rotate(-20 ' + (x - 5) + ' ' + (y - 7) + ')"/>'
+        + '<path d="M' + (x - 3) + ' ' + (y + 20.5) + ' L' + (x + 3) + ' ' + (y + 20.5) + ' L' + x + ' ' + (y + 17) + 'Z" fill="' + m + '"/></g>';
+    }
+    return '<svg class="dt-troi" viewBox="0 0 300 168" role="img" aria-label="Món quà treo dưới các quả bóng bay">'
+      + '<defs><linearGradient id="dtTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>'
+      + '<rect width="300" height="168" fill="url(#dtTroi)"/><circle cx="262" cy="30" r="15" fill="#fde047"/><circle cx="262" cy="30" r="22" fill="#fde047" opacity=".25"/>'
+      + '<g fill="#fff" opacity=".9"><ellipse cx="44" cy="34" rx="22" ry="9"/><ellipse cx="60" cy="28" rx="14" ry="10"/><ellipse cx="230" cy="70" rx="18" ry="7"/><ellipse cx="243" cy="65" rx="11" ry="8"/></g>'
+      + '<path d="M0 150 Q75 132 150 146 T300 142 V168 H0Z" fill="#86efac"/><path d="M0 158 Q90 146 180 156 T300 154 V168 H0Z" fill="#4ade80"/>'
+      + '<g id="dtBay">' + day + '<g id="dtHop"><rect x="133" y="107" width="34" height="27" rx="4" fill="#f472b6"/><rect x="133" y="107" width="34" height="8" rx="3" fill="#ec4899"/>'
+      + '<rect x="147" y="107" width="6" height="27" fill="#fde047"/><path d="M150 107 q-9 -9 -13 -2 q4 5 13 2 q9 -9 13 -2 q-4 5 -13 2" fill="#fde047" stroke="#eab308" stroke-width=".8"/></g>'
+      + bong + '</g><g id="dtNo"></g></svg>';
+  }
+  function moTu() {
+    var t = st.ds[st.i], en = t[0];
+    st.w = { en: en, vi: che(t[1], en), goc: t[1], hinh: t[2], doan: {}, sai: 0, xong: false };
+    T.dat('tu', (st.i + 1) + '/' + st.ds.length); T.tien(st.i / st.ds.length);
+    var nhom = en.split(' ').map(function (tu) {
+      return '<span class="dt-nhom">' + tu.split('').map(function (c) {
+        return /[a-z]/i.test(c) ? '<span class="dt-o" data-c="' + c.toLowerCase() + '" data-g="' + esc(c) + '"></span>' : '<span class="dt-o dau">' + esc(c) + '</span>';
+      }).join('') + '</span>';
+    }).join('');
+    var phim = HANG.map(function (h, r) { return h.split('').map(function (c, j) { return '<button type="button" data-p="' + c + '"' + (r === 2 && j === 0 ? ' class="dt-p19"' : '') + ' aria-label="Chữ ' + c + '">' + c + '</button>'; }).join(''); }).join('');
+    var soChu = en.replace(/[^a-z]/gi, '').length;
+    T.san.innerHTML = '<div class="dt">' + veTroi()
+      + '<div class="dt-nghia"><div class="dt-hinh" aria-hidden="true">' + esc(st.w.hinh) + '</div><div class="dt-nghia-chu"><small>Nghĩa tiếng Việt · ' + soChu + ' chữ cái</small><b>' + esc(st.w.vi) + '</b></div>'
+      + (coDoc ? '<button type="button" class="dt-loa" id="dtLoa" aria-label="Nghe phát âm" title="Nghe phát âm">🔊</button>' : '') + '</div>'
+      + '<div class="dt-tu" id="dtTu" aria-live="polite">' + nhom + '</div>'
+      + '<div class="dt-phim" id="dtPhim">' + phim + '</div><div id="dtKq"></div>'
+      + '<div class="dt-dk"><button type="button" class="ktc-nut cam" id="dtGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="dtTiep" hidden>' + (st.i + 1 < st.ds.length ? 'Từ tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('dtPhim').addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (b) doan(b.getAttribute('data-p')); });
+    if (coDoc) document.getElementById('dtLoa').onclick = function () { doc(st.w.en); };
+    document.getElementById('dtTiep').onclick = tiep;
+    T.ganGoiY(document.getElementById('dtGoiY'), goiY);
+  }
+  function tiep() { st.i++; if (st.i >= st.ds.length) ketThuc(); else moTu(); }
+  function conThieu() {
+    var w = st.w, can = {};
+    w.en.toLowerCase().replace(/[^a-z]/g, '').split('').forEach(function (c) { if (!w.doan[c]) can[c] = 1; });
+    return Object.keys(can);
+  }
+  function doan(c) {
+    var w = st.w; if (!w || w.xong || w.doan[c]) return;
+    w.doan[c] = 1;
+    var phim = document.querySelector('#dtPhim [data-p="' + c + '"]'), o = document.querySelectorAll('#dtTu .dt-o[data-c="' + c + '"]');
+    phim.disabled = true;
+    if (o.length) {
+      phim.classList.add('co'); T.am('cham');
+      o.forEach(function (x) { x.textContent = x.getAttribute('data-g'); x.classList.add('mo'); });
+      if (!conThieu().length) xongTu(true);
+    } else {
+      phim.classList.add('khong'); w.sai++;
+      voBong(THU_TU_VO[w.sai - 1]); T.am('sai');
+      if (w.sai >= SO_BONG) xongTu(false);
+    }
+  }
+  function voBong(i) {
+    var b = document.querySelector('.dt-bong[data-b="' + i + '"]'), d = document.querySelector('.dt-day[data-b="' + i + '"]'); if (!b) return;
+    var x = 150 + (i - 2.5) * 34, y = 42 + Math.abs(i - 2.5) * 9, tia = '';
+    for (var k = 0; k < 8; k++) { var a = k * Math.PI / 4; tia += '<line x1="' + (x + Math.cos(a) * 8).toFixed(1) + '" y1="' + (y + Math.sin(a) * 8).toFixed(1) + '" x2="' + (x + Math.cos(a) * 17).toFixed(1) + '" y2="' + (y + Math.sin(a) * 17).toFixed(1) + '"/>'; }
+    var no = document.getElementById('dtNo'); no.insertAdjacentHTML('beforeend', '<g class="dt-no" stroke="' + MAU_BONG[i] + '" stroke-width="2.5" stroke-linecap="round">' + tia + '</g>');
+    b.classList.add('vo'); if (d) d.classList.add('vo');
+    T.rung(document.querySelector('.dt-troi'));
+  }
+  function xongTu(thang) {
+    var w = st.w; w.xong = true;
+    document.querySelectorAll('#dtPhim button').forEach(function (b) { b.disabled = true; });
+    document.querySelectorAll('#dtTu .dt-o[data-c]').forEach(function (x) { if (!x.textContent) { x.textContent = x.getAttribute('data-g'); x.classList.add('lo', 'mo'); } });
+    var bay = document.getElementById('dtBay');
+    if (thang) {
+      st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi);
+      document.getElementById('dtTu').classList.add('xong'); bay.classList.add('bay'); T.am('dung');
+      var r = document.getElementById('dtTu').getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 12);
+    } else {
+      st.chuoi = 0; st.truot.push(w); document.getElementById('dtHop').classList.add('roi');
+    }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    if (amBat()) setTimeout(function () { if (st && st.w === w) doc(w.en); }, 350);
+    document.getElementById('dtKq').innerHTML = '<div class="dt-kq">' + (thang
+      ? '<b class="ok">✔ Cứu được món quà!</b> <q>' + esc(w.en) + '</q> nghĩa là ' + esc(w.goc) + '.'
+      : '<b class="no">✘ Bóng bay vỡ hết rồi.</b> Từ đúng là <q>' + esc(w.en) + '</q> (' + esc(w.goc) + ').') + '</div>';
+    document.getElementById('dtGoiY').hidden = true;
+    var t = document.getElementById('dtTiep'); t.hidden = false; t.focus();
+  }
+  /* Gợi ý: mở một chữ cái còn thiếu (mở cả các chữ giống nhau trong từ) */
+  function goiY() {
+    var w = st && st.w; if (!w || w.xong) return false;
+    var thieu = conThieu(); if (!thieu.length) return false;
+    var c = thieu[Math.floor(Math.random() * thieu.length)];
+    T.bao('Gợi ý: từ có chữ “' + c + '”'); doan(c); return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || !st.w || e.ctrlKey || e.metaKey || e.altKey || T.dangXemHd() || !document.getElementById('ktcPhu').hidden) return;
+    var k = e.key || '';
+    if (/^[a-z]$/i.test(k) && !st.w.xong) { e.preventDefault(); doan(k.toLowerCase()); }
+    else if (k === 'Enter' && st.w.xong && document.activeElement !== document.getElementById('dtTiep')) { e.preventDefault(); tiep(); }
+  });
+  function ketThuc() {
+    T.tien(1);
+    var n = st.ds.length, sao = saoTu(st.dung, n), moi = '', lop = st.lop, pv = st.pv, so = st.so;
+    if (pv === 'unit') {
+      var su = T.doc('unit', {}), ks = lop + '-' + so;
+      if (sao > (su[ks] || 0)) { if (su[ks]) moi = 'Thêm sao mới cho Unit ' + so + '!'; su[ks] = sao; T.luu('unit', su); }
+    } else {
+      var kl = T.doc('kyLuc', {}), kk = lop + '-' + pv;
+      if (kl[kk] == null || st.dung > kl[kk]) { if (kl[kk] != null) moi = 'Kỷ lục mới!'; kl[kk] = st.dung; T.luu('kyLuc', kl); }
+    }
+    var on = st.truot.slice(0, 6).map(function (w) { return '<q>' + esc(w.en) + '</q> (' + esc(w.goc) + ')'; });
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Bé thuộc từ vựng thật giỏi!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố gắng thêm nhé!',
+      dong: ['Lớp ' + lop + ' · ' + (pv === 'unit' ? 'Unit ' + so : PV[pv]) + ' · cứu được <b>' + st.dung + '/' + n + '</b> từ · chuỗi dài nhất <b>' + st.chuoiMax + '</b>',
+        on.length ? 'Ôn lại: ' + on.join(', ') + (st.truot.length > 6 ? '…' : '') : 'Không sót từ nào, tuyệt vời!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi lựa chọn', ham: moBatDau }].concat(pv === 'unit' ? [{ chu: '📚 Chọn Unit khác', ham: function () { chonUnit(lop); } }] : [])
+        .concat([{ chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(lop, pv, so); } }])
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

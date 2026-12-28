@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tháp số – Trò chơi điền số cộng trừ cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Tháp số miễn phí: mỗi viên gạch bằng tổng hai viên bên dưới, điền số còn thiếu bằng phép cộng và phép trừ. 3 cấp độ cho học sinh lớp 1–5.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tháp số – Trò chơi điền số cộng trừ cho bé | Góc Học Tập">
+<meta property="og:description" content="Điền số còn thiếu vào tháp: mỗi viên gạch bằng tổng hai viên ngay bên dưới.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.ts { width: min(100%, 560px); margin: 0 auto; text-align: center; }
+.ts-luat { margin: 0 0 12px; color: #cbd5e1; font-size: 14.5px; }
+.ts-luat b { color: #fde68a; }
+.ts-thap { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 16px 8px 12px; border-radius: 22px;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(56, 189, 248, .14), rgba(15, 23, 42, .55)); border: 1px solid rgba(148, 163, 184, .22); }
+.ts-hang { display: flex; gap: 7px; }
+.ts-o { display: inline-grid; place-items: center; padding: 3px 0 0; width: var(--w, 72px); height: 50px; border-radius: 12px; font: 800 24px/1 'Baloo 2', sans-serif; color: #0f172a;
+  background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: inset 0 -4px 0 rgba(146, 64, 14, .35), 0 4px 10px rgba(0, 0, 0, .25); transition: transform .12s, box-shadow .15s; }
+.ts-o.trong { background: #f8fafc; color: #1e3a8a; box-shadow: inset 0 0 0 2px #93c5fd, inset 0 -4px 0 #cbd5e1; cursor: pointer; }
+.ts-o.trong:empty::after { content: '?'; color: #94a3b8; }
+.ts-o.chon { box-shadow: inset 0 0 0 3px #38bdf8, 0 0 0 3px rgba(56, 189, 248, .35), 0 6px 16px rgba(56, 189, 248, .35); transform: translateY(-2px); }
+.ts-o.dung { background: linear-gradient(180deg, #bbf7d0, #4ade80); color: #14532d; box-shadow: inset 0 -4px 0 rgba(21, 128, 61, .35); cursor: default; }
+.ts-o.goi { background: linear-gradient(180deg, #e9d5ff, #c084fc); color: #3b0764; box-shadow: inset 0 -4px 0 rgba(107, 33, 168, .35); cursor: default; }
+.ts-o.sai { background: #fee2e2; color: #991b1b; box-shadow: inset 0 0 0 2px #ef4444; animation: ktcRung .38s; }
+.ts-ban { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; width: min(100%, 420px); margin: 14px auto 0; }
+.ts-ban button { min-height: 50px; border-radius: 14px; font: 800 24px/1 'Baloo 2', sans-serif; color: #0f172a;
+  background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 4px 0 #94a3b8; }
+.ts-ban button:active { transform: translateY(2px); box-shadow: 0 2px 0 #94a3b8; }
+.ts-ban .xoa { font-size: 20px; background: linear-gradient(180deg, #fde68a, #fbbf24); box-shadow: 0 4px 0 #b45309; }
+.ts-ban:has(button:disabled) button:disabled { opacity: .4; }
+.ts-gt { margin-top: 12px; padding: 11px 14px; border-radius: 16px; font-size: 15px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.ts-gt b { color: #4ade80; }
+.ts-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) { .ts-o { height: 46px; font-size: 21px; } .ts-ban button { min-height: 48px; font-size: 22px; } .ts-thap { padding: 14px 4px 10px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/thap-so">
+  <meta property="og:url" content="https://gochoctap.vn/thap-so">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tháp số", "description": "Chơi Tháp số miễn phí: mỗi viên gạch bằng tổng hai viên bên dưới, điền số còn thiếu bằng phép cộng và phép trừ. 3 cấp độ cho học sinh lớp 1–5.", "url": "https://gochoctap.vn/thap-so", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tháp số", "item": "https://gochoctap.vn/thap-so"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tháp số">
+  <span class="game-seo-guide__badge">Toán học · Lớp 1–5</span>
+  <h1>Tháp số – Trò chơi điền số vào tháp gạch luyện cộng, trừ</h1>
+  <p><strong>Tháp số</strong> là dạng bài quen thuộc trong sách Toán và các đề thi tư duy: tháp gồm nhiều viên gạch xếp chồng, mỗi viên gạch ghi số bằng <strong>tổng hai viên ngay bên dưới</strong>. Một số viên gạch để trống, bé tìm số còn thiếu. Khi biết hai viên dưới, bé cộng để tìm viên trên; khi biết viên trên và một viên dưới, bé phải trừ để tìm viên còn lại. Trò chơi có 3 cấp: tháp 3 tầng số nhỏ cho lớp 1–2, tháp 4 và 5 tầng cho lớp 3–5.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chạm vào viên gạch có dấu <strong>?</strong>, rồi bấm số trên bàn phím của trò chơi (máy tính gõ được phím số).</li>
+    <li>Điền xong bấm <strong>Kiểm tra</strong>: viên đúng chuyển xanh, viên sai chuyển đỏ để sửa lại.</li>
+    <li>Mỗi lượt có 6 tháp. Nút Gợi ý điền giúp một viên và cho biết phép tính đã dùng.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Bắt đầu từ chỗ đã biết đủ hai số: hai viên dưới thì cộng, viên trên với một viên dưới thì trừ.</li>
+    <li>Tính xong viên nào thì viên đó lại giúp tìm tiếp viên bên cạnh, cứ thế lấp dần cả tháp.</li>
+    <li>Thử lại bằng phép cộng: hai viên dưới cộng lại phải đúng bằng viên trên.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi giúp bé thấy rõ mối quan hệ giữa phép cộng và phép trừ (số hạng, tổng), luyện tính nhẩm và tập lập luận nhiều bước theo trình tự, một kỹ năng cần cho các bài toán có lời văn.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Tháp có thể có nhiều cách điền không?</strong> Không. Mỗi tháp được dựng để chỉ có một đáp án và luôn tìm được bằng phép cộng, phép trừ từ các số đã cho, không cần đoán.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tinh-ra-24">Tính ra 24</a>
+    <a href="/can-bang-toan">Cân bằng bàn cân</a>
+    <a href="/o-so-ma-thuat">Ô số ma thuật</a>
+    <a href="/sudoku">Sudoku</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Tháp số: hàng r (0 = đỉnh) có r + 1 viên; viên (r, c) bằng tổng (r + 1, c) và (r + 1, c + 1) */
+  var CAP = {
+    de: { ten: 'Dễ', day: 3, min: 1, max: 9, trong: 3, w: 78 },
+    vua: { ten: 'Vừa', day: 4, min: 1, max: 12, trong: 6, w: 70 },
+    kho: { ten: 'Khó', day: 5, min: 2, max: 15, trong: 9, w: 60 }
+  };
+  var SO_THAP = 6;
+  function id(r, c) { return r * (r + 1) / 2 + c; }
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function bo(n) { var ds = []; for (var r = 0; r < n - 1; r++) for (var c = 0; c <= r; c++) ds.push([id(r, c), id(r + 1, c), id(r + 1, c + 1)]); return ds; }
+  /* Giải lan truyền: chỉ dùng cộng (biết hai viên dưới) và trừ (biết viên trên và một viên dưới).
+     Trả về các bước theo thứ tự tìm được, hoặc null nếu không lấp hết được tháp. */
+  function giai(n, gt, biet) {
+    var b = biet.slice(), v = gt.slice(), buoc = [], ds = bo(n), doi = true;
+    while (doi) {
+      doi = false;
+      ds.forEach(function (t) {
+        var p = t[0], a = t[1], c = t[2];
+        if (!b[p] && b[a] && b[c]) { b[p] = 1; buoc.push({ i: p, kieu: '+', x: v[a], y: v[c] }); doi = true; }
+        else if (b[p] && !b[a] && b[c]) { b[a] = 1; buoc.push({ i: a, kieu: '-', x: v[p], y: v[c] }); doi = true; }
+        else if (b[p] && b[a] && !b[c]) { b[c] = 1; buoc.push({ i: c, kieu: '-', x: v[p], y: v[a] }); doi = true; }
+      });
+    }
+    return b.every(Boolean) ? buoc : null;
+  }
+  function taoThap(cap) {
+    var n = cap.day, tong = n * (n + 1) / 2;
+    for (var lan = 0; lan < 200; lan++) {
+      var gt = new Array(tong);
+      for (var c = 0; c < n; c++) gt[id(n - 1, c)] = rnd(cap.min, cap.max);
+      for (var r = n - 2; r >= 0; r--) for (c = 0; c <= r; c++) gt[id(r, c)] = gt[id(r + 1, c)] + gt[id(r + 1, c + 1)];
+      var biet = gt.map(function () { return 1; }), so = 0;
+      KTC.tron(gt.map(function (x, i) { return i; })).forEach(function (i) {
+        if (so >= cap.trong) return;
+        biet[i] = 0;
+        if (giai(n, gt, biet)) so++; else biet[i] = 1;
+      });
+      var buoc = giai(n, gt, biet);
+      if (so < cap.trong || !buoc) continue;
+      /* Cấp Vừa, Khó: phải có ít nhất 2 viên cần phép trừ để bé luyện suy ngược */
+      var tru = buoc.filter(function (x) { return x.kieu === '-'; }).length;
+      if (cap !== CAP.de && tru < 2) continue;
+      if (cap === CAP.de && tru < 1 && Math.random() < .5) continue;
+      return { n: n, gt: gt, biet: biet };
+    }
+    return null;
+  }
+
+  var T = KTC.tao({
+    ma: 'thap-so', ten: 'Tháp số', bieu: '🧱', mau: ['#fbbf24', '#ea580c'],
+    huongDan: {
+      mucTieu: 'Điền số vào các viên gạch còn trống. Mỗi viên gạch bằng tổng hai viên ngay bên dưới.',
+      cachChoi: 'Chạm viên có dấu <b>?</b> rồi bấm số (máy tính gõ được phím số, Enter để kiểm tra). Bấm <b>Kiểm tra</b> khi điền xong: viên sai chuyển đỏ để sửa.',
+      meo: 'Biết hai viên dưới thì cộng; biết viên trên và một viên dưới thì trừ. Tìm được viên nào, dùng ngay viên đó để tìm tiếp.'
+    }
+  });
+  T.datSo([['thap', 'Tháp', '–'], ['loi', 'Lỗi', '0'], ['goi', 'Gợi ý', '0']]);
+  var st = null;
+
+  function moBatDau() {
+    T.dat('thap', '–'); T.dat('loi', '0'); T.dat('goi', '0'); T.tien(0); T.san.innerHTML = '';
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_THAP + ' tháp. Mỗi viên gạch bằng tổng hai viên ngay bên dưới, hãy điền số còn thiếu.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 3 tầng'], ['vua', 'Vừa · 4 tầng'], ['kho', 'Khó · 5 tầng']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': ' + (k ? k + ' lỗi' : 'không sai lần nào') : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    st = { cap: cap, i: 0, loi: 0, goi: 0 };
+    T.dat('loi', '0'); T.dat('goi', '0');
+    moThap();
+  }
+  function moThap() {
+    var cap = CAP[st.cap], t = taoThap(cap);
+    st.t = t; st.nhap = {}; st.xong = {}; st.chon = -1; st.daXong = false;
+    T.dat('thap', (st.i + 1) + '/' + SO_THAP); T.tien(st.i / SO_THAP);
+    var hang = '';
+    for (var r = 0; r < t.n; r++) {
+      hang += '<div class="ts-hang">';
+      for (var c = 0; c <= r; c++) {
+        var i = id(r, c);
+        hang += t.biet[i] ? '<div class="ts-o">' + t.gt[i] + '</div>'
+          : '<button type="button" class="ts-o trong" data-i="' + i + '" aria-label="Viên gạch còn trống, hàng ' + (r + 1) + ' ô ' + (c + 1) + '"></button>';
+      }
+      hang += '</div>';
+    }
+    var phim = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (s) { return '<button type="button" data-so="' + s + '">' + s + '</button>'; }).join('')
+      + '<button type="button" class="xoa" data-so="x" aria-label="Xoá một chữ số">⌫</button><button type="button" class="xoa" data-so="c" aria-label="Xoá cả viên">C</button>';
+    T.san.innerHTML = '<div class="ts" style="--w:' + cap.w + 'px"><p class="ts-luat">Mỗi viên gạch = <b>tổng hai viên ngay bên dưới</b></p>'
+      + '<div class="ts-thap" id="tsThap">' + hang + '</div><div class="ts-ban" id="tsBan">' + phim + '</div><div id="tsGt"></div>'
+      + '<div class="ts-dk"><button type="button" class="ktc-nut cam" id="tsGoiY">💡 Gợi ý</button><button type="button" class="ktc-nut xanh" id="tsKiem">✔ Kiểm tra</button>'
+      + '<button type="button" class="ktc-nut chinh" id="tsTiep" hidden>' + (st.i + 1 < SO_THAP ? 'Tháp tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('tsThap').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) chon(Number(b.getAttribute('data-i'))); });
+    document.getElementById('tsBan').addEventListener('click', function (e) { var b = e.target.closest('button[data-so]'); if (b) bam(b.getAttribute('data-so')); });
+    document.getElementById('tsKiem').onclick = kiemTra;
+    document.getElementById('tsTiep').onclick = function () { st.i++; if (st.i >= SO_THAP) ketThuc(); else moThap(); };
+    T.ganGoiY(document.getElementById('tsGoiY'), goiY);
+    var dau = trongCon()[0]; if (dau != null) chon(dau, true);
+  }
+  function oCua(i) { return document.querySelector('.ts-o[data-i="' + i + '"]'); }
+  function trongCon() {
+    var ds = [];
+    document.querySelectorAll('.ts-o.trong').forEach(function (b) { var i = Number(b.getAttribute('data-i')); if (!st.xong[i]) ds.push(i); });
+    return ds;
+  }
+  function chon(i, im) {
+    if (st.daXong || st.xong[i]) return;
+    if (st.chon >= 0 && oCua(st.chon)) oCua(st.chon).classList.remove('chon');
+    st.chon = i; var o = oCua(i); o.classList.add('chon');
+    if (!im) T.am('cham');
+  }
+  function bam(k) {
+    if (st.daXong || st.chon < 0 || st.xong[st.chon]) return;
+    var i = st.chon, s = st.nhap[i] || '';
+    if (k === 'x') s = s.slice(0, -1); else if (k === 'c') s = ''; else if (s.length < 3) s = (s === '0' ? '' : s) + k;
+    st.nhap[i] = s; var o = oCua(i); o.textContent = s; o.classList.remove('sai'); T.am('cham');
+  }
+  function kiemTra() {
+    if (st.daXong) return;
+    var con = trongCon(), thieu = con.filter(function (i) { return !st.nhap[i]; });
+    if (thieu.length) { T.bao('Còn ' + thieu.length + ' viên chưa điền số'); chon(thieu[0]); return; }
+    var sai = 0;
+    con.forEach(function (i) {
+      var o = oCua(i);
+      if (Number(st.nhap[i]) === st.t.gt[i]) { st.xong[i] = 1; o.classList.remove('chon', 'sai'); o.classList.add('dung'); o.disabled = true; }
+      else { sai++; o.classList.remove('sai'); void o.offsetWidth; o.classList.add('sai'); }
+    });
+    if (sai) {
+      st.loi += sai; T.dat('loi', String(st.loi)); T.am('sai');
+      T.bao(sai + ' viên chưa đúng, thử tính lại nhé', '', 2200);
+      var dau = trongCon()[0]; if (dau != null) chon(dau, true);
+    } else xongThap();
+  }
+  function xongThap() {
+    st.daXong = true; T.am('dung');
+    var r = document.getElementById('tsThap').getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 3, 14);
+    document.getElementById('tsGt').innerHTML = '<div class="ts-gt"><b>✔ Hoàn thành tháp ' + (st.i + 1) + '!</b> Đỉnh tháp là ' + st.t.gt[0] + '.</div>';
+    ['tsGoiY', 'tsKiem'].forEach(function (k) { document.getElementById(k).hidden = true; });
+    document.querySelectorAll('#tsBan button').forEach(function (b) { b.disabled = true; });
+    var t = document.getElementById('tsTiep'); t.hidden = false; t.focus();
+  }
+  /* Gợi ý: điền một viên tìm được ngay từ các số đã biết, kèm phép tính */
+  function goiY() {
+    if (st.daXong) return false;
+    var t = st.t, biet = t.biet.slice();
+    Object.keys(st.xong).forEach(function (k) { biet[k] = 1; });
+    var buoc = giai(t.n, t.gt, biet);
+    if (!buoc || !buoc.length) return false;
+    var b = buoc[0], o = oCua(b.i);
+    st.xong[b.i] = 1; st.nhap[b.i] = String(t.gt[b.i]);
+    o.textContent = t.gt[b.i]; o.classList.remove('chon', 'sai'); o.classList.add('goi'); o.disabled = true;
+    st.goi++; T.dat('goi', String(st.goi));
+    T.bao(b.kieu === '+' ? b.x + ' + ' + b.y + ' = ' + t.gt[b.i] : b.x + ' − ' + b.y + ' = ' + t.gt[b.i], '', 2600);
+    if (!trongCon().length) xongThap();
+    else { var dau = trongCon()[0]; chon(dau, true); }
+    return true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || st.daXong || T.dangXemHd() || !document.getElementById('ktcPhu').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key || '';
+    if (/^[0-9]$/.test(k)) { e.preventDefault(); bam(k); }
+    else if (k === 'Backspace') { e.preventDefault(); bam('x'); }
+    else if (k === 'Enter') { e.preventDefault(); kiemTra(); }
+    else if (k === 'ArrowRight' || k === 'ArrowLeft' || k === 'Tab') {
+      var con = trongCon(); if (!con.length) return;
+      e.preventDefault();
+      var vt = con.indexOf(st.chon), buoc = (k === 'ArrowLeft' || (k === 'Tab' && e.shiftKey)) ? -1 : 1;
+      chon(con[(vt + buoc + con.length) % con.length]);
+    }
+  });
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.loi <= 1 ? 3 : st.loi <= 3 ? 2 : 1, kl = T.doc('kyLuc', {}), moi = '', cap = st.cap;
+    if (kl[cap] == null || st.loi < kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = st.loi; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: true, tieuDe: sao === 3 ? 'Kiến trúc sư tính nhẩm!' : 'Hoàn thành ' + SO_THAP + ' tháp!',
+      dong: ['Cấp ' + CAP[cap].ten + ' · <b>' + st.loi + '</b> lỗi · dùng <b>' + st.goi + '</b> gợi ý', sao < 3 ? 'Sai không quá 1 viên để được 3 sao.' : 'Tính chính xác từng viên gạch!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

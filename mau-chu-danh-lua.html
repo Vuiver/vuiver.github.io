@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Màu chữ đánh lừa – Trò chơi phản xạ màu sắc | Góc Học Tập</title>
+<meta name="description" content="Chơi Màu chữ đánh lừa miễn phí: chữ ĐỎ nhưng tô màu xanh, bé phải chọn đúng màu của chữ chứ không đọc theo chữ. 3 cấp độ, rèn tập trung và kiểm soát phản xạ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Màu chữ đánh lừa – Trò chơi phản xạ màu sắc | Góc Học Tập">
+<meta property="og:description" content="Chữ ghi một màu nhưng được tô bằng màu khác: chọn đúng màu của chữ thật nhanh trước khi hết giờ.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.mc { width: min(100%, 520px); margin: 0 auto; }
+.mc-luat { display: flex; justify-content: center; margin: 2px 0 10px; min-height: 36px; }
+.mc-luat span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; font-weight: 800; font-size: 15px;
+  background: rgba(148, 163, 184, .14); border: 1px solid rgba(148, 163, 184, .25); }
+.mc-luat span.mau { background: rgba(236, 72, 153, .18); border-color: rgba(236, 72, 153, .5); color: #fbcfe8; }
+.mc-luat span.nghia { background: rgba(20, 184, 166, .18); border-color: rgba(20, 184, 166, .5); color: #99f6e4; }
+.mc-the { position: relative; display: grid; place-items: center; height: clamp(170px, 34vh, 240px); border-radius: 26px;
+  background: radial-gradient(circle at 50% 30%, #1e2a4a, #0f172a 75%); border: 1px solid rgba(148, 163, 184, .22);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .04), 0 18px 40px rgba(0, 0, 0, .35); overflow: hidden; transition: box-shadow .2s; }
+.mc-chu { font: 800 clamp(44px, 13vw, 84px)/1 'Baloo 2', 'Be Vietnam Pro', sans-serif; letter-spacing: .02em; text-align: center; padding: 0 12px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, .45); }
+.mc-chu.dai { font-size: clamp(36px, 10vw, 68px); }
+.mc-chu.moi { animation: mcHien .22s ease; }
+@keyframes mcHien { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.mc-the.dung { box-shadow: inset 0 0 0 4px #22c55e, 0 0 30px rgba(34, 197, 94, .35); }
+.mc-the.sai { box-shadow: inset 0 0 0 4px #ef4444, 0 0 30px rgba(239, 68, 68, .35); }
+.mc-the .mc-cho { color: #94a3b8; font-weight: 700; font-size: 16px; }
+.mc-nut { display: grid; grid-template-columns: repeat(var(--cot, 3), minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.mc-nut button { height: 64px; border-radius: 18px; display: grid; place-items: center; transition: transform .1s, filter .15s;
+  background: rgba(30, 41, 59, .8); border: 1px solid rgba(148, 163, 184, .25); }
+.mc-nut button:active { transform: scale(.95); }
+.mc-nut button i { width: 40px; height: 40px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px rgba(255, 255, 255, .12), 0 4px 12px rgba(0, 0, 0, .4); }
+.mc-nut.chu button { font: 800 17px/1.1 'Be Vietnam Pro', sans-serif; color: #f8fafc; }
+.mc-nut button:disabled { opacity: .5; cursor: default; }
+.mc-dk { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+@media (max-width: 520px) { .mc-nut { gap: 10px; } .mc-nut button { height: 58px; } .mc-nut.chu button { font-size: 15px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/mau-chu-danh-lua">
+  <meta property="og:url" content="https://gochoctap.vn/mau-chu-danh-lua">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Màu chữ đánh lừa", "description": "Chơi Màu chữ đánh lừa miễn phí: chữ ĐỎ nhưng tô màu xanh, bé phải chọn đúng màu của chữ chứ không đọc theo chữ. 3 cấp độ, rèn tập trung và kiểm soát phản xạ.", "url": "https://gochoctap.vn/mau-chu-danh-lua", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Màu chữ đánh lừa", "item": "https://gochoctap.vn/mau-chu-danh-lua"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Màu chữ đánh lừa">
+  <span class="game-seo-guide__badge">Quan sát &amp; Tập trung · Lớp 1–5</span>
+  <h1>Màu chữ đánh lừa – Trò chơi phản xạ chọn đúng màu của chữ</h1>
+  <p>Trên màn hình hiện một chữ chỉ màu, ví dụ chữ <strong>ĐỎ</strong>, nhưng chữ lại được tô bằng một màu khác, ví dụ màu xanh. Bé phải chọn <strong>màu của chữ</strong> (màu xanh) chứ không chọn theo nghĩa của chữ (màu đỏ). Não của chúng ta đọc chữ rất nhanh nên rất dễ bị “đánh lừa”: đây là một bài tập nổi tiếng để rèn sự tập trung và khả năng kiềm chế phản xạ.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn cấp độ rồi bấm Bắt đầu. Sau khi đếm ngược, chữ đầu tiên xuất hiện.</li>
+    <li>Bấm nút có <strong>màu giống màu của chữ</strong>. Đúng được 1 điểm và tăng chuỗi, sai thì chuỗi về 0.</li>
+    <li>Cấp <strong>Dễ</strong> có 4 màu trong 45 giây, cấp <strong>Vừa</strong> có 6 màu trong 60 giây.</li>
+    <li>Cấp <strong>Khó</strong> đổi luật liên tục: khi thấy nhãn 🎨 chọn màu của chữ, khi thấy nhãn 📖 chọn theo nghĩa của chữ. Các nút ghi tên màu nên bé phải đọc kỹ.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Hãy nhìn vào màu, không đọc chữ: thử nheo mắt một chút để chữ mờ đi và chỉ còn thấy màu.</li>
+    <li>Chậm mà chắc: chọn sai làm mất chuỗi, độ chính xác quan trọng không kém tốc độ.</li>
+    <li>Ở cấp Khó, đọc nhãn luật trước rồi mới nhìn chữ.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng tập trung có chọn lọc, kiềm chế hành động theo thói quen và chuyển đổi linh hoạt giữa các luật. Đây là những kỹ năng giúp bé đọc đề cẩn thận hơn và bớt làm bài theo “quán tính”.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Bé chưa biết đọc có chơi được không?</strong> Trò chơi phát huy tác dụng khi bé đã đọc được tên các màu. Bé lớp 1 nên bắt đầu ở cấp Dễ với 4 màu.</p>
+  <p><strong>Điểm được tính thế nào?</strong> Mỗi lần chọn đúng được 1 điểm. Số sao dựa trên số điểm trong thời gian chơi và độ chính xác.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/bang-schulte">Bảng Schulte</a>
+    <a href="/dem-nhanh">Đếm nhanh số lượng</a>
+    <a href="/tim-hinh-khac">Tìm hình khác biệt</a>
+    <a href="/ghep-bong">Ghép bóng</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var MAU = [
+    { ten: 'ĐỎ', c: '#f04848' }, { ten: 'XANH DƯƠNG', c: '#4f8ff7' }, { ten: 'VÀNG', c: '#facc15' },
+    { ten: 'XANH LÁ', c: '#22c55e' }, { ten: 'TÍM', c: '#b77cf6' }, { ten: 'CAM', c: '#fb8a2e' }
+  ];
+  var CAP = {
+    de: { mau: 4, giay: 45, trung: 0.3, sao: [22, 14, 6], ten: 'Dễ' },
+    vua: { mau: 6, giay: 60, trung: 0.15, sao: [30, 20, 8], ten: 'Vừa' },
+    kho: { mau: 6, giay: 60, trung: 0.2, sao: [24, 15, 6], ten: 'Khó', doiLuat: true }
+  };
+  var T = KTC.tao({
+    ma: 'mau-chu-danh-lua', ten: 'Màu chữ đánh lừa', bieu: '🎨', mau: ['#f472b6', '#7c3aed'],
+    huongDan: {
+      mucTieu: 'Chọn đúng <b>màu của chữ</b>, không chọn theo nghĩa của chữ. Càng nhiều câu đúng trước khi hết giờ càng tốt.',
+      cachChoi: 'Chữ <b style="color:#4f8ff7">ĐỎ</b> được tô màu xanh dương thì bấm nút màu xanh dương. Cấp Khó có thêm nhãn 📖: lúc đó chọn theo nghĩa của chữ.',
+      meo: 'Nhìn màu, đừng đọc chữ. Chọn sai sẽ mất chuỗi, nên chính xác quan trọng không kém nhanh.'
+    },
+    khiThoat: function () { dungLai(); }
+  });
+  T.datSo([['diem', 'Điểm', '0'], ['chuoi', 'Chuỗi', '0'], ['tg', 'Còn lại', '–']]);
+  var st = null;
+  function moBatDau() {
+    dungLai(); st = null;
+    T.dat('diem', '0'); T.dat('chuoi', '0'); T.dat('tg', '–'); T.tien(0);
+    T.san.innerHTML = '<div class="mc"><div class="mc-luat"></div><div class="mc-the"><span class="mc-cho">Sẵn sàng chưa?</span></div></div>';
+    T.batDau({
+      moTa: 'Chữ <b style="color:#22c55e">VÀNG</b> nhưng tô màu xanh lá: phải bấm màu <b>xanh lá</b>. Đừng để chữ đánh lừa!',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 4 màu · 45 giây'], ['vua', 'Vừa · 6 màu · 60 giây'], ['kho', 'Khó · đổi luật · 60 giây']] }],
+      kyLuc: function (c) {
+        var k = T.doc('kyLuc', {})[c.cap];
+        return k ? '🏆 Kỷ lục cấp ' + CAP[c.cap].ten + ': ' + k.d + ' điểm (đúng ' + k.pt + '%)' : 'Chưa có kỷ lục ở cấp này';
+      },
+      khiBatDau: function (c) { choi(c.cap); }
+    });
+  }
+  function choi(ma) {
+    var cap = CAP[ma], ds = MAU.slice(0, cap.mau);
+    dungLai();
+    var phien = st = { ma: ma, cap: cap, ds: ds, diem: 0, sai: 0, chuoi: 0, chuoiMax: 0, conMs: cap.giay * 1000, chay: false, cu: null, cauHoi: null, khoa: false };
+    var chu = !!cap.doiLuat;
+    T.san.innerHTML = '<div class="mc"><div class="mc-luat" id="mcLuat">' + (chu ? '' : '<span>🎨 Chọn màu của chữ</span>') + '</div>'
+      + '<div class="mc-the" id="mcThe"><span class="mc-cho">Chuẩn bị…</span></div>'
+      + '<div class="mc-nut' + (chu ? ' chu' : '') + '" id="mcNut" style="--cot:' + (cap.mau === 4 ? 2 : 3) + '">'
+      + ds.map(function (m, i) {
+        return '<button type="button" data-m="' + i + '" aria-label="' + m.ten.toLowerCase() + '" disabled>' + (chu ? m.ten : '<i style="--c:' + m.c + '"></i>') + '</button>';
+      }).join('') + '</div>'
+      + '<div class="mc-dk"><button type="button" class="ktc-nut" id="mcDung">■ Dừng</button></div></div>';
+    T.dat('diem', '0'); T.dat('chuoi', '0'); T.dat('tg', cap.giay + ' s'); T.tien(1);
+    document.getElementById('mcNut').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-m]'); if (!b || !st.chay || st.khoa) return;
+      tra(Number(b.getAttribute('data-m')), b);
+    });
+    document.getElementById('mcDung').onclick = function () { if (st && st.chay) ketThuc(true); else moBatDau(); };
+    document.getElementById('mcDung').textContent = '■ Dừng';
+    T.dem(function () {
+      if (st !== phien) return;
+      st.chay = true; st.moc = performance.now();
+      document.querySelectorAll('#mcNut button').forEach(function (b) { b.disabled = false; });
+      cauMoi(); dem();
+    });
+  }
+  function cauMoi() {
+    var cap = st.cap, n = st.ds.length, chu, muc, lan = 0;
+    do {
+      chu = Math.floor(Math.random() * n);
+      muc = Math.random() < cap.trung ? chu : (chu + 1 + Math.floor(Math.random() * (n - 1))) % n;
+      lan++;
+    } while (st.cu && (chu === st.cu.chu || muc === st.cu.muc) && lan < 20);
+    var luat = cap.doiLuat ? (Math.random() < 0.6 ? 'mau' : 'nghia') : 'mau';
+    st.cu = { chu: chu, muc: muc, luat: luat };
+    var the = document.getElementById('mcThe'), m = st.ds[chu];
+    the.innerHTML = '<span class="mc-chu moi' + (m.ten.length > 6 ? ' dai' : '') + '" style="color:' + st.ds[muc].c + '">' + m.ten + '</span>';
+    if (cap.doiLuat) document.getElementById('mcLuat').innerHTML = luat === 'mau'
+      ? '<span class="mau">🎨 Chọn MÀU của chữ</span>' : '<span class="nghia">📖 Chọn NGHĨA của chữ</span>';
+  }
+  function tra(i, nut) {
+    var c = st.cu, dung = i === (c.luat === 'mau' ? c.muc : c.chu), the = document.getElementById('mcThe');
+    the.classList.remove('dung', 'sai'); void the.offsetWidth;
+    if (dung) {
+      st.diem++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi);
+      the.classList.add('dung'); T.am('cham');
+      if (st.chuoi > 0 && st.chuoi % 10 === 0) { T.am('dung'); T.bao('🔥 Chuỗi ' + st.chuoi + ' câu đúng!', 'dung', 1200); }
+      var r = nut.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 6);
+      cauMoi();
+    } else {
+      st.sai++; st.chuoi = 0; the.classList.add('sai'); T.am('sai'); T.rung(the);
+      /* Chọn sai: khoá nút một nhịp ngắn để bé nhìn lại, tránh bấm loạn */
+      st.khoa = true; setTimeout(function () { if (st) { st.khoa = false; cauMoi(); } }, 450);
+    }
+    T.dat('diem', String(st.diem)); T.dat('chuoi', String(st.chuoi));
+    setTimeout(function () { the.classList.remove('dung', 'sai'); }, 260);
+  }
+  function dem() {
+    if (!st || !st.chay) return;
+    /* Mỗi khung hình trừ tối đa 0,25 giây: rời tab rồi quay lại không bị mất thời gian */
+    var bay = performance.now();
+    if (!T.dangXemHd()) st.conMs -= Math.min(250, bay - st.moc);
+    st.moc = bay;
+    var con = Math.max(0, st.conMs);
+    T.dat('tg', Math.ceil(con / 1000) + ' s'); T.tien(con / (st.cap.giay * 1000));
+    if (con <= 0) return ketThuc(false);
+    st.raf = requestAnimationFrame(dem);
+  }
+  function dungLai() { if (st) { st.chay = false; cancelAnimationFrame(st.raf); } }
+  function ketThuc(dungGiua) {
+    dungLai();
+    document.querySelectorAll('#mcNut button').forEach(function (b) { b.disabled = true; });
+    var cap = st.cap, tong = st.diem + st.sai, pt = tong ? Math.round(st.diem * 100 / tong) : 0;
+    var sao = st.diem >= cap.sao[0] ? 3 : st.diem >= cap.sao[1] ? 2 : st.diem >= cap.sao[2] ? 1 : 0;
+    if (pt < 75 && sao > 0) sao--;
+    var kl = T.doc('kyLuc', {}), k = kl[st.ma], moi = '';
+    if (!dungGiua && st.diem > 0 && (!k || st.diem > k.d)) { if (k) moi = 'Kỷ lục mới!'; kl[st.ma] = { d: st.diem, pt: pt }; T.luu('kyLuc', kl); }
+    var ma = st.ma;
+    T.ketQua({
+      sao: sao, thang: sao > 0,
+      tieuDe: dungGiua ? 'Đã dừng' : sao === 3 ? 'Mắt tinh, tay nhanh!' : sao ? 'Hết giờ, làm tốt lắm!' : 'Hết giờ!',
+      dong: ['Đúng: <b>' + st.diem + '</b> · Sai: <b>' + st.sai + '</b> · Chính xác: <b>' + pt + '%</b>',
+        'Chuỗi dài nhất: <b>' + st.chuoiMax + '</b> câu',
+        sao < 3 ? 'Cần ' + cap.sao[0] + ' điểm và chính xác từ 75% để được 3 sao.' : 'Không bị chữ đánh lừa chút nào!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Chơi lại', chinh: true, ham: function () { choi(ma); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* =====================================================================
+   TIỆN ÍCH – KHUNG LUYỆN TẬP THEO CẤP ĐỘ (tien-ich-luyen.js), 25/12/2026
+   Cùng bảng màu với tien-ich.css: xanh #1b62e8, cam #f2711c, chữ Baloo 2 cho tiêu đề và số.
+   Chuyển động chỉ dùng transform / opacity; chế độ giảm chuyển động đã tắt ở tien-ich.css.
+   ===================================================================== */
+/* ---------- Tab chế độ (Giải từng bước / Luyện tập …) ---------- */
+.lt-tab { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 26px; background: #eef5ff; margin: 0 0 18px; width: max-content; max-width: 100%; }
+.lt-tab button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font: 700 16px 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #41557a;
+  cursor: pointer; white-space: nowrap; transition: background .15s, color .15s, box-shadow .15s; -webkit-tap-highlight-color: transparent; }
+.lt-tab button:hover { color: #1b62e8; }
+.lt-tab button[aria-selected=true] { background: #fff; color: #1b62e8; box-shadow: 0 2px 8px rgba(22, 70, 160, .14); }
+.lt-tab button:focus-visible, .lt-cap button:focus-visible, .lt-chon button:focus-visible { outline: 3px solid #1b62e8; outline-offset: 2px; }
+[data-pane][hidden] { display: none; }
+
+/* ---------- Chọn cấp độ ---------- */
+.lt-cap { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.lt-cap button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 62px; padding: 10px 14px 11px; border: 0; border-radius: 18px; background: #fff;
+  text-align: left; cursor: pointer; box-shadow: 0 0 0 1.5px #dbe6f5, 0 3px 8px rgba(22, 70, 160, .05); transition: box-shadow .15s, transform .12s; -webkit-tap-highlight-color: transparent; }
+.lt-cap button:hover { box-shadow: 0 0 0 1.5px #9cc2f7, 0 6px 14px rgba(22, 70, 160, .1); }
+.lt-cap button:active { transform: scale(.98); }
+.lt-cap button[aria-checked=true] { background: linear-gradient(180deg, #2f80ff, #1b62e8); box-shadow: 0 8px 18px rgba(27, 98, 232, .3); }
+.lt-cap b { font: 800 17px/1.2 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #0f2557; padding-right: 54px; }
+.lt-cap span { font-size: 13px; line-height: 1.35; color: #53698f; }
+.lt-cap [aria-checked=true] b, .lt-cap [aria-checked=true] span { color: #fff; }
+.lt-cap .lt-sao { position: absolute; top: 9px; right: 12px; font-style: normal; font-size: 13.5px; letter-spacing: 1px; color: #f5b400; }
+.lt-cap .lt-sao s { text-decoration: none; color: #d4dcea; }
+.lt-cap [aria-checked=true] .lt-sao { color: #ffd84d; }
+.lt-cap [aria-checked=true] .lt-sao s { color: rgba(255, 255, 255, .38); }
+
+/* ---------- Sân làm bài ---------- */
+.lt-san { padding: 18px 20px 20px; border-radius: 24px; background: radial-gradient(120% 90% at 50% 0%, #fff, #f3f8ff 60%, #e8f1ff); border: 1.5px solid #dbe7f6; }
+.lt-san[hidden], .lt-tong[hidden] { display: none; }
+.lt-thanh { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font: 700 15.5px 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #41557a; white-space: nowrap; }
+.lt-thanh b { color: #1b62e8; }
+.lt-vach { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.lt-vach i { flex: 1; height: 8px; border-radius: 99px; background: #dbe6f5; transition: background .2s; }
+.lt-vach i.dung { background: #22c55e; } .lt-vach i.sai { background: #fb7185; } .lt-vach i.dang { background: #1b62e8; }
+.lt-de { font: 700 clamp(19px, 2.2vw, 23px)/1.45 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #0f2557; text-align: center; overflow-wrap: anywhere; }
+.lt-de small { display: block; margin-top: 4px; font: 600 14.5px/1.5 'Be Vietnam Pro', sans-serif; color: #53698f; }
+.lt-de .to { display: block; margin: 6px 0 2px; font-size: clamp(28px, 4.6vw, 44px); line-height: 1.2; color: #10326b; font-variant-numeric: tabular-nums; }
+.lt-de b { color: #f2711c; }
+.lt-tra { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; align-items: flex-end; margin-top: 16px; }
+.lt-o { display: flex; flex-direction: column; gap: 5px; font: 700 14.5px 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #41557a; }
+.lt-o .dong { display: flex; align-items: center; gap: 8px; }
+.lt-o input { width: 11ch; max-width: 62vw; height: 58px; padding: 0 8px; text-align: center; font: 800 26px 'Baloo 2', sans-serif; border-radius: 16px; font-variant-numeric: tabular-nums; }
+.lt-o em { font: 700 18px 'Baloo 2', sans-serif; font-style: normal; color: #0f2557; }
+.lt-o input.dung { border-color: #22c55e; background: #f0fdf4; color: #15803d; }
+.lt-o input.sai { border-color: #fb7185; background: #fff1f2; color: #be123c; }
+.lt-chon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 660px; }
+.lt-chon.mot { grid-template-columns: 1fr; }
+.lt-chon.ba { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 460px; }
+.lt-chon.ba button { font-size: 30px; }
+.lt-chon button { min-height: 58px; padding: 8px 14px; border-radius: 18px; border: 2px solid #dbe7f6; background: #fff; font: 800 19px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #10326b;
+  cursor: pointer; overflow-wrap: anywhere; transition: border-color .12s, background .12s, transform .1s; -webkit-tap-highlight-color: transparent; }
+.lt-chon button:hover { border-color: #9cc2f7; background: #f3f8ff; }
+.lt-chon button:active { transform: scale(.98); }
+.lt-chon button.dung { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+.lt-chon button.sai { background: #ffe4e6; border-color: #fb7185; color: #be123c; }
+.lt-chon button:disabled { cursor: default; }
+.lt-chon button:disabled:not(.dung):not(.sai) { opacity: .6; }
+.lt-goi { display: grid; gap: 6px; margin-top: 12px; }
+.lt-goi:empty { display: none; }
+.lt-goi p { margin: 0 auto; width: 100%; max-width: 660px; padding: 9px 14px; border-radius: 14px; background: #fff8e6; border: 1.5px solid #fde3a3; color: #7a4d00; font-size: 15px; line-height: 1.5; animation: ltHien .18s ease-out; }
+.lt-pb:empty { display: none; }
+.lt-pb { margin-top: 14px; }
+.lt-pb .kq { margin: 0 auto; max-width: 760px; padding: 12px 16px; border-radius: 16px; font-size: 15.5px; line-height: 1.55; animation: ltHien .18s ease-out; }
+.lt-pb .kq.dung { background: linear-gradient(90deg, #f1fcf5, #e7f9ee); border: 1.5px solid #bfeccf; color: #14532d; }
+.lt-pb .kq.sai { background: #fff5f5; border: 1.5px solid #fecdd3; color: #7f1d1d; }
+.lt-pb .kq b.dau { display: block; margin-bottom: 2px; font: 800 19px/1.3 'Baloo 2', sans-serif; }
+.lt-giai { margin-top: 6px; color: #1f2937; }
+@keyframes ltHien { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.lt-nut { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+.lt-nut .ti-btn { min-width: 132px; min-height: 48px; }
+.lt-nut .ti-btn[hidden] { display: none; }
+
+/* ---------- Tổng kết ---------- */
+.lt-tong { padding: 22px; border-radius: 24px; text-align: center; background: radial-gradient(120% 90% at 50% 0%, #fffdf3, #fff6dc 70%, #ffefc4); border: 1.5px solid #fbd98a; animation: ltHien .2s ease-out; }
+.lt-tong h3 { margin: 0; font: 800 23px/1.3 'Baloo 2', sans-serif; color: #7a4d00; }
+.lt-tong .sao { margin-top: 4px; font-size: 38px; line-height: 1.1; letter-spacing: 6px; color: #f5b400; }
+.lt-tong .sao s { text-decoration: none; color: #ead9a6; }
+.lt-tong .diem { margin: 2px 0 4px; font: 800 clamp(54px, 8vw, 76px)/1 'Baloo 2', sans-serif; color: #0f2557; }
+.lt-tong .diem small { margin-left: 6px; font-size: .32em; color: #53698f; }
+.lt-tong p { margin: 6px auto 0; max-width: 620px; font-weight: 600; color: #5b4a1e; }
+.lt-xem { display: grid; gap: 6px; max-width: 760px; margin: 18px auto 0; text-align: left; }
+.lt-xem div { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 8px 12px; border-radius: 12px; background: #fff; font-size: 14.5px; line-height: 1.45; color: #1f2937; overflow-wrap: anywhere; }
+.lt-xem i { font-style: normal; font-weight: 800; }
+.lt-xem .d i { color: #16a34a; } .lt-xem .s i { color: #e11d48; }
+
+/* ---------- Khung nhập đề của phần Giải từng bước ---------- */
+.lt-nhap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 16px; border-radius: 24px; background: radial-gradient(110% 90% at 50% 0%, #fff, #eef5ff); border: 1.5px solid #dbe7f6; }
+.lt-nhap input.ti-o { height: 56px; text-align: center; font: 800 24px 'Baloo 2', sans-serif; border-radius: 14px; font-variant-numeric: tabular-nums; }
+.lt-vd { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; font-size: 14px; color: #53698f; }
+.lt-vd button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 999px; background: #eef5ff; color: #1e40af; font: 700 14.5px 'Baloo 2', 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+.lt-vd button:hover { background: #dbeafe; }
+.lt-loi { margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412; font-weight: 600; }
+.lt-loi[hidden] { display: none; }
+
+/* ---------- Máy xem từng bước ---------- */
+.lt-may { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; }
+.lt-may .ti-btn { min-height: 44px; padding: 0 14px; }
+.lt-may b { min-width: 92px; text-align: center; font: 700 15px 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #41557a; }
+/* ---------- Phân số viết kiểu tử trên mẫu dưới (dùng chung cho các tiện ích Toán mới) ---------- */
+.lt-ps { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; line-height: 1.12; font-size: .82em; text-align: center; }
+.lt-ps > i { font-style: normal; padding: 0 .22em; white-space: nowrap; }
+.lt-ps > i + i { border-top: .09em solid currentColor; padding-top: .04em; }
+.lt-hs { white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .lt-may .ti-btn { flex: 1 1 auto; padding: 0 10px; }
+  .lt-tab { width: 100%; } .lt-tab button { flex: 1 1 auto; padding: 0 12px; font-size: 15px; }
+  .lt-cap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lt-cap button { padding: 9px 11px 10px; } .lt-cap b { font-size: 16px; padding-right: 48px; } .lt-cap span { font-size: 12.5px; }
+  .lt-san { padding: 14px 12px 16px; border-radius: 20px; }
+  .lt-chon button { min-height: 54px; font-size: 17px; padding: 8px 10px; }
+  .lt-nut .ti-btn { flex: 1 1 130px; }
+  .lt-tong { padding: 18px 12px; }
+}
+@media (pointer: coarse) { .lt-vd button { min-height: 44px; padding: 0 14px; } }
+@media print { .lt-tab, .lt { display: none !important; } }

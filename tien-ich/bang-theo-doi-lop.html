@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bảng theo dõi học sinh nộp bài, thu quỹ lớp | Góc Học Tập</title>
+<meta name="description" content="Bảng theo dõi theo danh sách lớp: đánh dấu nộp bài, nộp hồ sơ, thu quỹ, ghi chú từng em; đếm em còn thiếu, chép lời nhắc gửi phụ huynh, xuất Excel, in A4.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/bang-theo-doi-lop">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bảng theo dõi học sinh nộp bài, thu quỹ lớp | Góc Học Tập">
+<meta property="og:description" content="Bảng theo dõi theo danh sách lớp: đánh dấu nộp bài, nộp hồ sơ, thu quỹ, ghi chú từng em; đếm em còn thiếu, chép lời nhắc gửi phụ huynh, xuất Excel, in A4.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/bang-theo-doi-lop">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich-luoi.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/bang-theo-doi-lop#app", "name": "Bảng theo dõi theo danh sách lớp cho giáo viên chủ nhiệm", "url": "https://gochoctap.vn/tien-ich/bang-theo-doi-lop", "description": "Bảng theo dõi theo danh sách lớp: đánh dấu nộp bài, nộp hồ sơ, thu quỹ, ghi chú từng em; đếm em còn thiếu, chép lời nhắc gửi phụ huynh, xuất Excel, in A4.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "bảng theo dõi học sinh, theo dõi nộp bài tập, thu quỹ lớp, sổ chủ nhiệm, checklist lớp học, danh sách học sinh chưa nộp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Bảng theo dõi lớp", "item": "https://gochoctap.vn/tien-ich/bang-theo-doi-lop"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Dữ liệu lớp tôi được lưu ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Trong trình duyệt của chính máy đang dùng, trang không gửi danh sách hay số tiền đi đâu. Đổi máy hoặc xóa dữ liệu trình duyệt thì cần có tệp sao lưu hay tệp Excel đã xuất."}}, {"@type": "Question", "name": "Một bảng chứa được bao nhiêu học sinh và cột?", "acceptedAnswer": {"@type": "Answer", "text": "Tối đa 120 em và 40 cột mỗi bảng, 30 bảng trên một máy. Khi in, bảng nhiều cột tự chia sang trang sau và lặp lại cột họ tên."}}, {"@type": "Question", "name": "Tôi sửa tệp Excel đã xuất rồi nhập lại được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Tên cột trong tệp có ghi kiểu trong ngoặc vuông, ví dụ [đánh dấu] hay [tiền 100000]; giữ nguyên phần đó thì khi nhập lại các cột vẫn đúng kiểu."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="ti-hero"><div class="ti-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/bang-theo-doi-lop">Bảng theo dõi lớp</a></nav><span class="ti-hero-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M6 8h8M6 11.5h5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="12" r="3.2" fill="#1e40af"/><path d="M16.5 22c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5z" fill="#1e40af"/></svg>Giáo viên</span><h1>Bảng theo dõi theo danh sách lớp cho giáo viên chủ nhiệm</h1><p>Một lưới học sinh và đầu việc thay cho nhiều tờ danh sách: chạm để đánh dấu em đã nộp, gõ số tiền, ghi chú từng em. Trang đếm ngay em còn thiếu, soạn lời nhắc để gửi nhóm phụ huynh, xuất Excel và in phiếu nhắc riêng từng em.</p></div><div class="ti-hero-hinh" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Minh họa Bảng theo dõi lớp" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ccgvMan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#e1edff"/></linearGradient><linearGradient id="ccgvVo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset="1" stop-color="#1d3fb8"/></linearGradient><linearGradient id="ccgvDe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cf7"/><stop offset="1" stop-color="#2346c2"/></linearGradient><linearGradient id="ccgvNhan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#ee6a12"/></linearGradient><linearGradient id="ccgvCoc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><filter id="ccgvBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1e3a8a" flood-opacity=".18"/></filter></defs><circle cx="300" cy="140" r="128" fill="#e6f1ff" opacity=".85"/><circle cx="120" cy="190" r="70" fill="#e9f3ff" opacity=".9"/><ellipse cx="270" cy="288" rx="236" ry="12" fill="#c6dcfb" opacity=".75"/><g transform="translate(108 238) rotate(-118)"><path d="M0 0C21.0 -23.520000000000003 63.0 -23.520000000000003 84 0C63.0 23.520000000000003 21.0 23.520000000000003 0 0Z" fill="#34d399"/><path d="M0 0C33.6 -3.36 58.8 -3.36 79.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(112 240) rotate(-92)"><path d="M0 0C24.0 -26.880000000000003 72.0 -26.880000000000003 96 0C72.0 26.880000000000003 24.0 26.880000000000003 0 0Z" fill="#34d399"/><path d="M0 0C38.400000000000006 -3.84 67.19999999999999 -3.84 91.19999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(116 240) rotate(-62)"><path d="M0 0C20.0 -22.400000000000002 60.0 -22.400000000000002 80 0C60.0 22.400000000000002 20.0 22.400000000000002 0 0Z" fill="#34d399"/><path d="M0 0C32.0 -3.2 56.0 -3.2 76.0 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 242) rotate(-150)"><path d="M0 0C16.0 -17.92 48.0 -17.92 64 0C48.0 17.92 16.0 17.92 0 0Z" fill="#34d399"/><path d="M0 0C25.6 -2.56 44.8 -2.56 60.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="34" y="250" width="160" height="28" rx="9" fill="#fbbf24"/><rect x="42" y="256" width="140" height="16" rx="5" fill="#fff7e0"/><rect x="48" y="220" width="150" height="30" rx="9" fill="#3b82f6"/><rect x="56" y="226" width="132" height="17" rx="5" fill="#eaf2ff"/><rect x="160" y="58" width="250" height="178" rx="18" fill="url(#ccgvVo)"/><rect x="172" y="70" width="226" height="154" rx="11" fill="url(#ccgvMan)"/><path d="M142 238h286l-14 22H156z" fill="url(#ccgvDe)"/><rect x="252" y="238" width="66" height="6" rx="3" fill="#1b3596"/><rect x="186" y="84" width="104" height="104" rx="22" fill="#fff" filter="url(#ccgvBong)"/><rect x="186" y="84" width="104" height="104" rx="22" fill="none" stroke="#fff1e2" stroke-width="3"/><text x="238" y="152" text-anchor="middle" font-size="60" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">🗂️</text><rect x="304" y="90" width="80" height="16" rx="8" fill="url(#ccgvNhan)"/><rect x="304" y="116" width="72" height="10" rx="5" fill="#c9d9f2"/><rect x="304" y="134" width="56" height="10" rx="5" fill="#dbe6f6"/><rect x="304" y="158" width="36" height="28" rx="8" fill="#fff1e2"/><rect x="346" y="158" width="38" height="28" rx="8" fill="#eef3fb"/><rect x="186" y="200" width="198" height="12" rx="6" fill="#e3ecf9"/><rect x="186" y="200" width="120" height="12" rx="6" fill="url(#ccgvNhan)"/><g transform="translate(466 246) rotate(-70)"><path d="M0 0C18.5 -20.720000000000002 55.5 -20.720000000000002 74 0C55.5 20.720000000000002 18.5 20.720000000000002 0 0Z" fill="#34d399"/><path d="M0 0C29.6 -2.96 51.8 -2.96 70.3 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(470 248) rotate(-40)"><path d="M0 0C20.5 -22.96 61.5 -22.96 82 0C61.5 22.96 20.5 22.96 0 0Z" fill="#34d399"/><path d="M0 0C32.800000000000004 -3.2800000000000002 57.4 -3.2800000000000002 77.89999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(462 250) rotate(-105)"><path d="M0 0C14.5 -16.240000000000002 43.5 -16.240000000000002 58 0C43.5 16.240000000000002 14.5 16.240000000000002 0 0Z" fill="#34d399"/><path d="M0 0C23.200000000000003 -2.32 40.599999999999994 -2.32 55.099999999999994 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="420" y="180" width="9" height="72" rx="3" fill="#ef4444" transform="rotate(-12 424 216)"/><path d="M412 176l9-17 8 19z" fill="#fde68a" transform="rotate(-12 424 216)"/><rect x="438" y="172" width="9" height="78" rx="3" fill="#f59e0b"/><path d="M438 172l4.5-17 4.5 17z" fill="#fde68a"/><rect x="454" y="180" width="9" height="72" rx="3" fill="#22c55e" transform="rotate(12 458 216)"/><path d="M454 180l4.5-17 4.5 17z" fill="#fde68a" transform="rotate(12 458 216)"/><path d="M410 216h68l-6 64h-56z" fill="url(#ccgvCoc)"/><rect x="408" y="210" width="72" height="12" rx="6" fill="#60a5fa"/><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M142 74l8 12M128 98l14 3M152 56l2 13"/></g><path d="M430 58C433.36 66.64 433.36 66.64 442 70C433.36 73.36 433.36 73.36 430 82C426.64 73.36 426.64 73.36 418 70C426.64 66.64 426.64 66.64 430 58Z" fill="#fbbf24"/><path d="M470 123C471.96 128.04 471.96 128.04 477 130C471.96 131.96 471.96 131.96 470 137C468.04 131.96 468.04 131.96 463 130C468.04 128.04 468.04 128.04 470 123Z" fill="#93c5fd"/><path d="M120 134C121.68 138.32 121.68 138.32 126 140C121.68 141.68 121.68 141.68 120 146C118.32 141.68 118.32 141.68 114 140C118.32 138.32 118.32 138.32 120 134Z" fill="#93c5fd"/><path d="M496 34C497.68 38.32 497.68 38.32 502 40C497.68 41.68 497.68 41.68 496 46C494.32 41.68 494.32 41.68 490 40C494.32 38.32 494.32 38.32 496 34Z" fill="#fbbf24"/></svg></div></div>
+<style>
+.sl-chon{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sl-chon select{flex:1 1 240px;max-width:430px;height:46px;font:700 17px 'Baloo 2','Be Vietnam Pro',sans-serif}
+.sl-chon .ti-btn{min-height:44px;padding:0 14px;font-size:14.5px}
+.sl-mau{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 0;padding:9px 14px;border-radius:15px;background:#fff7e4;box-shadow:inset 0 0 0 1.5px #f8dc9d;font:600 15px/1.45 'Be Vietnam Pro',sans-serif;color:#7a4a00}
+.sl-mau .ti-btn{min-height:44px;margin-left:auto}
+.sl-khung{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:14px;align-items:start}
+.sl-thieu{border-radius:18px;background:#f5f9ff;box-shadow:inset 0 0 0 1.5px #dbe7f6;padding:13px}
+.sl-thieu h3{margin:0 0 8px;font:800 18px/1.2 'Baloo 2','Be Vietnam Pro',sans-serif;color:#0f2557}
+.sl-thieu select{height:44px;font:700 15px 'Be Vietnam Pro',sans-serif;padding:0 36px 0 11px}
+.sl-so{margin:10px 0 6px;font:600 15px/1.4 'Be Vietnam Pro',sans-serif;color:#53698f}.sl-so b{font:800 30px/1 'Baloo 2',sans-serif;color:#c2410c;margin-right:5px}.sl-so.het b{color:#0c7a4f}
+.sl-ds{list-style:none;margin:0 0 10px;padding:0;max-height:clamp(150px,calc(100vh - 560px),340px);overflow:auto;overscroll-behavior:contain}
+.sl-ds button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:36px;padding:4px 9px;border:0;border-radius:10px;background:none;text-align:left;font:600 15px/1.3 'Be Vietnam Pro',sans-serif;color:#0f2557;cursor:pointer}
+.sl-ds button:hover{background:#e6f0ff}.sl-ds button small{color:#c2410c;white-space:nowrap;font-size:13.5px}
+.sl-thieu .ti-btn{width:100%;min-height:44px}
+.sl-mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.sl-mb button{min-height:58px;padding:7px 12px;border:0;border-radius:14px;background:#f5f9ff;box-shadow:inset 0 0 0 1.5px #dbe6f5;text-align:left;font:700 15px/1.25 'Baloo 2','Be Vietnam Pro',sans-serif;color:#0f2557;cursor:pointer}
+.sl-mb button small{display:block;font:500 13px/1.3 'Be Vietnam Pro',sans-serif;color:#53698f}
+.sl-mb button[aria-checked=true]{background:#eaf2ff;box-shadow:inset 0 0 0 2.5px #1b62e8}
+.sl-f label.d{display:block;margin:10px 0 3px;font:700 14.5px 'Baloo 2','Be Vietnam Pro',sans-serif;color:#53698f}
+.sl-f .tin-phan button{height:44px}.sl-f .ti-o{width:100%}
+.sl-f .tin-chk{min-height:44px}
+.sl-em{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}.sl-em li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:#f5f9ff;font:600 14.5px/1.35 'Be Vietnam Pro',sans-serif}.sl-em li b{color:#0c7a4f}.sl-em li.t b{color:#c2410c}
+@media(pointer:coarse){.sl-ds button{min-height:44px}}
+@media(max-width:1080px){.sl-khung{grid-template-columns:minmax(0,1fr)}.sl-ds{max-height:260px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-content:start}}
+@media(max-width:600px){.sl-chon select{flex:1 1 100%;max-width:none}.sl-chon .ti-btn{flex:1 1 auto;padding:0 10px}.sl-mb{grid-template-columns:minmax(0,1fr)}.sl-mau .ti-btn{margin-left:0;width:100%}#slTool .lu-thanh .ti-btn{flex:1 1 auto}#slTool .lu-thanh .ra{margin-left:0}}
+@media (pointer:coarse){.tin .tin-phan button{height:44px}.tin .tin-tc input[type=text],.tin .tin-tc input[type=number],.tin .tin-tc input[type=date],.tin .tin-tc input[type=month]{height:44px}.tin .tin-trang button{flex:none;width:44px;height:44px}.tin .tin-xem-dau{flex-wrap:wrap}.tin .tin-chk,.tin .tin-hop{min-height:44px}.tin .ti-btn.nho{min-height:44px}}
+</style>
+<section class="ti-tool" id="slTool" aria-labelledby="tdSl">
+  <div class="ti-tool-dau"><div class="ti-tool-trai"><span class="ti-tool-ic" aria-hidden="true">🗂️</span><h2 id="tdSl">Bảng theo dõi lớp</h2></div><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div>
+  <div class="sl-chon"><select class="ti-o" id="slBang" aria-label="Chọn bảng"></select><button type="button" class="ti-btn chinh" id="slMoi">＋ Bảng mới</button><button type="button" class="ti-btn" id="slTen">Đổi tên</button><button type="button" class="ti-btn do" id="slXoa">Xóa bảng</button></div>
+  <div class="sl-mau" id="slLaMau" hidden><span>Đây là bảng ví dụ. Nhập danh sách lớp của thầy cô để dùng ngay các cột này.</span><button type="button" class="ti-btn cam" id="slNhapLop">👥 Nhập lớp của tôi</button></div>
+  <div class="lu-thanh"><button type="button" class="ti-btn" id="slCot">＋ Thêm cột</button><button type="button" class="ti-btn" id="slHs">👥 Danh sách lớp</button><button type="button" class="ti-btn vuong" id="slLui" title="Hoàn tác (Ctrl + Z)" aria-label="Hoàn tác"><span class="bieu">↶</span><span class="an">Hoàn tác</span></button><button type="button" class="ti-btn vuong" id="slToi" title="Làm lại (Ctrl + Y)" aria-label="Làm lại"><span class="bieu">↷</span><span class="an">Làm lại</span></button><button type="button" class="ti-btn ra" id="slXuat">⬇ Xuất Excel</button><button type="button" class="ti-btn" id="slSao">💾 Sao lưu</button></div>
+  <div class="sl-khung">
+    <div><div id="slLuoi"></div><p class="ti-ghi-chu" style="margin:8px 0 0">Chạm vào tên cột để đổi kiểu, đánh dấu cả lớp hoặc xóa cột; chạm vào tên học sinh để sửa. Dán được cả vùng chép từ Excel.</p></div>
+    <aside class="sl-thieu" aria-labelledby="slTdThieu"><h3 id="slTdThieu">Em còn thiếu</h3><select class="ti-o" id="slXem" aria-label="Xem theo cột"></select><p class="sl-so" id="slSo" role="status"></p><ul class="sl-ds" id="slDs" tabindex="0" aria-label="Danh sách em còn thiếu"></ul><button type="button" class="ti-btn chinh" id="slNhac">📋 Chép lời nhắc</button></aside>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-excel.js?v=1"></script>
+<script src="/tien-ich/assets/tien-ich-bang.js?v=1"></script>
+<script src="/tien-ich/assets/tien-ich-luoi.js?v=1"></script>
+<script src="/tien-ich/assets/tien-ich-theo-doi.js?v=1"></script>
+<section class="ti-tool tin" data-ten="Bảng theo dõi lớp" data-duong="gochoctap.vn/tien-ich/bang-theo-doi-lop" id="sliIn" aria-labelledby="sliInTd">
+  <div class="tin-dau"><span class="ti-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg></span><div><h2 id="sliInTd">In bảng theo dõi, phiếu nhắc</h2><p>Lấy từ bảng đang mở; bảng nhiều cột tự chia sang trang sau.</p></div></div>
+  <div class="tin-khung">
+    <div>
+      <p class="tin-buoc"><i>1</i>Chọn mẫu</p>
+      <div class="tin-mau" role="radiogroup" aria-label="Mẫu in"><button type="button" role="radio" aria-checked="false" data-mau="doc"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Bảng khổ dọc</b><small>Lớp đông, ít cột</small></button><button type="button" role="radio" aria-checked="false" data-mau="ngang"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Bảng khổ ngang</b><small>Nhiều cột</small></button><button type="button" role="radio" aria-checked="false" data-mau="thieu"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Danh sách còn thiếu</b><small>Theo từng đầu việc</small></button><button type="button" role="radio" aria-checked="false" data-mau="nhac"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Phiếu nhắc từng em</b><small>8 phiếu một trang, cắt rời</small></button><button type="button" role="radio" aria-checked="false" data-mau="trong"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Bảng trống</b><small>Có tên, ghi bằng tay</small></button></div>
+      <p class="tin-buoc"><i>2</i>Tùy chỉnh</p>
+      <div class="tin-tc"><div class="tin-dong"><span>Lớp</span><div><input type="text" id="sliLop" maxlength="40" placeholder="Ví dụ: Lớp 3A, năm học 2026 – 2027" autocomplete="off"></div></div><div class="tin-dong" data-cho="nhac"><span>Hạn hoàn thành</span><div><div class="tin-tt"><label class="ngay" style="--r:180px"><small>Để trống thì in dòng chấm</small><input type="date" id="sliHan" autocomplete="off"></label></div></div></div><div class="tin-dong"><span>Màu in</span><div><div class="tin-phan" id="sliMau" role="group"><button type="button" data-v="mau" aria-pressed="true">In màu</button><button type="button" data-v="den" aria-pressed="false">Đen trắng</button></div></div></div><p class="tin-ghi" id="sliGhiMau"></p></div>
+    </div>
+    <div class="tin-xem">
+      <div class="tin-xem-dau"><p class="tin-buoc" style="margin:0"><i>3</i>Xem trước và in</p>
+        <span class="tin-trang"><button type="button" id="sliTruoc" aria-label="Trang trước">‹</button><span id="sliSo">Trang 1/1</span><button type="button" id="sliSau" aria-label="Trang sau">›</button></span></div>
+      <div class="tin-giay"><canvas id="sliXem" width="840" height="1188" role="img" aria-label="Xem trước trang in"></canvas></div>
+      <div class="tin-nut"><button type="button" class="chinh" id="sliInNgay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg>In ngay</button><button type="button" class="phu" id="sliPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải PDF</button><button type="button" class="phu" id="sliPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải ảnh PNG</button></div>
+      <p class="tin-ghi" style="margin-top:10px">Khi in: chọn khổ A4, tỉ lệ 100% (kích thước thực), tắt mục “Đầu trang và chân trang” của trình duyệt. Ảnh PNG tải trang đang xem.</p>
+    </div>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-in.js?v=5"></script>
+<style>@media(max-width:600px){.tin-tc .tin-phan button,.tin-tc .ti-btn,.tin-tc input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),.tin-tc select{min-height:44px}.tin-trang button{flex:none;width:44px;height:44px}}</style>
+<style>
+.tin-tt{display:flex;flex-wrap:wrap;gap:9px 8px}
+.tin-tt label{flex:1 1 var(--r,150px);min-width:0;max-width:100%}
+.tin-tt label.ngay{max-width:230px}
+.tin-tt label[hidden]{display:none}
+.tin-tt small{display:block;margin:0 0 3px 3px;font:600 12.5px/1.3 'Be Vietnam Pro',sans-serif;color:#64748b}
+.tin-tc .tin-tt input,.tin-tc .tin-tt textarea{display:block;width:100%;max-width:none;min-width:0;height:44px;padding:0 12px;border:1.5px solid #cfdcee;border-radius:12px;background:#fff;color:#0f172a;font:500 15px 'Be Vietnam Pro',sans-serif;box-sizing:border-box}
+@media(max-width:600px){.tin-tt label.ngay{max-width:100%}}
+.tin-tc .tin-tt textarea{height:auto;min-height:92px;padding:9px 12px;line-height:1.5;resize:vertical}
+.tin-tc .tin-tt input:focus,.tin-tc .tin-tt textarea:focus{outline:none;border-color:#1b62e8;box-shadow:0 0 0 3px rgba(27,98,232,.15)}
+</style>
+<script src="/tien-ich/assets/tien-ich-thong-tin.js?v=1"></script>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Cách theo dõi nộp bài, nộp hồ sơ, thu quỹ theo danh sách lớp</h2><p>Giáo viên chủ nhiệm lúc nào cũng có vài tờ danh sách lớp: em nào nộp giấy khai sinh, em nào đóng quỹ, em nào quên bài. Bảng theo dõi gom các tờ đó vào một chỗ, mỗi đầu việc một cột, chạm một cái là xong một em.</p><p>Cột có bốn kiểu: đánh dấu, số tiền, số và ghi chú. Hàng cuối bảng luôn cho biết bao nhiêu em đã xong, đã thu bao nhiêu tiền; khung bên cạnh liệt kê đúng những em còn thiếu.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Đưa danh sách lớp vào:</b> nhập tệp Excel, dán cột họ tên, hoặc lấy lại lớp đã có trong Điểm danh, Vòng quay gọi tên. Tệp có sẵn các cột theo dõi thì trang giữ luôn cả dữ liệu.</li><li><b>Tạo cột cho từng việc:</b> bấm <i>Thêm cột</i>, đặt tên, chọn kiểu. Cột số tiền có thể đặt mức mỗi em cần nộp để biết em nào mới nộp một phần.</li><li><b>Đánh dấu và nhắc:</b> chạm vào ô hoặc gõ phím x. Khi cần nhắc, chọn cột ở khung <i>Em còn thiếu</i> rồi bấm <i>Chép lời nhắc</i> để dán vào nhóm lớp.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Thu tiền mặt đầu giờ: chọn ô đầu tiên của cột tiền rồi gõ <i>x</i> và Enter liên tục, em nào nộp đủ mức sẽ hiện màu xanh.</li><li>Cuối tuần in <i>Phiếu nhắc từng em</i>: mỗi trang 8 phiếu cắt rời, chỉ in cho em còn việc chưa xong nên không lộ chuyện của bạn khác.</li><li>Tải tệp sao lưu mỗi tháng một lần. Mang tệp đó sang máy ở trường, bấm <i>Khôi phục</i> là có đủ mọi bảng.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Dữ liệu lớp tôi được lưu ở đâu?</summary><p>Trong trình duyệt của chính máy đang dùng, trang không gửi danh sách hay số tiền đi đâu. Đổi máy hoặc xóa dữ liệu trình duyệt thì cần có tệp sao lưu hay tệp Excel đã xuất.</p></details><details><summary>Một bảng chứa được bao nhiêu học sinh và cột?</summary><p>Tối đa 120 em và 40 cột mỗi bảng, 30 bảng trên một máy. Khi in, bảng nhiều cột tự chia sang trang sau và lặp lại cột họ tên.</p></details><details><summary>Tôi sửa tệp Excel đã xuất rồi nhập lại được không?</summary><p>Được. Tên cột trong tệp có ghi kiểu trong ngoặc vuông, ví dụ [đánh dấu] hay [tiền 100000]; giữ nguyên phần đó thì khi nhập lại các cột vẫn đúng kiểu.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/diem-danh-lop-hoc"><span class="bieu" aria-hidden="true">📋</span><span><b>Điểm danh lớp học</b><small>Điểm danh nhanh theo danh sách lớp nhập từ Excel: có phép, không phép, đi muộn; thống kê tháng, xuất Excel, in sổ.</small></span></a><a class="ti-lq" href="/tien-ich/in-theo-danh-sach"><span class="bieu" aria-hidden="true">💌</span><span><b>In phiếu theo danh sách</b><small>Dán danh sách lớp từ Excel, mỗi em một phiếu: thư khen, phiếu khen, phiếu báo kết quả, giấy mời, phiếu liên lạc; 1, 2 hoặc 4 phiếu trên A4.</small></span></a><a class="ti-lq" href="/tien-ich/nhan-xet-hoc-sinh"><span class="bieu" aria-hidden="true">💬</span><span><b>Tạo nhận xét học sinh</b><small>Chọn mức đánh giá cho từng em, trang ghép câu nhận xét từ ngân hàng mẫu câu, sửa nhanh rồi chép hoặc xuất Excel.</small></span></a><a class="ti-lq" href="/tien-ich/cham-bai-theo-cau"><span class="bieu" aria-hidden="true">✅</span><span><b>Chấm bài theo câu</b><small>Lập khung đề, nhập điểm từng câu của từng em, tự cộng điểm lẻ 0,25; biết ngay câu cả lớp sai nhiều và em nào cần ôn lại phần nào.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, T = TITD, B = TIBG, e = TI.e, NAM = ['Nguyễn Văn An', 'Trần Thị Bình', 'Lê Hoàng Cường', 'Phạm Ngọc Diệp', 'Võ Minh Đức', 'Đỗ Bảo Hân', 'Bùi Gia Khánh', 'Hồ Thùy Linh', 'Ngô Quang Minh', 'Đặng Yến Nhi', 'Phan Tuấn Phong', 'Vũ Khánh Thư'];
+  function mauDau() { var b = T.moi('Nộp hồ sơ đầu năm', NAM, T.MAU[0].cot.slice(0, 3).concat([{ ten: 'Đồng phục thể dục', kieu: 'tien', muc: 100000 }, { ten: 'Ghi chú', kieu: 'ghi' }])); [[0, 1, 2, 4, 5, 6, 8, 9, 10, 11], [0, 1, 3, 4, 5, 7, 8, 9, 11], [0, 2, 3, 4, 6, 7, 8, 10]].forEach(function (d, c) { d.forEach(function (r) { T.dat(b, r, c, 'x'); }); }); [[0, 100000], [1, 100000], [3, 50000], [4, 100000], [5, 100000], [8, 100000], [9, 60000]].forEach(function (x) { T.dat(b, x[0], 3, String(x[1])); }); T.dat(b, 3, 4, 'Mẹ nộp nốt tuần sau'); T.dat(b, 2, 4, 'Xin nộp khai sinh thứ Hai'); return b; }
+  /* ---------- kho ---------- */
+  var kho = TI.doc('theo-doi', null), ds = kho && Array.isArray(kho.bang) ? kho.bang.map(T.nhanBang).filter(Boolean) : [], laMau = false;
+  if (!ds.length) { ds = [mauDau()]; laMau = true; } else laMau = !!kho.mau; kho = { bang: ds, dang: kho && kho.dang < ds.length ? kho.dang : 0, mau: laMau, xem: kho && kho.xem || null, lop: kho && kho.lop || '' };
+  function b() { return kho.bang[kho.dang]; }
+  function luu() { if (!TI.luu('theo-doi', kho)) TI.bao('Máy không cho lưu. Hãy bấm Sao lưu để giữ dữ liệu.'); if (window.sliVe) sliVe(); }
+  /* ---------- lưới: STT, họ tên, đã xong, rồi các cột ---------- */
+  var L = TILU.tao({
+    goc: $('slLuoi'), nhan: 'Bảng theo dõi', dinh: 2, so: function () { return b().hs.length; },
+    cot: function () { return [{ ten: 'Số thứ tự', ngan: '#', kieu: 'stt' }, { ten: 'Họ và tên', kieu: 'khoa', can: 'trai' }, { ten: 'Số việc đã xong', ngan: 'Xong', kieu: 'khoa' }].concat(b().cot.map(function (c) { return { ten: c.ten, tip: c.ten + ' (' + T.KIEU[c.kieu].toLowerCase() + (c.muc ? ', mức ' + B.vietTien(c.muc) + ' đồng' : '') + ')', kieu: { tich: 'tich', tien: 'so', so: 'so', ghi: 'chu' }[c.kieu], can: c.kieu === 'ghi' ? 'trai' : c.kieu === 'tien' ? 'phai' : '', rong: c.kieu === 'ghi' ? 170 : c.kieu === 'tien' ? 92 : 64, mo: true }; })); },
+    chu: function (r, c) { if (c === 0) return r + 1; if (c === 1) return b().hs[r].ten; if (c === 2) { var x = T.cuaEm(b(), r); return x[1] ? x[0] + '/' + x[1] : ''; } return T.chu(b(), r, c - 3); },
+    tho: function (r, c) { return c < 3 ? this.chu(r, c) : T.tho(b(), r, c - 3); },
+    lop: function (r, c) { if (c === 2) { var x = T.cuaEm(b(), r); return x[1] && x[0] === x[1] ? 'v-t' : ''; } if (c < 3) return ''; var k = b().cot[c - 3], v = T.lay(b(), r, c - 3); return k.kieu === 'tich' ? (v ? 'v-x' : '') : k.kieu === 'tien' && k.muc && v != null ? (v >= k.muc ? 'v-t' : 'v-d') : ''; },
+    dat: function (r, c, s) { return T.dat(b(), r, c - 3, s); }, xoay: function (r, c) { return T.lay(b(), r, c - 3) ? '' : 'x'; },
+    chup: function () { return JSON.stringify(b()); }, hoan: function (s) { kho.bang[kho.dang] = JSON.parse(s); },
+    doi: function (o) { if (o) { var d = {}; o.forEach(function (x) { if (!d[x[0]]) { d[x[0]] = 1; L.veO(x[0], 2); } }); } boMau(); luu(); veThieu(); nutLui(); },
+    chan: function (c) { return c === 1 ? b().hs.length + ' em' : c < 3 ? '' : T.chan(b(), c - 3); },
+    moTieu: function (c) { hopCot(c - 3); }, moHang: function (r, c) { hopEm(r); }
+  });
+  function boMau() { if (kho.mau) { kho.mau = false; $('slLaMau').hidden = true; } }
+  function nutLui() { $('slLui').disabled = !L.soLui(); $('slToi').disabled = !L.soToi(); }
+  /* ---------- em còn thiếu ---------- */
+  function cotXem() { var ds = b().cot, i = ds.findIndex(function (c) { return c.id === kho.xem; }); if (i < 0) i = ds.findIndex(function (c, i) { return c.kieu !== 'ghi' && T.tong(b(), i).thieu; }); if (i < 0) i = ds.findIndex(function (c) { return c.kieu !== 'ghi'; }); return i < 0 ? (ds.length ? 0 : -1) : i; }
+  function veThieu() {
+    var i = cotXem(), x = b().cot[i], d = i < 0 ? [] : T.dsThieu(b(), i), t = i < 0 ? null : T.tong(b(), i);
+    $('slXem').innerHTML = b().cot.map(function (c, j) { return '<option value="' + c.id + '"' + (j === i ? ' selected' : '') + '>' + e(c.ten) + ' (' + T.tong(b(), j).thieu + ')</option>'; }).join('') || '<option>Chưa có cột</option>';
+    $('slSo').className = 'sl-so' + (d.length ? '' : ' het'); $('slSo').innerHTML = i < 0 || !b().hs.length ? 'Thêm cột và danh sách lớp để theo dõi.' : d.length ? '<b>' + d.length + '</b>em chưa xong' + (t.conThieu ? ', còn thiếu ' + B.vietTien(t.conThieu) + ' đồng' : '') : '<b>✓</b>Cả lớp đã xong';
+    $('slDs').innerHTML = d.map(function (h) { return '<li><button type="button" data-em="' + h.id + '"><span>' + e(h.ten) + '</span>' + (h.con && h.con < x.muc ? '<small>còn ' + B.vietTien(h.con) + '</small>' : '') + '</button></li>'; }).join(''); $('slNhac').disabled = i < 0 || !b().hs.length;
+  }
+  $('slXem').addEventListener('change', function () { kho.xem = +this.value; luu(); veThieu(); });
+  $('slDs').addEventListener('click', function (ev) { var x = ev.target.closest('[data-em]'); if (!x) return; var r = b().hs.findIndex(function (h) { return h.id === +x.dataset.em; }); if (r >= 0) L.chon(r, cotXem() + 3); });
+  $('slNhac').addEventListener('click', function () { TILU.chep(T.loiNhac(b(), cotXem(), ''), 'Đã chép lời nhắc, dán vào nhóm lớp là xong'); });
+  /* ---------- bảng ---------- */
+  function veBang() { $('slBang').innerHTML = kho.bang.map(function (x, i) { return '<option value="' + i + '">' + e(x.ten) + ' (' + x.hs.length + ' em)</option>'; }).join(''); $('slBang').value = kho.dang; $('slLaMau').hidden = !kho.mau; }
+  function ve() { veBang(); L.ve(); veThieu(); nutLui(); }
+  function mo(i) { L.xong(); kho.dang = i; kho.xem = null; L.xoaNho(); ve(); luu(); }
+  function them(x) { if (kho.bang.length >= T.TOI_DA.bang) { TI.bao('Đã đủ ' + T.TOI_DA.bang + ' bảng, hãy xóa bớt bảng cũ'); return false; } if (kho.mau) { kho.bang = [x]; kho.mau = false; mo(0); } else { kho.bang.push(x); mo(kho.bang.length - 1); } return true; }
+  $('slBang').addEventListener('change', function () { mo(+this.value); });
+  $('slTen').addEventListener('click', function () { TIEX.hoiTen('Đổi tên bảng', 'Tên bảng', b().ten).then(function (t) { if (!t) return; b().ten = t; boMau(); luu(); veBang(); }); });
+  $('slXoa').addEventListener('click', function () { TIEX.hop({ tieu: 'Xóa bảng “' + b().ten + '”?', noi: '<p class="tx-p">Mọi dấu, số tiền, ghi chú trong bảng này sẽ mất. Cần giữ lại thì bấm Hủy rồi Xuất Excel trước.</p>', nut: [{ t: 'Hủy', v: null }, { t: 'Xóa bảng', lop: 'do', v: true }] }).then(function (ok) { if (!ok) return; kho.bang.splice(kho.dang, 1); if (!kho.bang.length) kho.bang.push(T.moi('Bảng mới', [], T.MAU[0].cot)); kho.mau = false; mo(Math.max(0, kho.dang - 1)); TI.bao('Đã xóa bảng'); }); });
+  $('slMoi').addEventListener('click', function () {
+    var m = 0, co = b().hs.length && !kho.mau;
+    TIEX.hop({ tieu: 'Bảng mới', enter: 1, noi: '<div class="sl-f"><div class="sl-mb" role="radiogroup" aria-label="Mẫu bảng">' + T.MAU.map(function (x, i) { return '<button type="button" role="radio" data-m="' + i + '" aria-checked="' + (!i) + '">' + x.ten + '<small>' + (x.cot.map(function (c) { return c.ten; }).join(', ') || 'Bắt đầu từ danh sách lớp') + '</small></button>'; }).join('') + '</div><label class="d" for="slTm">Tên bảng</label><input class="ti-o" id="slTm" maxlength="60" value="' + e(T.MAU[0].ten) + '">' + (co ? '<label class="tin-chk"><input type="checkbox" id="slTd" checked> Dùng danh sách lớp của bảng “' + e(b().ten) + '”</label>' : '') + '</div>',
+      mo: function (k) { k.querySelector('.sl-mb').addEventListener('click', function (ev) { var x = ev.target.closest('[data-m]'); if (!x) return; var o = k.querySelector('#slTm'); if (!o.value.trim() || o.value === T.MAU[m].ten) o.value = T.MAU[+x.dataset.m].ten; m = +x.dataset.m; k.querySelectorAll('[data-m]').forEach(function (y) { y.setAttribute('aria-checked', y === x); }); }); },
+      nut: [{ t: 'Hủy', v: null }, { t: 'Tạo bảng', lop: 'chinh', gt: function (k) { return { ten: B.gon(k.querySelector('#slTm').value) || T.MAU[m].ten, ds: co && k.querySelector('#slTd').checked }; } }] })
+      .then(function (v) { if (!v) return; var hs = v.ds ? b().hs.map(function (h) { return { ten: h.ten, gt: h.gt }; }) : []; if (them(T.moi(v.ten, hs, T.MAU[m].cot)) && !hs.length) hopHs(); });
+  });
+  /* ---------- cột ---------- */
+  function truongCot(c) { return '<div class="sl-f"><label class="d" for="slCt">Tên cột</label><input class="ti-o" id="slCt" maxlength="60" value="' + e(c.ten) + '" placeholder="Ví dụ: Bài kiểm tra tuần 5"><label class="d">Kiểu cột</label><div class="tin-phan" id="slCk">' + Object.keys(T.KIEU).map(function (x) { return '<button type="button" data-v="' + x + '" aria-pressed="' + (x === c.kieu) + '">' + T.KIEU[x] + '</button>'; }).join('') + '</div><div id="slCmH"' + (c.kieu === 'tien' ? '' : ' hidden') + '><label class="d" for="slCm">Mỗi em cần nộp (đồng), để trống nếu không cố định</label><input class="ti-o" id="slCm" inputmode="numeric" maxlength="14" value="' + (c.muc ? B.vietTien(c.muc) : '') + '" placeholder="Ví dụ: 100000 hoặc 100k"></div></div>'; }
+  function noiCot(k) { k.querySelector('#slCk').addEventListener('click', function (ev) { var x = ev.target.closest('button'); if (!x) return; k.querySelectorAll('#slCk button').forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); k.querySelector('#slCmH').hidden = x.dataset.v !== 'tien'; }); }
+  function docCot(k) { var kieu = k.querySelector('#slCk [aria-pressed=true]').dataset.v, m = B.tien(k.querySelector('#slCm').value), t = B.gon(k.querySelector('#slCt').value); if (!t) { k.querySelector('#slCt').focus(); TI.bao('Hãy đặt tên cột'); return false; } if (kieu === 'tien' && m !== m) { k.querySelector('#slCm').focus(); TI.bao('Số tiền chưa đọc được, ví dụ 100000 hoặc 100k'); return false; } return { viec: 'luu', ten: t, kieu: kieu, muc: m || 0 }; }
+  $('slCot').addEventListener('click', function () {
+    if (b().cot.length >= T.TOI_DA.cot) { TI.bao('Một bảng tối đa ' + T.TOI_DA.cot + ' cột'); return; }
+    TIEX.hop({ tieu: 'Thêm cột', enter: 1, noi: truongCot({ ten: '', kieu: 'tich', muc: 0 }), mo: noiCot, nut: [{ t: 'Hủy', v: null }, { t: 'Thêm cột', lop: 'chinh', gt: docCot }] }).then(function (v) { if (!v) return; L.nho(); var c = T.themCot(b(), v.ten, v.kieu, v.muc); if (v.kieu !== 'ghi') kho.xem = c.id; boMau(); luu(); ve(); L.chon(0, b().cot.length + 2); });
+  });
+  function hopCot(i) {
+    var c = b().cot[i]; if (!c) return; var t = T.tong(b(), i);
+    TIEX.hop({ tieu: 'Cột “' + c.ten + '”', noi: truongCot(c), mo: noiCot, nut: [{ t: 'Xóa cột', lop: 'do', v: { viec: 'xoa' } }, { t: '◀ Sang trái', v: { viec: 'trai' } }, { t: 'Sang phải ▶', v: { viec: 'phai' } }].concat(c.kieu === 'tich' || c.muc ? [t.thieu ? { t: '✓ Cả lớp đã xong', v: { viec: 'het' } } : { t: 'Bỏ hết dấu', v: { viec: 'bo' } }] : []).concat([{ t: 'Lưu', lop: 'chinh', gt: docCot }]) }).then(function (v) {
+      if (!v) return; L.nho(); var o = [], r;
+      if (v.viec === 'xoa') { T.xoaCot(b(), i); TI.bao('Đã xóa cột. Bấm Hoàn tác nếu lỡ tay.'); } else if (v.viec === 'trai') T.doiCho(b(), i, i - 1); else if (v.viec === 'phai') T.doiCho(b(), i, i + 1);
+      else if (v.viec === 'het' || v.viec === 'bo') { for (r = 0; r < b().hs.length; r++) if (v.viec === 'bo' || !T.xong(c, T.lay(b(), r, i))) T.dat(b(), r, i, v.viec === 'het' ? 'x' : ''); }
+      else { var n = T.doiCot(b(), i, v); if (n) TI.bao(n + ' ô không hợp kiểu mới nên để trống. Bấm Hoàn tác nếu cần.'); }
+      boMau(); luu(); ve();
+    });
+  }
+  /* ---------- học sinh ---------- */
+  function hopEm(r) {
+    var h = b().hs[r], ds = b().cot.map(function (c, i) { return { c: c, v: T.lay(b(), r, i), s: T.chu(b(), r, i) }; });
+    TIEX.hop({ tieu: 'Em ' + h.ten, enter: 1, noi: '<div class="sl-f"><label class="d" for="slEt">Họ và tên</label><input class="ti-o" id="slEt" maxlength="60" value="' + e(h.ten) + '"></div><ul class="sl-em">' + ds.map(function (x) { var ok = T.xong(x.c, x.v); return '<li' + (ok || x.c.kieu === 'ghi' ? '' : ' class="t"') + '><span>' + e(x.c.ten) + '</span><b>' + (x.c.kieu === 'tich' ? (ok ? 'Đã xong' : 'Chưa') : e(x.s) || (x.c.kieu === 'ghi' ? '–' : 'Chưa')) + '</b></li>'; }).join('') + '</ul>',
+      nut: [{ t: 'Đóng', v: null }, { t: 'Lưu', lop: 'chinh', gt: function (k) { return B.gon(k.querySelector('#slEt').value) || false; } }, { t: 'Xóa em này', lop: 'do', v: 1 }] }).then(function (v) { if (!v) return; L.nho(); if (v === 1) { T.xoaHs(b(), r); TI.bao('Đã xóa. Bấm Hoàn tác nếu lỡ tay.'); } else h.ten = v.slice(0, 60); boMau(); luu(); ve(); });
+  }
+  function nhanDs(ds, ten) {   /* đưa danh sách tên vào bảng đang mở */
+    if (!ds || !ds.length) return; if (kho.mau) { var x = b(), c = x.cot.map(function (c) { return { ten: c.ten, kieu: c.kieu, muc: c.muc }; }); them(T.moi(x.ten, ds, c)); TI.bao('Đã nhận ' + b().hs.length + ' em'); return; }
+    L.nho(); var n = T.themDs(b(), ds); luu(); ve(); TI.bao(n ? 'Đã thêm ' + n + ' em' : 'Các em này đã có trong bảng');
+  }
+  function moTep(f) {
+    TILU.docTep(f).then(function (sh) {
+      return TILU.nhapBang({ sheets: sh, truong: T.TRUONG, tieu: '⬆ Nhập từ Excel', nhacLa: function (la) { la = la.filter(function (x) { return !/^(stt|tt|so tt)$/.test(B.khongDau(x.ten)); }); return la.length ? 'thêm ' + la.length + ' cột dữ liệu: ' + la.slice(0, 4).map(function (x) { return e(T.docTieu(x.ten).ten); }).join(', ') + (la.length > 4 ? '…' : '') : 'chỉ có danh sách tên'; } });
+    }).then(function (g) {
+      if (!g) return; var x = T.tuBang((f.name || 'Bảng').replace(/\.[^.]+$/, '').slice(0, 60), g); if (!x.cot.length) { nhanDs(x.hs); return; } var bo = x.bo; delete x.bo; if (them(x)) TI.bao('Đã tạo bảng “' + x.ten + '”: ' + x.hs.length + ' em, ' + x.cot.length + ' cột' + (bo ? '; ' + bo + ' ô không đọc được' : ''));
+    }).catch(TILU.baoLoiTep);
+  }
+  function hopHs() {
+    TIEX.hop({ tieu: '👥 Danh sách lớp', noi: '<p class="tx-p">' + (kho.mau ? 'Danh sách mới sẽ thay các tên ví dụ.' : 'Bảng đang có ' + b().hs.length + ' em. Các em chưa có tên trong bảng sẽ được thêm vào cuối.') + '</p>', nut: [{ t: '⬆ Nhập Excel', lop: 'chinh', v: 'tep' }, { t: '📋 Dán danh sách', v: 'dan' }, { t: '👥 Từ công cụ khác', v: 'nguon' }].concat(b().hs.length > 1 && !kho.mau ? [{ t: 'Xếp theo tên A – Z', v: 'xep' }] : []).concat([{ t: 'Đóng', v: null }]) }).then(function (v) {
+      if (v === 'tep') TIEX.chonTep(moTep); else if (v === 'dan') TILU.hopDan().then(function (s) { if (s) nhanDs(TILU.tuChu(s)); }); else if (v === 'nguon') TILU.hopNguon('Bảng theo dõi').then(function (n) { if (n) nhanDs(n.ds); }); else if (v === 'xep') { L.nho(); T.xep(b()); luu(); ve(); }
+    });
+  }
+  $('slHs').addEventListener('click', hopHs); $('slNhapLop').addEventListener('click', hopHs); TIEX.keoTha($('slTool'), $('slLuoi'), moTep);
+  $('slLui').addEventListener('click', function () { L.hoanTac(); nutLui(); veBang(); }); $('slToi').addEventListener('click', function () { L.lamLai(); nutLui(); veBang(); });
+  /* ---------- Excel, sao lưu ---------- */
+  function tepTen(s) { return B.khongDau(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'bang-theo-doi'; }
+  $('slXuat').addEventListener('click', function () { L.xong(); TI.taiXuong(TIEX.taoXlsx(b().ten, [6, 28, 10].concat(b().cot.map(function (c) { return c.kieu === 'ghi' ? 30 : 16; })), T.raBang(b())), tepTen(b().ten) + '.xlsx'); });
+  $('slSao').addEventListener('click', function () {
+    L.xong(); TIEX.hop({ tieu: '💾 Sao lưu và khôi phục', noi: '<p class="tx-p">Dữ liệu nằm trong trình duyệt của máy này. Tải tệp sao lưu để giữ cả ' + kho.bang.length + ' bảng, hoặc mở lại trên máy khác bằng Khôi phục.</p>', nut: [{ t: '⬇ Tải tệp sao lưu', lop: 'chinh', v: 'tai' }, { t: '⬆ Khôi phục từ tệp', v: 'mo' }, { t: 'Đóng', v: null }] }).then(function (v) {
+      if (v === 'tai') TI.taiXuong(new Blob([T.saoLuu(kho.bang, TIIN.homNayISO())], { type: 'application/json' }), 'theo-doi-lop-' + TIIN.homNayISO() + '.json');
+      if (v === 'mo') { var i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.id = 'slTepSao'; i.style.display = 'none'; document.body.appendChild(i); i.addEventListener('change', function () { var f = i.files[0]; i.remove(); if (f) f.text().then(khoiPhuc); }); i.click(); }
+    });
+  });
+  function khoiPhuc(s) {
+    var ds = T.docSaoLuu(s); if (!ds) { TIEX.bao('Không đọc được tệp', 'Đây không phải tệp sao lưu của Bảng theo dõi lớp, hoặc tệp đã hỏng.'); return; }
+    if (kho.mau) { kho.bang = ds; kho.mau = false; mo(0); TI.bao('Đã khôi phục ' + ds.length + ' bảng'); return; }
+    TIEX.hop({ tieu: 'Khôi phục ' + ds.length + ' bảng', noi: '<p class="tx-p">' + ds.map(function (x) { return e(x.ten) + ' (' + x.hs.length + ' em)'; }).join('; ') + '.</p>', nut: [{ t: 'Hủy', v: null }, { t: 'Thay toàn bộ bảng đang có', lop: 'do', v: 'thay' }, { t: 'Thêm vào sau', lop: 'chinh', v: 'them' }] }).then(function (v) { if (!v) return; kho.bang = v === 'thay' ? ds : kho.bang.concat(ds).slice(0, T.TOI_DA.bang); mo(v === 'thay' ? 0 : kho.bang.length - ds.length >= 0 ? Math.min(kho.bang.length - 1, kho.bang.length - ds.length) : 0); TI.bao('Đã khôi phục ' + ds.length + ' bảng'); });
+  }
+  ve();
+
+  /* ---------- in ---------- */
+  var RONG = { tich: 15, tien: 24, so: 17, ghi: 44 };
+  function chiaCot(cot, W) { var tr = [], cur = [], w = 0; cot.forEach(function (c, i) { if (cur.length && w + RONG[c.kieu] > W) { tr.push(cur); cur = []; w = 0; } cur.push(i); w += RONG[c.kieu]; }); if (cur.length || !tr.length) tr.push(cur); return tr; }
+  function chiaBang(ngang, trong) { return function () { var x = b(), n = ngang ? 23 : 37, W = (ngang ? 277 : 190) - 9 - 52, cs = chiaCot(x.cot, W), ra = [], so = Math.max(1, Math.ceil(x.hs.length / n)); for (var i = 0; i < so; i++) cs.forEach(function (c) { ra.push({ h: i * n, n: n, c: c, trong: trong }); }); return ra; }; }
+  function phuDe(o, t) { return [o.lop, t].filter(Boolean).join(' · ') || 'Bảng theo dõi lớp'; }
+  function veBangIn(K, t, o) {
+    var x = b(), den = o.den, X = 10, W = K.W - 20, hs = x.hs.slice(t.h, t.h + t.n), so = hs.length || t.n, dam = den ? '#111827' : '#10326b', ke = den ? '#9ca3af' : '#c3d4ec'; K.nen('#fff');
+    var y = K.dauTrang(x.ten, phuDe(o, t.trong ? '' : x.hs.length + ' em'), { den: den }) - 2, rh = Math.min(t.trong ? 10 : 8.8, (K.H - 14 - y - 13 - (t.trong ? 0 : 7)) / Math.max(so, 1)), co = t.c.map(function (i) { return x.cot[i]; }), tong = co.reduce(function (a, c) { return a + RONG[c.kieu]; }, 0), du = W - 9 - 52, k = tong ? Math.min(du / tong, 2.1) : 1, wt = W - 9 - tong * k, xs = [X, X + 9, X + 9 + wt], hd = 13;
+    co.forEach(function (c) { xs.push(xs[xs.length - 1] + RONG[c.kieu] * k); });
+    K.hop(X, y, W, hd, 0, den ? '#e5e7eb' : '#dfecff'); K.T('TT', X + 4.5, y + 8, 3.3, { c: dam, a: 'center' }); K.T('Họ và tên', X + 11, y + 8, 3.7, { c: dam });
+    co.forEach(function (c, i) { var w = xs[i + 3] - xs[i + 2], d = K.boc(c.ten, w - 1.6, 3.1), cs = 3.1; if (d.length > 3) { cs = 2.6; d = K.boc(c.ten, w - 1.4, cs).slice(0, 4); } d.forEach(function (s, j) { K.T(s, (xs[i + 2] + xs[i + 3]) / 2, y + hd / 2 + 1.1 + (j - (d.length - 1) / 2) * cs * 1.12, cs, { c: dam, a: 'center', max: w - 1 }); }); });
+    var y0 = y; y += hd;
+    for (var r = 0; r < so; r++) {
+      var h = hs[r], ym = y + rh / 2 + 1.2; if (r % 2) K.hop(X, y, W, rh, 0, den ? '#f6f6f6' : '#f5f9ff'); K.T(t.h + r + 1, X + 4.5, ym, 3.1, { w: 600, f: 'v', c: '#64748b', a: 'center' }); if (h) K.T(h.ten, X + 11, ym, 3.5, { w: 700, f: 'v', c: '#0f172a', max: wt - 3 });
+      if (h && !t.trong) t.c.forEach(function (ci, i) { var c = x.cot[ci], s = T.chu(x, t.h + r, ci), xm = (xs[i + 2] + xs[i + 3]) / 2; if (!s) return; if (c.kieu === 'tich') { K.c.save(); K.c.strokeStyle = den ? '#111827' : '#0c8a55'; K.c.lineWidth = .7; K.c.lineCap = K.c.lineJoin = 'round'; K.c.beginPath(); K.c.moveTo(xm - 1.7, ym - 1.2); K.c.lineTo(xm - .4, ym + .2); K.c.lineTo(xm + 2, ym - 2.7); K.c.stroke(); K.c.restore(); } else if (c.kieu === 'ghi') K.T(s, xs[i + 2] + 1.4, ym, 3, { w: 500, f: 'v', c: '#1f2937', max: xs[i + 3] - xs[i + 2] - 2.4 }); else K.T(s, c.kieu === 'tien' ? xs[i + 3] - 1.6 : xm, ym, 3.3, { w: 700, f: 'v', c: '#0f172a', a: c.kieu === 'tien' ? 'right' : 'center' }); });
+      K.duong(X, y + rh, X + W, y + rh, ke, .18); y += rh;
+    }
+    if (!t.trong && x.hs.length) { K.hop(X, y, W, 7, 0, den ? '#e5e7eb' : '#eaf2ff'); K.T('Cả lớp', X + 11, y + 4.8, 3.4, { c: dam }); t.c.forEach(function (ci, i) { var s = T.chan(x, ci); if (s) K.T(s, x.cot[ci].kieu === 'tien' ? xs[i + 3] - 1.6 : (xs[i + 2] + xs[i + 3]) / 2, y + 4.8, 3.3, { c: dam, a: x.cot[ci].kieu === 'tien' ? 'right' : 'center', max: xs[i + 3] - xs[i + 2] - 2 }); }); y += 7; }
+    xs.forEach(function (v) { K.duong(v, y0, v, y, ke, .2); }); K.duong(X + W, y0, X + W, y, ke, .2); K.duong(X, y0, X + W, y0, dam, .4); K.duong(X, y0 + hd, X + W, y0 + hd, dam, .3); K.duong(X, y, X + W, y, dam, .4);
+  }
+  /* em còn thiếu theo từng đầu việc: mỗi cột một khối, tên xếp hai cột có ô để đánh dấu tiếp bằng tay */
+  function chiaThieu() {
+    var x = b(), tr = [], cur = [], y = 0, H = 232; x.cot.forEach(function (c, i) {
+      if (c.kieu === 'ghi') return; var d = T.dsThieu(x, i), tu = 0; if (!d.length) return;
+      while (tu < d.length) { var con = Math.floor((H - y - 12) / 7.4) * 2; if (con < 4) { tr.push(cur); cur = []; y = 0; con = Math.floor((H - 12) / 7.4) * 2; } var n = Math.min(con, d.length - tu); cur.push({ c: i, tu: tu, n: n, y: y, tong: d.length }); y += 12 + Math.ceil(n / 2) * 7.4 + 5; tu += n; }
+    });
+    if (cur.length || !tr.length) tr.push(cur); return tr;
+  }
+  function veThieuIn(K, t, o) {
+    var x = b(), den = o.den; K.nen('#fff'); var y0 = K.dauTrang('Danh sách còn thiếu', phuDe(o, x.ten), { den: den });
+    if (!t.length) { K.T('Cả lớp đã hoàn thành mọi đầu việc trong bảng.', 105, y0 + 30, 5, { w: 600, f: 'v', c: '#0c7a4f', a: 'center' }); return; }
+    t.forEach(function (g) { var c = x.cot[g.c], d = T.dsThieu(x, g.c).slice(g.tu, g.tu + g.n), y = y0 + g.y, nua = Math.ceil(d.length / 2), tt = T.tong(x, g.c); K.hop(12, y, 186, 9, 2, den ? '#e5e7eb' : '#fff0dc'); K.T(c.ten + (g.tu ? ' (tiếp)' : ''), 16, y + 6.3, 4.4, { c: den ? '#111827' : '#9a3412', max: 110 }); K.T(g.tong + ' em' + (tt.conThieu ? ' · thiếu ' + B.vietTien(tt.conThieu) + ' đồng' : ''), 194, y + 6.2, 3.7, { w: 700, f: 'v', c: den ? '#111827' : '#9a3412', a: 'right' });
+      d.forEach(function (h, i) { var xx = i < nua ? 14 : 108, yy = y + 12 + (i < nua ? i : i - nua) * 7.4; K.hop(xx, yy, 4.6, 4.6, 1, '#fff', '#64748b', .35); K.T((g.tu + i + 1) + '. ' + h.ten + (h.con && h.con < c.muc ? ' (còn ' + B.vietTien(h.con) + ')' : ''), xx + 7, yy + 3.7, 3.8, { w: 600, f: 'v', c: '#0f172a', max: 78 }); }); });
+  }
+  /* phiếu nhắc từng em: chỉ em còn việc chưa xong */
+  function dsNhac() { var x = b(); return x.hs.map(function (h, r) { return { ten: h.ten, v: x.cot.map(function (c, i) { return c.kieu === 'ghi' || T.xong(c, T.lay(x, r, i)) ? null : { t: c.ten, con: c.kieu === 'tien' && c.muc ? c.muc - (T.lay(x, r, i) || 0) : 0 }; }).filter(Boolean) }; }).filter(function (h) { return h.v.length; }); }
+  function chiaNhac() { var d = dsNhac(), n = Math.max(1, Math.ceil(d.length / 8)), ra = []; for (var i = 0; i < n; i++) ra.push(d.slice(i * 8, i * 8 + 8)); return ra; }
+  function veNhac(K, t, o) {
+    var den = o.den, W = 105, H = 67.6; K.nen('#fff'); if (!t.length) { K.T('Cả lớp đã hoàn thành, không cần phiếu nhắc.', 105, 60, 5, { w: 600, f: 'v', c: '#0c7a4f', a: 'center' }); return; }
+    K.duong(105, 14, 105, 14 + H * 4, '#94a3b8', .25, [2, 1.6]); for (var i = 1; i < 4; i++) K.duong(6, 14 + H * i, 204, 14 + H * i, '#94a3b8', .25, [2, 1.6]);
+    t.forEach(function (h, i) { var x = (i % 2) * W, y = 14 + Math.floor(i / 2) * H; K.T('NHẮC VIỆC CẦN HOÀN THÀNH', x + 9, y + 9, 3.7, { c: den ? '#111827' : '#c2410c' }); K.T(o.lop || '', x + W - 8, y + 9, 3.1, { w: 600, f: 'v', c: '#64748b', a: 'right', max: 38 }); K.T('Em ' + h.ten, x + 9, y + 17, 5, { c: den ? '#111827' : '#10326b', max: W - 18 });
+      var n = h.v.length, dc = n > 5 ? 2 : 1, moi = Math.ceil(n / dc), cs = moi > 6 ? 2.9 : moi > 3 ? 3.6 : 4.3, lh = Math.min(7.6, 35 / moi); h.v.forEach(function (v, j) { var c = Math.floor(j / moi), xx = x + 9 + c * 45, yy = y + 24 + (j % moi) * lh; K.hop(xx, yy - 2.9, 3.5, 3.5, .8, '#fff', '#64748b', .3); K.T(v.t + (v.con ? ': ' + B.vietTien(v.con) + ' đồng' : ''), xx + 5.4, yy, cs, { w: 600, f: 'v', c: '#0f172a', max: (dc > 1 ? 45 : W - 18) - 7 }); });
+      K.T('Nhờ gia đình nhắc em hoàn thành trước ngày ' + (TITG.ngay(o.han) || '……/……'), x + 9, y + H - 5, 3, { w: 600, f: 'v', c: '#475569' }); });
+    K.chan('Cắt theo đường nét đứt', den);
+  }
+  if ($('sliLop') && kho.lop) $('sliLop').value = kho.lop; $('sliLop').addEventListener('input', function () { kho.lop = this.value; TI.luu('theo-doi', kho); });
+  var dk = TIIN.tao({ ma: 'sli', mau: [{ id: 'doc', trang: chiaBang(false), ve: veBangIn }, { id: 'ngang', ngang: true, trang: chiaBang(true), ve: veBangIn }, { id: 'thieu', trang: chiaThieu, ve: veThieuIn }, { id: 'nhac', trang: chiaNhac, ve: veNhac }, { id: 'trong', trang: chiaBang(false, true), ve: veBangIn }],
+    doc: function () { return { lop: B.gon($('sliLop').value), han: TIIN.gt('sliHan'), den: TIIN.gt('sliMau') === 'den' }; }, tenTep: function (o, m) { return ({ doc: 'bang-', ngang: 'bang-', thieu: 'con-thieu-', nhac: 'phieu-nhac-', trong: 'bang-trong-' }[m] || '') + tepTen(b().ten); } });
+  window.sliVe = TILU.hoanIn('sli', dk && dk.ve);
+  window.SL_TEST = { T: T, L: L, dk: dk, kho: kho, b: b, mo: mo, ve: ve, them: them, nhanDs: nhanDs, moTep: moTep, khoiPhuc: khoiPhuc, hopCot: hopCot, luu: luu };
+})();
+
+</script>
+</body>
+</html>

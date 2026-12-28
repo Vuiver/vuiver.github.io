@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Xoay hình và đối xứng – Trò chơi tư duy không gian | Góc Học Tập</title>
+<meta name="description" content="Chơi Xoay hình và đối xứng miễn phí: chọn hình sau khi xoay, tìm ảnh trong gương, tô nốt nửa hình đối xứng trên lưới ô. 3 cấp độ rèn tư duy không gian lớp 1–5.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Xoay hình và đối xứng – Trò chơi tư duy không gian | Góc Học Tập">
+<meta property="og:description" content="Xoay hình trong đầu, tìm ảnh trong gương và tô hình đối xứng: rèn tư duy không gian cho học sinh tiểu học.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.xh { width: min(100%, 580px); margin: 0 auto; }
+.xh-hoi { margin: 2px 0 10px; text-align: center; font: 800 22px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.xh-hoi small { display: block; font: 600 13.5px/1.4 'Be Vietnam Pro', sans-serif; color: #94a3b8; }
+.xh-goc { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px; }
+.xh-the { position: relative; border-radius: 18px; background: #fffdf5; box-shadow: inset 0 0 0 3px #fde68a, 0 10px 24px rgba(0, 0, 0, .3); }
+.xh-the svg { display: block; width: 100%; height: auto; }
+.xh-goc .xh-the { width: min(42vw, 168px); }
+.xh-mui { display: grid; place-items: center; width: 62px; text-align: center; color: #fde68a; font: 800 13px/1.25 'Be Vietnam Pro', sans-serif; }
+.xh-mui svg { width: 46px; height: 46px; }
+.xh-ds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.xh-ds button { padding: 6px; border-radius: 18px; background: #fffdf5; box-shadow: inset 0 0 0 3px #e2e8f0, 0 6px 0 #94a3b8, 0 10px 20px rgba(0, 0, 0, .28); transition: transform .1s, opacity .25s, box-shadow .2s; }
+.xh-ds button svg { display: block; width: 100%; height: auto; }
+.xh-ds button:active { transform: translateY(3px); }
+.xh-ds button.dung { box-shadow: inset 0 0 0 4px #22c55e, 0 6px 0 #15803d, 0 0 22px rgba(74, 222, 128, .5); }
+.xh-ds button.sai { box-shadow: inset 0 0 0 4px #ef4444, 0 6px 0 #b91c1c; }
+.xh-ds button.mo { opacity: .35; }
+.xh-ds button.loai { opacity: .15; pointer-events: none; }
+.xh-luoi { width: min(100%, 430px); margin: 0 auto; }
+.xh-luoi svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.xh-luoi .o-cham { cursor: pointer; }
+.xh-mau { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.xh-mau button { width: 46px; height: 46px; border-radius: 14px; border: 3px solid transparent !important; box-shadow: 0 4px 10px rgba(0, 0, 0, .35); }
+.xh-mau button[aria-pressed="true"] { border-color: #fff !important; transform: translateY(-3px); }
+.xh-gt { margin-top: 14px; padding: 12px 14px; border-radius: 16px; font-size: 15px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.xh-gt b.ok { color: #4ade80; } .xh-gt b.no { color: #fca5a5; }
+.xh-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) { .xh-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .xh-ds button { padding: 8px 14px; } .xh-hoi { font-size: 19px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/xoay-hinh-doi-xung">
+  <meta property="og:url" content="https://gochoctap.vn/xoay-hinh-doi-xung">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Xoay hình & đối xứng", "description": "Chơi Xoay hình và đối xứng miễn phí: chọn hình sau khi xoay, tìm ảnh trong gương, tô nốt nửa hình đối xứng trên lưới ô. 3 cấp độ rèn tư duy không gian lớp 1–5.", "url": "https://gochoctap.vn/xoay-hinh-doi-xung", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Xoay hình & đối xứng", "item": "https://gochoctap.vn/xoay-hinh-doi-xung"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Xoay hình và đối xứng">
+  <span class="game-seo-guide__badge">Không gian &amp; Hình học · Lớp 1–5</span>
+  <h1>Xoay hình và đối xứng – Trò chơi rèn tư duy không gian</h1>
+  <p><strong>Xoay hình và đối xứng</strong> gồm ba dạng bài tư duy không gian hay gặp trong sách Toán và đề thi toán tư duy: chọn hình sau khi <strong>xoay</strong>, tìm <strong>ảnh trong gương</strong> và <strong>tô nốt nửa hình đối xứng</strong> trên lưới ô vuông. Mỗi hình gồm các ô nhiều màu do máy tạo ngẫu nhiên, đảm bảo chỉ có đúng một đáp án.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn cấp độ và dạng bài (hoặc Trộn cả ba dạng). Mỗi lượt có 10 câu.</li>
+    <li><strong>Xoay hình:</strong> tưởng tượng xoay hình mẫu theo chiều được nêu rồi chọn hình đúng. Ở cấp cao hơn, các đáp án sai thường là ảnh lật của hình mẫu: lật thì không xoay về được hình mẫu.</li>
+    <li><strong>Soi gương:</strong> chọn hình bé nhìn thấy khi đặt gương ở cạnh bên phải hoặc cạnh dưới của hình mẫu.</li>
+    <li><strong>Tô đối xứng:</strong> chạm vào các ô ở nửa còn trống để tô sao cho hai nửa giống nhau qua đường kẻ đỏ, rồi bấm Kiểm tra.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Chọn một ô có màu đặc biệt làm “mốc”, theo dõi ô đó đi đâu khi xoay.</li>
+    <li>Qua gương, ô ở sát gương vẫn sát gương, ô ở xa gương vẫn xa gương; chỉ có trái và phải đổi chỗ cho nhau.</li>
+    <li>Khi tô đối xứng, đếm số ô từ đường kẻ đỏ sang hai bên cho từng hàng.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng tưởng tượng hình trong không gian, nhận biết phép xoay, phép đối xứng – nền tảng của các bài hình học, vẽ hình và đọc bản đồ sau này.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Xoay theo chiều kim đồng hồ là chiều nào?</strong> Là chiều quay của kim đồng hồ: từ trên sang phải, xuống dưới rồi sang trái. Trò chơi luôn có mũi tên chỉ chiều xoay.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/dem-hinh">Đếm hình</a>
+    <a href="/ghep-bong">Ghép bóng</a>
+    <a href="/tangram">Xếp hình Tangram</a>
+    <a href="/ghep-luc-giac">Lắp ghép mảnh lục giác</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var SO_CAU = 10;
+  var MAU = ['#ef4444', '#2563eb', '#facc15', '#22c55e', '#a855f7'];
+  var CAP = {
+    de: { ten: 'Dễ', o: [4, 4], mau: 2, luoi: 4, goc: [90, 180] },
+    vua: { ten: 'Vừa', o: [4, 5], mau: 3, luoi: 6, goc: [90, 180, 270] },
+    kho: { ten: 'Khó', o: [5, 6], mau: 3, luoi: 6, goc: [90, 180, 270], haiMau: true }
+  };
+  var DANG = { xoay: 'Xoay hình', guong: 'Soi gương', to: 'Tô đối xứng' };
+  function nn(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+
+  /* ---------- Hình gồm các ô màu: [[cột, hàng, màu], ...] ---------- */
+  function chuan(h) {
+    var mx = Math.min.apply(null, h.map(function (o) { return o[0]; })), my = Math.min.apply(null, h.map(function (o) { return o[1]; }));
+    return h.map(function (o) { return [o[0] - mx, o[1] - my, o[2]]; }).sort(function (a, b) { return a[1] - b[1] || a[0] - b[0]; });
+  }
+  function khoa(h) { return chuan(h).map(function (o) { return o.join(':'); }).join('|'); }
+  function xoay90(h) { return chuan(h.map(function (o) { return [-o[1], o[0], o[2]]; })); }      /* theo chiều kim đồng hồ (trục y hướng xuống) */
+  function xoay(h, goc) { for (var i = 0; i < goc / 90; i++) h = xoay90(h); return h; }
+  function latNgang(h) { return chuan(h.map(function (o) { return [-o[0], o[1], o[2]]; })); }
+  function latDoc(h) { return chuan(h.map(function (o) { return [o[0], -o[1], o[2]]; })); }
+  function taoHinh(cap) {
+    for (var lan = 0; lan < 500; lan++) {
+      var n = nn(cap.o[0], cap.o[1]), h = [[0, 0]], ke = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      while (h.length < n) {
+        var g = h[Math.floor(Math.random() * h.length)], d = ke[Math.floor(Math.random() * 4)], m = [g[0] + d[0], g[1] + d[1]];
+        if (!h.some(function (o) { return o[0] === m[0] && o[1] === m[1]; })) h.push(m);
+      }
+      var w = Math.max.apply(null, h.map(function (o) { return o[0]; })) - Math.min.apply(null, h.map(function (o) { return o[0]; })) + 1;
+      var ht = Math.max.apply(null, h.map(function (o) { return o[1]; })) - Math.min.apply(null, h.map(function (o) { return o[1]; })) + 1;
+      if (w > 4 || ht > 4) continue;
+      var mau = KTC.tron(MAU.slice()).slice(0, cap.mau), hinh = h.map(function (o, i) { return [o[0], o[1], mau[i < cap.mau ? i : Math.floor(Math.random() * cap.mau)]]; });
+      hinh = chuan(hinh);
+      /* Bốn góc xoay và hai ảnh lật phải khác nhau từng đôi, để mỗi câu có đúng một đáp án */
+      var bien = [hinh, xoay(hinh, 90), xoay(hinh, 180), xoay(hinh, 270), latNgang(hinh), latDoc(hinh)].map(khoa);
+      var khac = bien.every(function (k, i) { return bien.indexOf(k) === i; });
+      var latKhac = [0, 90, 180, 270].every(function (g) { return khoa(xoay(latNgang(hinh), g)) !== khoa(hinh); });
+      if (khac && latKhac) return hinh;
+    }
+  }
+  function veHinh(h, kich, guong) {
+    kich = kich || 4;
+    var s = 100 / kich, w = Math.max.apply(null, h.map(function (o) { return o[0]; })) + 1, ht = Math.max.apply(null, h.map(function (o) { return o[1]; })) + 1;
+    var dx = (100 - w * s) / 2, dy = (100 - ht * s) / 2, svg = '';
+    for (var i = 1; i < kich; i++) svg += '<line x1="' + (i * s) + '" y1="2" x2="' + (i * s) + '" y2="98" stroke="#e7e2cf" stroke-width="1"/><line x1="2" y1="' + (i * s) + '" x2="98" y2="' + (i * s) + '" stroke="#e7e2cf" stroke-width="1"/>';
+    h.forEach(function (o) {
+      svg += '<rect x="' + (dx + o[0] * s + 1.5).toFixed(2) + '" y="' + (dy + o[1] * s + 1.5).toFixed(2) + '" width="' + (s - 3).toFixed(2) + '" height="' + (s - 3).toFixed(2) + '" rx="' + (s * .18).toFixed(2) + '" fill="' + o[2] + '" stroke="rgba(15,23,42,.45)" stroke-width="1.2"/>'
+        + '<rect x="' + (dx + o[0] * s + 4).toFixed(2) + '" y="' + (dy + o[1] * s + 4).toFixed(2) + '" width="' + (s * .32).toFixed(2) + '" height="' + (s * .14).toFixed(2) + '" rx="1.5" fill="rgba(255,255,255,.45)"/>';
+    });
+    /* Gương: dải xanh nhạt ở cạnh phải hoặc cạnh dưới của hình mẫu */
+    if (guong === 'phai') svg += '<rect x="93" y="3" width="5" height="94" rx="2" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/>';
+    if (guong === 'duoi') svg += '<rect x="3" y="93" width="94" height="5" rx="2" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/>';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' + svg + '</svg>';
+  }
+  var MUI_XOAY = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M36 6v9h-9"/></svg>';
+  var MUI_GUONG = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M24 4v40" stroke-dasharray="5 4"/><path d="M8 24h10M30 24h10M14 18l-6 6 6 6M34 18l6 6-6 6"/></svg>';
+
+  function cauXoay(cap) {
+    var h = taoHinh(cap), goc = cap.goc[Math.floor(Math.random() * cap.goc.length)], dung = xoay(h, goc), lua;
+    var tenGoc = { 90: '1/4 vòng (90°)', 180: 'nửa vòng (180°)', 270: '3/4 vòng (270°)' }[goc];
+    if (cap === CAP.de) {
+      /* Dễ: biết góc xoay, đáp án sai là các góc khác và hình lật */
+      lua = [dung].concat([90, 180, 270].filter(function (g) { return g !== goc; }).map(function (g) { return xoay(h, g); }).slice(0, 2)).concat([latNgang(xoay(h, goc))]);
+      return { hoi: 'Xoay hình ' + tenGoc + ' theo chiều kim đồng hồ', phu: 'Chọn hình nhận được sau khi xoay', mau: h, mui: MUI_XOAY, nhanMui: tenGoc, dung: dung, lua: lua,
+        giai: 'Theo dõi một ô màu làm mốc: sau khi xoay ' + tenGoc + ' theo chiều kim đồng hồ, ô ở trên chuyển sang bên phải, ô bên phải chuyển xuống dưới.' };
+    }
+    /* Vừa, Khó: xoay góc bất kì; đáp án sai là ảnh lật đã xoay, hoặc hình đổi màu một ô */
+    var sai = [], dungK = [0, 90, 180, 270].map(function (g) { return khoa(xoay(h, g)); });
+    var lat = latNgang(h);
+    KTC.tron([0, 90, 180, 270]).forEach(function (g) { if (sai.length < 2) sai.push(xoay(lat, g)); });
+    /* Hình đổi màu một ô: ưu tiên màu đã có trong hình để khó nhận ra hơn */
+    var doi = xoay(h, goc).map(function (o) { return o.slice(); }), i = Math.floor(Math.random() * doi.length);
+    var coSan = h.map(function (o) { return o[2]; }).filter(function (m, j, a) { return a.indexOf(m) === j && m !== doi[i][2]; });
+    var mauKhac = coSan.length ? coSan : MAU.filter(function (m) { return m !== doi[i][2]; });
+    doi[i][2] = mauKhac[Math.floor(Math.random() * mauKhac.length)];
+    var daCo = dungK.concat(sai.map(khoa));
+    if (daCo.indexOf(khoa(doi)) < 0) sai.push(doi); else sai.push(xoay(lat, (goc + 90) % 360));
+    lua = [dung].concat(sai);
+    return { hoi: 'Hình nào là hình mẫu sau khi xoay?', phu: 'Chỉ xoay, không lật hình', mau: h, mui: MUI_XOAY, nhanMui: 'xoay', dung: dung, lua: lua,
+      giai: 'Đáp án đúng là hình mẫu xoay ' + tenGoc + ' theo chiều kim đồng hồ. Các hình sai là ảnh lật của hình mẫu (lật thì xoay thế nào cũng không về được hình mẫu) hoặc có ô đổi màu.' };
+  }
+  function cauGuong(cap) {
+    var h = taoHinh(cap), doc = Math.random() < (cap === CAP.de ? 0 : .4);
+    var dung = doc ? latDoc(h) : latNgang(h), khac = doc ? latNgang(h) : latDoc(h);
+    var lua = [dung, khac, xoay(h, 180), cap === CAP.de ? h : xoay(h, 90)];
+    return { hoi: 'Hình nào là ảnh trong gương?', phu: doc ? 'Gương đặt ở cạnh dưới của hình mẫu' : 'Gương đặt ở cạnh bên phải của hình mẫu', mau: h, guongDoc: doc,
+      mui: MUI_GUONG, nhanMui: 'gương', dung: dung, lua: lua,
+      giai: doc ? 'Gương ở cạnh dưới: trên và dưới đổi chỗ, trái phải giữ nguyên. Hàng trên cùng của hình mẫu thành hàng dưới cùng của ảnh.'
+        : 'Gương ở cạnh bên phải: trái và phải đổi chỗ, trên dưới giữ nguyên. Cột ngoài cùng bên phải (sát gương) vẫn sát gương.' };
+  }
+  function cauTo(cap) {
+    var n = cap.luoi, doc = cap === CAP.de ? true : Math.random() < .6, nua = n / 2, mau = cap.haiMau ? ['#2563eb', '#ef4444'] : ['#2563eb'], o = {};
+    var dem = 0;
+    while (dem < Math.round(n * nua * (cap === CAP.de ? .35 : .4))) {
+      var a = nn(0, nua - 1), b = nn(0, n - 1), k = doc ? b + ',' + a : a + ',' + b;   /* hàng,cột */
+      if (!o[k]) { o[k] = mau[Math.floor(Math.random() * mau.length)]; dem++; }
+    }
+    return { to: true, n: n, doc: doc, mau: mau, goc: o, hoi: 'Tô nốt nửa còn lại cho đối xứng', phu: doc ? 'Hai nửa giống nhau qua đường kẻ đỏ dọc' : 'Hai nửa giống nhau qua đường kẻ đỏ ngang' };
+  }
+  function taoCau(capMa, dang) {
+    var cap = CAP[capMa], c = dang === 'xoay' ? cauXoay(cap) : dang === 'guong' ? cauGuong(cap) : cauTo(cap);
+    if (!c.to) { c.lua = KTC.tron(c.lua.map(function (h, i) { return { h: h, dung: i === 0 }; })); }
+    return c;
+  }
+
+  var T = KTC.tao({
+    ma: 'xoay-hinh-doi-xung', ten: 'Xoay và đối xứng', bieu: '🔄', mau: ['#a78bfa', '#0e7490'],
+    huongDan: {
+      mucTieu: 'Tưởng tượng hình sau khi xoay, soi gương, và tô nốt hình đối xứng.',
+      cachChoi: '<b>Xoay hình</b>, <b>Soi gương</b>: chọn một trong bốn hình. <b>Tô đối xứng</b>: chạm các ô ở nửa còn trống (ở cấp Khó chọn màu trước) rồi bấm Kiểm tra.',
+      meo: 'Chọn một ô màu đặc biệt làm mốc và theo dõi nó. Qua gương, ô sát gương vẫn sát gương; chỉ trái phải (hoặc trên dưới) đổi chỗ.'
+    }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null;
+  function moBatDau() {
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0);
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_CAU + ' câu. Hình do máy tạo, mỗi câu chỉ có một đáp án đúng.',
+      mac: { cap: 'de', dang: 'tron' },
+      luaChon: [
+        { ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · lớp 1–2'], ['vua', 'Vừa · lớp 3'], ['kho', 'Khó · lớp 4–5']] },
+        { ma: 'dang', nhan: 'Dạng bài', cac: [['tron', 'Trộn cả ba'], ['xoay', 'Xoay hình'], ['guong', 'Soi gương'], ['to', 'Tô đối xứng']] }
+      ],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap + '-' + c.dang]; return k ? '🏆 Tốt nhất: ' + k + '/' + SO_CAU + ' câu đúng' : 'Chưa chơi cấp và dạng này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap, c.dang); }
+    });
+  }
+  function batDauLuot(cap, dang) {
+    var ds = [];
+    if (dang === 'tron') { while (ds.length < SO_CAU) ds = ds.concat(KTC.tron(['xoay', 'guong', 'to'])); }
+    else for (var i = 0; i < SO_CAU; i++) ds.push(dang);
+    st = { cap: cap, dang: dang, ds: ds.slice(0, SO_CAU), so: 0, dung: 0, chuoi: 0, chuoiMax: 0 };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    moCau();
+  }
+  function moCau() {
+    var c = st.cau = taoCau(st.cap, st.ds[st.so]); st.daTra = false;
+    T.dat('cau', (st.so + 1) + '/' + SO_CAU); T.tien(st.so / SO_CAU);
+    var dau = '<div class="xh"><div class="xh-hoi">' + c.hoi + '<small>' + c.phu + '</small></div>';
+    var cuoi = '<div id="xhGt"></div><div class="xh-dk">'
+      + (c.to ? '<button type="button" class="ktc-nut" id="xhXoa">↺ Xoá hết</button><button type="button" class="ktc-nut xanh" id="xhKiem">✔ Kiểm tra</button>' : '')
+      + '<button type="button" class="ktc-nut cam" id="xhGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="xhTiep" hidden>' + (st.so + 1 < SO_CAU ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    if (c.to) { T.san.innerHTML = dau + '<div class="xh-luoi" id="xhLuoi"></div>' + (c.mau.length > 1 ? '<div class="xh-mau" id="xhMau">' + c.mau.map(function (m, i) { return '<button type="button" data-m="' + i + '" style="background:' + m + '" aria-label="Màu ' + (i + 1) + '" aria-pressed="' + (i === 0) + '"></button>'; }).join('') + '</div>' : '') + cuoi; batTo(c); }
+    else {
+      T.san.innerHTML = dau + '<div class="xh-goc"><div class="xh-the">' + veHinh(c.mau, 4, c.guongDoc === undefined ? '' : c.guongDoc ? 'duoi' : 'phai') + '</div><div class="xh-mui">' + c.mui + c.nhanMui + '</div></div>'
+        + '<div class="xh-ds" id="xhDs">' + c.lua.map(function (l, i) { return '<button type="button" data-i="' + i + '" aria-label="Đáp án ' + (i + 1) + '">' + veHinh(l.h) + '</button>'; }).join('') + '</div>' + cuoi;
+      document.getElementById('xhDs').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (!b || st.daTra) return; traChon(b); });
+    }
+    document.getElementById('xhTiep').onclick = function () { st.so++; if (st.so >= SO_CAU) ketThuc(); else moCau(); };
+    T.ganGoiY(document.getElementById('xhGoiY'), function () {
+      if (st.daTra) return false;
+      if (c.to) {
+        var thieu = Object.keys(c.dich).filter(function (k) { return c.ban[k] !== c.dich[k]; });
+        var thua = Object.keys(c.ban).filter(function (k) { return !c.dich[k]; });
+        var k = thua[0] || thieu[Math.floor(Math.random() * thieu.length)];
+        if (!k) { T.bao('Hình đã đúng rồi, bấm Kiểm tra nhé!'); return false; }
+        if (c.dich[k]) c.ban[k] = c.dich[k]; else delete c.ban[k];
+        veLuoi(c); T.bao(c.dich[k] ? 'Đã tô giúp một ô còn thiếu' : 'Đã xoá giúp một ô tô thừa'); return true;
+      }
+      var sai = Array.prototype.filter.call(document.querySelectorAll('#xhDs button:not(.loai)'), function (b) { return !c.lua[Number(b.getAttribute('data-i'))].dung; });
+      if (sai.length <= 1) { T.bao('Chỉ còn hai hình, bé chọn nhé!'); return false; }
+      sai[Math.floor(Math.random() * sai.length)].classList.add('loai'); return true;
+    });
+  }
+  function traChon(b) {
+    var c = st.cau, dung = c.lua[Number(b.getAttribute('data-i'))].dung;
+    st.daTra = true;
+    document.querySelectorAll('#xhDs button').forEach(function (x) { if (c.lua[Number(x.getAttribute('data-i'))].dung) x.classList.add('dung'); else if (x !== b) x.classList.add('mo'); });
+    if (!dung) b.classList.add('sai');
+    ketCau(dung, c.giai, b);
+  }
+  function ketCau(dung, giai, nut) {
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); if (nut) { var r = nut.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 10); } }
+    else { st.chuoi = 0; T.am('sai'); if (nut) T.rung(nut); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    document.getElementById('xhGt').innerHTML = '<div class="xh-gt">' + (dung ? '<b class="ok">✔ Chính xác!</b> ' : '<b class="no">✘ Chưa đúng.</b> ') + giai + '</div>';
+    document.getElementById('xhGoiY').hidden = true;
+    ['xhXoa', 'xhKiem'].forEach(function (id) { var x = document.getElementById(id); if (x) x.hidden = true; });
+    var t = document.getElementById('xhTiep'); t.hidden = false; t.focus();
+  }
+  /* ---------- Tô đối xứng ---------- */
+  function batTo(c) {
+    c.ban = {}; c.chonMau = 0; c.dich = {};
+    var n = c.n, nua = n / 2;
+    Object.keys(c.goc).forEach(function (k) {
+      var p = k.split(',').map(Number), r = p[0], co = p[1], k2 = c.doc ? r + ',' + (n - 1 - co) : (n - 1 - r) + ',' + co;
+      c.dich[k2] = c.goc[k];
+    });
+    veLuoi(c);
+    var luoi = document.getElementById('xhLuoi');
+    luoi.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-k]'); if (!o || st.daTra) return;
+      var k = o.getAttribute('data-k'), m = c.mau[c.chonMau];
+      if (c.ban[k] === m) delete c.ban[k]; else c.ban[k] = m;
+      T.am('cham'); veLuoi(c);
+    });
+    var bm = document.getElementById('xhMau');
+    if (bm) bm.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-m]'); if (!b) return;
+      c.chonMau = Number(b.getAttribute('data-m'));
+      bm.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+    document.getElementById('xhXoa').onclick = function () { if (st.daTra) return; c.ban = {}; veLuoi(c); };
+    document.getElementById('xhKiem').onclick = function () {
+      if (st.daTra) return;
+      var dung = Object.keys(c.dich).every(function (k) { return c.ban[k] === c.dich[k]; }) && Object.keys(c.ban).every(function (k) { return c.dich[k]; });
+      st.daTra = true; veLuoi(c, true);
+      ketCau(dung, dung ? 'Hai nửa giống hệt nhau qua đường kẻ đỏ.' : 'Ô viền xanh lá là ô còn thiếu, ô có dấu ✕ là ô tô thừa hoặc sai màu. Đếm số ô từ đường kẻ đỏ sang hai bên cho từng hàng để tô cho đúng.', document.getElementById('xhLuoi'));
+    };
+  }
+  function veLuoi(c, ketQua) {
+    var n = c.n, s = 100 / n, nua = n / 2, svg = '';
+    for (var r = 0; r < n; r++) for (var co = 0; co < n; co++) {
+      var k = r + ',' + co, benGoc = c.doc ? co < nua : r < nua, x = co * s, y = r * s;
+      svg += '<rect x="' + (x + .8).toFixed(2) + '" y="' + (y + .8).toFixed(2) + '" width="' + (s - 1.6).toFixed(2) + '" height="' + (s - 1.6).toFixed(2) + '" rx="1.6" fill="' + (benGoc ? '#f1efe6' : '#ffffff') + '" stroke="#d6d0bb" stroke-width=".5"' + (benGoc ? '' : ' class="o-cham" data-k="' + k + '"') + '/>';
+      var m = benGoc ? c.goc[k] : c.ban[k];
+      if (m) svg += '<rect x="' + (x + 2).toFixed(2) + '" y="' + (y + 2).toFixed(2) + '" width="' + (s - 4).toFixed(2) + '" height="' + (s - 4).toFixed(2) + '" rx="1.4" fill="' + m + '" pointer-events="none"/>';
+      if (ketQua && !benGoc) {
+        if (c.dich[k] && c.ban[k] !== c.dich[k]) svg += '<rect x="' + (x + 2).toFixed(2) + '" y="' + (y + 2).toFixed(2) + '" width="' + (s - 4).toFixed(2) + '" height="' + (s - 4).toFixed(2) + '" rx="1.4" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="2 1.4" pointer-events="none"/>';
+        if (c.ban[k] && c.ban[k] !== c.dich[k]) svg += '<path d="M' + (x + s * .28) + ' ' + (y + s * .28) + 'L' + (x + s * .72) + ' ' + (y + s * .72) + 'M' + (x + s * .72) + ' ' + (y + s * .28) + 'L' + (x + s * .28) + ' ' + (y + s * .72) + '" stroke="#fff" stroke-width="1.8" stroke-linecap="round" pointer-events="none"/>';
+      }
+    }
+    svg += c.doc ? '<line x1="50" y1="0" x2="50" y2="100" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>' : '<line x1="0" y1="50" x2="100" y2="50" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>';
+    document.getElementById('xhLuoi').innerHTML = '<div class="xh-the" style="padding:6px"><svg viewBox="0 0 100 100" role="grid" aria-label="Lưới tô đối xứng">' + svg + '</svg></div>';
+  }
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.dung >= 9 ? 3 : st.dung >= 7 ? 2 : st.dung >= 5 ? 1 : 0;
+    var kl = T.doc('kyLuc', {}), kk = st.cap + '-' + st.dang, k = kl[kk], moi = '';
+    if (st.dung > (k || 0)) { if (k) moi = 'Kỷ lục mới!'; kl[kk] = st.dung; T.luu('kyLuc', kl); }
+    var cap = st.cap, dang = st.dang;
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Tư duy không gian siêu đỉnh!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố gắng thêm nhé!',
+      dong: ['Đúng <b>' + st.dung + '/' + SO_CAU + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>', sao < 3 ? 'Đúng từ 9 câu trở lên để được 3 sao.' : 'Xoay, lật hình trong đầu thật giỏi!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap, dang); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

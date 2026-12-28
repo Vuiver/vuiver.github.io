@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Câu đố dân gian – Đọc câu đố, chọn hình đáp án | Góc Học Tập</title>
+<meta name="description" content="Chơi Câu đố dân gian miễn phí: đọc lời đố về con vật, cây trái, đồ vật quen thuộc rồi chọn hình đáp án đúng. Có gợi ý, lời giải thích và bộ sưu tập câu đố.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Câu đố dân gian – Đọc câu đố, chọn hình đáp án | Góc Học Tập">
+<meta property="og:description" content="Đọc câu đố dân gian quen thuộc, chọn hình đáp án và xem lời giải thích từng hình ảnh ví von.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.cd { width: min(100%, 600px); margin: 0 auto; text-align: center; }
+.cd-giay { position: relative; padding: 16px 16px 14px; border-radius: 20px; color: #3b2a12; text-align: center;
+  background: linear-gradient(180deg, #fff8e6, #fdecc8); box-shadow: inset 0 0 0 3px #e9c98b, 0 12px 26px rgba(0, 0, 0, .32); }
+.cd-giay::before, .cd-giay::after { content: ''; position: absolute; left: 14px; right: 14px; height: 6px; border-radius: 3px; background: #c99a4f; opacity: .45; }
+.cd-giay::before { top: 8px; } .cd-giay::after { bottom: 8px; }
+.cd-so { display: inline-block; margin: 4px 0 6px; padding: 2px 12px; border-radius: 999px; font: 800 13px/1.6 'Be Vietnam Pro', sans-serif; color: #7c4a03; background: #fde7b0; }
+.cd-loi { margin: 4px 0 2px; font: 700 21px/1.6 'Be Vietnam Pro', sans-serif; }
+.cd-loi span { display: block; }
+.cd-hoi { margin: 6px 0 4px; font: 800 20px/1.4 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #b45309; }
+.cd-nghe { position: absolute; right: 12px; top: 14px; min-height: 36px; padding: 4px 10px; border-radius: 12px; font: 800 13px/1 'Be Vietnam Pro', sans-serif; color: #7c4a03; background: #fde7b0; box-shadow: 0 2px 0 #e9c98b; }
+.cd-chon { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+.cd-chon.ba { grid-template-columns: repeat(3, 1fr); }
+.cd-chon button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 124px; padding: 10px 6px; border-radius: 18px;
+  color: #0f172a; font: 800 15px/1.25 'Be Vietnam Pro', sans-serif; background: linear-gradient(180deg, #fff, #eef2f7); box-shadow: 0 5px 0 #94a3b8; transition: transform .12s; }
+.cd-chon button:hover:not(:disabled) { transform: translateY(-2px); }
+.cd-chon button i { font-style: normal; font-size: 50px; line-height: 1; }
+.cd-chon button i.ba { font-size: 34px; letter-spacing: 2px; }
+.cd-chon button svg { width: 62px; height: 62px; }
+.cd-chon button b { position: absolute; left: 8px; top: 6px; font: 800 12px/1 'Baloo 2', sans-serif; color: #94a3b8; }
+.cd-chon button.dung { background: linear-gradient(180deg, #dcfce7, #bbf7d0); box-shadow: 0 5px 0 #16a34a, 0 0 0 3px #22c55e; }
+.cd-chon button.sai { opacity: .5; background: linear-gradient(180deg, #fee2e2, #fecaca); box-shadow: 0 5px 0 #ef4444; }
+.cd-chon button.mo { opacity: .25; }
+.cd-chon button:disabled { cursor: default; }
+.cd-tb { min-height: 48px; margin-top: 14px; padding: 10px 12px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.6; color: #e2e8f0; text-align: left;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .2); }
+.cd-tb b { color: #fde68a; } .cd-tb b.ok { color: #4ade80; } .cd-tb b.no { color: #fca5a5; }
+.cd-dk { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .cd-loi { font-size: 18px; } .cd-hoi { font-size: 18px; } .cd-giay { padding: 14px 10px 12px; }
+  .cd-nghe { position: static; margin-top: 6px; }
+  .cd-chon { gap: 8px; } .cd-chon button { min-height: 108px; font-size: 14px; } .cd-chon button i { font-size: 42px; } .cd-chon button svg { width: 52px; height: 52px; }
+  .cd-chon.ba button { min-height: 100px; font-size: 13px; } .cd-chon button i.ba { font-size: 24px; letter-spacing: 0; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/cau-do-dan-gian">
+  <meta property="og:url" content="https://gochoctap.vn/cau-do-dan-gian">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Câu đố dân gian", "description": "Chơi Câu đố dân gian miễn phí: đọc lời đố về con vật, cây trái, đồ vật quen thuộc rồi chọn hình đáp án đúng. Có gợi ý, lời giải thích và bộ sưu tập câu đố.", "url": "https://gochoctap.vn/cau-do-dan-gian", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Câu đố dân gian", "item": "https://gochoctap.vn/cau-do-dan-gian"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Câu đố dân gian">
+  <span class="game-seo-guide__badge">Ngôn ngữ · 5–10 tuổi</span>
+  <h1>Câu đố dân gian – Đọc lời đố, chọn hình đáp án</h1>
+  <p><strong>Câu đố dân gian</strong> đưa bé đến với những lời đố quen thuộc về con vật, cây trái, đồ vật và cảnh vật quanh ta. Mỗi lời đố tả sự vật bằng hình ảnh ví von, bé đọc kỹ rồi chọn hình đúng trong các đáp án. Trả lời xong, trò chơi giải thích từng hình ảnh trong lời đố ứng với đặc điểm nào của sự vật.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Cấp Dễ: 6 câu đố, mỗi câu 3 hình để chọn. Cấp Vừa: 8 câu, 4 hình. Cấp Khó: 8 câu, 4 hình cùng loại nên phải đọc thật kỹ.</li>
+    <li>Chạm vào hình em cho là đúng. Chọn sai thì hình đó mờ đi và em được chọn lại. Máy tính: bấm phím 1–4 để chọn, Enter để sang câu tiếp.</li>
+    <li>Câu nào giải đúng ngay lần đầu, không cần gợi ý, sẽ được thêm vào <strong>Bộ sưu tập câu đố</strong> của em.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Câu hỏi cuối lời đố cho biết loại đáp án: “Là con gì?”, “Là quả gì?”, “Là cái gì?”.</li>
+    <li>Lời đố thường gọi sự vật bằng tên khác: chân thành “cột”, “sào”; ngà voi thành “gươm bạc”. Hãy thử nghĩ mỗi hình ảnh là bộ phận nào.</li>
+    <li>Nút Gợi ý giải thích một hình ảnh khó và bỏ bớt một đáp án sai.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Giải câu đố giúp bé quan sát đặc điểm sự vật, hiểu lối nói ví von và làm giàu vốn từ tiếng Việt. Lời đố có vần, nhịp nên dễ nhớ, bé có thể đố lại ông bà, cha mẹ và bạn bè.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Lời đố và lời giải thích lấy ở đâu?</strong> Lời đố được sưu tầm từ những câu đố dân gian quen thuộc. Phần gợi ý và giải thích do Góc Học Tập biên soạn để bé dễ hiểu.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/dat-dau-cau">Đặt dấu câu</a>
+    <a href="/nhin-hinh-doan-chu">Nhìn hình đoán chữ</a>
+    <a href="/noi-tu">Nối từ</a>
+    <a href="/tim-tu-khac-loai">Tìm từ khác loại</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Lời đố: câu đố dân gian sưu tầm. Gợi ý, lời giải thích: Góc Học Tập biên soạn. */
+  var DL = {"DAP": {"cua": ["Con cua", "🦀", "con"], "trau": ["Con trâu", "🐃", "con"], "voi": ["Con voi", "🐘", "con"], "rua": ["Con rùa", "🐢", "con"], "nhen": ["Con nhện", "🕷️", "con"], "ruoi": ["Con ruồi", "svg:ruoi", "con"], "oc": ["Con ốc", "🐌", "con"], "ech": ["Con ếch", "🐸", "con"], "ga": ["Con gà trống", "🐓", "con"], "meo": ["Con mèo", "🐈", "con"], "ong": ["Con ong", "🐝", "con"], "kien": ["Con kiến", "🐜", "con"], "muoi": ["Con muỗi", "🦟", "con"], "tom": ["Con tôm", "🦐", "con"], "ngua": ["Con ngựa", "🐎", "con"], "ca": ["Con cá", "🐟", "con"], "buom": ["Con bướm", "🦋", "con"], "doi": ["Con dơi", "🦇", "con"], "cau": ["Cây cau", "🌴", "cay"], "lua": ["Cây lúa", "🌾", "cay"], "ngo": ["Cây ngô", "🌽", "cay"], "chuoi": ["Cây chuối", "🍌", "cay"], "xuongrong": ["Cây xương rồng", "🌵", "cay"], "thong": ["Cây thông", "🌲", "cay"], "huongduong": ["Cây hướng dương", "🌻", "cay"], "nhan": ["Quả nhãn", "svg:nhan", "qua"], "mit": ["Quả mít", "svg:mit", "qua"], "ot": ["Quả ớt", "🌶️", "qua"], "dua": ["Quả dừa", "🥥", "qua"], "thom": ["Quả dứa", "🍍", "qua"], "duahau": ["Quả dưa hấu", "🍉", "qua"], "cachua": ["Quả cà chua", "🍅", "qua"], "cam": ["Quả cam", "🍊", "qua"], "xoai": ["Quả xoài", "🥭", "qua"], "nho": ["Chùm nho", "🍇", "qua"], "tao": ["Quả táo", "🍎", "qua"], "quat": ["Cái quạt giấy", "svg:quat", "do"], "butmuc": ["Bút mực", "🖋️", "do"], "thuoc": ["Thước kẻ", "📏", "do"], "phan": ["Viên phấn", "svg:phan", "do"], "keo": ["Cái kéo", "✂️", "do"], "o": ["Cái ô", "☂️", "do"], "choi": ["Cái chổi", "🧹", "do"], "trong": ["Cái trống", "🥁", "do"], "khoa": ["Chìa khóa", "🔑", "do"], "butchi": ["Bút chì", "✏️", "do"], "can": ["Cái cân", "⚖️", "do"], "denlong": ["Đèn lồng", "🏮", "do"], "thuyen": ["Con thuyền", "⛵", "do"], "sach": ["Quyển sách", "📕", "do"], "banhchung": ["Bánh chưng", "svg:banhchung", "mon"], "banhmi": ["Bánh mì", "🥖", "mon"], "banhtrungthu": ["Bánh trung thu", "🥮", "mon"], "banhkem": ["Bánh kem", "🍰", "mon"], "comnam": ["Cơm nắm", "🍙", "mon"], "pho": ["Bát phở", "🍜", "mon"], "trang": ["Mặt trăng", "🌕", "troi"], "mattroi": ["Mặt trời", "☀️", "troi"], "sao": ["Ngôi sao", "⭐", "troi"], "may": ["Đám mây", "☁️", "troi"], "cauvong": ["Cầu vồng", "🌈", "troi"], "gio": ["Cơn gió", "🌬️", "troi"], "ngonlua": ["Ngọn lửa", "🔥", "troi"], "song": ["Con sóng", "🌊", "troi"], "nui": ["Ngọn núi", "⛰️", "troi"], "tay": ["Bàn tay", "✋", "nguoi"], "chan": ["Bàn chân", "🦶", "nguoi"], "tai": ["Cái tai", "👂", "nguoi"], "mui": ["Cái mũi", "👃", "nguoi"], "rang": ["Cái răng", "🦷", "nguoi"], "mat": ["Con mắt", "👁️", "nguoi"], "mieng": ["Cái miệng", "👄", "nguoi"], "tsm": ["Mặt trời, sấm, mưa", "☀️⚡🌧️", "bo3"], "tgs": ["Mặt trăng, gió, sao", "🌕🌬️⭐", "bo3"], "ltl": ["Lửa, trống, lá rụng", "🔥🥁🍂", "bo3"], "cvm": ["Cầu vồng, sóng, mây", "🌈🌊☁️", "bo3"]}, "CAU": [{"ma": "cua", "hoi": "Là con gì?", "do": 2, "cau": ["Tám sào chống cạn", "Hai nạng chống xiên", "Con mắt láo liên", "Cái đầu không có"], "goiY": "Con vật này sống dưới nước, “sào” và “nạng” chính là chân và càng của nó.", "giai": "Tám cái sào chống đất là tám cái chân, hai cái nạng chống xiên là hai cái càng. Mắt nhỏ đảo qua đảo lại, còn đầu gắn liền vào mai nên trông như không có đầu: đó là con cua."}, {"ma": "trau", "hoi": "Là con gì?", "do": 2, "cau": ["Bốn cây cột đình", "Hai đinh nhọn hoắt", "Hai cái lúc lắc", "Một cái tòng teng"], "tranh": ["voi"], "goiY": "Bốn cây cột đình là bốn cái chân. Con vật này giúp nhà nông cày ruộng.", "giai": "Bốn chân to khỏe như bốn cây cột đình, hai cái sừng nhọn hoắt, hai cái tai lúc lắc và một cái đuôi tòng teng phía sau: đó là con trâu."}, {"ma": "voi", "hoi": "Là con gì?", "do": 3, "cau": ["Bốn cột tứ trụ", "Người ngự lên trên", "Gươm bạc hai bên", "Chầu vua thượng đế"], "cap": "trau", "goiY": "“Gươm bạc hai bên” là hai chiếc ngà trắng muốt.", "giai": "Bốn chân to như bốn cây cột, người quản tượng ngồi trên lưng, hai chiếc ngà trắng như hai thanh gươm bạc. Ngày xưa voi được nuôi trong triều đình để chầu vua: đó là con voi."}, {"ma": "rua", "hoi": "Là con gì?", "do": 1, "cau": ["Trên lợp ngói, dưới có hoa", "Một thằng ló cổ ra", "Bốn thằng rung rinh chạy"], "goiY": "Con vật này mang trên lưng một cái mai cứng.", "giai": "Mai trên lưng có vân như mái ngói, yếm bên dưới có hoa văn. Cái đầu thò ra là “thằng ló cổ ra”, bốn cái chân bò đi là “bốn thằng rung rinh chạy”: đó là con rùa."}, {"ma": "nhen", "hoi": "Là con gì?", "do": 3, "cau": ["Khổng Minh Gia Cát lập bát quái trận đồ", "Đứng giữa dinh cơ chờ các trấn đem mình đến nạp"], "goiY": "Khổng Minh là một quân sư giỏi bày trận. “Trận đồ” ở đây là một tấm lưới mỏng.", "giai": "Gia Cát Khổng Minh là quân sư nổi tiếng giỏi bày trận. Con nhện giăng tơ thành tấm lưới như trận đồ, rồi đứng giữa lưới chờ ruồi muỗi sa vào làm mồi: đó là con nhện."}, {"ma": "ruoi", "hoi": "Là con gì?", "do": 2, "cau": ["Vừa bằng hạt đỗ", "Ăn giỗ cả làng"], "tranh": ["kien"], "goiY": "Con vật này rất nhỏ, biết bay, hay bâu vào mâm cơm.", "giai": "Con ruồi nhỏ chỉ bằng hạt đỗ. Nhà nào làm cỗ, làm giỗ là nó bay đến bâu vào mâm, như đi ăn giỗ khắp cả làng: đó là con ruồi."}, {"ma": "cau", "hoi": "Là cây gì?", "do": 3, "cau": ["Mình rồng đuôi phụng le te", "Mùa đông ấp trứng, mùa hè nở con"], "tranh": ["dua"], "goiY": "Cây này thân cao thẳng, có nhiều khoanh đốt; quả của nó được ăn cùng lá trầu.", "giai": "Thân cây có nhiều khoanh đốt như mình rồng, tàu lá xòe ra như đuôi chim phượng. Buồng hoa được bẹ mo ôm kín như đang ấp trứng, đến mùa thì bẹ tách ra cho buồng quả sai trĩu: đó là cây cau."}, {"ma": "nhan", "hoi": "Là quả gì?", "do": 2, "cau": ["Da cóc mà bọc bột lọc", "Bột lọc mà bọc hòn than"], "cap": "mit", "goiY": "Quả này nhỏ, mọc thành chùm, cùi trắng trong và hạt đen nhánh.", "giai": "Vỏ quả sần sùi màu nâu như da cóc, bên trong là cùi trắng trong như bột lọc, giữa cùi là hạt đen bóng như hòn than: đó là quả nhãn."}, {"ma": "mit", "hoi": "Là quả gì?", "do": 1, "cau": ["Da cóc mà bọc trứng gà", "Bổ ra thơm phức cả nhà muốn ăn"], "cap": "nhan", "tranh": ["thom"], "goiY": "Quả này rất to, mọc ngay trên thân cây, bên trong có nhiều múi vàng.", "giai": "Vỏ quả đầy gai sần như da cóc, bên trong là những múi vàng ươm như lòng đỏ trứng gà. Bổ ra, mùi thơm bay khắp nhà: đó là quả mít."}, {"ma": "ot", "hoi": "Là quả gì?", "do": 2, "cau": ["Trẻ mặc áo xanh", "Già nhuộm thành đỏ", "Ai áo đỏ được đi ăn cỗ", "Ai áo xanh phải ở trong nhà"], "tranh": ["cachua", "tao", "cam"], "goiY": "Quả này nhỏ, ăn rất cay.", "giai": "Quả non màu xanh, khi chín chuyển sang đỏ. Quả chín đỏ được hái xuống làm gia vị cho mâm cơm, mâm cỗ; quả còn xanh thì ở lại trên cây: đó là quả ớt."}, {"ma": "dua", "hoi": "Là quả gì?", "do": 2, "cau": ["Giữa lưng trời có vũng nước trong", "Cá lòng tong lội mãi không tới"], "goiY": "Quả này mọc trên ngọn cây rất cao, bên trong chứa đầy nước ngọt.", "giai": "Quả treo trên ngọn cây cao giữa lưng trời, bên trong có nước trong và ngọt. Cá lòng tong là loài cá nhỏ sống dưới sông, bơi mãi cũng không tới được: đó là quả dừa."}, {"ma": "quat", "hoi": "Là cái gì?", "do": 1, "cau": ["Thân em xưa ở bụi tre", "Mùa đông xếp lại, mùa hè mở ra"], "tranh": ["o"], "goiY": "Ngày xưa chưa có điện, trời nóng người ta dùng nó cho mát.", "giai": "Nan quạt được làm từ tre. Mùa đông trời lạnh, quạt được gấp lại cất đi; mùa hè nóng nực thì mở ra để quạt cho mát: đó là cái quạt giấy."}, {"ma": "butmuc", "hoi": "Là cái gì?", "do": 2, "cau": ["Mình tròn đầu nhọn", "Không phải bò trâu", "Uống nước ao sâu", "Lên cày ruộng cạn"], "goiY": "“Ao sâu” là lọ mực, “ruộng cạn” là trang giấy trắng.", "giai": "Thân bút tròn, ngòi nhọn. Người ta chấm ngòi bút vào lọ mực như đang uống nước ao sâu, rồi viết trên trang giấy như đang cày ruộng: đó là cây bút mực."}, {"ma": "thuoc", "hoi": "Là cái gì?", "do": 1, "cau": ["Đầu đuôi vuông vắn như nhau", "Thân chia nhiều đốt rất mau rất đều", "Tính tình chân thật đáng yêu", "Muốn biết dài ngắn mọi điều có em"], "goiY": "Đồ dùng học tập này có nhiều vạch số, dùng để đo và kẻ đường thẳng.", "giai": "Hai đầu vuông vắn giống nhau, thân chia thành nhiều vạch đều nhau. Muốn biết một vật dài hay ngắn, ta dùng nó để đo: đó là cái thước kẻ."}, {"ma": "phan", "hoi": "Là cái gì?", "do": 1, "cau": ["Da trắng muốt", "Ruột trắng tinh", "Bạn với học sinh", "Thích cọ đầu vào bảng"], "goiY": "Thầy cô dùng nó để viết lên bảng đen.", "giai": "Từ ngoài vào trong đều trắng tinh. Khi viết, đầu của nó cọ lên mặt bảng để lại nét chữ: đó là viên phấn."}, {"ma": "banhchung", "hoi": "Là bánh gì?", "do": 2, "cau": ["Vườn xanh lại đóng khố xanh", "Xung quanh trồng hành, thả lợn vào trong"], "goiY": "Bánh này gói bằng lá dong, nhà nhà thường làm vào dịp Tết.", "giai": "Bên ngoài là lớp lá dong xanh, buộc bằng những sợi lạt xanh. Bên trong có gạo nếp, đỗ xanh, hành và thịt lợn: đó là bánh chưng ngày Tết."}, {"ma": "trang", "hoi": "Là gì?", "do": 2, "cau": ["Bằng cái vung", "Vùng xuống ao", "Đào chẳng thấy", "Lấy chẳng được"], "tranh": ["mattroi"], "goiY": "Đêm rằm, bóng của nó in tròn vành vạnh dưới mặt ao.", "giai": "Mặt trăng tròn như cái vung nồi. Bóng trăng in xuống mặt ao, nhưng đào thì không thấy, lấy tay vớt cũng không được: đó là mặt trăng."}, {"ma": "tsm", "hoi": "Là những gì?", "do": 3, "cau": ["Không sơn mà đỏ", "Không gõ mà kêu", "Không khều mà rụng"], "chon": ["tsm", "tgs", "ltl", "cvm"], "goiY": "Câu đố này có ba lời giải, đều là những thứ ở trên trời.", "giai": "Không ai sơn mà mặt trời vẫn đỏ rực; không ai gõ mà sấm vẫn kêu ầm ầm; không ai khều mà mưa vẫn rơi xuống: đó là mặt trời, sấm và mưa."}, {"ma": "tay", "hoi": "Là gì?", "do": 3, "cau": ["Năm ông cùng ở một nhà", "Tình huynh nghĩa đệ vào ra thuận hòa", "Bốn ông tuổi đã lên ba", "Một ông đã già mới lại lên hai"], "tranh": ["chan"], "goiY": "Hãy đếm số đốt trên mỗi ngón tay của em.", "giai": "Năm ngón tay cùng ở trên một bàn tay. Bốn ngón mỗi ngón có ba đốt, riêng ngón cái to nhất (“đã già”) chỉ có hai đốt: đó là bàn tay."}], "HINH": {"quat": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M42.5 53.6L79.6 41.5A50 50 0 0 0 72.5 27.6L40.9 50.5Z\" fill=\"#ef4444\"/><path d=\"M40.9 50.5L72.5 27.6A50 50 0 0 0 61.4 16.5L38.5 48.1Z\" fill=\"#fbbf24\"/><path d=\"M38.5 48.1L61.4 16.5A50 50 0 0 0 47.5 9.4L35.4 46.5Z\" fill=\"#ef4444\"/><path d=\"M35.4 46.5L47.5 9.4A50 50 0 0 0 32.0 7.0L32.0 46.0Z\" fill=\"#fbbf24\"/><path d=\"M32.0 46.0L32.0 7.0A50 50 0 0 0 16.5 9.4L28.6 46.5Z\" fill=\"#ef4444\"/><path d=\"M28.6 46.5L16.5 9.4A50 50 0 0 0 2.6 16.5L25.5 48.1Z\" fill=\"#fbbf24\"/><path d=\"M25.5 48.1L2.6 16.5A50 50 0 0 0 -8.5 27.6L23.1 50.5Z\" fill=\"#ef4444\"/><path d=\"M23.1 50.5L-8.5 27.6A50 50 0 0 0 -15.6 41.5L21.5 53.6Z\" fill=\"#fbbf24\"/><path d=\"M32 57L77.7 42.2M32 57L70.8 28.8M32 57L60.2 18.2M32 57L46.8 11.3M32 57L32.0 9.0M32 57L17.2 11.3M32 57L3.8 18.2M32 57L-6.8 28.8M32 57L-13.7 42.2\" stroke=\"#92400e\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M79.6 41.5A50 50 0 0 0 -15.6 41.5\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"2.2\"/><circle cx=\"32\" cy=\"57\" r=\"4\" fill=\"#78350f\"/><\/svg>", "mit": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 4c0 5 1 8 3 10\" stroke=\"#5b4a2a\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"32\" cy=\"37\" rx=\"21\" ry=\"25\" fill=\"#a3b73a\" stroke=\"#6b7f1f\" stroke-width=\"2.5\"/><g fill=\"#6b7f1f\"><circle cx=\"29.5\" cy=\"16\" r=\"1.5\"/><circle cx=\"34.5\" cy=\"16\" r=\"1.5\"/><circle cx=\"22\" cy=\"21\" r=\"1.5\"/><circle cx=\"27\" cy=\"21\" r=\"1.5\"/><circle cx=\"32\" cy=\"21\" r=\"1.5\"/><circle cx=\"37\" cy=\"21\" r=\"1.5\"/><circle cx=\"42\" cy=\"21\" r=\"1.5\"/><circle cx=\"19.5\" cy=\"26\" r=\"1.5\"/><circle cx=\"24.5\" cy=\"26\" r=\"1.5\"/><circle cx=\"29.5\" cy=\"26\" r=\"1.5\"/><circle cx=\"34.5\" cy=\"26\" r=\"1.5\"/><circle cx=\"39.5\" cy=\"26\" r=\"1.5\"/><circle cx=\"44.5\" cy=\"26\" r=\"1.5\"/><circle cx=\"17\" cy=\"31\" r=\"1.5\"/><circle cx=\"22\" cy=\"31\" r=\"1.5\"/><circle cx=\"27\" cy=\"31\" r=\"1.5\"/><circle cx=\"32\" cy=\"31\" r=\"1.5\"/><circle cx=\"37\" cy=\"31\" r=\"1.5\"/><circle cx=\"42\" cy=\"31\" r=\"1.5\"/><circle cx=\"47\" cy=\"31\" r=\"1.5\"/><circle cx=\"14.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"19.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"24.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"29.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"34.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"39.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"44.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"49.5\" cy=\"36\" r=\"1.5\"/><circle cx=\"17\" cy=\"41\" r=\"1.5\"/><circle cx=\"22\" cy=\"41\" r=\"1.5\"/><circle cx=\"27\" cy=\"41\" r=\"1.5\"/><circle cx=\"32\" cy=\"41\" r=\"1.5\"/><circle cx=\"37\" cy=\"41\" r=\"1.5\"/><circle cx=\"42\" cy=\"41\" r=\"1.5\"/><circle cx=\"47\" cy=\"41\" r=\"1.5\"/><circle cx=\"19.5\" cy=\"46\" r=\"1.5\"/><circle cx=\"24.5\" cy=\"46\" r=\"1.5\"/><circle cx=\"29.5\" cy=\"46\" r=\"1.5\"/><circle cx=\"34.5\" cy=\"46\" r=\"1.5\"/><circle cx=\"39.5\" cy=\"46\" r=\"1.5\"/><circle cx=\"44.5\" cy=\"46\" r=\"1.5\"/><circle cx=\"22\" cy=\"51\" r=\"1.5\"/><circle cx=\"27\" cy=\"51\" r=\"1.5\"/><circle cx=\"32\" cy=\"51\" r=\"1.5\"/><circle cx=\"37\" cy=\"51\" r=\"1.5\"/><circle cx=\"42\" cy=\"51\" r=\"1.5\"/><circle cx=\"24.5\" cy=\"56\" r=\"1.5\"/><circle cx=\"29.5\" cy=\"56\" r=\"1.5\"/><circle cx=\"34.5\" cy=\"56\" r=\"1.5\"/><circle cx=\"39.5\" cy=\"56\" r=\"1.5\"/><\/g><ellipse cx=\"24\" cy=\"28\" rx=\"5\" ry=\"10\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-20 24 28)\"/><\/svg>", "nhan": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 3v11M32 12 18 22M32 12l14 10M32 13v15\" stroke=\"#7c5a2a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><g fill=\"#c9a36a\" stroke=\"#8b6a3a\" stroke-width=\"2\"><circle cx=\"18\" cy=\"30\" r=\"10\"/><circle cx=\"46\" cy=\"30\" r=\"10\"/><circle cx=\"21\" cy=\"50\" r=\"10\"/><circle cx=\"43\" cy=\"50\" r=\"10\"/><circle cx=\"32\" cy=\"39\" r=\"11\"/><\/g><g fill=\"#fff\" opacity=\".5\"><circle cx=\"14.5\" cy=\"26.5\" r=\"2.6\"/><circle cx=\"42.5\" cy=\"26.5\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"46.5\" r=\"2.6\"/><circle cx=\"39.5\" cy=\"46.5\" r=\"2.6\"/><circle cx=\"28\" cy=\"35\" r=\"3\"/><\/g><\/svg>", "ruoi": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><g fill=\"#dbeafe\" stroke=\"#93c5fd\" stroke-width=\"1.5\" opacity=\".95\"><ellipse cx=\"20\" cy=\"26\" rx=\"15\" ry=\"8\" transform=\"rotate(-28 20 26)\"/><ellipse cx=\"44\" cy=\"26\" rx=\"15\" ry=\"8\" transform=\"rotate(28 44 26)\"/><\/g><path d=\"M26 38l-9 3M26 44l-8 8M38 38l9 3M38 44l8 8M29 52l-4 7M35 52l4 7\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"32\" cy=\"42\" rx=\"9\" ry=\"13\" fill=\"#334155\"/><path d=\"M24 40h16M24 46h16\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"25\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"27.5\" cy=\"23\" r=\"3.6\" fill=\"#dc2626\"/><circle cx=\"36.5\" cy=\"23\" r=\"3.6\" fill=\"#dc2626\"/><\/svg>", "phan": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"4\" y=\"9\" width=\"56\" height=\"40\" rx=\"4\" fill=\"#1f4d3a\" stroke=\"#8b5a2b\" stroke-width=\"4\"/><path d=\"M12 24q5-7 10 0t10 0M12 34h16\" stroke=\"#e2e8f0\" stroke-width=\"2\" fill=\"none\" opacity=\".85\" stroke-linecap=\"round\"/><g transform=\"rotate(-28 42 47)\"><rect x=\"27\" y=\"42\" width=\"30\" height=\"10\" rx=\"5\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><\/g><\/svg>", "banhchung": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"5\" fill=\"#3f8f3a\"/><path d=\"M8 8l48 48M56 8 8 56\" stroke=\"#5fae55\" stroke-width=\"2\" opacity=\".6\"/><path d=\"M25 8v48M39 8v48M8 25h48M8 39h48\" stroke=\"#eadfb4\" stroke-width=\"3.2\"/><rect x=\"8\" y=\"8\" width=\"48\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"#235c22\" stroke-width=\"2.5\"/><\/svg>"}};
+  var DAP = DL.DAP, CAU = DL.CAU, HINH = DL.HINH;
+  var CAP = {
+    de: { ten: 'Dễ', so: 6, nChon: 3, loc: function (c) { return c.do <= 2; } },
+    vua: { ten: 'Vừa', so: 8, nChon: 4, loc: function () { return true; } },
+    kho: { ten: 'Khó', so: 8, nChon: 4, loc: function (c) { return c.do >= 2; } }
+  };
+  function tron(a, r) { r = r || Math.random; for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* Chọn các phương án: Dễ lấy đáp án khác loại, Vừa trộn, Khó lấy cùng loại (kèm câu “anh em” dễ nhầm). Bỏ những đáp án cũng khớp lời đố (tranh). */
+  function phuongAn(c, cap, r) {
+    r = r || Math.random;
+    var n = CAP[cap].nChon;
+    if (c.chon) return tron([c.chon[0]].concat(tron(c.chon.slice(1), r).slice(0, n - 1)), r);
+    var loai = DAP[c.ma][2], cam = [c.ma].concat(c.tranh || []);
+    var cung = [], khac = [];
+    Object.keys(DAP).forEach(function (k) {
+      var l = DAP[k][2];
+      if (l === 'bo3' || cam.indexOf(k) >= 0) return;
+      (l === loai ? cung : khac).push(k);
+    });
+    tron(cung, r); tron(khac, r);
+    var lay = [];
+    if (cap === 'de') {
+      var daLoai = {};
+      khac.forEach(function (k) { if (lay.length < n - 1 && !daLoai[DAP[k][2]]) { daLoai[DAP[k][2]] = 1; lay.push(k); } });
+    } else if (cap === 'vua') {
+      lay = cung.slice(0, 2).concat(khac.slice(0, n - 1 - Math.min(2, cung.length)));
+    } else {
+      if (c.cap && cam.indexOf(c.cap) < 0) { lay.push(c.cap); cung = cung.filter(function (k) { return k !== c.cap; }); }
+      lay = lay.concat(cung.slice(0, n - 1 - lay.length));
+      lay = lay.concat(khac.slice(0, n - 1 - lay.length));
+    }
+    return tron([c.ma].concat(lay.slice(0, n - 1)), r);
+  }
+  function hinh(k) {
+    var h = DAP[k][1];
+    if (h.indexOf('svg:') === 0) return HINH[h.slice(4)];
+    return '<i' + (DAP[k][2] === 'bo3' ? ' class="ba"' : '') + ' aria-hidden="true">' + h + '</i>';
+  }
+
+  var T = KTC.tao({
+    ma: 'cau-do-dan-gian', ten: 'Câu đố dân gian', bieu: '📜', mau: ['#f59e0b', '#84cc16'],
+    huongDan: {
+      mucTieu: 'Đọc lời đố dân gian và chọn hình đúng với sự vật được đố.',
+      cachChoi: 'Đọc kỹ lời đố rồi chạm vào hình đáp án. Chọn sai thì hình mờ đi, em chọn lại. Máy tính: phím 1–4 để chọn, Enter để sang câu tiếp. Câu giải đúng ngay lần đầu, không dùng gợi ý, được thêm vào Bộ sưu tập.',
+      meo: 'Câu hỏi cuối lời đố cho biết loại đáp án (con gì, quả gì, cái gì). Lời đố hay gọi bộ phận bằng tên khác: chân thành “cột”, “sào”; ngà voi thành “gươm bạc”.'
+    },
+    khiThoat: function () { try { speechSynthesis.cancel(); } catch (e) { } }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng ngay', '0'], ['bst', 'Sưu tập', '0/' + CAU.length]]);
+  function soSuuTap() { return T.doc('daGiai', []).filter(function (m) { return CAU.some(function (c) { return c.ma === m; }); }).length; }
+  var st = null;
+  function moBatDau() {
+    st = null; T.san.innerHTML = ''; T.tien(0);
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('bst', soSuuTap() + '/' + CAU.length);
+    T.batDau({
+      moTa: 'Ông bà ta đố nhau bằng những câu có vần, ví von thật tài tình. Em đọc lời đố và chọn hình đúng nhé!',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 3 hình'], ['vua', 'Vừa · 4 hình'], ['kho', 'Khó · 4 hình cùng loại']] }],
+      kyLuc: function (c) {
+        var k = T.doc('kyLuc', {})[c.cap];
+        return '📜 Bộ sưu tập: ' + soSuuTap() + '/' + CAU.length + ' câu đố' + (k != null ? ' · 🏆 cấp ' + CAP[c.cap].ten + ': đúng ngay ' + k + '/' + CAP[c.cap].so : '');
+      },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  /* Ưu tiên câu chưa gặp; gặp hết thì xoay vòng lại */
+  function chonCau(cap) {
+    var C = CAP[cap], tap = CAU.filter(C.loc), daGap = T.doc('daGap', []);
+    var moi = tron(tap.filter(function (c) { return daGap.indexOf(c.ma) < 0; })), cu = tron(tap.filter(function (c) { return daGap.indexOf(c.ma) >= 0; }));
+    var ds = moi.concat(cu).slice(0, C.so);
+    var gap = daGap.concat(ds.map(function (c) { return c.ma; }).filter(function (m) { return daGap.indexOf(m) < 0; }));
+    if (CAU.every(function (c) { return gap.indexOf(c.ma) >= 0; })) gap = [];
+    T.luu('daGap', gap);
+    return tron(ds);
+  }
+  function batDauLuot(cap) {
+    st = { cap: cap, C: CAP[cap], ds: chonCau(cap), i: -1, dungNgay: 0, moi: 0, goiY: 0 };
+    T.dat('dung', '0');
+    cauTiep();
+  }
+  function cauTiep() {
+    try { speechSynthesis.cancel(); } catch (e) { }
+    st.i++;
+    if (st.i >= st.ds.length) { ketThuc(); return; }
+    var c = st.ds[st.i];
+    st.q = { c: c, chon: phuongAn(c, st.cap), sai: 0, goiY: false, xong: false };
+    T.dat('cau', (st.i + 1) + '/' + st.ds.length); T.tien(st.i / st.ds.length);
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    T.san.innerHTML = '<div class="cd"><div class="cd-giay"><span class="cd-so">📜 Câu đố số ' + (st.i + 1) + '</span>'
+      + '<button type="button" class="cd-nghe" id="cdNghe" hidden>🔊 Nghe</button>'
+      + '<p class="cd-loi">' + c.cau.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</p>'
+      + '<p class="cd-hoi">' + c.hoi + '</p></div>'
+      + '<div class="cd-chon' + (st.q.chon.length === 3 ? ' ba' : '') + '" id="cdChon">' + st.q.chon.map(function (k, i) {
+        return '<button type="button" data-k="' + k + '"><b>' + (i + 1) + '</b>' + hinh(k) + '<span>' + DAP[k][0] + '</span></button>';
+      }).join('') + '</div>'
+      + '<div class="cd-tb" id="cdTb" aria-live="polite">Đọc kỹ lời đố rồi chọn hình đúng nhé!</div>'
+      + '<div class="cd-dk"><button type="button" class="ktc-nut cam" id="cdGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="cdTiep" hidden>' + (st.i + 1 < st.ds.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('cdChon').onclick = function (e) { var b = e.target.closest('button[data-k]'); if (b) chon(b); };
+    document.getElementById('cdTiep').onclick = cauTiep;
+    document.getElementById('cdNghe').onclick = docLoi;
+    T.ganGoiY(document.getElementById('cdGoiY'), goiY);
+    hienNutNghe();
+  }
+  function chon(b) {
+    var q = st.q; if (!q || q.xong || b.disabled) return;
+    var k = b.getAttribute('data-k'), tb = document.getElementById('cdTb');
+    if (k !== q.c.ma) {
+      q.sai++; b.classList.add('sai'); b.disabled = true; T.am('sai'); T.rung(b);
+      tb.innerHTML = '<b class="no">Chưa đúng rồi.</b> ' + DAP[k][0] + ' không khớp với lời đố. Đọc lại từng dòng và chọn lại nhé!';
+      return;
+    }
+    q.xong = true; b.classList.add('dung'); T.am('dung');
+    var ngay = !q.sai && !q.goiY, moiThem = false;
+    if (ngay) {
+      st.dungNgay++; T.dat('dung', String(st.dungNgay));
+      var ds = T.doc('daGiai', []);
+      if (ds.indexOf(q.c.ma) < 0) { ds.push(q.c.ma); T.luu('daGiai', ds); st.moi++; moiThem = true; T.am('sao'); }
+      T.dat('bst', soSuuTap() + '/' + CAU.length);
+      var r = b.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 16);
+    }
+    document.querySelectorAll('#cdChon button').forEach(function (x) { x.disabled = true; if (x !== b && !x.classList.contains('sai')) x.classList.add('mo'); });
+    tb.innerHTML = (ngay ? '<b class="ok">✔ Giỏi quá!</b> ' : '<b class="ok">✔ Đúng rồi:</b> ') + '<b>' + DAP[q.c.ma][0] + '</b>.'
+      + (moiThem ? ' 📜 Câu đố này đã vào bộ sưu tập của em!' : '') + '<br><b>Vì sao?</b> ' + q.c.giai;
+    document.getElementById('cdGoiY').hidden = true;
+    var t = document.getElementById('cdTiep'); t.hidden = false; t.focus({ preventScroll: true });
+  }
+  /* Gợi ý: giải thích một hình ảnh trong lời đố và bỏ bớt một đáp án sai */
+  function goiY() {
+    var q = st && st.q; if (!q || q.xong) return false;
+    var con = [].slice.call(document.querySelectorAll('#cdChon button')).filter(function (b) { return !b.disabled && b.getAttribute('data-k') !== q.c.ma; });
+    if (q.goiY && con.length <= 1) return false;
+    var bo = '';
+    if (con.length > 1) { var b = con[Math.floor(Math.random() * con.length)]; b.disabled = true; b.classList.add('mo'); bo = ' Đã bỏ bớt <b>' + DAP[b.getAttribute('data-k')][0] + '</b>.'; }
+    if (!q.goiY) st.goiY++;
+    q.goiY = true;
+    document.getElementById('cdTb').innerHTML = '💡 ' + q.c.goiY + bo;
+    return true;
+  }
+  /* Đọc lời đố bằng giọng tiếng Việt của máy (chỉ hiện nút khi máy có giọng tiếng Việt) */
+  function giongViet() { try { return speechSynthesis.getVoices().filter(function (v) { return /^vi/i.test(v.lang); })[0] || null; } catch (e) { return null; } }
+  function hienNutNghe() { var b = document.getElementById('cdNghe'); if (b) b.hidden = !giongViet(); }
+  try { speechSynthesis.addEventListener('voiceschanged', hienNutNghe); } catch (e) { }
+  function docLoi() {
+    var q = st && st.q, v = giongViet(); if (!q || !v) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(q.c.cau.join('. ') + '. ' + q.c.hoi);
+      u.lang = v.lang; u.voice = v; u.rate = .9; speechSynthesis.speak(u);
+    } catch (e) { }
+  }
+  document.addEventListener('keydown', function (e) {
+    var q = st && st.q;
+    if (!q || e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('ktcPhu').hidden || !document.getElementById('cdChon')) return;
+    if (/^[1-4]$/.test(e.key) && !q.xong) {
+      var b = document.querySelectorAll('#cdChon button')[Number(e.key) - 1];
+      if (b) { e.preventDefault(); chon(b); }
+    } else if (e.key === 'Enter' && q.xong && document.activeElement !== document.getElementById('cdTiep')) { e.preventDefault(); cauTiep(); }
+  });
+  function ketThuc() {
+    T.tien(1);
+    var n = st.ds.length, d = st.dungNgay, saiN = n - d, cap = st.cap, kl = T.doc('kyLuc', {}), moi = '';
+    var sao = saiN <= 1 ? 3 : saiN <= 3 ? 2 : d * 2 >= n ? 1 : 0;
+    if (kl[cap] == null || d > kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = d; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Nhà giải đố tài ba!' : sao ? 'Hoàn thành!' : 'Cố gắng thêm nhé!',
+      dong: ['Cấp ' + st.C.ten + ' · đúng ngay lần đầu <b>' + d + '/' + n + '</b> câu' + (st.goiY ? ' · ' + st.goiY + ' lần gợi ý' : ''),
+        '📜 Bộ sưu tập: <b>' + soSuuTap() + '/' + CAU.length + '</b> câu đố' + (st.moi ? ' (thêm ' + st.moi + ' câu mới)' : ''),
+        sao < 3 ? 'Chỉ sai tối đa 1 câu để được 3 sao.' : 'Em đọc lời đố thật tinh!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

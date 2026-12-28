@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bậc thầy ghi nhớ – Đèn nhạc 40 màn, nhớ dãy số | Góc Học Tập</title>
+<meta name="description" content="Chơi Bậc thầy ghi nhớ miễn phí: lặp lại chuỗi đèn nhạc qua 40 màn, chế độ Vô tận, nhớ dãy số xuôi – ngược và sáng tác tự do. Luyện trí nhớ cho bé.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bậc thầy ghi nhớ – Đèn nhạc 40 màn, nhớ dãy số | Góc Học Tập">
+<meta property="og:description" content="Lặp lại chuỗi đèn phát sáng và nốt nhạc qua 40 màn, hoặc nhớ dãy số rồi nhập lại xuôi, ngược để lập kỷ lục.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+:root{
+  --sky1:#060d24; --sky2:#0e2354; --ink:#ffffff; --muted:#9eb9e8;
+  --blue1:#3d8bff; --blue2:#1a56d0; --blue3:#0c3285;
+  --yel1:#ffe15a; --yel2:#f6b512; --yel3:#c27e00;
+  --green1:#2fb45a; --green2:#1c883e;
+  --red1:#ff4d61; --red2:#d41e33;
+  --org1:#ff8a34; --org2:#d95b05;
+  --pur1:#a769ff; --pur2:#7230d4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%;height:auto;margin:0}
+body{
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(90% 70% at 50% 30%,var(--sky2),var(--sky1) 85%) fixed;
+  background-color:var(--sky1);
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;-webkit-user-select:none;
+  overflow-x:hidden;
+}
+.scene{position:fixed;inset:0;pointer-events:none;z-index:0}
+.scene::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 50% 50%,rgba(61,139,255,.08) 0%,transparent 70%),
+  linear-gradient(115deg,transparent 40%,rgba(120,180,255,.05) 40% 52%,transparent 52%)}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:12px 14px 28px;min-height:100%;display:flex;flex-direction:column;align-items:center}
+.disp{font-family:"Baloo 2",sans-serif;font-weight:800}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--yel1);outline-offset:2px}
+.hidden{display:none!important}
+
+/* Nút 3D */
+.g3{border:2px solid rgba(255,255,255,.32);background:linear-gradient(180deg,var(--blue1),var(--blue2));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),
+    0 5px 0 var(--blue3),0 10px 18px -6px rgba(0,0,0,.6);
+  color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s;
+  display:inline-flex;align-items:center;justify-content:center}
+.g3:not(:disabled):active{transform:translateY(4px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2),
+    0 1px 0 var(--blue3),0 4px 8px -4px rgba(0,0,0,.6)}
+.g3.yel{background:linear-gradient(180deg,var(--yel1),var(--yel2));color:#0f2e72;
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--yel3),0 10px 18px -6px rgba(0,0,0,.6)}
+.g3.yel:not(:disabled):active{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 var(--yel3)}
+.g3.green{background:linear-gradient(180deg,#3bd96c,#25a850);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 5px 0 #156d32,0 10px 18px -6px rgba(0,0,0,.6)}
+.g3.green:not(:disabled):active{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 1px 0 #156d32}
+
+.title-txt{color:#fff;-webkit-text-stroke:1.5px #0d2a6b;paint-order:stroke fill;
+  text-shadow:0 3px 0 #0d2a6b,0 6px 14px rgba(0,0,0,.45)}
+
+/* Top bar */
+.top-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.btn-tron{width:46px;height:46px;border-radius:50%;font-size:20px;flex:none}
+.btn-tron svg{width:22px;height:22px}
+.thong-tin-dau{text-align:center;flex:1;min-width:0}
+.thong-tin-dau h1{font-size:clamp(22px,6vw,32px);margin:0;line-height:1.1}
+
+/* Chuyển chế độ */
+.thanh-che-do{display:flex;gap:6px;background:rgba(8,20,55,.75);padding:4px;border-radius:24px;
+  border:1.5px solid rgba(110,165,255,.25);box-shadow:0 6px 16px rgba(0,0,0,.4);margin-bottom:14px;max-width:100%;overflow-x:auto}
+.btn-cd{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:800;color:var(--muted);
+  white-space:nowrap;transition:all .15s}
+.btn-cd.dang-chon{background:linear-gradient(180deg,var(--yel1),var(--yel2));color:#0b2052;
+  box-shadow:0 4px 12px rgba(246,181,18,.45)}
+
+/* Bảng thông số trận đấu */
+.bang-chi-so{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;width:100%}
+.the-so{background:rgba(12,32,82,.65);border:1.5px solid rgba(110,165,255,.28);
+  padding:6px 16px;border-radius:18px;text-align:center;min-width:85px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.the-so small{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.the-so b{font-size:22px;color:var(--yel1);font-family:"Baloo 2",sans-serif;line-height:1.1}
+
+/* ========== BÀN ĐÈN NHẠC TRÒN ========== */
+.dia-simon-wrap{position:relative;width:min(90vw,360px);aspect-ratio:1;margin:4px auto 14px}
+.dia-simon{
+  position:relative;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#152042,#080f26 80%);
+  border:8px solid #0a1738;
+  box-shadow:inset 0 4px 12px rgba(0,0,0,.7),0 16px 36px -8px rgba(0,0,0,.8),0 0 24px rgba(61,139,255,.2);
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;padding:16px;
+  transition:all .2s;
+}
+.dia-simon.che-do-6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px;padding:12px}
+
+/* Phím đèn màu */
+.phim-den{
+  position:relative;border-radius:24px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:transform .08s,filter .1s,box-shadow .15s;
+  box-shadow:inset 0 3px 6px rgba(255,255,255,.4),inset 0 -4px 10px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.5);
+}
+.phim-den:active{transform:scale(.95)}
+.phim-den span{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,.6);opacity:.85;pointer-events:none}
+.phim-den small{font-size:11px;color:rgba(255,255,255,.8);font-weight:700;margin-top:2px;pointer-events:none}
+
+/* Màu các phím */
+.phim-xanh-la{background:radial-gradient(circle at 35% 35%,#48e078,#1c883e);border:3px solid #14692e}
+.phim-do{background:radial-gradient(circle at 35% 35%,#ff6678,#d41e33);border:3px solid #9c0f1f}
+.phim-vang{background:radial-gradient(circle at 35% 35%,#ffe566,#d69200);border:3px solid #996800}
+.phim-xanh-lam{background:radial-gradient(circle at 35% 35%,#5ca3ff,#1a56d0);border:3px solid #0e3d9e}
+.phim-cam{background:radial-gradient(circle at 35% 35%,#ffa55c,#d95b05);border:3px solid #9c3e00}
+.phim-tim{background:radial-gradient(circle at 35% 35%,#ba85ff,#7230d4);border:3px solid #4f1d9e}
+
+/* Khi phím sáng rực rỡ */
+.phim-den.sang{
+  transform:scale(1.03);filter:brightness(1.55);
+}
+.phim-xanh-la.sang{box-shadow:0 0 30px #48e078,inset 0 0 16px #fff}
+.phim-do.sang{box-shadow:0 0 30px #ff4d61,inset 0 0 16px #fff}
+.phim-vang.sang{box-shadow:0 0 30px #ffe15a,inset 0 0 16px #fff}
+.phim-xanh-lam.sang{box-shadow:0 0 30px #3d8bff,inset 0 0 16px #fff}
+.phim-cam.sang{box-shadow:0 0 30px #ff8a34,inset 0 0 16px #fff}
+.phim-tim.sang{box-shadow:0 0 30px #a769ff,inset 0 0 16px #fff}
+
+/* Tâm console tròn (Màn hình trạng thái điện tử) */
+.tam-console{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:125px;height:125px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,#1a2854,#060e26 80%);
+  border:6px solid #091536;
+  box-shadow:0 0 20px rgba(0,0,0,.8),inset 0 2px 8px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:8px;z-index:5;pointer-events:none;
+}
+.tam-console .den-trang-thai{width:10px;height:10px;border-radius:50%;background:#555;
+  margin-bottom:4px;box-shadow:0 0 6px rgba(0,0,0,.5);transition:all .2s}
+.tam-console .den-trang-thai.may-phat{background:#ff4d61;box-shadow:0 0 10px #ff4d61}
+.tam-console .den-trang-thai.nguoi-choi{background:#2fb45a;box-shadow:0 0 10px #2fb45a}
+.tam-console b{font-size:12px;font-weight:800;color:#fff;line-height:1.2}
+.tam-console small{font-size:10px;color:var(--yel1);font-weight:700;margin-top:2px}
+
+/* Thông điệp hướng dẫn */
+.thong-diep{
+  font-size:15px;font-weight:800;color:#fff;text-align:center;min-height:26px;
+  display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:12px;
+  background:rgba(12,32,82,.6);padding:6px 18px;border-radius:20px;border:1.5px solid rgba(110,165,255,.25)
+}
+.thong-diep.may{color:#ff8594;border-color:rgba(255,77,97,.4)}
+.thong-diep.nguoi{color:#5cf28d;border-color:rgba(47,180,90,.4)}
+.thong-diep.thang{color:var(--yel1);border-color:var(--yel1);animation:popMsg .3s ease}
+@keyframes popMsg{0%{transform:scale(.9)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* Thanh điều khiển nút chính */
+.thanh-nut-chinh{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.btn-choi{padding:12px 28px;border-radius:22px;font-size:16px;font-weight:800;gap:8px}
+
+/* Danh sách 40 màn chơi (Chế độ Vượt Ải) */
+.khung-vuot-ai{width:100%;max-width:540px;margin-top:14px;background:rgba(10,24,62,.6);
+  border:2px solid rgba(110,165,255,.25);border-radius:24px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.khung-vuot-ai h2{font-size:18px;margin:0 0 10px;text-align:center;color:#fff}
+.luoi-ai{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (min-width:480px){.luoi-ai{grid-template-columns:repeat(8,1fr);gap:10px}}
+.the-ai{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(15,40,105,.65);border:2px solid rgba(122,166,240,.3);color:#fff;font-size:14px;font-weight:800;
+  transition:all .12s}
+.the-ai:active{transform:scale(.92)}
+.the-ai.dang-choi{border-color:var(--yel1);box-shadow:0 0 12px rgba(255,225,90,.4);background:rgba(40,80,180,.8)}
+.the-ai.da-qua{border-color:var(--green1);background:rgba(28,136,62,.45)}
+.the-ai small{font-size:10px;color:var(--yel1);margin-top:2px}
+
+/* Phím đàn tự do (Chế độ Piano) */
+.huong-dan-piano{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* Modal chúc mừng */
+.modal-overlay{position:fixed;inset:0;background:rgba(3,10,26,.8);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+.modal-overlay.hien{display:flex}
+.modal-hop{width:100%;max-width:340px;border-radius:26px;padding:26px 20px 22px;text-align:center;
+  background:linear-gradient(180deg,#1a4498,#0d2564);
+  border:2.5px solid rgba(110,170,255,.45);box-shadow:0 24px 48px -12px rgba(0,0,0,.85);
+  animation:popIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-bieu{font-size:52px;line-height:1;margin-bottom:8px}
+.modal-hop h2{margin:0 0 6px;font-size:24px;color:#fff}
+.modal-hop p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.modal-nut{display:grid;gap:9px}
+.modal-nut button{border-radius:16px;padding:12px 16px;font-size:15px;font-weight:800}
+
+#phaoHoa{position:fixed;inset:0;pointer-events:none;z-index:25}
+
+/* ========== CHẾ ĐỘ NHỚ DÃY SỐ ========== */
+.khung-so{width:min(92vw,380px);margin:4px auto 14px}
+.chieu-so{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(8,20,55,.75);padding:4px;border-radius:18px;
+  border:1.5px solid rgba(110,165,255,.25);margin-bottom:10px}
+.btn-chieu{padding:9px 8px;border-radius:14px;font-size:14px;font-weight:800;color:var(--muted);transition:all .15s}
+.btn-chieu.dang-chon{background:linear-gradient(180deg,var(--blue1),var(--blue2));color:#fff;box-shadow:0 4px 12px rgba(61,139,255,.4)}
+.man-so{height:156px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#152a5c,#070f2a 80%);border:6px solid #0a1738;
+  box-shadow:inset 0 4px 14px rgba(0,0,0,.7),0 12px 28px -8px rgba(0,0,0,.8),0 0 24px rgba(61,139,255,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;padding:8px}
+.so-lon{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:84px;line-height:1;min-height:84px;color:var(--yel1);
+  text-shadow:0 0 24px rgba(255,225,90,.55);display:flex;align-items:center;justify-content:center;text-align:center}
+.so-lon.hien{animation:soHien .25s cubic-bezier(.34,1.56,.64,1)}
+@keyframes soHien{from{transform:scale(.45);opacity:0}to{transform:scale(1);opacity:1}}
+.so-lon.chu{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:17px;min-height:0;color:#dbe7ff;text-shadow:none;line-height:1.45;padding:0 8px}
+.so-lon.chu b{color:var(--yel1)}
+.hang-o{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.o-so{width:30px;height:38px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.07);
+  border:2px solid rgba(122,166,240,.32);font:800 22px/1 "Baloo 2",sans-serif;color:#fff;transition:all .15s}
+.o-so.da-hien{background:rgba(255,225,90,.22);border-color:rgba(255,225,90,.6)}
+.o-so.dang{border-color:var(--yel1);box-shadow:0 0 10px rgba(255,225,90,.45)}
+.o-so.dung{background:rgba(47,180,90,.38);border-color:#2fb45a}
+.o-so.sai{background:rgba(255,77,97,.32);border-color:#ff4d61}
+.ban-phim-so{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.ban-phim-so button{min-height:54px;border-radius:16px;font:800 26px/1 "Baloo 2",sans-serif}
+.ban-phim-so button.nho{font-size:20px}
+.ban-phim-so button:disabled{opacity:.42;cursor:not-allowed}
+@media (max-width:560px){
+  .thanh-che-do{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:20px}
+  .btn-cd{padding:8px 6px;font-size:12.5px}
+}
+@media (max-width:380px){.o-so{width:26px;height:34px;font-size:19px}.ban-phim-so button{min-height:50px}}
+
+/* Tinh chỉnh bàn đèn phát quang & âm nhạc */
+.top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.simon-board {
+  border-radius: 50%;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.65), 0 0 40px rgba(59,130,246,0.2) !important;
+  padding: 14px;
+}
+.simon-btn {
+  transition: all 0.15s cubic-bezier(0.16,1,0.3,1);
+  cursor: pointer;
+}
+.simon-btn:active, .simon-btn.lit {
+  filter: brightness(1.6) drop-shadow(0 0 25px currentColor) !important;
+  transform: scale(0.97) !important;
+}
+@media (max-width: 480px) {
+  .wrap { padding: 8px 10px 24px; }
+}
+
+
+.phim-den {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.12s ease, box-shadow 0.18s ease !important;
+}
+.phim-den:active {
+  transform: scale(0.92) !important;
+}
+.phim-den.sang {
+  transform: scale(1.06) !important;
+  filter: brightness(1.65) !important;
+  box-shadow: 0 0 45px rgba(255,255,255,0.9), inset 0 0 25px #fff !important;
+  z-index: 5;
+}
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/den-nhac">
+  <meta property="og:url" content="https://gochoctap.vn/den-nhac">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Bậc thầy ghi nhớ", "description": "Chơi Bậc thầy ghi nhớ miễn phí: lặp lại chuỗi đèn nhạc qua 40 màn, chế độ Vô tận, nhớ dãy số xuôi – ngược và sáng tác tự do. Luyện trí nhớ cho bé.", "url": "https://gochoctap.vn/den-nhac", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Bậc thầy ghi nhớ", "item": "https://gochoctap.vn/den-nhac"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="scene"></div>
+<canvas id="phaoHoa"></canvas>
+
+<main class="wrap">
+  <!-- Thanh trên -->
+  <div class="top-bar">
+    <button class="g3 btn-tron" id="btnThoat" aria-label="Quay lại">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="thong-tin-dau">
+      <h1 class="disp title-txt">Bậc thầy ghi nhớ</h1>
+    
+    <button id="btnMoHuongDan" class="btn-huong-dan-chung" title="Hướng dẫn cách chơi" aria-label="Hướng dẫn cách chơi">
+  <svg class="icon-help" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+  <span class="btn-text-hd">Luật chơi</span>
+</button>
+  </div>
+    <button class="g3 btn-tron" id="btnAmThanh" aria-label="Bật/Tắt âm thanh">
+      <span id="bieuAmThanh">🔊</span>
+    </button>
+  </div>
+
+  <!-- Chọn chế độ chơi -->
+  <div class="thanh-che-do" id="thanhCheDo">
+    <button class="btn-cd dang-chon" data-mode="classic">🎮 Vô tận (Kỷ lục)</button>
+    <button class="btn-cd" data-mode="campaign">🏆 Vượt ải (40 màn)</button>
+    <button class="btn-cd" data-mode="so">🔢 Nhớ dãy số</button>
+    <button class="btn-cd" data-mode="piano">🎹 Sáng tác tự do</button>
+  </div>
+
+  <!-- Bảng điểm số -->
+  <div class="bang-chi-so">
+    <div class="the-so" id="theVong">
+      <small id="nhanVong">Vòng</small>
+      <b id="soVong">0</b>
+    </div>
+    <div class="the-so">
+      <small id="nhanKyLuc">Kỷ lục</small>
+      <b id="soKyLuc">0</b>
+    </div>
+    <div class="the-so" id="theTocDo">
+      <small id="nhanTocDo">Tốc độ</small>
+      <b id="soTocDo" style="color:#5cf28d">1x</b>
+    </div>
+  </div>
+
+  <!-- Hộp thông điệp chỉ dẫn -->
+  <div class="thong-diep" id="thongDiep">
+    <span>Bấm "BẮT ĐẦU" để thử thách trí nhớ!</span>
+  </div>
+
+  <!-- ========== BÀN PHÍM ĐÈN TRÒN ========== -->
+  <div class="dia-simon-wrap">
+    <div class="dia-simon" id="diaSimon">
+      <!-- 4 Phím cơ bản (Đỏ, Lam, Vàng, Lục) -->
+      <button class="phim-den phim-xanh-la" data-color="0" aria-label="Đèn Xanh lá">
+        <span>XANH LÁ</span>
+        <small>[W / ↑]</small>
+      </button>
+      <button class="phim-den phim-do" data-color="1" aria-label="Đèn Đỏ">
+        <span>ĐỎ</span>
+        <small>[D / →]</small>
+      </button>
+      <button class="phim-den phim-vang" data-color="2" aria-label="Đèn Vàng">
+        <span>VÀNG</span>
+        <small>[S / ↓]</small>
+      </button>
+      <button class="phim-den phim-xanh-lam" data-color="3" aria-label="Đèn Xanh lam">
+        <span>XANH LAM</span>
+        <small>[A / ←]</small>
+      </button>
+
+      <!-- 2 Phím phụ cho chế độ Khó (Cam, Tím) -->
+      <button class="phim-den phim-cam hidden" data-color="4" aria-label="Đèn Cam">
+        <span>CAM</span>
+        <small>[5]</small>
+      </button>
+      <button class="phim-den phim-tim hidden" data-color="5" aria-label="Đèn Tím">
+        <span>TÍM</span>
+        <small>[6]</small>
+      </button>
+
+      <!-- Tâm điều khiển -->
+      <div class="tam-console">
+        <div class="den-trang-thai" id="denTrangThai"></div>
+        <b id="tamTrangThai">SẴN SÀNG</b>
+        <small id="tamPhu">TRÍ NHỚ</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CHẾ ĐỘ NHỚ DÃY SỐ ========== -->
+  <div class="khung-so hidden" id="khungSo">
+    <div class="chieu-so" role="group" aria-label="Chiều nhập dãy số">
+      <button class="btn-chieu dang-chon" data-chieu="xuoi" aria-pressed="true">➡️ Nhập xuôi</button>
+      <button class="btn-chieu" data-chieu="nguoc" aria-pressed="false">⬅️ Nhập ngược</button>
+    </div>
+    <div class="man-so" aria-live="polite">
+      <div class="so-lon chu" id="soLon"></div>
+      <div class="hang-o" id="hangO"></div>
+    </div>
+    <div class="ban-phim-so" id="banPhimSo">
+      <button class="g3" data-so="1">1</button><button class="g3" data-so="2">2</button><button class="g3" data-so="3">3</button>
+      <button class="g3" data-so="4">4</button><button class="g3" data-so="5">5</button><button class="g3" data-so="6">6</button>
+      <button class="g3" data-so="7">7</button><button class="g3" data-so="8">8</button><button class="g3" data-so="9">9</button>
+      <button class="g3 yel nho" data-so="xoa" aria-label="Xoá số vừa nhập">⌫</button><button class="g3" data-so="0">0</button>
+      <button class="g3 green nho" data-so="ok" aria-label="Kiểm tra">✓</button>
+    </div>
+  </div>
+
+  <!-- Nút Bắt đầu / Chơi lại -->
+  <div class="thanh-nut-chinh">
+    <button class="g3 yel btn-choi" id="btnBatDau">
+      <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>BẮT ĐẦU</span>
+    </button>
+  </div>
+
+  <!-- Bảng chọn màn chơi cho Chế độ Vượt Ải -->
+  <div class="khung-vuot-ai hidden" id="khungVuotAi">
+    <h2>🏆 40 MÀN THỬ THÁCH TRÍ NHỚ</h2>
+    <div class="luoi-ai" id="luoiAi"></div>
+  </div>
+
+  <!-- Lời nhắc chế độ Piano -->
+  <p class="huong-dan-piano hidden" id="huongDanPiano">
+    🎵 Hãy tự do bấm các phím đèn để thưởng thức những giai điệu âm thanh du dương!
+  </p>
+</main>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Bậc thầy ghi nhớ">
+  <span class="game-seo-guide__badge">Trí nhớ Chuỗi &amp; Âm thanh · Trẻ em (5–12 tuổi)</span>
+  <h2>Bậc thầy ghi nhớ – Đèn nhạc 40 màn và nhớ dãy số cho bé</h2>
+  <p>Bậc thầy ghi nhớ là trò chơi rèn trí nhớ chuỗi trình tự kết hợp ánh sáng, cao độ âm nhạc và các chữ số. Phù hợp cho trẻ từ 5 tuổi đến học sinh tiểu học luyện thính giác, phản xạ ghi nhớ tuần tự và khả năng tập trung cao độ.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Mỗi lượt, bàn đèn lần lượt nhấp nháy từng phím màu kèm nốt nhạc tương ứng. Bé lắng nghe, quan sát kỹ thứ tự phát sáng rồi bấm lặp lại chính xác chuỗi đó mà không được nhầm bất kỳ bước nào.</p>
+  <ul>
+    <li><strong>4 chế độ chơi:</strong> Chọn chế độ <strong>Vô tận (Kỷ lục)</strong> để nối chuỗi dài dần không giới hạn; chế độ <strong>Vượt ải (40 màn)</strong> nâng dần độ dài chuỗi và mở rộng từ 4 phím đèn (Xanh lá, Đỏ, Vàng, Xanh lam) lên <strong>6 phím đèn</strong> (thêm Cam, Tím); chế độ <strong>Nhớ dãy số</strong> và chế độ <strong>Sáng tác tự do</strong> như đàn piano mini.</li>
+    <li><strong>Nhớ dãy số:</strong> các chữ số hiện lần lượt từng số một. Bé nhập lại bằng bàn phím số theo thứ tự <strong>xuôi</strong> (như đã thấy) hoặc <strong>ngược</strong> (từ số cuối về số đầu). Dãy bắt đầu từ 3 số, làm đúng thì dài thêm một số; mỗi độ dài có 2 cơ hội.</li>
+    <li><strong>Điều khiển trực quan:</strong> Chạm trực tiếp vào từng phím đèn trên màn hình để phát sáng và âm thanh; thanh đầu trang có nút bật/tắt âm thanh và hướng dẫn luật chơi.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Khi bước sang các màn dài hoặc bàn 6 phím màu, đừng chỉ nhìn màu mắt rời rạc. Hãy quy ước nhẩm chuỗi thành số thứ tự ngắn (ví dụ 1–Xanh lá, 2–Đỏ, 3–Vàng, 4–Xanh lam) kết hợp tách thành từng cụm 3–4 nốt như một câu hát ngắn sẽ giúp nhớ lâu gấp đôi.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Kết hợp đồng thời hai kênh ghi nhớ thị giác (màu sắc, vị trí) và thính giác (giai điệu nốt nhạc), giúp phát triển trí nhớ tuần tự và khả năng nghe phân biệt âm thanh.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Nếu tắt âm thanh thì bé có chơi được không?</strong> Được; đèn phím vẫn nhấp nháy phát sáng rõ ràng nên bé hoàn toàn có thể ghi nhớ bằng mắt ở nơi cần yên tĩnh.</p>
+  <p><strong>Nhập xuôi và nhập ngược khác nhau thế nào?</strong> Nhập xuôi chỉ cần nhớ đúng thứ tự đã thấy; nhập ngược buộc bé vừa giữ dãy số trong đầu vừa đảo thứ tự, nên khó hơn và rèn trí nhớ làm việc tốt hơn. Kỷ lục của hai chiều được lưu riêng.</p>
+  <p><strong>Chế độ Vượt ải và Vô tận khác nhau thế nào?</strong> Vượt ải gồm 40 màn mục tiêu rõ ràng (có màn nâng lên 6 đèn màu), còn Vô tận kéo dài mãi tới khi bấm sai để lập kỷ lục.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/lat-the">Lật Thẻ Trí Nhớ</a>
+    <a href="/nho-o-mau">Ghi Nhớ Lưới</a>
+    <a href="/vat-bien-mat">Thứ Gì Biến Mất?</a>
+    <a href="/nho-duong-di">Ghi Nhớ Đường Đi</a>
+  </div>
+</section>
+
+<!-- Modal kết thúc / Vượt ải -->
+<div class="modal-overlay" id="modalThanhCong">
+  <div class="modal-hop">
+    <div class="modal-bieu" id="modalBieu">🏆</div>
+    <h2 class="disp" id="modalTieuDe">Tuyệt vời!</h2>
+    <p id="modalNoiDung">Bạn đã đạt kỷ lục mới!</p>
+    <div class="modal-nut">
+      <button class="g3 green" id="btnModalTiep">Chơi tiếp</button>
+      <button class="g3 yel" id="btnModalDong">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===================================================================
+     ÂM THANH BẰNG WEB AUDIO API (TẦN SỐ NỐT NHẠC CÁC PHÍM ĐÈN)
+     =================================================================== */
+  var actx = null;
+  var amThanhBat = true;
+
+  /* Tần số nốt nhạc:
+     0: Xanh lá (E3 - 164.81 Hz)
+     1: Đỏ (E4 - 329.63 Hz)
+     2: Vàng (C#4 - 277.18 Hz)
+     3: Xanh lam (A4 - 440.00 Hz)
+     4: Cam (F#4 - 369.99 Hz)
+     5: Tím (C5 - 523.25 Hz)
+  */
+  var TAN_SO = [164.81, 329.63, 277.18, 440.00, 369.99, 523.25];
+
+  function phatAmPhim(colorIdx, durationSec) {
+    if (!amThanhBat) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var dur = durationSec || 0.35;
+      var osc = actx.createOscillator();
+      var gain = actx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(TAN_SO[colorIdx] || 440, actx.currentTime);
+
+      gain.gain.setValueAtTime(0.35, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+
+      osc.connect(gain);
+      gain.connect(actx.destination);
+
+      osc.start();
+      osc.stop(actx.currentTime + dur);
+    } catch(e){}
+  }
+
+  /* Mỗi chữ số một nốt (thang ngũ cung Đô trưởng) cho chế độ Nhớ dãy số */
+  var TAN_SO_SO = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+  function phatAmSo(so, durationSec) {
+    if (!amThanhBat) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var dur = durationSec || 0.3, osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(TAN_SO_SO[so] || 440, actx.currentTime);
+      gain.gain.setValueAtTime(0.32, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+      osc.connect(gain); gain.connect(actx.destination);
+      osc.start(); osc.stop(actx.currentTime + dur);
+    } catch(e){}
+  }
+
+  function tiengSai() {
+    if (!amThanhBat) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var osc = actx.createOscillator();
+      var gain = actx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(115, actx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(65, actx.currentTime + 0.45);
+      gain.gain.setValueAtTime(0.4, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.45);
+      osc.connect(gain);
+      gain.connect(actx.destination);
+      osc.start();
+      osc.stop(actx.currentTime + 0.45);
+    } catch(e){}
+  }
+
+  function tiengThang() {
+    if (!amThanhBat) return;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return; }
+    var notes = [329.63, 440.00, 523.25, 659.25];
+    notes.forEach(function(n, i){
+      setTimeout(function(){
+        try {
+          var osc = actx.createOscillator();
+          var g = actx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n, actx.currentTime);
+          g.gain.setValueAtTime(0.3, actx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.28);
+          osc.connect(g);
+          g.connect(actx.destination);
+          osc.start();
+          osc.stop(actx.currentTime + 0.28);
+        } catch(e){}
+      }, i * 90);
+    });
+  }
+
+  /* ===================================================================
+     TRẠNG THÁI GAME
+     =================================================================== */
+  var cheDo = 'classic'; // 'classic' | 'campaign' | 'so' | 'piano'
+  var chuoiMau = [];     // Dãy số màu của máy: [0, 2, 1, 3...]
+  var luotNguoi = 0;     // Vị trí người chơi đang bấm
+  var dangPhat = false;  // Máy đang phát chuỗi, cấm người chơi bấm
+  var timerPhim = null, timerLuot = null, timerChuyen = null, timerModal = null, rafPhao = 0, phienPhat = 0;
+  function huyPhat() { clearInterval(timerPhim); timerPhim = null; clearTimeout(timerLuot); timerLuot = null; clearTimeout(timerChuyen); timerChuyen = null; clearTimeout(timerModal); timerModal = null; phienPhat++; }
+  var soMau = 4;         // 4 hoặc 6
+  var kyLucClassic = 0;
+  var manHienTai = 1;    // Màn 1..40 trong chế độ Vượt Ải
+  var daQuaAi = {};      // { [man]: sao (1..3) }
+
+  /* Chế độ Nhớ dãy số */
+  var chieuSo = 'xuoi', daySo = [], nhapSo = [], doDaiSo = 3, coHoiSo = 2, dangNhapSo = false, DO_DAI_MAX = 15;
+  var kyLucSo = { xuoi: 0, nguoc: 0 };
+  try { var luuSo = JSON.parse(localStorage.getItem('nho_day_so') || '{}'); kyLucSo.xuoi = Number(luuSo.xuoi) || 0; kyLucSo.nguoc = Number(luuSo.nguoc) || 0; } catch(e){}
+
+  try {
+    kyLucClassic = Number(localStorage.getItem('simon_ky_luc') || 0);
+    var luuAi = localStorage.getItem('simon_da_qua');
+    if (luuAi) daQuaAi = JSON.parse(luuAi);
+  } catch(e){}
+
+  /* DOM Elements */
+  var diaSimonEl = document.getElementById('diaSimon');
+  var danhSachPhim = document.querySelectorAll('.phim-den');
+  var btnBatDau = document.getElementById('btnBatDau');
+  var thongDiepEl = document.getElementById('thongDiep');
+  var soVongEl = document.getElementById('soVong');
+  var soKyLucEl = document.getElementById('soKyLuc');
+  var soTocDoEl = document.getElementById('soTocDo');
+  var nhanVongEl = document.getElementById('nhanVong');
+  var nhanKyLucEl = document.getElementById('nhanKyLuc');
+  var denTrangThaiEl = document.getElementById('denTrangThai');
+  var tamTrangThaiEl = document.getElementById('tamTrangThai');
+  var tamPhuEl = document.getElementById('tamPhu');
+  var thanhCheDoEl = document.getElementById('thanhCheDo');
+  var khungVuotAiEl = document.getElementById('khungVuotAi');
+  var luoiAiEl = document.getElementById('luoiAi');
+  var huongDanPianoEl = document.getElementById('huongDanPiano');
+  var modalThanhCong = document.getElementById('modalThanhCong');
+  var modalBieuEl = document.getElementById('modalBieu');
+  var modalTieuDeEl = document.getElementById('modalTieuDe');
+  var modalNoiDungEl = document.getElementById('modalNoiDung');
+  var btnModalTiep = document.getElementById('btnModalTiep');
+  var btnModalDong = document.getElementById('btnModalDong');
+  var btnThoat = document.getElementById('btnThoat');
+  var btnAmThanh = document.getElementById('btnAmThanh');
+  var bieuAmThanh = document.getElementById('bieuAmThanh');
+  var nhanTocDoEl = document.getElementById('nhanTocDo');
+  var diaWrapEl = document.querySelector('.dia-simon-wrap');
+  var khungSoEl = document.getElementById('khungSo');
+  var soLonEl = document.getElementById('soLon');
+  var hangOEl = document.getElementById('hangO');
+  var banPhimSoEl = document.getElementById('banPhimSo');
+
+  soKyLucEl.textContent = kyLucClassic;
+
+  /* Cấu hình 40 Màn Vượt Ải */
+  function layThongTinMan(m) {
+    var mucTieu = 3 + Math.floor((m - 1) * 0.35); // 3 nốt ở màn 1 -> 16 nốt ở màn 40
+    var mau = m >= 25 ? 6 : 4;
+    var delay = Math.max(260, 650 - (m * 9));     // Tốc độ phát nốt nhanh dần
+    var cap = m <= 10 ? 'Dễ' : (m <= 20 ? 'Vừa' : (m <= 30 ? 'Khó' : 'Siêu sao'));
+    return { mucTieu: mucTieu, mau: mau, delay: delay, cap: cap };
+  }
+
+  /* Bật tắt âm thanh */
+  btnAmThanh.onclick = function(){
+    amThanhBat = !amThanhBat;
+    bieuAmThanh.textContent = amThanhBat ? '🔊' : '🔇';
+  };
+
+  /* Đổi chế độ chơi */
+  thanhCheDoEl.querySelectorAll('.btn-cd').forEach(function(b){
+    b.onclick = function(){
+      thanhCheDoEl.querySelectorAll('.btn-cd').forEach(function(x){ x.classList.remove('dang-chon'); });
+      b.classList.add('dang-chon');
+      datCheDo(b.dataset.mode);
+    };
+  });
+
+  function datCheDo(cd) {
+    cheDo = cd;
+    dungGame();
+    diaWrapEl.classList.toggle('hidden', cheDo === 'so');
+    khungSoEl.classList.toggle('hidden', cheDo !== 'so');
+    nhanTocDoEl.textContent = 'Tốc độ';
+
+    if (cheDo === 'classic') {
+      soMau = 4;
+      caiDatPhim6(false);
+      nhanVongEl.textContent = 'Vòng';
+      nhanKyLucEl.textContent = 'Kỷ lục';
+      soKyLucEl.textContent = kyLucClassic;
+      soVongEl.textContent = '0';
+      soTocDoEl.textContent = '1x';
+      khungVuotAiEl.classList.add('hidden');
+      huongDanPianoEl.classList.add('hidden');
+      btnBatDau.classList.remove('hidden');
+      thongDiepEl.className = 'thong-diep';
+      thongDiepEl.innerHTML = '<span>Bấm "BẮT ĐẦU" để thử thách vô tận!</span>';
+    } else if (cheDo === 'campaign') {
+      nhanVongEl.textContent = 'Màn';
+      nhanKyLucEl.textContent = 'Mục tiêu';
+      soVongEl.textContent = manHienTai;
+      khungVuotAiEl.classList.remove('hidden');
+      huongDanPianoEl.classList.add('hidden');
+      btnBatDau.classList.remove('hidden');
+      veLuoiAi();
+      capNhatManCampaign();
+    } else if (cheDo === 'so') {
+      caiDatPhim6(false);
+      khungVuotAiEl.classList.add('hidden');
+      huongDanPianoEl.classList.add('hidden');
+      btnBatDau.classList.remove('hidden');
+      capNhatChiSoSo(3, 2);
+      thongDiepEl.className = 'thong-diep';
+      thongDiepEl.innerHTML = '<span>Bấm "BẮT ĐẦU": nhớ dãy số rồi nhập lại ' + (chieuSo === 'xuoi' ? 'theo thứ tự xuôi' : 'theo thứ tự ngược') + '!</span>';
+      veManSoCho();
+    } else if (cheDo === 'piano') {
+      caiDatPhim6(true);
+      nhanVongEl.textContent = 'Phím';
+      soVongEl.textContent = '6';
+      nhanKyLucEl.textContent = 'Tự do';
+      soKyLucEl.textContent = '♪';
+      soTocDoEl.textContent = '♫';
+      khungVuotAiEl.classList.add('hidden');
+      huongDanPianoEl.classList.remove('hidden');
+      btnBatDau.classList.add('hidden');
+      thongDiepEl.className = 'thong-diep';
+      thongDiepEl.innerHTML = '<span>🎹 Chế độ tự do: Chạm phím đàn để phát nhạc!</span>';
+      tamTrangThaiEl.textContent = 'PIANO';
+      tamPhuEl.textContent = 'TỰ DO';
+    }
+  }
+
+  function caiDatPhim6(kichHoat) {
+    soMau = kichHoat ? 6 : 4;
+    var pCam = document.querySelector('.phim-cam');
+    var pTim = document.querySelector('.phim-tim');
+    if (kichHoat) {
+      diaSimonEl.classList.add('che-do-6');
+      pCam.classList.remove('hidden');
+      pTim.classList.remove('hidden');
+    } else {
+      diaSimonEl.classList.remove('che-do-6');
+      pCam.classList.add('hidden');
+      pTim.classList.add('hidden');
+    }
+  }
+
+  function veLuoiAi() {
+    var html = '';
+    for (var m = 1; m <= 40; m++) {
+      var qua = Boolean(daQuaAi[m]);
+      var cls = 'the-ai';
+      if (m === manHienTai) cls += ' dang-choi';
+      if (qua) cls += ' da-qua';
+      html += '<button class="' + cls + '" data-man="' + m + '">'
+        + '<span>' + m + '</span>'
+        + (qua ? '<small>⭐⭐⭐</small>' : '')
+        + '</button>';
+    }
+    luoiAiEl.innerHTML = html;
+    luoiAiEl.querySelectorAll('.the-ai').forEach(function(b){
+      b.onclick = function(){
+        dungGame();
+        manHienTai = Number(b.dataset.man);
+        veLuoiAi();
+        capNhatManCampaign();
+      };
+    });
+  }
+
+  function capNhatManCampaign() {
+    var info = layThongTinMan(manHienTai);
+    caiDatPhim6(info.mau === 6);
+    soVongEl.textContent = manHienTai;
+    soKyLucEl.textContent = info.mucTieu;
+    soTocDoEl.textContent = info.cap;
+    thongDiepEl.className = 'thong-diep';
+    thongDiepEl.innerHTML = '<span>Màn ' + manHienTai + ': Ghi nhớ đúng ' + info.mucTieu + ' nhịp đèn (' + info.cap + ')</span>';
+  }
+
+  /* ===================================================================
+     LOGIC PHÁT VÀ CHƠI
+     =================================================================== */
+  function batDauGame() {
+    huyPhat();
+    chuoiMau = [];
+    luotNguoi = 0;
+    dangPhat = false;
+
+    if (cheDo === 'classic') {
+      soVongEl.textContent = '1';
+      themNhip();
+    } else if (cheDo === 'campaign') {
+      soVongEl.textContent = manHienTai;
+      themNhip();
+    } else if (cheDo === 'so') {
+      doDaiSo = 3; coHoiSo = 2;
+      phatDaySo();
+    }
+  }
+
+  /* ===================================================================
+     CHẾ ĐỘ NHỚ DÃY SỐ: hiện lần lượt từng chữ số, rồi nhập lại xuôi / ngược
+     =================================================================== */
+  function capNhatChiSoSo(doDai, coHoi) {
+    nhanVongEl.textContent = 'Độ dài';
+    soVongEl.textContent = doDai;
+    nhanKyLucEl.textContent = chieuSo === 'xuoi' ? 'Kỷ lục xuôi' : 'Kỷ lục ngược';
+    soKyLucEl.textContent = kyLucSo[chieuSo];
+    nhanTocDoEl.textContent = 'Cơ hội';
+    soTocDoEl.textContent = coHoi > 1 ? '❤️❤️' : coHoi === 1 ? '❤️🤍' : '🤍🤍';
+  }
+  function veSoLon(noiDung, laChu) {
+    soLonEl.className = 'so-lon' + (laChu ? ' chu' : '');
+    soLonEl.innerHTML = noiDung;
+    if (!laChu && noiDung !== '') { void soLonEl.offsetWidth; soLonEl.classList.add('hien'); }
+  }
+  function veHangO(soO, giaTri, lop) {
+    var html = '';
+    for (var i = 0; i < soO; i++) html += '<span class="o-so' + (lop && lop[i] ? ' ' + lop[i] : '') + '">' + (giaTri && giaTri[i] != null ? giaTri[i] : '') + '</span>';
+    hangOEl.innerHTML = html;
+  }
+  function batPhimSo(bat) {
+    banPhimSoEl.querySelectorAll('button').forEach(function(b){
+      var k = b.dataset.so;
+      b.disabled = !bat || (k === 'ok' && nhapSo.length !== doDaiSo) || (k === 'xoa' && !nhapSo.length) || (/^\d$/.test(k) && nhapSo.length >= doDaiSo);
+    });
+  }
+  function veManSoCho() {
+    dangNhapSo = false;
+    veSoLon('Dãy số sẽ hiện lần lượt từng số.<br>Nhớ kỹ rồi nhập lại <b>' + (chieuSo === 'xuoi' ? 'xuôi' : 'ngược') + '</b>.', true);
+    veHangO(0);
+    nhapSo = [];
+    batPhimSo(false);
+  }
+  function phatDaySo() {
+    huyPhat();
+    var phien = phienPhat;
+    dangPhat = true; dangNhapSo = false;
+    daySo = []; nhapSo = [];
+    while (daySo.length < doDaiSo) {
+      var d = Math.floor(Math.random() * 10);
+      if (daySo.length && d === daySo[daySo.length - 1]) continue; // tránh hai số giống nhau liền nhau khó nhận ra
+      daySo.push(d);
+    }
+    capNhatChiSoSo(doDaiSo, coHoiSo);
+    batPhimSo(false);
+    denTrangThaiEl.className = 'den-trang-thai may-phat';
+    tamTrangThaiEl.textContent = 'NHÌN KỸ'; tamPhuEl.textContent = 'MÁY PHÁT';
+    thongDiepEl.className = 'thong-diep may';
+    thongDiepEl.innerHTML = '<span>👀 Nhìn kỹ ' + doDaiSo + ' chữ số...</span>';
+    veSoLon('Chuẩn bị...', true);
+    veHangO(doDaiSo);
+    var hien = Math.max(520, 950 - doDaiSo * 35), nghi = 260, i = 0;
+    timerPhim = setInterval(function(){
+      if (phien !== phienPhat) { clearInterval(timerPhim); return; }
+      if (i >= daySo.length) {
+        clearInterval(timerPhim); timerPhim = null;
+        timerLuot = setTimeout(function(){ if (phien !== phienPhat) return; timerLuot = null; batDauNhapSo(); }, 250);
+        return;
+      }
+      var so = daySo[i], o = hangOEl.children[i];
+      veSoLon(String(so), false);
+      if (o) o.classList.add('da-hien');
+      phatAmSo(so, Math.min(.5, hien / 1000 * .8));
+      setTimeout(function(){ if (phien === phienPhat && dangPhat) veSoLon('', false); }, hien);
+      i++;
+    }, hien + nghi);
+  }
+  function batDauNhapSo() {
+    dangPhat = false; dangNhapSo = true; nhapSo = [];
+    denTrangThaiEl.className = 'den-trang-thai nguoi-choi';
+    tamTrangThaiEl.textContent = 'ĐẾN LƯỢT'; tamPhuEl.textContent = 'BẠN NHẬP';
+    thongDiepEl.className = 'thong-diep nguoi';
+    thongDiepEl.innerHTML = chieuSo === 'xuoi' ? '<span>👉 Nhập lại dãy số theo đúng thứ tự</span>' : '<span>👉 Nhập NGƯỢC: từ số cuối về số đầu</span>';
+    veSoLon(chieuSo === 'xuoi' ? 'Nhập <b>xuôi</b> ➡️' : '⬅️ Nhập <b>ngược</b>', true);
+    veONhap();
+  }
+  function veONhap() {
+    var lop = [];
+    for (var i = 0; i < doDaiSo; i++) lop.push(i === nhapSo.length ? 'dang' : '');
+    veHangO(doDaiSo, nhapSo, lop);
+    batPhimSo(true);
+  }
+  function nhapPhimSo(k) {
+    if (cheDo !== 'so' || !dangNhapSo) return;
+    if (k === 'xoa') { if (nhapSo.length) { nhapSo.pop(); veONhap(); } return; }
+    if (k === 'ok') { if (nhapSo.length === doDaiSo) kiemTraSo(); return; }
+    if (nhapSo.length >= doDaiSo) return;
+    nhapSo.push(k); phatAmSo(k, .18); veONhap();
+  }
+  function kiemTraSo() {
+    dangNhapSo = false; dangPhat = true; batPhimSo(false);
+    huyPhat();
+    var phien = phienPhat;
+    var dich = chieuSo === 'xuoi' ? daySo.slice() : daySo.slice().reverse();
+    var lop = nhapSo.map(function(d, i){ return d === dich[i] ? 'dung' : 'sai'; });
+    var dung = lop.every(function(x){ return x === 'dung'; });
+    veHangO(doDaiSo, nhapSo, lop);
+    if (dung) {
+      tiengThang();
+      if (window.GameFX) { var r = soLonEl.getBoundingClientRect(); window.GameFX.sparkle(r.left + r.width / 2, r.top + r.height / 2, 12); }
+      if (doDaiSo > kyLucSo[chieuSo]) {
+        kyLucSo[chieuSo] = doDaiSo;
+        try { localStorage.setItem('nho_day_so', JSON.stringify(kyLucSo)); } catch(e){}
+      }
+      soKyLucEl.textContent = kyLucSo[chieuSo];
+      thongDiepEl.className = 'thong-diep thang';
+      veSoLon('⭐ Chính xác!', true);
+      if (doDaiSo >= DO_DAI_MAX) {
+        thongDiepEl.innerHTML = '<span>🏆 Nhớ trọn dãy ' + doDaiSo + ' số!</span>';
+        banPhaoHoa();
+        modalBieuEl.textContent = '🏆';
+        modalTieuDeEl.textContent = 'Bậc thầy dãy số!';
+        modalNoiDungEl.innerHTML = 'Bạn đã nhớ đúng dãy <b>' + doDaiSo + ' số</b> theo thứ tự ' + (chieuSo === 'xuoi' ? 'xuôi' : 'ngược') + ', dài nhất của chế độ này!';
+        timerModal = setTimeout(function(){ if (phien !== phienPhat) return; timerModal = null; modalThanhCong.classList.add('hien'); }, 700);
+        return;
+      }
+      thongDiepEl.innerHTML = '<span>⭐ Đúng rồi! Tiếp theo: dãy ' + (doDaiSo + 1) + ' số</span>';
+      doDaiSo++; coHoiSo = 2;
+      timerChuyen = setTimeout(function(){ if (phien !== phienPhat) return; timerChuyen = null; phatDaySo(); }, 1100);
+    } else {
+      tiengSai();
+      coHoiSo--;
+      capNhatChiSoSo(doDaiSo, coHoiSo);
+      veSoLon('Dãy số: <b>' + daySo.join(' ') + '</b>' + (chieuSo === 'nguoc' ? '<br>Nhập ngược: <b>' + dich.join(' ') + '</b>' : ''), true);
+      thongDiepEl.className = 'thong-diep may';
+      if (coHoiSo > 0) {
+        thongDiepEl.innerHTML = '<span>❌ Chưa đúng. Còn 1 cơ hội với dãy mới ' + doDaiSo + ' số</span>';
+        timerChuyen = setTimeout(function(){ if (phien !== phienPhat) return; timerChuyen = null; phatDaySo(); }, 2600);
+      } else {
+        thongDiepEl.innerHTML = '<span>❌ Hết cơ hội ở dãy ' + doDaiSo + ' số</span>';
+        tamTrangThaiEl.textContent = 'KẾT THÚC'; tamPhuEl.textContent = 'THỬ LẠI';
+        var daQua = doDaiSo - 1 >= 3 ? doDaiSo - 1 : 0;
+        modalBieuEl.textContent = daQua ? '🧠' : '💫';
+        modalTieuDeEl.textContent = daQua ? 'Trí nhớ tốt lắm!' : 'Thử lại nhé!';
+        modalNoiDungEl.innerHTML = (daQua ? 'Bạn nhớ đúng dãy dài nhất <b>' + daQua + ' số</b>' : 'Bạn chưa nhớ đúng dãy 3 số nào')
+          + ' (nhập ' + (chieuSo === 'xuoi' ? 'xuôi' : 'ngược') + ').<br>Kỷ lục: <b>' + kyLucSo[chieuSo] + '</b> số.';
+        timerModal = setTimeout(function(){ if (phien !== phienPhat) return; timerModal = null; modalThanhCong.classList.add('hien'); }, 1900);
+      }
+    }
+  }
+  banPhimSoEl.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-so]'); if (!b || b.disabled) return;
+    var k = b.dataset.so;
+    nhapPhimSo(/^\d$/.test(k) ? Number(k) : k);
+  });
+  khungSoEl.querySelectorAll('.btn-chieu').forEach(function(b){
+    b.onclick = function(){
+      if (b.dataset.chieu === chieuSo) return;
+      chieuSo = b.dataset.chieu;
+      khungSoEl.querySelectorAll('.btn-chieu').forEach(function(x){ var on = x === b; x.classList.toggle('dang-chon', on); x.setAttribute('aria-pressed', String(on)); });
+      datCheDo('so');
+    };
+  });
+
+  function themNhip() {
+    var info = cheDo === 'campaign' ? layThongTinMan(manHienTai) : null;
+    var mauGioiHan = info ? info.mau : 4;
+    var nhipMoi = Math.floor(Math.random() * mauGioiHan);
+    chuoiMau.push(nhipMoi);
+
+    if (cheDo === 'classic') {
+      soVongEl.textContent = chuoiMau.length;
+      var spd = Math.max(220, 620 - (chuoiMau.length * 18));
+      var spdTxt = ((620 / spd)).toFixed(1) + 'x';
+      soTocDoEl.textContent = spdTxt;
+    }
+
+    phatChuoi();
+  }
+
+  function phatChuoi() {
+    huyPhat();
+    var phien = phienPhat;
+    dangPhat = true;
+    luotNguoi = 0;
+
+    denTrangThaiEl.className = 'den-trang-thai may-phat';
+    tamTrangThaiEl.textContent = 'LẮNG NGHE';
+    tamPhuEl.textContent = 'MÁY PHÁT';
+
+    thongDiepEl.className = 'thong-diep may';
+    thongDiepEl.innerHTML = '<span>👂 Chú ý quan sát và lắng nghe...</span>';
+
+    var delayNhip = 520;
+    if (cheDo === 'classic') {
+      delayNhip = Math.max(240, 620 - (chuoiMau.length * 18));
+    } else if (cheDo === 'campaign') {
+      delayNhip = layThongTinMan(manHienTai).delay;
+    }
+
+    var i = 0;
+    timerPhim = setInterval(function(){
+      if (phien !== phienPhat) { clearInterval(timerPhim); return; }
+      if (i >= chuoiMau.length) {
+        clearInterval(timerPhim); timerPhim = null;
+        timerLuot = setTimeout(function(){
+          if (phien !== phienPhat) return;
+          timerLuot = null;
+          chuyenLuotNguoiChoi();
+        }, 300);
+        return;
+      }
+      nhayPhim(chuoiMau[i], delayNhip * 0.7);
+      i++;
+    }, delayNhip);
+  }
+
+  function chuyenLuotNguoiChoi() {
+    dangPhat = false;
+    luotNguoi = 0;
+
+    denTrangThaiEl.className = 'den-trang-thai nguoi-choi';
+    tamTrangThaiEl.textContent = 'ĐẾN LƯỢT';
+    tamPhuEl.textContent = 'BẠN BẤM';
+
+    thongDiepEl.className = 'thong-diep nguoi';
+    thongDiepEl.innerHTML = '<span>👉 Đến lượt bạn! Hãy lặp lại chính xác</span>';
+  }
+
+  function nhayPhim(colorIdx, durMs) {
+    var dur = durMs || 300;
+    var phim = document.querySelector('.phim-den[data-color="' + colorIdx + '"]');
+    if (!phim) return;
+
+    phim.classList.add('sang');
+    phatAmPhim(colorIdx, dur / 1000);
+    if (window.GameFX) {
+      const bcr = phim.getBoundingClientRect();
+      window.GameFX.sparkle(bcr.left + bcr.width / 2, bcr.top + bcr.height / 2, 7);
+    }
+
+    setTimeout(function(){
+      phim.classList.remove('sang');
+    }, dur);
+  }
+
+  /* Người chơi bấm phím */
+  function nguoiChoiBam(colorIdx) {
+    if (cheDo === 'piano') {
+      nhayPhim(colorIdx, 350);
+      return;
+    }
+
+    if (dangPhat) return;
+    if (!chuoiMau.length) return;
+
+    nhayPhim(colorIdx, 220);
+
+    /* Kiểm tra đúng nốt không */
+    if (colorIdx === chuoiMau[luotNguoi]) {
+      luotNguoi++;
+
+      /* Đã bấm hết chuỗi của vòng này */
+      if (luotNguoi === chuoiMau.length) {
+        dangPhat = true;
+
+        if (cheDo === 'classic') {
+          thongDiepEl.className = 'thong-diep thang';
+          thongDiepEl.innerHTML = '<span>⭐ Tuyệt vời! Vòng ' + chuoiMau.length + ' hoàn thành!</span>';
+          if (chuoiMau.length > kyLucClassic) {
+            kyLucClassic = chuoiMau.length;
+            soKyLucEl.textContent = kyLucClassic;
+            try { localStorage.setItem('simon_ky_luc', kyLucClassic); } catch(e){}
+          }
+          var phien = phienPhat;
+          timerChuyen = setTimeout(function(){
+            if (phien !== phienPhat) return;
+            timerChuyen = null;
+            themNhip();
+          }, 900);
+        } else if (cheDo === 'campaign') {
+          var info = layThongTinMan(manHienTai);
+          if (chuoiMau.length >= info.mucTieu) {
+            /* Vượt ải thành công! */
+            tiengThang();
+            banPhaoHoa();
+            daQuaAi[manHienTai] = 3;
+            try { localStorage.setItem('simon_da_qua', JSON.stringify(daQuaAi)); } catch(e){}
+            veLuoiAi();
+
+            modalBieuEl.textContent = '🏆';
+            modalTieuDeEl.textContent = 'Chiến thắng Màn ' + manHienTai + '!';
+            modalNoiDungEl.textContent = 'Bạn đã ghi nhớ chính xác ' + info.mucTieu + ' nhịp đèn ở cấp độ ' + info.cap + '!';
+            modalThanhCong.classList.add('hien');
+          } else {
+            thongDiepEl.className = 'thong-diep thang';
+            thongDiepEl.innerHTML = '<span>⭐ Xuất sắc! Tiến độ: ' + chuoiMau.length + ' / ' + info.mucTieu + ' nốt</span>';
+            var phien = phienPhat;
+            timerChuyen = setTimeout(function(){
+              if (phien !== phienPhat) return;
+              timerChuyen = null;
+              themNhip();
+            }, 850);
+          }
+        }
+      }
+    } else {
+      /* Bấm sai! */
+      xuLyThua();
+    }
+  }
+
+  function xuLyThua() {
+    huyPhat();
+    var phien = phienPhat;
+    dangPhat = true;
+    tiengSai();
+
+    diaSimonEl.style.boxShadow = '0 0 35px #ff4d61';
+    setTimeout(function(){
+      diaSimonEl.style.boxShadow = '';
+    }, 450);
+
+    thongDiepEl.className = 'thong-diep may';
+    thongDiepEl.innerHTML = '<span>❌ Tiếc quá, bạn đã bấm nhầm nhịp!</span>';
+
+    tamTrangThaiEl.textContent = 'KẾT THÚC';
+    tamPhuEl.textContent = 'THỬ LẠI';
+
+    modalBieuEl.textContent = '💫';
+    modalTieuDeEl.textContent = 'Chưa chính xác!';
+    if (cheDo === 'classic') {
+      modalNoiDungEl.innerHTML = 'Bạn đã đạt được chuỗi <b>' + (chuoiMau.length - 1) + ' nhịp</b> liên tiếp.<br>Kỷ lục hiện tại: <b>' + kyLucClassic + '</b> nhịp.';
+    } else {
+      modalNoiDungEl.innerHTML = 'Bạn chưa vượt qua <b>Màn ' + manHienTai + '</b>.<br>Hãy nghe kỹ lại nhịp đèn và thử lại nhé!';
+    }
+    timerModal = setTimeout(function(){
+      if (phien !== phienPhat) return;
+      timerModal = null;
+      modalThanhCong.classList.add('hien');
+    }, 400);
+  }
+
+  function dungGame() {
+    huyPhat();
+    cancelAnimationFrame(rafPhao); rafPhao = 0;
+    hat = [];
+    if (ctx && cvs) ctx.clearRect(0, 0, cvs.width, cvs.height);
+    dangPhat = false;
+    chuoiMau = [];
+    luotNguoi = 0;
+    denTrangThaiEl.className = 'den-trang-thai';
+    tamTrangThaiEl.textContent = 'SẴN SÀNG';
+    tamPhuEl.textContent = 'TRÍ NHỚ';
+    if (cheDo === 'so') { veManSoCho(); capNhatChiSoSo(3, 2); }
+  }
+
+  /* Bắt click trên phím */
+  danhSachPhim.forEach(function(phim){
+    phim.onpointerdown = function(e){
+      e.preventDefault();
+      var c = Number(phim.dataset.color);
+      nguoiChoiBam(c);
+    };
+  });
+
+  /* Bắt phím tắt bàn phím */
+  window.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if (cheDo === 'so') {
+      if (modalThanhCong.classList.contains('hien') || document.querySelector('.modal-hd-overlay.show') || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[0-9]$/.test(k)) { e.preventDefault(); nhapPhimSo(Number(k)); }
+      else if (k === 'backspace') { if (dangNhapSo) { e.preventDefault(); nhapPhimSo('xoa'); } }
+      else if (k === 'enter') { if (dangNhapSo) { e.preventDefault(); nhapPhimSo('ok'); } }
+      return;
+    }
+    if (k === 'w' || k === 'arrowup' || k === '1') nguoiChoiBam(0);
+    else if (k === 'd' || k === 'arrowright' || k === '2') nguoiChoiBam(1);
+    else if (k === 's' || k === 'arrowdown' || k === '3') nguoiChoiBam(2);
+    else if (k === 'a' || k === 'arrowleft' || k === '4') nguoiChoiBam(3);
+    else if (k === '5') nguoiChoiBam(4);
+    else if (k === '6') nguoiChoiBam(5);
+  });
+
+  /* Nút Bắt đầu */
+  btnBatDau.onclick = function(){
+    batDauGame();
+  };
+
+  btnModalTiep.onclick = function(){
+    modalThanhCong.classList.remove('hien');
+    if (cheDo === 'campaign') {
+      if (daQuaAi[manHienTai] && manHienTai < 40) {
+        manHienTai++;
+        veLuoiAi();
+        capNhatManCampaign();
+      }
+    }
+    batDauGame();
+  };
+
+  btnModalDong.onclick = function(){
+    modalThanhCong.classList.remove('hien');
+    dungGame();
+  };
+
+  btnThoat.onclick = function(){
+    dungGame();
+    try { if (window.parent && window.parent !== window) { window.parent.postMessage({ hanhDong: 'veLai' }, '*'); return; } } catch (e) {}
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = '/';
+  };
+
+  /* ===================================================================
+     PHÁO HOA CANVAS KHI CHIẾN THẮNG
+     =================================================================== */
+  var cvs = document.getElementById('phaoHoa');
+  var ctx = cvs.getContext('2d');
+  var hat = [];
+  function resizeCanvas() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function banPhaoHoa() {
+    hat = [];
+    var mauPhao = ['#2fb45a', '#ff4d61', '#ffe15a', '#3d8bff', '#ff8a34', '#a769ff'];
+    var cx = cvs.width / 2, cy = cvs.height * 0.45;
+    for (var i = 0; i < 90; i++) {
+      var rad = Math.random() * Math.PI * 2;
+      var spd = 3 + Math.random() * 8;
+      hat.push({
+        x: cx, y: cy,
+        vx: Math.cos(rad) * spd,
+        vy: Math.sin(rad) * spd - 2,
+        r: 3 + Math.random() * 4,
+        mau: mauPhao[Math.floor(Math.random() * mauPhao.length)],
+        alpha: 1
+      });
+    }
+    cancelAnimationFrame(rafPhao);
+    rafPhao = requestAnimationFrame(chayPhaoHoa);
+  }
+
+  function chayPhaoHoa() {
+    rafPhao = 0;
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    if (!hat.length) return;
+    for (var i = hat.length - 1; i >= 0; i--) {
+      var h = hat[i];
+      h.x += h.vx;
+      h.y += h.vy;
+      h.vy += 0.16;
+      h.alpha -= 0.015;
+      if (h.alpha <= 0) { hat.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = h.alpha;
+      ctx.fillStyle = h.mau;
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    if (hat.length) rafPhao = requestAnimationFrame(chayPhaoHoa);
+  }
+
+  /* Khởi tạo */
+  datCheDo('classic');
+})();
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">🎵</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Trí nhớ chuỗi âm thanh & màu sắc</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Bậc thầy ghi nhớ</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Lặp lại chính xác chuỗi đèn phát sáng và âm thanh theo thứ tự mà trò chơi vừa phát ra. Ở chế độ Nhớ dãy số, nhập lại dãy chữ số vừa hiện.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm vào các nút màu theo đúng trình tự nhấp nháy. Chế độ Nhớ dãy số: xem các chữ số hiện lần lượt, rồi bấm bàn phím số (hoặc gõ phím số) theo thứ tự xuôi hay ngược đã chọn, bấm ✓ để kiểm tra.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Kết hợp nhớ theo nhịp điệu âm nhạc và gán mỗi màu cho một số (1–Xanh lá, 2–Đỏ, 3–Vàng, 4–Xanh lam, giống phím số trên bàn phím) để đọc nhẩm chuỗi số trong đầu. Với dãy số, đọc nhẩm theo cụm 2–3 số.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

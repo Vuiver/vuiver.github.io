@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tìm đồ vật ẩn giấu online | Góc Học Tập</title>
+<meta name="description" content="Chơi Tìm đồ vật ẩn giấu miễn phí: 72 màn trong 12 cảnh 3D, tìm theo hình, tên, bóng, câu đố, tiếng Anh, đèn pin. Mỗi lần chơi đồ vật bày khác đi.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tìm đồ vật ẩn giấu online | Góc Học Tập">
+<meta property="og:description" content="Soi từng góc trong 12 cảnh 3D để tìm đồ vật theo hình, tên, bóng, câu đố, tiếng Anh và đèn pin.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+/* ===== Tìm đồ vật: khung chung KTC lo đầu trang, hộp thoại; phần dưới là màn chọn cảnh, tranh và bảng cần tìm ===== */
+body.ktc-trang{overflow-x:hidden}
+.ktc{width:100%;max-width:1760px;padding:10px 14px 4px;gap:10px}
+.ktc-so,.ktc-tien{display:none!important}
+.ktc-san{min-height:0}
+.td button{touch-action:manipulation}
+.td [hidden]{display:none!important}
+.td-h{display:block;flex:none;background-repeat:no-repeat}
+.td-h.bong{filter:brightness(0)}
+
+/* ---------- Màn chọn cảnh ---------- */
+.td-nha{display:flex;flex-direction:column;gap:12px;width:min(1320px,100%);margin:0 auto}
+.td-chao{display:flex;align-items:center;gap:12px}
+.td-chao p{flex:1;min-width:0;margin:0;font:700 17px/1.35 'Be Vietnam Pro',sans-serif;color:#e2e8f0}
+.td-vien{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:14px;font-weight:800;font-size:14.5px;color:#fff;background:rgba(30,41,59,.72);border:1px solid rgba(148,163,184,.24);white-space:nowrap}
+.td-vien svg{width:20px;height:20px}
+.td-vien .sao{fill:#facc15}
+button.td-vien:hover{background:rgba(51,65,85,.9)}
+.td-ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.td-the{position:relative;display:block;width:100%;border-radius:20px;overflow:hidden;text-align:left;background:#16213f;border:2px solid rgba(255,255,255,.12);box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .18s,border-color .18s,box-shadow .18s}
+.td-the img{display:block;width:100%;height:var(--cao,auto);aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.td-the:hover:not(:disabled){transform:translateY(-3px);border-color:#fbbf24;box-shadow:0 16px 34px rgba(0,0,0,.45)}
+.td-the:hover:not(:disabled) img{transform:scale(1.04)}
+.td-the-duoi{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:8px;padding:34px 14px 11px;background:linear-gradient(180deg,rgba(9,14,32,0),rgba(9,14,32,.86) 62%)}
+.td-the-duoi b{flex:1;min-width:0;font:800 20px/1.15 'Baloo 2',sans-serif;color:#fff}
+.td-the-duoi span{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:13.5px;color:#fde68a;white-space:nowrap}
+.td-the-duoi svg{width:15px;height:15px;fill:#facc15}
+.td-the:disabled{cursor:not-allowed}
+.td-the:disabled img{filter:grayscale(.35) brightness(.46)}
+.td-khoa{position:absolute;inset:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 14px;text-align:center;color:#e2e8f0;font-weight:700;font-size:13.5px;line-height:1.35}
+.td-khoa svg{width:30px;height:30px}
+.td-khoa span{text-wrap:balance}
+.td-moi{position:absolute;top:10px;left:10px;padding:4px 11px;border-radius:999px;background:#fbbf24;color:#3b1d02;font-weight:800;font-size:12.5px}
+
+/* Hộp chọn kiểu chơi của một cảnh */
+.td-hop .ktc-the{width:min(640px,100%);padding:0 0 18px;overflow:hidden auto;text-align:left}
+.td-bia{position:relative;height:clamp(76px,17vh,168px);overflow:hidden}
+.td-bia img{width:100%;height:100%;object-fit:cover;display:block}
+.td-bia::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,40,70,0) 30%,#1b2846)}
+.td-bia h2{position:absolute;left:20px;bottom:4px;z-index:1;margin:0;font:800 28px/1.15 'Baloo 2',sans-serif;color:#fff}
+.td-dong{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(9,14,32,.62);color:#fff}
+.td-dong svg{width:18px;height:18px}
+.td-kieu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px 0}
+.td-kieu button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 10px;border-radius:18px;text-align:center;background:rgba(148,163,184,.1);border:1.5px solid rgba(148,163,184,.2);transition:background .15s,border-color .15s}
+.td-kieu button:hover:not(:disabled){background:rgba(251,191,36,.14);border-color:#fbbf24}
+.td-kieu .o{width:58px;height:58px;display:grid;place-items:center}
+.td-kieu .o .td-h.bong{filter:brightness(0) invert(.86)}
+.td-kieu b{font:800 17px/1.2 'Baloo 2',sans-serif;color:#fff}
+.td-kieu small{font-size:12.5px;line-height:1.35;color:#cbd5e1;min-height:2.7em}
+.td-kieu i{display:flex;gap:2px;margin-top:3px}
+.td-kieu i svg{width:16px;height:16px;fill:rgba(148,163,184,.32)}
+.td-kieu i svg.on{fill:#facc15}
+.td-kieu button:disabled{cursor:not-allowed}
+.td-kieu button:disabled>:not(.td-kk){opacity:.4}
+.td-kk{position:absolute;top:9px;right:9px;width:20px;height:20px;color:#fde68a}
+.td-kk svg{display:block;width:100%;height:100%}
+.ktc-the .td-ghi{margin:14px 18px 0;text-align:center;font-weight:700;font-size:14px;color:#fde68a}
+
+/* ---------- Màn chơi ---------- */
+.td-choi{display:flex;gap:12px;justify-content:center;align-items:stretch}
+.td-khung{position:relative;flex:none;border-radius:20px;overflow:hidden;background:#1b2846;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 18px 44px rgba(0,0,0,.42);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.td-khung canvas{display:block;width:100%;height:100%}
+.td-khung.keo{cursor:grabbing}
+.td-zoom{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:3}
+.td-zoom button{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.2)}
+.td-zoom button:disabled{opacity:.4}
+.td-zoom svg{width:21px;height:21px}
+.td-nho{position:absolute;right:10px;bottom:10px;z-index:3;width:104px;height:65px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.75),0 4px 14px rgba(0,0,0,.4);opacity:0;transition:opacity .35s;pointer-events:none}
+.td-nho.hien{opacity:1}
+.td-nho.hien.bam{pointer-events:auto}
+.td-nho i{position:absolute;border:2px solid #facc15;border-radius:4px;box-shadow:0 0 0 200px rgba(8,14,34,.42)}
+.td-nap{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;background:#1b2846;font-weight:700;color:#e2e8f0;transition:opacity .3s}
+.td-nap.tat{opacity:0;pointer-events:none}
+.td-nap div{width:180px;height:8px;border-radius:9px;background:rgba(148,163,184,.25);overflow:hidden}
+.td-nap div i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#fbbf24,#f97316);transition:width .2s}
+.td-cham{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(15,23,42,.5);opacity:0;pointer-events:none;transition:opacity .18s}
+.td-cham.hien{opacity:1;pointer-events:auto}
+.td-cham span{padding:13px 20px;border-radius:16px;background:#0f172a;border:1px solid rgba(148,163,184,.35);font-weight:800;font-size:16px;color:#fff}
+.td-nhan{position:absolute;z-index:3;left:0;top:0;padding:6px 13px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap;pointer-events:none;color:#fff;background:#047857;box-shadow:0 5px 16px rgba(0,0,0,.35);animation:tdNhan 1.7s ease both}
+.td-nhan em{font-style:normal;font-weight:600;opacity:.88;margin-left:6px}
+.td-nhan.sai{background:#334155;animation-duration:1.35s}
+@keyframes tdNhan{0%{opacity:0;transform:translate(-50%,-70%) scale(.7)}14%{opacity:1;transform:translate(-50%,-112%) scale(1.06)}24%,72%{opacity:1;transform:translate(-50%,-110%)}100%{opacity:0;transform:translate(-50%,-165%)}}
+.td-x{position:absolute;z-index:2;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #f43f5e;pointer-events:none;animation:tdX .5s ease-out both}
+@keyframes tdX{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.15);opacity:0}}
+
+/* Bảng cần tìm */
+.td-bang{flex:none;display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border-radius:20px;background:linear-gradient(180deg,rgba(30,41,74,.9),rgba(17,26,51,.92));border:1px solid rgba(148,163,184,.24)}
+.td-dau{display:flex;align-items:center;gap:10px}
+.td-dau-chu{flex:1;min-width:0}
+.td-dau-chu b{display:block;font:800 20px/1.15 'Baloo 2',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-dau-chu span{display:block;font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-gio{font:800 17px/1 'Baloo 2',sans-serif;color:#fde68a;font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.td-tien{display:flex;align-items:center;gap:9px}
+.td-tien div{flex:1;height:9px;border-radius:9px;background:rgba(148,163,184,.22);overflow:hidden}
+.td-tien div i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#34d399,#10b981);transition:width .4s cubic-bezier(.3,1.3,.6,1)}
+.td-tien b{font:800 16px/1 'Baloo 2',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.td-list{flex:1;min-height:0;display:grid;gap:8px;margin:0;padding:0;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,98px);align-content:start}
+.td-list li{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 6px;border-radius:14px;text-align:center;color:#1e293b;background:#fff6e4;box-shadow:inset 0 -3px 0 rgba(180,120,40,.16);font-weight:700;font-size:13.5px;line-height:1.2;transition:background .3s,color .3s}
+.td-list li .c{flex:none;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.td-list li.xong{background:#1f6f54;color:#d1fae5;box-shadow:none}
+.td-list li.xong .td-h{opacity:.42}
+.td-list li.xong .c{text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
+.td-list li.xong::after{content:'';position:absolute;top:-4px;right:-4px;width:21px;height:21px;border-radius:50%;background:#34d399 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052e1c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat;animation:tdTick .35s cubic-bezier(.3,1.7,.6,1) both}
+@keyframes tdTick{from{transform:scale(0)}}
+.td-list.chu{grid-template-columns:1fr;grid-auto-rows:minmax(0,46px)}
+.td-list.chu li{font-size:15.5px;flex-direction:row;justify-content:flex-start;text-align:left;padding:4px 13px}
+.td-list.chu li .c{-webkit-line-clamp:1}
+.td-list.ta li .c{flex:1 1 auto}
+.td-list.ta{grid-template-columns:1fr;grid-auto-rows:minmax(0,62px)}
+.td-list.ta li{font-size:14px;flex-direction:row;justify-content:flex-start;text-align:left;padding:5px 12px;line-height:1.28;font-weight:600}
+.td-list.ta li.xong .c{text-decoration:none;font-weight:800;opacity:1}
+.td-list li .hn{flex:none;width:40px;display:grid;place-items:center;margin-right:9px;animation:tdTick .35s cubic-bezier(.3,1.7,.6,1) both}
+.td-list li.xong .hn .td-h{opacity:1}
+.td.hep .td-list li .hn{width:34px;margin-right:7px}
+.td-list.hang3{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,112px)}
+.td-list.hang3 li{font-size:12.8px;padding:4px}
+.td-list button{position:absolute;inset:0;border-radius:inherit}
+.td-nut{display:flex;gap:8px}
+.td-nut button{height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:#fff;background:rgba(51,65,85,.85);border:1px solid rgba(148,163,184,.26)}
+.td-nut button svg{width:20px;height:20px;flex:none}
+.td-nut .goi{flex:1;color:#3b1d02;background:linear-gradient(180deg,#fcd34d,#f59e0b);border-color:transparent}
+.td-nut .canh{padding:0 14px}
+
+/* Màn hẹp: tranh ở trên, bảng gọn ở dưới */
+.td.hep .td-choi{flex-direction:column;align-items:stretch;gap:8px}
+.td.hep .td-khung{align-self:center}
+.td.hep .td-bang{padding:9px;gap:8px;border-radius:18px}
+.td.hep .td-dau-chu,.td.hep .td-nut .canh span{display:none}
+.td.hep .td-tren{display:flex;align-items:center;gap:9px}
+.td.hep .td-tien{flex:1;min-width:0}
+.td.hep .td-dau{order:2;gap:0}
+.td.hep .td-nut{order:3}
+.td.hep .td-nut button{height:42px}
+.td.hep .td-nut .goi{padding:0 13px;flex:none}
+.td.hep .td-nut .canh{padding:0;width:42px}
+.td.hep .td-list{flex:none;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:calc(74px + var(--cong,0px));gap:6px}
+.td.hep .td-list li{font-size:11.5px;padding:3px;border-radius:12px;gap:1px;line-height:1.12}
+.td.hep .td-list.bong{grid-auto-rows:calc(54px + var(--cong,0px))}
+.td.hep .td-list.chu{display:flex;flex-wrap:wrap}
+.td.hep .td-list.chu li{font-size:14px;padding:6px 11px;border-radius:11px}
+.td.hep .td-list.ta{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc(46px + var(--cong,0px)*.35)}
+.td.hep .td-list.ta li{font-size:12.2px;line-height:1.18;padding:3px 8px;border-radius:11px}
+.td.hep .td-list.ta li .c{-webkit-line-clamp:3}
+.td.hep .td-list.den{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:calc(52px + var(--cong,0px))}
+.td.hep .td-list.den .c,.td.hep .td-list.hinh.nhieu .c{display:none}
+.td.hep .td-list.nhieu.hinh,.td.hep .td-list.nhieu.bong{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:calc(54px + var(--cong,0px))}
+.td.hep .td-list.nhieu.ta{grid-auto-rows:calc(42px + var(--cong,0px))}
+.td.hep .td-list.nhieu.ta li{font-size:11.6px}
+.td.rong .td-tren{display:contents}
+.td.rong.lun .td-bang{padding:9px;gap:6px}
+.td.rong.lun .td-list{gap:5px}
+.td.rong.lun .td-list li{font-size:12px;padding:2px 4px;border-radius:10px}
+.td.rong.lun .td-list.ta{grid-auto-rows:minmax(32px,auto);overflow-y:auto}
+.td.rong.lun .td-list.ta li{font-size:12px;line-height:1.18}
+.td.rong .td-list.ta.be li{font-size:12.6px;line-height:1.16;padding:3px 10px}
+.td.rong.lun .td-dau-chu span{display:none}
+.td.rong.lun .td-list.hinh,.td.rong.lun .td-list.bong,.td.rong.lun .td-list.den{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,58px)}
+.td.rong.lun .td-list.hinh .c,.td.rong.lun .td-list.den .c{display:none}
+.td.rong.lun .td-nut button{height:36px;font-size:13.5px}
+
+@media (min-width:600px){.td.hep .td-list.hinh .c,.td.hep .td-list.den .c{display:-webkit-box!important}.td.hep .td-list li{font-size:14px}.td.hep .td-list.chu li{font-size:17px;padding:9px 16px}.td.hep .td-list.ta li{font-size:14.5px;line-height:1.25}.td.hep .td-bang{padding:12px;gap:10px}.td.hep .td-list{gap:8px}}
+
+/* Món vừa tìm được bay về bảng */
+.td-bay{position:fixed;left:0;top:0;z-index:70;pointer-events:none;will-change:transform;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+
+/* ---------- Sổ đồ vật ---------- */
+.td-so .ktc-the{width:min(820px,100%);height:min(720px,calc(100dvh - 32px));display:flex;flex-direction:column;gap:12px;padding:18px;overflow:hidden;text-align:left}
+.td-so-dau{display:flex;align-items:center;gap:12px}
+.td-so-dau h2{flex:1;margin:0;font-size:25px}
+.td-so-dau .td-dong{position:static;background:rgba(148,163,184,.18)}
+.td-tab{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px;flex:none}
+.td-tab button{flex:none;height:38px;padding:0 14px;border-radius:12px;font-weight:700;font-size:14px;background:rgba(148,163,184,.13);border:1px solid rgba(148,163,184,.2)}
+.td-tab button[aria-pressed=true]{background:linear-gradient(180deg,#fbbf24,#f97316);border-color:transparent;color:#3b1d02}
+.td-xem{display:flex;align-items:center;gap:16px;min-height:112px;padding:12px 16px;border-radius:18px;background:#fff6e4;color:#334155;flex:none}
+.td-xem .o{width:92px;height:92px;display:grid;place-items:center;flex:none}
+.td-xem b{display:block;font:800 23px/1.15 'Baloo 2',sans-serif;color:#0f172a}
+.td-xem em{font-style:normal;font-weight:700;font-size:16px;color:#c2410c}
+.td-xem p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:#475569}
+.td-xem button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;margin-left:auto;background:#fed7aa;color:#9a3412}
+.td-xem button svg{width:22px;height:22px}
+.td-luoi{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));grid-auto-rows:74px;gap:8px;padding:2px;align-content:start}
+.td-luoi button{display:grid;place-items:center;border-radius:15px;background:rgba(255,246,228,.94);border:2px solid transparent}
+.td-luoi button.chua{background:rgba(148,163,184,.13)}
+.td-luoi button.chua .td-h{filter:brightness(0) invert(1);opacity:.16}
+.td-luoi button.chon{border-color:#f97316}
+@media (min-width:761px) and (orientation:portrait){.td-ds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px) and (max-aspect-ratio:6/5){
+  .td-khoa svg{width:23px;height:23px}
+  .td-ds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .td-the{border-radius:16px}
+  .td-the-duoi{padding:26px 10px 8px;flex-direction:column;align-items:flex-start;gap:2px}
+  .td-the-duoi b{font-size:17.5px}
+  .td-khoa{font-size:12px;inset:0 0 42px}
+  .td-chao p{font-size:14.5px}
+  .td-vien{height:40px;padding:0 11px;font-size:13.5px}
+}
+@media (max-width:520px){
+  .ktc{padding:8px 10px 2px;gap:8px}
+  .td-kieu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 12px 0}
+  .td-kieu button{padding:8px 6px}
+  .td-kieu .o{width:46px;height:46px}
+  .td-kieu small{font-size:12px;min-height:0}
+  .td-bia h2{font-size:24px;left:14px}
+  .td-chao p{display:none}
+  .td-nho{width:84px;height:53px;right:8px;bottom:8px}
+  .td-zoom{left:8px;bottom:8px}
+  .td-chao .td-vien{flex:1;justify-content:center}
+  .td-so .ktc-the{padding:14px}
+  .td-tab{margin:0 -14px;padding:0 14px}
+  .td-xem{gap:10px;padding:10px 12px}
+  .td-xem .o{width:72px;height:72px}
+  .td-xem b{font-size:19px}
+  .td-xem p{font-size:13.5px}
+}
+@media (max-height:560px){
+  .ktc{padding-top:6px;gap:6px}
+  .ktc-dau{height:36px}.ktc-lui,.ktc-tron{height:36px}.ktc-tron{width:36px}
+  .td-bia{height:64px}
+  .td-kieu{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .td-kieu small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.td *,.td-bay{animation:none!important;transition:none!important}}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/tim-do-vat">
+  <meta property="og:url" content="https://gochoctap.vn/tim-do-vat">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tìm đồ vật ẩn giấu", "description": "Chơi Tìm đồ vật ẩn giấu miễn phí: 72 màn trong 12 cảnh 3D, tìm theo hình, tên, bóng, câu đố, tiếng Anh, đèn pin. Mỗi lần chơi đồ vật bày khác đi.", "url": "https://gochoctap.vn/tim-do-vat", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tìm đồ vật ẩn giấu", "item": "https://gochoctap.vn/tim-do-vat"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"></div>
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tìm đồ vật ẩn giấu">
+  <span class="game-seo-guide__badge">Quan sát chi tiết · Học sinh tiểu học (6–11 tuổi)</span>
+  <h1>Tìm đồ vật ẩn giấu – Rèn mắt tinh, thêm vốn từ</h1>
+  <p>Mỗi bức tranh là một nơi bày kín đồ, từ phòng ngủ, tiệm bánh, nông trại đến đáy biển và trạm vũ trụ. Bé cầm danh sách và lần lượt chỉ ra từng món đang nằm lẫn giữa mấy chục đồ vật khác. Trò chơi hợp với học sinh lớp 1–5, chơi trên điện thoại, máy tính bảng hay máy tính đều được.</p>
+
+  <h3>12 cảnh, 6 kiểu tìm, 72 màn</h3>
+  <p>Chặng đầu có Phòng của bé, Gian bếp, Vườn sau nhà, Bãi biển, Chợ Tết và Gác xép thám tử. Chặng sau có Lớp học, Tiệm bánh, Nông trại, Đêm cắm trại, Đáy đại dương và Trạm vũ trụ. Ở mỗi cảnh có sáu kiểu chơi:</p>
+  <ul>
+    <li><strong>Nhìn hình:</strong> danh sách có sẵn hình và tên, hợp với bé mới làm quen mặt chữ.</li>
+    <li><strong>Đọc tên:</strong> chỉ có tên, bé đọc rồi tự nhớ ra hình dáng món đồ.</li>
+    <li><strong>Đoán bóng:</strong> chỉ thấy cái bóng đen, bé phải để ý đường viền.</li>
+    <li><strong>Câu đố:</strong> mỗi món là một lời đố, như “Có hai lưỡi sắc, dùng để cắt giấy”.</li>
+    <li><strong>Tiếng Anh:</strong> danh sách toàn từ tiếng Anh thông dụng về đồ vật, con vật, trái cây.</li>
+    <li><strong>Đèn pin:</strong> tranh tối om, bé rê đèn soi từng góc.</li>
+  </ul>
+
+  <h3>Cách điều khiển</h3>
+  <ul>
+    <li>Chạm vào món tìm được, món đó sẽ bay về danh sách. Kéo tranh hay chụm ngón tay không bị tính là chạm nhầm.</li>
+    <li>Phóng to bằng cách chụm hai ngón, lăn chuột hoặc bấm nút <code>+</code>. Ô bản đồ nhỏ ở góc cho biết đang xem chỗ nào.</li>
+    <li>Trên máy tính có thể dùng phím mũi tên để di chuyển ô ngắm, <code>Enter</code> để chọn, <code>H</code> để xem gợi ý.</li>
+    <li>Chạm nhầm từ 2 lần trở xuống và không dùng gợi ý thì được 3 sao.</li>
+  </ul>
+
+  <h3>Mẹo tìm nhanh</h3>
+  <p>Đừng đảo mắt khắp tranh. Hãy chọn một món, nhớ màu và hình dáng của nó, rồi nhìn lần lượt từng kệ từ trái sang phải như đọc sách. Tìm không ra thì chuyển sang món khác, lúc quay lại mắt thường tinh hơn. Trên điện thoại nên phóng to khi soi các món nhỏ như chìa khoá, đồng xu, chiếc nhẫn.</p>
+
+  <h3>Bé học được gì?</h3>
+  <p>Bé tập nhìn có thứ tự, giữ chú ý vào một việc và nhận ra món đồ dù bị che một phần. Màn Câu đố và màn Tiếng Anh giúp bé gắn từ với đồ vật quen thuộc. Mỗi món tìm được đều nằm lại trong <strong>Sổ đồ vật</strong> cùng tên tiếng Việt, tên tiếng Anh và lời mô tả ngắn để bé xem lại.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Chơi lại một màn có bị trùng không?</strong> Không. Mỗi lần vào màn, đồ vật được bày lại và danh sách cần tìm cũng đổi.</p>
+  <p><strong>Làm sao mở cảnh tiếp theo?</strong> Bốn cảnh Phòng của bé, Gian bếp, Lớp học và Tiệm bánh mở sẵn. Qua 3 màn ở một cảnh thì cảnh kế tiếp mở ra. Trong mỗi cảnh, qua màn Nhìn hình là chơi được cả năm kiểu còn lại.</p>
+  <p><strong>Tiến độ lưu ở đâu?</strong> Số sao, thời gian nhanh nhất và Sổ đồ vật được lưu ngay trên máy đang chơi, không cần đăng nhập.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tim-diem-khac">Tìm điểm khác biệt</a>
+    <a href="/tim-hinh-khac">Tìm hình khác biệt</a>
+    <a href="/ghep-bong">Ghép bóng tương ứng</a>
+    <a href="/nhin-tranh-nho-chi-tiet">Nhìn tranh nhớ chi tiết</a>
+  </div>
+</section>
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var DL={vat:[["keo","Cây kéo","scissors","Có hai lưỡi sắc, dùng để cắt giấy",0.86,"d","bptgl",1,458,1835,225,213,0.498,0.769,1],
+["donghobt","Đồng hồ báo thức","alarm clock","Reng reng, gọi em dậy mỗi sáng",0.92,"d","bpglku",1,447,242,198,224,0.497,0.808,1],
+["gau","Gấu bông","teddy bear","Bạn mềm mại, em ôm khi đi ngủ",1.08,"d","bntgplkdu",2,1033,2,226,225,0.498,0.673,1],
+["ghita","Đàn ghi-ta","guitar","Đeo trước ngực, gảy dây lên thành nhạc",1.15,"dt","bnglds",2,1462,1610,225,217,0.258,0.36,1],
+["chiakhoa","Chìa khoá","key","Cắm vào ổ, xoay một cái là mở được cửa",0.74,"dt","bpvntglkds",2,645,242,218,224,0.165,0.307,1],
+["okhoa","Ổ khoá","lock","Giữ cửa đóng chặt, chờ chìa đến mở",0.76,"d","bvtglrs",1,649,242,178,224,0.497,0.966,1],
+["longden","Đèn lồng","lantern","Thân tròn nhiều nan, thắp sáng rồi treo lên cao",0.95,"dt","bgd",2,659,2,144,226,0.497,0.458,1],
+["banhkem","Bánh sinh nhật","birthday cake","Cắm nến lên, cả nhà cùng hát chúc mừng",1.0,"d","bptk",2,867,242,228,224,0.498,0.912,1],
+["bongda","Quả bóng đá","football","Hai đội dùng chân sút vào khung thành",0.82,"d","bvnplsu",2,1355,1836,213,210,0.502,0.502,0],
+["bongro","Quả bóng rổ","basketball","Màu cam, đập xuống sàn rồi ném vào rổ",0.85,"d","bvgnlu",1,831,242,224,224,0.5,0.504,0],
+["xucxac","Xúc xắc","dice","Khối vuông, mỗi mặt có số chấm khác nhau",0.7,"d","btgnlsu",2,1099,242,216,224,0.498,0.398,0],
+["robot","Rô-bốt","robot","Người máy, trên đầu có hai ăng-ten",0.95,"d","bgpnlsu",1,1059,242,224,224,0.498,0.741,1],
+["tenlua","Tên lửa","rocket","Phụt lửa ở đuôi, bay vút lên vũ trụ",1.05,"db","bvglu",2,379,1610,224,221,0.257,0.509,1],
+["tauhoa","Đầu tàu hoả","train","Xình xịch chạy trên đường ray",1.05,"d","btgnl",2,1800,1836,224,208,0.493,0.991,1],
+["xeoto","Xe ô tô","car","Có bốn bánh, chở cả nhà đi chơi",0.98,"d","bvtgpnl",2,230,2462,224,153,0.5,0.728,1],
+["xecuuhoa","Xe cứu hoả","fire engine","Xe có thang dài, hú còi chạy đi dập lửa",1.05,"d","bg",1,1339,1835,224,208,0.502,0.75,1],
+["xebuyt","Xe buýt","bus","Xe to chở nhiều người, dừng ở từng trạm",1.02,"d","bg",2,1089,2268,224,176,0.498,0.741,1],
+["maybay","Máy bay","plane","Có hai cánh, chở khách bay qua các nước",1.02,"bt","bvngr",2,2,1383,224,223,0.379,0.129,1],
+["tructhang","Trực thăng","helicopter","Cánh quạt quay trên nóc, bay thẳng đứng lên",1.02,"bt","vnr",1,2,2054,217,201,0.403,0.811,1],
+["dieu","Con diều","kite","Nhờ gió bay cao, có sợi dây giữ ở dưới đất",1.1,"bt","bvnr",1,1470,1155,225,223,0.74,0.284,1],
+["trong","Cái trống","drum","Dùng hai dùi gõ, kêu tùng tùng",0.95,"d","btglds",2,230,1383,224,223,0.498,0.42,1],
+["ken","Kèn trum-pét","trumpet","Bằng đồng sáng bóng, thổi vào thì kêu",0.95,"d","btgl",1,1699,1155,227,223,0.341,0.52,1],
+["vicam","Đàn vi-ô-lông","violin","Kẹp dưới cằm, kéo bằng cây vĩ",1.08,"dt","bgl",2,458,1383,221,223,0.258,0.312,1],
+["sach","Chồng sách","books","Có nhiều trang chữ và tranh để em đọc",0.98,"d","bgpldu",2,230,2056,224,207,0.734,0.527,1],
+["butchi","Bút chì","pencil","Viết sai thì tẩy đi được, cùn thì gọt lại",0.84,"d","bgpl",2,1319,242,224,224,0.15,0.304,0],
+["thuoc","Thước kẻ","ruler","Có vạch số, giúp em kẻ đường thẳng",0.86,"d","bgl",1,1287,242,224,224,0.763,0.201,0],
+["balo","Ba lô","backpack","Đeo trên lưng, đựng sách vở đến trường",1.05,"dt","bngldu",2,1547,242,177,224,0.494,0.938,1],
+["cove","Cọ vẽ","paintbrush","Chấm vào màu rồi quét lên giấy vẽ tranh",0.85,"d","bgl",1,1515,242,174,224,0.175,0.356,1],
+["diacau","Quả địa cầu","globe","Quả tròn, vẽ khắp biển và đất liền trên thế giới",0.95,"d","bglu",2,1728,242,224,224,0.496,0.504,0],
+["kinhlup","Kính lúp","magnifying glass","Soi vào thì vật nhỏ trông to hẳn lên",0.88,"dt","bvgpnldsu",1,2,1383,222,223,0.858,0.243,1],
+["kinhtv","Kính thiên văn","telescope","Có ba chân, dùng để ngắm trăng sao ở rất xa",1.1,"d","bgnldsu",1,1109,1383,222,222,0.484,0.757,1],
+["kinhhv","Kính hiển vi","microscope","Đặt trên bàn, giúp thấy vi khuẩn bé tí",1.0,"d","glu",1,2,1610,224,221,0.498,0.991,1],
+["namcham","Nam châm","magnet","Hình chữ U, hút được đinh sắt và kẹp giấy",0.8,"d","bglu",1,1693,242,208,224,0.498,1.0,1],
+["bongden","Bóng đèn","light bulb","Lắp vào đui, bật công tắc là sáng cả phòng",0.82,"dt","bpglsu",2,2,471,138,224,0.475,0.435,1],
+["denpin","Đèn pin","torch","Cầm tay soi đường khi trời tối",0.85,"d","pvngdsu",1,2,471,224,224,0.846,0.25,1],
+["nen","Cây nến","candle","Thắp lửa lên thì vừa sáng vừa chảy sáp",0.95,"d","ptgkd",2,144,471,96,224,0.495,0.833,1],
+["matkinh","Kính cận","glasses","Đeo lên mắt để nhìn rõ chữ trên bảng",0.8,"d","bpglk",2,686,2462,224,88,0.498,0.777,1],
+["kinhram","Kính râm","sunglasses","Đeo lên mắt cho đỡ chói khi trời nắng",0.8,"d","nvtds",1,230,2448,224,89,0.498,0.732,1],
+["mu","Mũ lưỡi trai","cap","Đội trên đầu, phía trước có vành che nắng",0.82,"dt","bvnplkrd",2,683,1383,224,223,0.498,0.964,1],
+["muao","Mũ ảo thuật","top hat","Nhà ảo thuật lấy chú thỏ ra từ đây",0.92,"d","bgs",1,887,1835,222,210,0.498,0.856,1],
+["vuongmien","Vương miện","crown","Vua và hoàng hậu đội trên đầu",0.82,"d","bgpns",2,862,2268,223,183,0.496,0.709,1],
+["nhan","Chiếc nhẫn","ring","Đeo ở ngón tay, đính viên đá xanh lấp lánh",0.76,"d","gtks",1,230,471,170,224,0.497,0.565,1],
+["kimcuong","Viên kim cương","diamond","Viên đá quý trong suốt, cứng nhất trên đời",0.76,"d","gnsu",1,458,2259,224,177,0.498,0.107,1],
+["xu","Đồng xu","coin","Tròn dẹt, bằng kim loại, dùng để mua đồ",0.72,"d","gtnks",2,244,471,224,224,0.498,0.5,0],
+["vi","Cái ví","purse","Đựng tiền, mở ra bằng khoá bấm",0.82,"d","tgks",2,1544,2056,222,192,0.498,0.712,1],
+["huychuong","Huy chương","medal","Đeo trên cổ người thắng cuộc",0.92,"td","bgl",2,1664,1383,194,222,0.503,0.474,1],
+["cup","Cúp vàng","trophy","Có hai quai, trao cho đội vô địch",1.0,"d","bglsu",1,404,471,184,224,0.497,0.859,1],
+["sao","Ngôi sao","star","Có năm cánh vàng, lấp lánh trên trời đêm",0.82,"dt","bgldsu",2,472,471,224,224,0.498,0.679,1],
+["qua","Hộp quà","present","Buộc nơ xinh, mở ra có điều bất ngờ",0.92,"d","btgpk",1,228,1383,210,223,0.498,0.838,1],
+["no","Cái nơ","bow","Có hai cánh, cài lên tóc hoặc hộp quà",0.8,"dt","btk",2,1770,2056,224,191,0.5,0.415,1],
+["bongbay","Bóng bay","balloon","Bơm căng tròn, lỡ thả tay là bay mất",1.05,"bt","bvtpr",1,592,471,165,224,0.142,0.291,1],
+["phaogiay","Pháo giấy","party popper","Giật dây là giấy màu bắn ra tung toé",0.92,"d","bt",2,911,1383,213,223,0.153,0.3,1],
+["manhghep","Mảnh ghép","puzzle piece","Tìm đúng chỗ lắp vào thì thành bức tranh",0.8,"d","bglu",2,700,471,224,224,0.585,0.165,1],
+["yoyo","Cái yo-yo","yo-yo","Quấn dây, thả xuống rồi lại chạy lên tay",0.84,"d","bglu",1,761,471,187,224,0.497,0.679,1],
+["taycam","Tay cầm chơi game","game controller","Bấm nút để điều khiển nhân vật trên màn hình",0.9,"d","bgdu",1,686,2259,224,174,0.498,0.955,1],
+["vantruot","Ván trượt","skateboard","Tấm ván có bốn bánh nhỏ, đứng lên để lướt",0.98,"d","bgl",2,928,471,224,224,0.214,0.379,1],
+["giaytruot","Giày trượt","roller skate","Xỏ chân vào rồi lướt đi trên bốn bánh xe",0.95,"d","bgu",2,457,1836,212,215,0.502,0.802,1],
+["giay","Giày thể thao","shoe","Buộc dây cho chặt trước khi chạy",0.9,"d","bvgnlrdsu",1,952,471,225,224,0.824,0.338,1],
+["tat","Đôi tất","socks","Mang vào chân trước khi đi giày",0.86,"dt","bgpdu",1,1335,1383,198,222,0.611,0.298,1],
+["khan","Khăn len","scarf","Quàng quanh cổ cho ấm khi trời lạnh",0.92,"dt","bglrd",2,2,1610,224,222,0.21,0.424,1],
+["gang","Găng tay","gloves","Có năm ngón, đeo vào hai bàn tay",0.86,"dt","bvgrdu",2,1156,471,199,224,0.503,0.417,1],
+["aothun","Áo thun","T-shirt","Mặc trên người, cổ tròn, tay ngắn",0.95,"td","bnt",2,1557,2268,222,169,0.498,0.568,1],
+["vay","Cái váy","dress","Bạn gái mặc, phần dưới xoè ra",1.08,"t","bt",1,1181,471,196,224,0.497,0.99,1],
+["o","Cái ô","umbrella","Xoè ra che mưa, tạnh thì gập lại",1.08,"td","btgvlkrd",2,1359,471,224,224,0.408,0.223,1],
+["dienthoai","Điện thoại bàn","telephone","Có dãy nút số, reo lên khi có người gọi",0.95,"d","pgk",2,198,2268,226,185,0.498,0.991,1],
+["maytinh","Máy tính xách tay","laptop","Có bàn phím, màn hình gập lại được",1.02,"d","bglu",1,1381,471,222,224,0.498,1.0,0],
+["tivi","Ti vi","television","Cả nhà ngồi xem phim hoạt hình mỗi tối",1.08,"d","pgbu",2,1587,471,208,224,0.505,0.793,0],
+["mayanh","Máy ảnh","camera","Bấm tách một cái, giữ lại khoảnh khắc đẹp",0.95,"d","ngdsu",1,2,2448,224,152,0.498,0.991,1],
+["radio","Ra-đi-ô","radio","Có ăng-ten kéo dài, nghe được tin tức và ca nhạc",0.98,"d","pgnkdu",1,1795,1835,224,205,0.496,0.781,1],
+["tainghe","Tai nghe","headphones","Đeo hai bên tai, chỉ mình em nghe nhạc",0.9,"dt","bglu",1,1607,471,207,224,0.495,0.821,1],
+["mic","Mi-crô","microphone","Ca sĩ cầm trên tay khi hát",0.88,"d","btlu",2,1128,1836,223,213,0.101,0.197,1],
+["chuong","Cái chuông","bell","Lắc lên kêu leng keng",0.86,"td","btpglks",2,1799,471,208,224,0.498,0.25,1],
+["donghocat","Đồng hồ cát","hourglass","Đo thời gian bằng dòng cát chảy xuống",0.95,"d","pgls",1,1818,471,158,224,0.497,1.0,1],
+["laban","La bàn","compass","Chiếc kim bên trong luôn chỉ hướng Bắc",0.84,"d","ngvlds",2,2,699,224,224,0.48,0.491,0],
+["bando","Bản đồ","map","Tờ giấy gấp được, mở ra xem để tìm đường",1.0,"d","ngld",1,223,2054,224,200,0.498,1.0,0],
+["thu","Phong thư","envelope","Dán tem lên rồi gửi cho người ở xa",0.88,"d","tgblkd",2,2,2462,224,160,0.498,0.991,0],
+["bao","Tờ báo","newspaper","In tin tức mới mỗi ngày",0.92,"d","ptk",1,1101,2054,224,192,0.5,0.996,0],
+["vali","Va li","suitcase","Có tay kéo, xếp quần áo vào khi đi xa",1.08,"d","ng",1,2,699,144,224,0.497,0.889,1],
+["cuonlen","Cuộn len","wool","Bà dùng để đan áo, mèo thích lăn chơi",0.9,"d","bg",1,1537,1383,189,222,0.521,0.265,1],
+["cuonchi","Cuộn chỉ","thread","Xỏ qua lỗ kim để khâu áo",0.82,"d","gt",2,900,1836,224,214,0.346,0.679,1],
+["bua","Cái búa","hammer","Dùng để đóng đinh",0.9,"d","vgru",2,1691,1610,224,216,0.882,0.214,1],
+["cole","Cờ lê","spanner","",0.86,"d","vgru",2,230,699,224,224,0.759,0.21,1],
+["tuavit","Tua vít","screwdriver","Cán đỏ, đầu nhỏ dẹt, xoay để vặn vít",0.88,"d","vgu",1,150,699,224,224,0.775,0.196,1],
+["cua","Cái cưa","saw","Có răng nhọn, kéo qua kéo lại để xẻ gỗ",0.96,"d","vgr",1,442,1383,210,223,0.733,0.176,1],
+["hopdo","Hộp dụng cụ","toolbox","Có quai xách, đựng đủ đồ nghề của bác thợ",0.96,"d","vgrdu",2,1314,2056,226,193,0.5,0.969,1],
+["thang","Cái thang","ladder","Có nhiều bậc, giúp trèo lên chỗ cao",1.15,"d","vgr",2,458,699,225,224,0.38,0.764,1],
+["choi","Cây chổi","broom","Quét nhà sạch bong mỗi ngày",1.08,"d","pvtgkr",2,607,1610,183,221,0.26,0.525,1],
+["xo","Cái xô","bucket","Có quai xách, dùng để đựng nước",0.95,"d","pvnrds",1,1668,2054,217,185,0.514,0.682,1],
+["gio","Cái giỏ","basket","Đan bằng mây tre, mẹ xách đi chợ",0.98,"d","pvnkrd",1,378,699,224,224,0.498,0.616,1],
+["amtra","Ấm trà","teapot","Có vòi, có quai, rót trà mời khách",0.95,"d","ptkds",2,858,2056,224,200,0.48,0.393,1],
+["tach","Tách ca cao","cup","Có quai cầm, đựng đồ uống nóng",0.85,"d","pgkds",2,687,699,215,224,0.44,0.474,1],
+["suasua","Cốc sữa","milk","Màu trắng, uống mỗi sáng cho mau lớn",0.88,"d","pblkru",1,606,699,188,224,0.497,0.702,1],
+["trasua","Trà sữa","bubble tea","Có ống hút to và những hạt trân châu",0.98,"d","pntku",2,906,699,160,224,0.497,0.725,1],
+["nuocep","Hộp nước táo","juice","Hộp giấy cắm ống hút, bên trong là nước trái cây",0.95,"d","pvnlkdu",1,1204,2,145,225,0.628,0.614,0],
+["thia","Cái thìa","spoon","Múc canh, múc cháo đưa vào miệng",0.84,"d","ps",1,798,699,224,224,0.917,0.161,1],
+["dua","Đôi đũa","chopsticks","Hai que dài bằng nhau, dùng để gắp thức ăn",0.9,"d","pt",2,230,1610,145,222,0.159,0.324,1],
+["noi","Nồi súp","soup","Đặt trên bếp, nấu món nước cho cả nhà",0.98,"d","pd",1,451,2054,225,200,0.5,0.373,1],
+["bunmi","Bát mì","noodles","Sợi dài, nước nóng, xì xụp thật ngon",0.98,"d","ptd",2,1070,699,208,224,0.459,0.558,1],
+["muoi","Lọ muối","salt","Rắc một chút cho món ăn đậm đà",0.82,"d","pk",1,1026,699,130,224,0.496,0.954,1],
+["matong","Hũ mật ong","honey","Ngọt lịm, sánh vàng, gấu rất mê",0.92,"d","pvgkrd",2,1282,699,198,224,0.497,0.697,1],
+["banhmi","Bánh mì","bread","Vỏ giòn, ruột mềm, kẹp thịt ăn sáng",0.92,"d","ptnkd",1,1475,2054,189,189,0.254,0.354,1],
+["trung","Quả trứng","egg","Gà mẹ đẻ ra, vỏ mỏng dễ vỡ",0.72,"d","pvtkrdu",1,1329,2054,142,191,0.496,0.577,0],
+["phomai","Miếng phô mai","cheese","Màu vàng, có nhiều lỗ, chuột rất thích",0.82,"d","pgkr",1,230,1610,200,221,0.17,0.335,1],
+["cupcake","Bánh cúp-cây","cupcake","Bánh nhỏ đựng trong cốc giấy, phủ kem hồng",0.88,"d","pbtk",1,1160,699,192,224,0.497,0.812,1],
+["banhvong","Bánh vòng","doughnut","Bánh chiên tròn, có một cái lỗ ở giữa",0.82,"d","pbnku",2,1263,2,196,225,0.497,0.531,1],
+["keomut","Kẹo mút","lollipop","Kẹo tròn nhiều màu, cầm que mà mút",0.88,"d","btnku",2,1484,699,224,224,0.915,0.165,1],
+["vienkeo","Viên kẹo","candy","Gói trong giấy, xoắn lại ở hai đầu",0.84,"d","btk",1,1353,2,222,225,0.673,0.144,1],
+["kem","Kem ốc quế","ice cream","Mát lạnh, để ngoài nắng là chảy",0.98,"d","pnbku",1,434,1610,163,220,0.518,0.479,1],
+["bapngo","Bắp rang bơ","popcorn","Nổ lốp bốp trong nồi, ăn khi xem phim",0.94,"d","pnbkd",2,1128,1383,164,223,0.497,0.793,1],
+["hamburger","Ham-bơ-gơ","hamburger","Hai nửa bánh tròn kẹp thịt và rau",0.88,"d","pnkdu",2,634,2268,224,184,0.498,0.812,1],
+["pizza","Miếng pi-da","pizza","Cắt hình tam giác, phủ xúc xích và phô mai",0.88,"d","pnku",1,1356,699,200,224,0.852,0.27,1],
+["tao","Quả táo","apple","Quả đỏ, giòn ngọt, Bạch Tuyết từng cắn một miếng",0.82,"d","pvbnlkrdu",1,2,1835,224,215,0.498,0.705,1],
+["chuoi","Quả chuối","banana","Quả dài cong, vỏ vàng, khỉ rất thích",0.88,"d","pvtnlkdu",2,673,1836,223,215,0.303,0.404,1],
+["nho","Chùm nho","grapes","Nhiều quả tím nhỏ mọc thành chùm",0.9,"d","pvtkr",2,1463,2,202,225,0.79,0.277,1],
+["dautay","Quả dâu tây","strawberry","Quả đỏ, hạt li ti nằm ngay ngoài vỏ",0.78,"d","pvkr",2,1712,699,160,224,0.497,0.3,1],
+["duahau","Miếng dưa hấu","watermelon","Vỏ xanh, ruột đỏ, hạt đen, mát ngày hè",0.9,"d","pvntkr",1,656,1383,222,223,0.52,0.514,1],
+["dua2","Quả dứa","pineapple","Vỏ có nhiều mắt, đầu đội chùm lá nhọn",1.0,"d","pvtnk",1,1579,2,174,225,0.624,0.471,1],
+["dua3","Quả dừa","coconut","Vỏ rất cứng, bên trong cùi trắng và nước ngọt",0.86,"d","nt",2,794,1610,222,221,0.507,0.495,0],
+["cam","Quả cam","orange","Quả tròn, bóc vỏ ra có nhiều múi",0.82,"d","pvtnk",1,1560,699,184,224,0.497,0.554,0],
+["chanh","Quả chanh","lemon","Chua lè, vắt lấy nước pha với đường",0.8,"d","pvk",2,2,927,225,224,0.682,0.364,1],
+["anhdao","Quả anh đào","cherry","Hai quả đỏ nhỏ dính chung một cuống",0.82,"d","pvk",1,230,1835,224,215,0.498,0.857,1],
+["dao","Quả đào","peach","Vỏ hồng phơn phớt, có lông tơ",0.84,"d","pvtk",1,1748,699,224,224,0.498,0.375,0],
+["carot","Củ cà rốt","carrot","Củ dài màu cam, thỏ rất thích",0.88,"d","pvtr",2,1020,1610,224,220,0.156,0.308,1],
+["bapngo2","Bắp ngô","corn","Hạt vàng xếp thành hàng đều tăm tắp",0.94,"d","pvtrd",2,231,927,198,224,0.283,0.561,1],
+["cachua","Quả cà chua","tomato","Đỏ mọng, nấu canh, làm nước sốt",0.82,"d","pvtr",2,630,2056,224,201,0.498,0.688,0],
+["catim","Quả cà tím","eggplant","Quả dài màu tím, cuống xanh",0.88,"d","pvtr",1,2,927,222,224,0.615,0.568,1],
+["suplo","Súp lơ xanh","broccoli","Rau trông như một cái cây tí hon",0.88,"d","pvr",2,433,927,212,224,0.134,0.198,1],
+["ot","Quả ớt","chilli","Cay xè, lỡ cắn phải là uống nước ngay",0.82,"d","pvtr",1,228,927,188,224,0.285,0.564,1],
+["hanhtay","Củ hành tây","onion","Thái ra làm cay mắt, chảy nước mắt",0.82,"d","ptr",2,458,2056,168,205,0.497,0.405,0],
+["toi","Củ tỏi","garlic","Củ trắng có nhiều tép, phi lên thơm lừng",0.78,"d","ptr",2,428,2268,202,185,0.498,0.802,1],
+["nam","Cây nấm","mushroom","Giống cái ô đỏ chấm trắng, mọc sau cơn mưa",0.9,"d","vpgrd",1,908,2054,189,193,0.5,0.423,1],
+["xuongrong","Xương rồng","cactus","Đầy gai nhọn, sống được ở sa mạc",1.02,"d","bvgr",1,386,2,210,229,0.498,0.381,1],
+["chaucay","Chậu cây","plant","Trồng trong chậu đất, tưới nước mỗi ngày",1.02,"d","bpvtglku",1,820,2,151,226,0.5,0.662,1],
+["huongduong","Hoa hướng dương","sunflower","Bông vàng to, luôn quay về phía mặt trời",1.05,"d","vtbr",2,1669,2,175,225,0.494,0.651,1],
+["hoahong","Hoa hồng","rose","Hoa đỏ thắm, thân có gai",1.0,"d","vtkr",2,649,927,131,224,0.618,0.542,1],
+["tulip","Hoa tu-líp","tulip","",1.0,"d","vtkr",1,601,1610,144,220,0.497,0.792,1],
+["bohoa","Bó hoa","flowers","Nhiều bông gói lại để tặng mẹ",1.02,"d","tpbk",1,420,927,224,224,0.833,0.107,1],
+["co4la","Cỏ bốn lá","clover","Lá may mắn, rất hiếm khi tìm thấy",0.86,"d","vr",2,784,927,176,224,0.682,0.176,1],
+["laphong","Lá phong","maple leaf","Chiếc lá đỏ, rụng nhiều vào mùa thu",0.84,"d","vgrd",1,648,927,216,224,0.498,0.056,1],
+["buom","Con bướm","butterfly","Hai cánh sặc sỡ, bay quanh vườn hoa",0.9,"b","vtnrd",1,1757,2,225,225,0.498,0.884,1],
+["ong","Con ong","bee","Chăm chỉ đi hút mật, đốt thì đau lắm",0.82,"b","vtr",1,1113,1835,222,209,0.439,0.396,1],
+["borua","Con bọ rùa","ladybird","Cánh đỏ chấm đen, bé như hạt đậu",0.78,"d","vr",2,2,242,226,225,0.498,0.85,1],
+["sau","Con sâu","caterpillar","Gặm lá cả ngày, sau này hoá thành bướm",0.84,"d","vr",1,1207,1610,224,216,0.696,0.496,1],
+["ocsen","Con ốc sên","snail","Cõng nhà trên lưng, bò rất chậm",0.88,"d","vrd",2,964,927,228,224,0.515,0.965,1],
+["ech","Con ếch","frog","Kêu ộp ộp bên bờ ao",0.88,"dn","vrd",2,2,2056,224,208,0.498,0.67,1],
+["rua","Con rùa","turtle","Có mai cứng, từng chạy thi thắng thỏ",0.94,"dnw","vns",2,458,2462,224,139,0.516,0.821,1],
+["vet","Con vẹt","parrot","Lông sặc sỡ, biết bắt chước tiếng người",1.02,"d","vng",1,868,927,193,224,0.391,0.456,1],
+["vit","Con vịt","duck","Kêu cạp cạp, bơi giỏi, đi lạch bạch",0.95,"nd","vrd",2,1196,927,224,224,0.478,0.692,1],
+["gatrong","Con gà trống","rooster","Gáy ò ó o gọi mặt trời thức dậy",1.05,"d","vtr",1,1065,927,216,224,0.442,0.37,1],
+["gacon","Gà con mới nở","chick","Bé xíu lông vàng, vừa chui ra khỏi vỏ",0.86,"d","vtr",2,1424,927,224,224,0.498,0.482,1],
+["meo","Con mèo","cat","Kêu meo meo, có bộ ria dài",1.02,"d","bpvtgkrdu",2,2,1836,224,216,0.565,0.562,1],
+["cho","Con chó","dog","Vẫy đuôi mừng, giúp canh giữ nhà",1.05,"d","bvtngrdu",2,1086,2056,224,200,0.69,0.545,1],
+["tho","Con thỏ","rabbit","Hai tai dài, đuôi cụt, nhảy rất nhanh",0.98,"d","bvtrd",1,2,242,226,225,0.511,0.655,1],
+["soc","Con sóc","squirrel","Đuôi xù to, chuyền cành, thích ăn hạt dẻ",0.98,"d","vrd",1,1435,1610,224,216,0.576,0.799,1],
+["nhim","Con nhím","hedgehog","Lưng tua tủa gai, sợ là cuộn tròn lại",0.94,"d","vgrd",1,914,2259,224,172,0.587,0.679,1],
+["cu","Con cú mèo","owl","Mắt tròn to, ngày ngủ, đêm thức",1.02,"d","gvrdu",1,1285,927,176,224,0.497,0.545,1],
+["chuot","Con chuột","mouse","Nhỏ xíu, đuôi dài, hay trốn mèo",0.88,"d","pgkrd",2,232,242,226,225,0.648,0.283,1],
+["nhen","Con nhện","spider","Có tám chân, giăng tơ bắt muỗi",0.86,"td","grd",2,1652,927,224,224,0.498,0.634,1],
+["cuabien","Con cua","crab","Có hai càng to, bò ngang",0.94,"d","ns",1,680,2054,224,200,0.498,0.366,1],
+["bachtuoc","Con bạch tuộc","octopus","Có tám cái tay mềm, biết phun mực",0.94,"dnw","ns",2,230,1836,223,216,0.496,0.744,1],
+["ca","Con cá","fish","Có vây, có đuôi, bơi lội dưới nước",0.92,"dnw","ns",1,230,2259,224,184,0.542,0.607,1],
+["vooc","Vỏ ốc","shell","Áp vào tai, nghe rì rào như tiếng sóng",0.86,"d","ns",1,1663,1610,224,216,0.607,0.665,1],
+["traingoc","Con trai ngọc","oyster","Hai vỏ mở ra, có viên ngọc tròn bên trong",0.88,"d","ns",1,1465,927,224,224,0.27,0.402,1],
+["tomhum","Con tôm hùm","lobster","",0.98,"d","ns",2,807,2,222,226,0.5,0.356,1],
+["phao","Phao cứu sinh","lifebuoy","Vòng tròn đỏ trắng, giúp người dưới nước nổi lên",0.96,"dn","nd",2,2,1155,208,224,0.498,0.288,1],
+["thuyen","Thuyền buồm","sailing boat","Nhờ gió thổi vào cánh buồm mà đi",1.15,"n","nd",1,1693,927,224,224,0.498,1.0,1],
+["neo","Mỏ neo","anchor","Thả xuống đáy để tàu đứng yên một chỗ",1.0,"d","ngs",2,1248,1610,210,220,0.498,0.495,1],
+["kinhlan","Kính lặn","diving mask","Có ống thở, đeo vào để ngắm cá dưới nước",0.98,"d","ns",2,214,1155,200,224,0.678,0.41,1],
+["dep","Dép xỏ ngón","flip-flop","Đi ở chân cho mát, có quai kẹp ngón",0.88,"d","nvts",2,1296,1383,137,223,0.584,0.591,1],
+["cancau","Cần câu","fishing rod","Móc mồi rồi ngồi chờ cá cắn",1.04,"d","nvd",1,2,1155,160,224,0.506,0.981,1],
+["bongchuyen","Bóng chuyền","volleyball","Màu trắng, dùng tay đánh qua lưới cao",0.86,"d","nbs",2,418,1155,224,224,0.498,0.509,0],
+["cuongiay","Cuộn giấy cổ","scroll","Thư từ ngày xưa, cuộn tròn hai đầu",0.94,"d","gs",1,975,2,225,226,0.591,0.796,1],
+["duaphep","Đũa thần","magic wand","Bà tiên vẫy một cái là có phép màu",0.92,"d","gb",1,166,1155,224,224,0.071,0.138,1],
+["matna","Mặt nạ kịch","mask","Hai khuôn mặt, một vui một buồn",0.98,"d","gs",2,646,1155,224,224,0.699,0.33,1],
+["longchim","Chiếc lông chim","feather","Nhẹ bẫng, rơi ra từ đôi cánh",0.88,"d","gvlds",1,882,1383,223,223,0.027,0.049,1],
+["binhgom","Bình gốm","vase","Nặn từ đất sét rồi nung trong lò",1.05,"d","gts",1,394,1155,146,224,0.497,0.397,1],
+["bupbe","Búp bê gỗ","doll","Mở ra, bên trong lại có em bé hơn",1.02,"d","bgtpls",2,874,1155,176,224,0.497,0.705,1],
+["khunglong","Khủng long","dinosaur","Sống từ thời xa xưa, răng to, tay ngắn",1.1,"d","bgpnlu",1,1567,1835,224,208,0.48,0.393,1],
+["canhcut","Chim cánh cụt","penguin","Mặc áo đen trắng, sống ở vùng băng tuyết",1.0,"dw","bsu",2,2,2268,192,190,0.497,0.688,1],
+["voi","Con voi","elephant","Có vòi dài và đôi tai to như cái quạt",1.08,"d","b",1,2,2259,224,185,0.589,0.817,1],
+["huou","Hươu cao cổ","giraffe","Cổ dài nhất trong các loài vật",1.15,"d","b",1,232,242,211,225,0.569,0.697,1],
+["cavoi","Cá voi","whale","To nhất đại dương, phun nước lên cao",1.08,"n","n",1,600,2,216,228,0.498,0.917,1],
+["caheo","Cá heo","dolphin","Thông minh, thích nhảy lên khỏi mặt nước",1.02,"nw","ns",1,544,1155,176,224,0.213,0.159,1],
+["trau","Con trâu","buffalo","Kéo cày giúp bác nông dân",1.1,"d","tvr",2,1054,1155,224,224,0.614,0.625,1],
+["lon","Con lợn","pig","Kêu ụt ịt, đuôi xoắn",1.02,"d","tvr",1,1142,2259,224,168,0.623,0.607,1],
+["hoadao","Hoa đào","peach blossom","Hoa hồng năm cánh, nở đón Tết miền Bắc",0.84,"d","t",1,977,1610,226,217,0.498,0.664,1],
+["bonglua","Bông lúa","rice","Hạt vàng trĩu xuống, xay ra thành gạo",1.02,"d","tvr",1,724,1155,145,224,0.59,0.538,1],
+["hoasen","Hoa sen","lotus","Mọc trong đầm, gần bùn mà vẫn thơm",0.96,"nd","vtd",2,1572,1836,224,210,0.498,0.491,0],
+["dohop","Đồ hộp","can","Thức ăn trong vỏ thiếc, để được rất lâu",0.9,"d","pd",2,1282,1155,171,224,0.5,0.994,0],
+["lothuytinh","Lọ thuỷ tinh","jar","Trong suốt, có nắp vặn, đựng mứt và kẹo",0.94,"d","pgnlksu",2,462,242,179,225,0.5,0.983,0],
+["donghotay","Đồng hồ đeo tay","watch","Quấn quanh cổ tay, liếc một cái là biết mấy giờ",0.94,"d","bgldsu",1,873,1155,201,224,0.465,0.557,1],
+["banchai","Bàn chải","toothbrush","Chải sạch răng sáng và tối",0.88,"d","ps",2,1457,1155,211,224,0.872,0.232,1],
+["xaphong","Bánh xà phòng","soap","Xoa lên tay thì nổi nhiều bọt",0.84,"d","ps",1,1730,1383,224,222,0.518,0.522,0],
+["votbongban","Vợt bóng bàn","table tennis bat","Tròn, cán ngắn, đánh quả bóng trắng nhỏ xíu",0.9,"d","bgpl",1,687,1835,196,213,0.135,0.204,1],
+["votcaulong","Vợt cầu lông","badminton racket","Cán dài, đánh quả cầu bay qua lưới",1.0,"d","bvnl",1,1078,1155,160,224,0.078,0.15,1],
+["mamcay","Mầm cây","seedling","Vừa nhú hai chiếc lá non khỏi mặt đất",0.86,"d","vrdu",2,1672,1155,224,224,0.48,0.679,1],
+["tochim","Tổ chim","nest","Đan bằng cỏ khô, bên trong có trứng",0.96,"d","vr",1,749,1610,224,220,0.556,0.214,0],
+["khunganh","Khung tranh","picture","Treo trên tường, vẽ phong cảnh trong khung gỗ",0.98,"dt","g",1,1242,1155,224,224,0.498,1.0,0],
+["hopbut","Bút sáp màu","crayon","Tô tranh thật tươi, bẻ là gãy",0.86,"d","bl",2,1437,1383,223,223,0.15,0.305,0],
+["nonla","Nón lá","conical hat","Hình chóp, bà đội đi chợ che mưa che nắng",0.98,"dt","tvr",2,1783,2268,236,167,0.521,0.403,1],
+["banhchung","Bánh chưng","chung cake","Vuông vức, gói lá dong, luộc suốt đêm",0.92,"d","t",2,1317,2268,236,173,0.564,0.462,1],
+["denongsao","Đèn ông sao","star lantern","Có năm cánh trong vòng tròn, rước đêm Trung thu",1.05,"td","bgtd",1,2,2,197,236,0.398,0.183,1],
+["chongchong","Chong chóng","pinwheel","Gặp gió là quay tít",1.05,"d","bvntlr",2,2,2,204,236,0.368,0.064,1],
+["lixi","Bao lì xì","lucky money","Màu đỏ, đựng tiền mừng tuổi",0.9,"dt","t",1,203,2,179,236,0.581,0.788,0],
+["binhtuoi","Bình tưới cây","watering can","Có vòi hoa sen, giúp cây hết khát",1.0,"d","vbr",1,1610,2259,236,158,0.591,0.508,1],
+["saobien","Con sao biển","starfish","Có năm cánh, nằm trên cát, sống ở biển",0.88,"d","ns",2,419,2,236,229,0.466,0.648,1],
+["cuctay","Cục tẩy","eraser","Xoá nét chì viết sai",0.78,"d","bgl",1,1370,2259,236,166,0.182,0.165,0],
+["quatnan","Quạt nan","fan","Bà phe phẩy cho em ngủ ngon khi trời nóng",0.98,"d","tpv",2,210,2,205,236,0.307,0.093,1],
+["bantinh","Bàn tính","abacus","Nhiều hạt xâu trên que, gạt qua gạt lại để tính",0.95,"d","l",3,1091,1612,224,222,0.498,0.884,1],
+["canbang","Cái cân","scales","Hai đĩa hai bên, bên nào nặng hơn thì chìm xuống",1.04,"d","lk",3,231,471,224,224,0.498,0.562,1],
+["mutotnghiep","Mũ tốt nghiệp","graduation cap","Mũ vuông có tua, đội trong ngày ra trường",0.9,"d","l",3,206,2714,224,199,0.757,0.143,1],
+["sotay","Sổ lò xo","notepad","Nhiều tờ giấy trắng, gáy là những vòng xoắn",0.88,"d","lu",3,2,242,152,225,0.497,1.0,0],
+["eke","Ê ke","set square","Thước hình tam giác, có một góc vuông",0.88,"d","l",3,459,471,224,224,0.498,0.991,1],
+["ongnghiem","Ống nghiệm","test tube","Ống thuỷ tinh nhỏ dài, đựng nước xanh làm thí nghiệm",0.86,"d","lu",3,890,1839,221,221,0.176,0.294,1],
+["binhtn","Bình thí nghiệm","flask","Bụng tròn, đứng trên giá ba chân, bên trong nước sủi bọt",0.98,"d","lu",3,1140,2502,224,204,0.4,0.804,1],
+["dinhghim","Đinh ghim","pushpin","Đầu nhựa đỏ, mũi nhọn, giữ giấy trên bảng",0.74,"d","l",3,1319,1612,221,222,0.066,0.136,1],
+["kepgiay","Kẹp giấy","paper clip","Sợi thép uốn cong, giữ mấy tờ giấy khỏi rời nhau",0.76,"d","l",3,458,2502,224,207,0.203,0.295,1],
+["butmay","Bút máy","pen","Có ngòi, bơm mực vào mới viết được",0.86,"d","l",3,1747,1839,224,218,0.105,0.214,1],
+["bangmau","Bảng màu","palette","Hoạ sĩ nặn màu lên đây rồi pha",0.92,"d","l",3,2,2287,224,211,0.458,0.339,1],
+["lich","Quyển lịch","calendar","Xem để biết hôm nay là ngày mấy",0.92,"d","lk",3,687,471,224,224,0.498,0.92,0],
+["covua","Quân cờ vua","chess piece","Đi trên bàn 64 ô đen trắng",0.86,"d","l",3,915,471,134,224,0.496,1.0,1],
+["saotruc","Cây sáo","flute","Ống dài có nhiều lỗ, kề môi thổi véo von",0.9,"d","lrd",3,230,2287,208,210,0.13,0.207,1],
+["kensax","Kèn xắc-xô","saxophone","Kèn vàng thân cong, miệng loe hướng lên trên",1.0,"d","l",3,1053,471,221,224,0.414,0.299,1],
+["danxep","Đàn xếp","accordion","Hai tay kéo ra đẩy vào, vừa ép vừa bấm phím",1.0,"d","l",3,686,2502,223,205,0.529,0.731,1],
+["luclac","Cặp lúc lắc","maracas","Hai tay hai cái, lắc lên hạt kêu xào xạc",0.95,"d","l",3,1278,471,196,224,0.367,0.168,1],
+["bangkep","Bảng kẹp","clipboard","Tấm bìa cứng có kẹp ở trên để giữ tờ giấy",0.94,"d","lu",3,158,242,176,225,0.497,1.0,0],
+["aoblu","Áo choàng trắng","lab coat","Bác sĩ và nhà khoa học mặc ngoài khi làm việc",1.0,"d","lu",3,2,2918,220,186,0.498,0.564,1],
+["ghe","Cái ghế","chair","Có bốn chân và chỗ tựa lưng, mời em ngồi",1.1,"d","l",3,2,2065,150,218,0.497,1.0,1],
+["chuotmt","Chuột máy tính","computer mouse","Không biết kêu chít chít, nằm cạnh bàn phím",0.76,"d","lu",3,1478,471,144,224,0.497,0.903,0],
+["banphim","Bàn phím","keyboard","Đầy nút chữ và số, gõ lóc cóc",0.92,"d","lu",3,230,3108,224,152,0.498,0.964,0],
+["mayin","Máy in","printer","Nuốt giấy trắng vào, nhả ra giấy có chữ",1.0,"d","l",3,338,242,226,225,0.498,0.496,1],
+["hopcom","Hộp cơm","lunch box","Chia nhiều ngăn, đựng bữa trưa mang theo",0.92,"d","ld",3,1136,2918,224,169,0.498,0.286,0],
+["sotrac","Sọt rác","bin","Bỏ giấy vụn vào đây cho lớp sạch",0.95,"d","l",3,1626,471,226,224,0.498,0.796,1],
+["hopphan","Hộp phấn","chalk","Nhiều viên trắng và màu, cô dùng để viết bảng",0.95,"d","l",3,2,2,220,236,0.493,0.864,1],
+["coi","Cái còi","whistle","Thầy thể dục thổi, kêu toét toét",0.84,"d","ld",3,862,2714,236,195,0.61,0.309,1],
+["kinhbaoho","Kính bảo hộ","goggles","Đeo che kín hai mắt khi làm thí nghiệm",0.86,"d","lu",3,2,700,224,224,0.498,0.875,1],
+["ongnghe","Ống nghe","stethoscope","Bác sĩ đeo vào tai để nghe tim đập",0.94,"d","lu",3,1050,2065,224,214,0.431,0.304,1],
+["bamgio","Đồng hồ bấm giờ","stopwatch","Bấm một cái là chạy, xem ai về đích nhanh hơn",0.9,"d","lu",3,230,700,176,224,0.497,0.568,1],
+["nhietke","Nhiệt kế","thermometer","Vạch đỏ dâng lên khi trời nóng",0.86,"d","lud",3,410,700,224,224,0.746,0.344,1],
+["banhsung","Bánh sừng bò","croissant","Cong như trăng khuyết, nhiều lớp mỏng thơm bơ",0.9,"d","k",3,1071,1384,222,223,0.367,0.324,1],
+["banhxoan","Bánh quy xoắn","pretzel","Dây bột thắt chéo vào nhau, bên trên rắc hạt muối",0.86,"d","k",3,682,2918,223,171,0.5,0.448,1],
+["banhquy","Bánh quy","cookie","Tròn dẹt, giòn rụm, lấm tấm hạt sô-cô-la",0.8,"d","kd",3,638,700,224,224,0.498,0.545,0],
+["banhtao","Bánh táo nướng","pie","Vỏ phồng vàng ruộm, bên trong là nhân quả ngọt",0.9,"d","k",3,624,2065,210,215,0.498,0.457,1],
+["miengbanh","Miếng bánh kem","slice of cake","Cắt hình tam giác, giữa kẹp kem, trên có quả dâu",0.92,"d","k",3,613,2,225,231,0.158,0.311,1],
+["banhkep","Bánh kếp","pancakes","Mấy lớp tròn chồng lên nhau, rưới mật, đặt miếng bơ",0.94,"d","k",3,1279,1839,224,219,0.5,0.772,1],
+["banhto","Bánh tổ ong","waffle","Mặt bánh đầy ô vuông lõm, nướng bằng khuôn kẹp",0.9,"d","k",3,1819,2918,224,160,0.498,0.286,1],
+["banhflan","Bánh flan","custard","Làm từ trứng và sữa, mềm rung rinh, trên có đường nâu",0.88,"d","k",3,1141,3108,224,120,0.498,0.768,0],
+["socola","Thanh sô-cô-la","chocolate","Màu nâu, bẻ từng ô, ngậm là tan trong miệng",0.86,"d","kd",3,1297,1384,224,223,0.616,0.21,1],
+["miengbo","Miếng bơ","butter","Làm từ sữa, màu vàng, phết lên bánh mì nóng",0.82,"d","k",3,913,3108,224,141,0.375,0.219,1],
+["banhkepsw","Bánh mì kẹp","sandwich","Hai lát hình tam giác, ở giữa có rau và phô mai",0.88,"d","kld",3,1127,2287,224,208,0.498,0.259,1],
+["daba","Đá bào","shaved ice","Đá xay mịn như tuyết, rưới si-rô mát lạnh",0.95,"d","k",3,866,700,160,224,0.497,0.175,1],
+["batkem","Bát kem","sundae","Ba viên mát lạnh trong bát xanh, có quả đỏ trên đỉnh",0.94,"d","k",3,156,2065,224,217,0.48,0.473,1],
+["xoai","Quả xoài","mango","Vỏ vàng, thịt ngọt thơm, hột dẹt và to",0.86,"d","kr",3,568,242,207,225,0.669,0.415,0],
+["kiwi","Quả kiwi","kiwi","Vỏ nâu có lông, ruột xanh lấm tấm hạt đen",0.8,"d","k",3,1030,700,224,224,0.558,0.478,0],
+["vietquat","Quả việt quất","blueberry","Quả tròn bé xíu, màu xanh tím",0.8,"d","k",3,1258,700,224,224,0.605,0.393,1],
+["dualuoi","Quả dưa lưới","melon","Vỏ có vân như tấm lưới, ruột thơm mát",0.9,"d","kr",3,1525,1384,188,223,0.497,0.532,0],
+["le","Quả lê","pear","Dưới phình to, trên thon lại, cắn vào mọng nước",0.86,"d","kr",3,1486,700,209,224,0.634,0.431,1],
+["quabo","Quả bơ","avocado","Ruột xanh béo ngậy, giữa có một hột to tròn",0.86,"d","kr",3,1699,700,217,224,0.472,0.452,0],
+["daonia","Dao và nĩa","knife and fork","Một cái để cắt, một cái để xiên",0.9,"d","k",3,2,928,159,224,0.56,0.874,1],
+["batchao","Cái bát","bowl","Tròn, lòng sâu, đựng cơm, đựng cháo",0.88,"d","k",3,1061,2,220,226,0.498,0.645,1],
+["nuocngot","Cốc nước ngọt","soft drink","Cốc đỏ trắng có nắp, cắm ống hút",0.94,"d","ku",3,779,242,146,225,0.497,0.712,1],
+["chuongban","Chuông để bàn","desk bell","Đặt trên quầy, ấn một cái là có người ra",0.86,"d","k",3,1368,2502,224,200,0.498,1.0,1],
+["tuimua","Túi mua hàng","shopping bag","Có quai, đựng đồ khi đi mua sắm về",1.0,"d","k",3,1285,2,223,226,0.726,0.543,1],
+["hoadon","Tờ hoá đơn","receipt","Cô bán hàng đưa sau khi tính tiền",0.86,"d","k",3,165,928,184,224,0.495,0.951,0],
+["khoaichien","Khoai tây chiên","French fries","Những thanh vàng giòn cắm trong hộp giấy đỏ",0.9,"d","kd",3,353,928,208,224,0.498,0.721,1],
+["xucxich","Bánh kẹp xúc xích","hot dog","Bánh dài kẹp cây xúc xích, vẽ một đường tương vàng",0.88,"d","kd",3,929,242,225,225,0.34,0.4,1],
+["comnam","Cơm nắm","rice ball","Hình tam giác trắng, quấn miếng rong biển",0.84,"d","kdl",3,838,2065,208,215,0.498,0.481,1],
+["chaotrung","Cái chảo","frying pan","Có cán dài, đặt lên bếp rán trứng",0.98,"d","kd",3,434,2714,197,198,0.873,0.218,1],
+["guong","Cái gương","mirror","Soi vào là thấy mặt mình",0.92,"d","ks",3,1544,1612,164,222,0.497,0.366,1],
+["bosua","Con bò sữa","cow","Khoang đen trắng, cho ta sữa mỗi sáng",1.06,"d","r",3,1507,2065,224,212,0.603,0.638,1],
+["ngua","Con ngựa","horse","Có bờm dài, phi nhanh, hí vang",1.08,"d","r",3,1158,242,225,225,0.696,0.293,1],
+["cuu","Con cừu","sheep","Lông xoăn trắng, xén ra để làm len",1.02,"d","r",3,565,928,224,224,0.658,0.679,1],
+["de","Con dê","goat","Kêu be be, có hai sừng và chòm râu dưới cằm",1.02,"d","r",3,442,2287,225,210,0.624,0.747,1],
+["ngong","Con ngỗng","goose","Cổ dài hơn vịt, thấy người lạ là vươn cổ đuổi",1.02,"d","r",3,1115,1839,160,220,0.541,0.362,1],
+["gatay","Con gà tây","turkey","Đuôi xoè như cái quạt nâu, mào đỏ thòng xuống cổ",1.02,"d","r",3,793,928,224,224,0.426,0.429,1],
+["congchim","Con công","peacock","Xoè đuôi ra múa, hoa văn xanh biếc",1.05,"d","r",3,671,2287,224,210,0.533,0.286,1],
+["chimdo","Con chim đỏ","bird","Bé nhỏ, đậu trên cành hót líu lo",0.88,"d","rd",3,1021,928,214,224,0.39,0.486,1],
+["maycay","Máy cày","tractor","Bánh sau to hơn bánh trước, xới đất ngoài ruộng",1.08,"d","r",3,226,2918,224,184,0.513,0.844,1],
+["xetai","Xe bán tải","truck","Phía sau là thùng hở để chất hàng",1.04,"d","r",3,458,3108,224,152,0.48,0.768,1],
+["xedap","Xe đạp","bicycle","Có hai bánh, đạp chân cho chạy",1.1,"d","r",3,1364,2918,224,169,0.498,0.866,1],
+["bingo","Đèn bí ngô","pumpkin lantern","Quả to màu cam, khoét mắt khoét miệng rồi thắp sáng",0.95,"d","rd",3,1355,2287,224,208,0.498,0.723,1],
+["khoaitay","Củ khoai tây","potato","Củ tròn mọc dưới đất, nấu canh với cà rốt",0.82,"d","rd",3,1717,1384,200,223,0.418,0.49,0],
+["khoailang","Củ khoai lang","sweet potato","Vỏ tím đỏ, ruột vàng, nướng lên thơm ngọt",0.84,"d","rd",3,2,1612,224,223,0.788,0.384,1],
+["duachuot","Quả dưa chuột","cucumber","Quả dài màu xanh, giòn mát, hay thái ăn sống",0.86,"d","r",3,1387,242,199,225,0.244,0.352,1],
+["quadau","Quả đậu","peas","Tách vỏ ra, hạt tròn xanh xếp thành hàng",0.84,"d","r",3,1512,2,221,226,0.199,0.385,1],
+["raucai","Rau cải","leafy greens","Lá xanh mướt, nhặt sạch rồi luộc hoặc nấu canh",0.88,"d","r",3,230,1612,223,223,0.309,0.587,1],
+["gung","Củ gừng","ginger","Củ có nhiều nhánh, vị cay ấm, nấu chè trị ho",0.84,"d","r",3,1712,1612,217,222,0.578,0.378,1],
+["hatde","Hạt dẻ","chestnut","Vỏ nâu bóng, sóc cất để dành ăn mùa đông",0.74,"d","rd",3,899,2287,224,210,0.498,0.723,1],
+["lac","Củ lạc","peanut","Vỏ thắt eo, bóc ra có hai hạt",0.78,"d","rk",3,457,1612,224,223,0.283,0.384,1],
+["otchuong","Quả ớt chuông","pepper","Hình cái chuông màu xanh, ăn không cay",0.86,"d","r",3,1239,928,208,224,0.498,0.846,0],
+["giun","Con giun đất","worm","Mềm, không chân, chui trong đất làm đất tơi xốp",0.8,"d","r",3,1451,928,201,224,0.878,0.169,1],
+["demen","Con dế","cricket","Gáy ri ri trong đám cỏ khi đêm xuống",0.84,"d","rd",3,686,3108,223,144,0.43,0.713,1],
+["kien","Con kiến","ant","Bé tí, đi thành hàng, tha mồi về tổ",0.8,"d","rd",3,1656,928,224,224,0.54,0.728,1],
+["murom","Mũ rộng vành","sun hat","Vành thật rộng, buộc nơ đỏ, che nắng khi ra đồng",0.9,"d","r",3,2,3108,224,160,0.498,0.67,1],
+["giayleo","Giày leo núi","boot","Cổ cao, đế dày có rãnh, đi đường dốc khỏi trơn",0.92,"d","d",3,909,2918,223,170,0.498,1.0,1],
+["doi","Con dơi","bat","Ngủ treo ngược, đêm bay đi bắt muỗi",0.95,"b","d",3,2,1156,224,224,0.364,0.339,1],
+["luoi","Con lười","sloth","Treo mình trên cành, làm gì cũng thật chậm",0.98,"t","d",3,1583,2287,225,208,0.511,0.467,1],
+["khi","Con khỉ","monkey","Leo trèo giỏi, đuôi dài, hay bắt chước",1.0,"d","d",3,635,2714,223,196,0.401,0.807,1],
+["nai","Con nai","deer","Sừng có nhiều nhánh, sống trong rừng",1.12,"d","d",3,230,1156,224,224,0.641,0.714,1],
+["haily","Con hải ly","beaver","Răng cửa to, gặm cây đắp đập giữa suối",0.98,"d","d",3,1812,2287,224,208,0.471,0.732,1],
+["chonhoi","Con chồn hôi","skunk","Lưng sọc trắng, gặp nguy là xịt mùi rất nặng",0.98,"d","d",3,458,1156,223,224,0.54,0.789,1],
+["bangdan","Băng cá nhân","plaster","Dán lên chỗ trầy xước trên da",0.78,"d","d",3,2,1839,222,222,0.241,0.333,0],
+["thitnuong","Miếng thịt nướng","meat","Cầm hai đầu xương, nướng trên lửa thơm phức",0.9,"d","d",3,1596,2502,200,200,0.778,0.19,1],
+["cucpin","Cục pin","battery","Lắp vào đèn pin, hết thì đèn không sáng",0.82,"d","du",3,1590,242,130,225,0.496,0.985,1],
+["daythung","Dây thừng","rope","Sợi to bện chặt, thắt nút để buộc đồ",0.84,"d","ds",3,685,1156,224,224,0.058,0.121,1],
+["dianem","Đĩa ném","frisbee","Ném ra thì xoay tròn, chó thích chạy theo bắt",0.86,"d","d",3,1724,242,208,225,0.57,0.529,0],
+["denbao","Đèn bão","oil lamp","Có chụp kính che gió, xách đi trong đêm",1.05,"td","d",3,226,2,151,236,0.497,0.868,1],
+["tuingu","Túi ngủ","sleeping bag","Cuộn tròn mang đi, tối trải ra chui vào nằm",0.98,"d","d",3,384,2065,236,217,0.538,0.648,1],
+["camap","Con cá mập","shark","Vây nhọn trên lưng, răng sắc, cá nhỏ đều sợ",1.12,"w","s",3,685,1612,222,223,0.459,0.167,1],
+["sua","Con sứa","jellyfish","Trông như cái ô trong suốt, có nhiều tua mềm",1.02,"w","s",3,228,1839,206,222,0.498,0.728,1],
+["muc","Con mực","squid","Có mười cái tay, gặp nguy thì phun nước đen",1.02,"w","s",3,1737,2,214,226,0.498,0.897,1],
+["tom","Con tôm","shrimp","Lưng cong, râu dài, bơi giật lùi",0.92,"wd","s",3,1278,2065,225,213,0.507,0.573,1],
+["canoc","Cá nóc","pufferfish","Khi sợ thì phồng tròn, gai chĩa ra tua tủa",0.96,"w","s",3,913,1156,208,224,0.438,0.111,1],
+["caxanh","Cá xanh","blue fish","",0.94,"w","s",3,1102,2714,224,194,0.48,0.143,1],
+["haicau","Con hải cẩu","seal","Có ria, thân tròn lẳn, đi trên cạn thì lết bụng",1.0,"d","s",3,1592,2918,223,169,0.379,0.753,1],
+["raica","Con rái cá","otter","Lông nâu mượt, hay nằm ngửa trên mặt nước",1.0,"d","s",3,1800,2502,224,200,0.496,0.763,1],
+["cavoix","Cá voi xanh","blue whale","",1.16,"w","s",3,842,2,215,227,0.458,0.66,1],
+["cauphale","Quả cầu pha lê","crystal ball","Bà phù thuỷ nhìn vào để đoán chuyện sắp tới",0.92,"d","s",3,1125,1156,190,224,0.497,0.758,1],
+["luoc","Cái lược","comb","Nhiều răng mà không cắn ai, dùng để chải tóc",0.86,"d","s",3,1319,1156,194,224,0.497,0.959,1],
+["botbien","Miếng bọt biển","sponge","Đầy lỗ nhỏ, thấm nước, dùng để rửa bát",0.82,"d","s",3,1517,1156,199,224,0.405,0.322,1],
+["taungam","Tàu ngầm","submarine","Chở người lặn sâu, có ống nhòm thò lên trên",1.16,"w","s",3,1330,2714,236,194,0.487,0.784,1],
+["banhlai","Bánh lái tàu","ship's wheel","Thuyền trưởng xoay để tàu rẽ trái, rẽ phải",1.02,"d","s",3,381,2,228,236,0.57,0.083,1],
+["diabay","Đĩa bay","UFO","Tròn dẹt, chiếu tia sáng vàng xuống dưới",1.06,"d","u",3,1798,2714,224,190,0.357,0.531,1],
+["vetinh","Vệ tinh","satellite","Bay quanh Trái Đất, hai bên có tấm pin mặt trời",1.06,"d","u",3,913,2502,223,205,0.462,0.578,1],
+["chaoang","Chảo ăng-ten","satellite dish","Hình cái chảo to, bắt sóng từ trên trời",1.02,"d","u",3,1720,1156,191,224,0.34,0.675,1],
+["nguoingoai","Người ngoài hành tinh","alien","Da xanh, mắt đen to, đến từ nơi rất xa",0.92,"d","u",3,2,1384,222,224,0.498,0.351,1],
+["quaivat","Quái vật điểm ảnh","pixel monster","Con vật tím trong trò chơi điện tử ngày xưa",0.86,"d","u",3,2,2502,224,208,0.498,0.429,1],
+["saochoi","Sao chổi","comet","Kéo theo cái đuôi dài khi bay ngang bầu trời",0.95,"d","u",3,2,2714,200,200,0.278,0.36,0],
+["phihanhgia","Phi hành gia","astronaut","Bay vào vũ trụ, mặc bộ đồ trắng dày",1.04,"d","u",3,911,1612,176,223,0.497,0.989,1],
+["candk","Cần điều khiển","joystick","Có quả tròn đỏ trên đầu, gạt qua lại để lái",0.9,"d","u",3,228,1384,192,224,0.497,0.417,1],
+["banhrang","Bánh răng","gear","Quanh vành có răng, cái này quay kéo cái kia quay",0.86,"d","u",3,438,1839,222,222,0.498,0.198,1],
+["bulong","Bu lông","bolt","Có ren xoắn, vặn vào đai ốc cho chặt",0.82,"d","u",3,2,471,225,225,0.74,0.4,1],
+["diamem","Đĩa mềm","floppy disk","Hình vuông, máy tính ngày xưa dùng để lưu bài",0.82,"d","u",3,664,1839,222,222,0.498,0.982,0],
+["diacd","Đĩa nhạc","CD","Tròn, lấp lánh, có lỗ giữa, bỏ vào máy là có bài hát",0.84,"d","u",3,424,1384,224,224,0.498,0.5,0],
+["didong","Điện thoại di động","mobile phone","Bỏ vừa túi áo, chạm ngón tay lên màn hình",0.86,"d","uk",3,652,1384,160,224,0.497,0.988,0],
+["mayquay","Máy quay phim","video camera","Ghi lại hình đang chuyển động và cả tiếng nói",0.96,"d","u",3,454,2918,224,176,0.516,0.688,1],
+["binhcuuhoa","Bình chữa cháy","fire extinguisher","Bình đỏ, bóp cò là phun ra dập lửa",1.02,"d","uk",3,816,1384,143,224,0.493,0.993,1],
+["phichcam","Phích cắm điện","plug","Có hai chân, cắm vào ổ thì máy mới chạy",0.84,"d","u",3,963,1384,104,224,0.495,0.231,1],
+["taymay","Cánh tay máy","robot arm","Bằng kim loại, khoẻ như lực sĩ",0.94,"d","u",3,1735,2065,223,212,0.478,0.798,1],
+["bobowling","Bộ bowling","bowling","Lăn quả bóng nặng cho đổ hết mấy cái chai",0.98,"d","u",3,1570,2714,224,192,0.504,0.835,1],
+["muphihanh","Mũ phi hành gia","space helmet","Trắng, kính phía trước tối màu, đội khi ra ngoài tàu",1.02,"d","u",3,1507,1839,236,219,0.494,0.737,1],
+["thiennga","Con thiên nga","swan","Lông trắng muốt, cổ cong mềm mại, bơi trên hồ",1.02,"n","d",3,230,2502,224,208,0.493,0.634,1]],
+bang:[2602, 2624, 3270],
+canh:[{"vung":[["m",-7.95,-5.71,1.05,1.05,0.19,1.42,"d",0.98],["m",-5.45,-3.21,1.05,1.05,0.19,1.42,"d",0.98],["m",-7.95,-5.71,1.05,1.05,1.85,1.42,"d",0.98],["m",-5.45,-3.21,1.05,1.05,1.85,1.42,"d",0.98],["m",-7.95,-5.71,1.05,1.05,3.51,1.42,"d",0.98],["m",-5.45,-3.21,1.05,1.05,3.51,1.42,"d",0.98],["m",-7.95,-5.71,1.05,1.05,5.17,1.42,"d",0.98],["m",-5.45,-3.21,1.05,1.05,5.17,1.42,"d",0.98],["m",-8.1,-3.2,1.15,1.15,6.69,1.25,"d",0.98],["m",-2.45,2.05,1.5,1.5,3.82,1.25,"d",0.92],["m",-2.5,2.1,1.4,0.65,2.36,1.25,"d",0.95],["m",3.1,8.2,1.25,0.1,2.84,1.35,"d",0.95],["m",3.35,6.4,0.7,0.7,0.02,1.5,"d",1.0],["m",3.1,8.05,1.45,1.45,4.98,1.3,"d",0.96],["m",3.1,8.05,1.45,1.45,6.65,1.25,"d",0.96],["m",5.45,7.25,-2.65,-2.65,1.34,1.2,"d",0.95],["s",-7.7,2.6,-0.95,0.05,0.02,1.15,"d",0.96],["s",-7.2,4.9,-3.1,-1.1,0.02,1.15,"d",0.96],["s",-6.7,6.6,-4.75,-3.2,0.02,1.1,"d",0.96],["p",-0.78,-0.78,1.0,1.0,7.45,1.05,"t",1],["p",0.36,0.36,1.0,1.0,7.6,1.05,"t",1]],"che":[]},
+{"vung":[["m",-8.4,-5.1,1.5,0.45,2.66,1.35,"d",0.96],["m",-2.8,0.3,1.5,0.45,2.66,1.35,"d",0.96],["m",0.55,2.6,1.4,0.75,2.72,1.4,"d",1.0],["m",-8.4,-4.95,1.45,1.45,4.78,1.3,"d",0.95],["m",-8.4,-4.95,1.45,1.45,6.33,1.2,"d",0.95],["m",-4.2,-0.3,1.52,1.52,4.55,1.2,"d",0.9],["m",4.05,6.35,1.0,1.0,0.42,1.32,"d",0.94],["m",4.05,6.35,1.0,1.0,1.95,1.32,"d",0.94],["m",4.05,6.35,1.0,1.0,3.45,1.32,"d",0.94],["m",4.05,6.35,1.0,1.0,4.95,1.32,"d",0.94],["m",3.9,6.5,1.1,1.1,6.55,1.2,"d",0.94],["m",-6.5,1.5,-2.0,-3.2,2.02,1.3,"d",0.97],["m",-5.85,0.9,-2.3,-2.3,0.02,1.12,"d",0.95],["m",2.67,4.03,-1.7,-1.7,1.75,1.3,"d",0.98],["m",4.67,6.03,-2.6,-2.6,1.5,1.3,"d",0.98],["s",2.0,7.6,-1.0,-0.3,0.02,1.15,"d",0.96],["s",-6.6,6.5,-4.9,-3.95,0.02,1.1,"d",0.96],["s",-8.1,-6.9,-2.6,-0.5,0.02,1.15,"d",0.96],["s",2.1,7.0,-3.9,-3.2,0.02,1.15,"d",0.96]],"che":[[-3.3,[122.3,675.5],[156.1,675.5],[154.0,869.0],[124.4,869.0]],[-2.0,[159.0,640.0],[191.0,640.0],[189.0,823.0],[161.0,823.0]],[-3.3,[915.2,675.5],[949.1,675.5],[947.0,869.0],[917.4,869.0]],[-2.0,[909.0,640.0],[941.0,640.0],[939.0,823.0],[911.0,823.0]],[-1.7,[1208.9,657.0],[1204.0,632.9],[1195.6,628.7],[1184.1,625.0],[1170.1,622.0],[1154.3,619.7],[1137.5,618.3],[1120.4,617.8],[1103.9,618.3],[1088.6,619.7],[1075.2,622.0],[1064.5,625.0],[1056.9,628.7],[1053.0,632.9],[1052.8,657.0],[1056.7,661.7],[1064.3,666.2],[1075.4,670.2],[1089.6,673.7],[1106.0,676.3],[1123.8,677.9],[1142.0,678.4],[1159.6,677.9],[1175.7,676.3],[1189.4,673.7],[1200.0,670.2],[1206.9,666.2],[1209.9,661.7]],[-1.222,[1153.0,646.0],[1168.5,646.0],[1179.1,794.9],[1163.6,794.9]],[-1.217,[1084.1,645.9],[1099.7,645.9],[1085.8,794.7],[1070.4,794.7]],[-2.178,[1092.1,664.4],[1108.1,664.4],[1096.9,826.0],[1080.7,826.0]],[-2.183,[1163.0,664.5],[1179.0,664.5],[1193.8,826.2],[1177.7,826.2]],[-2.6,[1429.7,707.2],[1423.0,681.7],[1412.7,677.0],[1399.4,672.9],[1383.8,669.5],[1366.6,667.0],[1348.7,665.4],[1330.8,664.9],[1313.8,665.4],[1298.4,667.0],[1285.4,669.5],[1275.4,672.9],[1268.8,677.0],[1266.2,681.7],[1267.7,707.2],[1273.3,712.4],[1282.8,717.4],[1295.8,722.0],[1311.7,725.8],[1329.7,728.7],[1348.8,730.6],[1367.9,731.2],[1386.0,730.6],[1402.2,728.7],[1415.5,725.8],[1425.2,722.0],[1431.0,717.4],[1432.5,712.4]],[-2.122,[1368.4,695.0],[1384.6,695.0],[1394.4,824.1],[1378.3,824.1]],[-2.117,[1296.9,694.9],[1313.1,694.9],[1297.6,823.9],[1281.5,823.9]],[-3.078,[1311.7,715.6],[1328.4,715.6],[1317.9,857.6],[1301.2,857.6]],[-3.083,[1385.5,715.7],[1402.1,715.7],[1418.8,857.8],[1402.0,857.8]],[-2.4,[217.3,92.2],[365.8,92.2],[354.6,79.0],[312.9,45.4],[308.8,28.1],[274.2,28.1],[270.2,45.4],[228.5,79.0]],[-2.4,[705.4,92.2],[853.9,92.2],[842.7,79.0],[801.0,45.4],[796.9,28.1],[762.4,28.1],[758.3,45.4],[716.6,79.0]]]},
+{"vung":[["m",-8.6,-4.1,0.9,0.05,4.2,1.35,"d",0.96],["m",-6.9,-5.8,0.15,0.15,1.46,1.0,"d",0.86],["m",-4.05,-2.65,0.7,0.7,2.0,1.35,"d",0.95],["m",-1.85,2.9,-0.15,-0.15,1.0,1.02,"d",0.92],["m",-1.85,2.9,0.65,0.65,2.05,1.02,"d",0.92],["m",-1.85,2.9,1.4,1.4,3.1,1.35,"d",0.92],["m",4.2,8.1,0.8,0.8,0.14,1.3,"d",0.95],["m",4.2,8.1,0.8,0.8,1.87,1.3,"d",0.95],["m",4.2,8.1,0.8,0.8,3.52,1.3,"d",0.95],["s",2.0,5.8,-4.35,-2.8,0.05,1.1,"n",0.96],["m",-7.35,-1.75,-2.15,-2.65,0.58,1.2,"d",0.96],["s",-8.2,3.4,-1.45,-0.45,0.02,1.15,"d",0.96],["s",-1.1,0.9,-3.7,-1.5,0.02,1.15,"d",0.96],["s",-6.9,1.0,-4.9,-3.35,0.02,1.1,"d",0.96],["s",3.8,8.0,-1.7,-0.4,0.02,1.15,"d",0.96],["s",3.0,6.6,-5.3,-5.15,0.02,0.95,"d",0.96],["p",-1.2,-1.2,1.2,1.2,7.35,1.0,"b",1],["p",0.9,0.9,1.2,1.2,6.2,0.95,"b",1],["p",2.6,2.6,1.2,1.2,7.45,1.05,"b",1],["p",5.2,5.2,1.2,1.2,8.0,0.95,"b",1],["p",7.5,7.5,1.2,1.2,7.5,1.0,"b",1],["p",-2.1,-2.1,1.2,1.2,5.6,0.85,"b",1],["p",3.3,3.3,1.2,1.2,5.2,0.8,"b",1]],"che":[]},
+{"vung":[["m",-8.25,-4.95,3.4,2.2,1.6,1.35,"d",0.97],["m",-8.2,-4.95,0.9,-0.75,1.6,1.25,"d",0.95],["m",3.75,8.05,0.5,-0.35,1.92,1.12,"d",0.95],["m",3.8,8.0,1.3,1.3,3.37,1.15,"d",0.9],["m",3.8,8.0,1.3,1.3,4.77,0.98,"d",0.9],["s",-0.2,2.95,-2.15,-0.95,0.1,1.1,"d",0.96],["m",-7.15,-3.05,-2.95,-2.95,0.5,1.35,"d",1.0],["m",5.5,7.1,-2.2,-2.75,1.17,1.1,"d",0.95],["s",-4.1,3.3,-0.45,0.35,0.02,1.15,"d",0.96],["s",-3.4,-0.6,-2.3,-0.6,0.02,1.15,"d",0.96],["s",-2.3,5.2,-3.5,-2.55,0.02,1.15,"d",0.96],["s",-6.6,6.6,-4.95,-4.25,0.02,1.05,"d",0.96],["s",3.7,5.2,-2.4,-1.3,0.02,1.15,"d",0.96],["s",7.3,7.9,-3.0,-1.3,0.02,1.15,"d",0.96],["s",-3.6,3.0,3.9,5.4,0.03,1.2,"n",0.96],["s",-3.2,3.2,7.5,11.5,0.03,1.35,"n",1.15],["s",-9.2,-4.6,15.5,20,0.03,1.9,"n",1.5],["p",-7.3,-7.3,1.2,1.2,7.0,1.05,"b",1],["p",-4.9,-4.9,1.2,1.2,7.6,1.0,"b",1],["p",-3.2,-3.2,1.2,1.2,5.9,0.9,"b",1],["p",2.7,2.7,1.2,1.2,7.3,1.0,"b",1],["p",-6.1,-6.1,1.2,1.2,5.2,0.85,"b",1],["p",1.2,1.2,1.2,1.2,6.2,0.85,"b",1]],"che":[[1.9,[625.0,708.2],[628.9,648.8],[635.4,589.5],[644.0,530.1],[654.5,470.8],[666.6,411.4],[680.3,352.0],[695.6,292.7],[712.2,233.3],[730.2,174.0],[749.5,114.6],[798.9,114.6],[782.9,174.0],[768.3,233.3],[755.1,292.7],[743.2,352.0],[732.9,411.4],[724.2,470.8],[717.1,530.1],[711.9,589.5],[708.7,648.8],[708.3,708.2]],[-0.3,[774.8,466.4],[814.0,398.2],[874.7,350.6],[949.4,331.9],[1028.8,351.5],[1089.5,402.9],[1122.2,472.9],[1119.4,498.1],[1070.8,488.8],[996.1,486.9],[912.1,488.8],[828.0,482.3],[781.3,475.7]],[-0.35,[920.0,770.0],[952.2,477.6],[967.2,477.6],[935.0,770.0]],[-3.0,[-9.1,758.9],[-11.4,763.1],[-8.9,767.3],[-1.6,771.4],[10.5,775.4],[27.1,779.0],[48.1,782.4],[73.2,785.4],[101.8,787.9],[133.5,789.9],[167.8,791.4],[203.9,792.3],[241.1,792.6],[278.8,792.3],[316.2,791.4],[352.5,789.9],[387.2,787.9],[419.5,785.4],[448.8,782.4],[474.7,779.0],[496.7,775.4],[514.4,771.4],[527.7,767.3],[536.2,763.1],[540.1,758.9],[521.4,887.9],[-14.3,887.9]]]},
+{"vung":[["m",-8.2,-3.6,-0.55,-0.55,1.12,1.02,"d",0.93],["m",-8.2,-3.6,0.35,0.35,2.12,1.02,"d",0.93],["m",-8.2,-3.6,1.3,1.3,3.12,1.3,"d",0.93],["m",-8.23,-6.4,1.45,1.45,4.79,0.95,"d",0.86],["m",-5.4,-3.57,1.45,1.45,4.79,0.95,"d",0.86],["m",3.0,8.1,-0.55,-0.55,1.12,1.02,"d",0.93],["m",3.0,8.1,0.35,0.35,2.12,1.02,"d",0.93],["m",3.0,8.1,1.3,1.3,3.12,1.3,"d",0.93],["m",2.97,5.05,1.45,1.45,4.79,0.95,"d",0.86],["m",6.05,8.13,1.45,1.45,4.79,0.95,"d",0.86],["s",-6.7,-1.7,-3.45,-1.95,0.07,1.1,"d",0.96],["m",2.03,4.37,-2.23,-2.23,0.27,1.15,"d",0.97],["m",5.175,7.425,-2.43,-2.43,0.27,1.15,"d",0.97],["m",-0.3,1.5,-1.6,-2.1,1.07,1.12,"d",0.95],["s",-3.0,-1.6,-1.2,0.6,0.02,1.15,"d",0.96],["s",1.1,2.4,-1.0,0.6,0.02,1.15,"d",0.96],["s",-6.6,6.6,-4.95,-4.15,0.02,1.05,"d",0.96],["s",-1.0,1.7,-3.7,-2.95,0.02,1.15,"d",0.96],["s",-8.0,-3.3,-1.5,-1.35,0.02,1.0,"d",0.96],["p",-6.15,-6.15,-1.3,-1.3,5.6,0.92,"t",1],["p",5.75,5.75,-1.3,-1.3,5.6,0.92,"t",1],["p",-2.6,-2.6,-0.2,-0.2,6.9,0.9,"b",1],["p",2.2,2.2,-0.2,-0.2,7.0,0.9,"b",1]],"che":[[-2.35,[988.9,784.1],[991.4,789.8],[996.4,795.5],[1003.6,801.1],[1013.1,806.4],[1024.7,811.4],[1038.2,816.0],[1053.4,820.1],[1070.0,823.5],[1087.8,826.3],[1106.3,828.4],[1125.3,829.6],[1144.2,830.0],[1162.8,829.6],[1180.7,828.4],[1197.5,826.3],[1212.9,823.5],[1226.6,820.1],[1238.4,816.0],[1248.0,811.4],[1255.3,806.4],[1260.2,801.1],[1262.8,795.5],[1262.9,789.8],[1260.6,784.1],[1280.4,884.8],[1002.8,884.8]],[-2.55,[1313.0,790.7],[1317.8,796.2],[1325.0,801.8],[1334.3,807.2],[1345.6,812.4],[1358.9,817.3],[1373.9,821.8],[1390.3,825.8],[1407.8,829.1],[1426.1,831.8],[1444.9,833.8],[1463.7,835.0],[1482.2,835.4],[1500.1,835.0],[1516.9,833.8],[1532.4,831.8],[1546.1,829.1],[1558.0,825.8],[1567.8,821.8],[1575.2,817.3],[1580.3,812.4],[1583.0,807.2],[1583.2,801.8],[1581.0,796.2],[1576.5,790.7],[1611.6,890.8],[1342.9,890.8]]]},
+{"vung":[["m",-7.8,-3.85,1.1,1.1,0.17,1.3,"d",0.94],["m",-7.8,-3.85,1.1,1.1,1.65,1.3,"d",0.94],["m",-7.8,-3.85,1.1,1.1,3.13,1.3,"d",0.94],["m",-7.8,-3.85,1.1,1.1,4.58,1.3,"d",0.94],["m",-7.8,-3.65,1.2,1.2,5.98,0.85,"d",0.85],["m",-1.15,2.5,1.25,0.05,2.58,1.3,"d",0.95],["m",-1.15,1.0,0.5,0.5,0.02,1.4,"d",0.95],["m",3.4,6.0,1.4,0.7,2.92,0.98,"d",0.92],["m",6.65,8.45,0.95,0.95,2.45,1.35,"d",0.93],["m",6.65,8.45,0.95,0.95,4.05,1.35,"d",0.93],["m",-7.2,-4.8,-2.3,-2.3,0.98,1.2,"d",0.98],["m",4.2,5.8,-1.75,-2.2,1.22,1.12,"d",0.95],["m",6.05,7.45,-1.2,-1.65,1.92,1.1,"d",0.93],["s",-8.0,3.3,-0.95,0.1,0.02,1.15,"d",0.96],["s",-4.3,3.7,-3.7,-1.2,0.02,1.15,"d",0.96],["s",-6.7,6.6,-4.95,-3.6,0.02,1.08,"d",0.96],["p",-3.0,-3.0,0.3,0.3,6.62,1.0,"t",1],["p",2.35,2.35,0.3,0.3,6.72,1.0,"t",1]],"che":[[-2.4,[31.7,732.0],[315.6,732.0],[315.6,865.6],[31.7,865.6]]]},
+{"vung":[["m",-8.25,-4.4,1.35,1.35,3.63,1.2,"d",0.93],["m",-3.2,1.9,1.0,-0.1,2.54,1.05,"d",0.95],["m",3.76,5.9,1.1,1.1,0.2,1.5,"d",1.0],["m",6.16,8.3,1.1,1.1,0.2,1.5,"d",1.0],["m",3.76,5.9,1.1,1.1,2.0,1.5,"d",1.0],["m",6.16,8.3,1.1,1.1,2.0,1.5,"d",1.0],["m",3.76,5.9,1.1,1.1,3.8,1.5,"d",1.0],["m",6.16,8.3,1.1,1.1,3.8,1.5,"d",1.0],["m",3.6,8.3,1.15,1.15,5.58,1.25,"d",0.97],["m",-8.33,-7.14,1.05,1.05,0.2,1.62,"d",1.0],["m",-6.94,-5.64,1.05,1.05,0.2,1.62,"d",1.0],["m",-5.44,-4.22,1.05,1.05,0.2,1.62,"d",1.0],["m",-8.45,-4.05,1.55,0.75,2.38,0.98,"d",0.92],["m",-6.05,-3.45,-2.5,-3.05,1.58,1.05,"d",0.94],["m",-1.3,1.3,-2.5,-3.05,1.58,1.05,"d",0.94],["m",3.45,6.05,-2.5,-3.05,1.58,1.05,"d",0.94],["s",-7.6,2.9,-1.35,-0.55,0.02,1.15,"d",0.96],["s",2.9,7.9,-1.4,0,0.02,1.15,"d",0.96],["s",-3.2,-1.5,-3.3,-1.7,0.02,1.15,"d",0.96],["s",1.5,3.2,-3.3,-1.7,0.02,1.15,"d",0.96],["s",-6.6,6.6,-4.95,-3.9,0.02,1.08,"d",0.96],["s",6.3,7.2,-3.4,-1.6,0.02,1.15,"d",0.96],["s",-7.1,-6.3,-3.4,-1.6,0.02,1.15,"d",0.96]],"che":[[-3.17,[177.1,745.4],[188.7,745.4],[178.2,861.0],[166.6,861.0]],[-3.17,[412.6,745.4],[424.2,745.4],[434.7,861.0],[423.1,861.0]],[-3.25,[154.0,699.8],[441.6,699.8],[441.6,716.7],[432.1,712.8],[432.1,749.6],[169.3,749.6],[169.3,712.8],[154.0,716.7]],[-3.17,[676.5,745.4],[688.0,745.4],[677.5,861.0],[666.0,861.0]],[-3.17,[912.0,745.4],[923.5,745.4],[934.0,861.0],[922.5,861.0]],[-3.25,[656.2,699.8],[943.8,699.8],[943.8,716.7],[931.4,712.8],[931.4,749.6],[668.6,749.6],[668.6,712.8],[656.2,716.7]],[-3.17,[1175.8,745.4],[1187.4,745.4],[1176.9,861.0],[1165.3,861.0]],[-3.17,[1411.3,745.4],[1422.9,745.4],[1433.4,861.0],[1421.8,861.0]],[-3.25,[1158.4,699.8],[1446.0,699.8],[1446.0,716.7],[1430.7,712.8],[1430.7,749.6],[1167.9,749.6],[1167.9,712.8],[1158.4,716.7]]]},
+{"vung":[["m",-3.87,-0.23,1.6,1.6,3.5,1.15,"d",0.93],["m",-8.23,-4.62,1.1,1.1,0.32,1.45,"d",0.98],["m",-8.23,-4.62,1.1,1.1,2.05,1.45,"d",0.98],["m",-8.23,-4.62,1.1,1.1,3.75,1.44,"d",0.98],["m",-8.23,-4.62,1.1,1.1,5.42,1.45,"d",0.98],["m",3.1,8.2,1.2,1.2,4.32,1.42,"d",0.98],["m",3.1,8.2,1.2,1.2,5.98,1.42,"d",0.98],["m",-3.37,0.23,0.35,-0.35,0.5,0.92,"d",0.98],["m",-3.37,0.23,0.3,0.3,1.57,0.88,"d",0.98],["m",0.46,4.06,0.35,-0.35,0.5,0.92,"d",0.98],["m",0.46,4.06,0.3,0.3,1.57,0.88,"d",0.98],["m",4.29,7.75,0.35,-0.35,0.5,0.92,"d",0.98],["m",4.29,7.75,0.3,0.3,1.57,0.88,"d",0.98],["m",-3.45,7.85,0.65,-0.45,2.72,1.12,"d",0.95],["m",-6.57,-4.33,-2.55,-3.2,1.87,1.05,"d",0.93],["m",-7.77,-6.93,-1.5,-1.65,1.45,1.1,"d",0.95],["m",4.98,5.82,-3.3,-3.45,1.45,1.1,"d",0.95],["s",-7.6,7.7,-1.95,-1.35,0.02,1.15,"d",0.96],["s",-3.9,4.4,-4.2,-2.3,0.02,1.15,"d",0.96],["s",6.3,7.1,-4,-2.2,0.02,1.15,"d",0.96],["s",-6.8,6.8,-5.05,-4.3,0.02,1.08,"d",0.96]],"che":[[-3.5,[92.5,656.9],[86.4,666.7],[90.5,676.2],[104.9,684.5],[128.9,691.1],[160.8,695.3],[198.3,696.7],[238.4,695.3],[277.8,691.1],[313.4,684.5],[342.7,676.2],[363.6,666.7],[375.1,656.9],[375.1,674.5],[363.6,684.7],[342.7,694.4],[313.4,703.0],[277.8,709.7],[238.4,714.0],[198.3,715.5],[160.8,714.0],[128.9,709.7],[104.9,703.0],[90.5,694.4],[86.4,684.7],[92.5,674.5]],[-3.2,[221.3,674.5],[246.2,674.5],[246.2,814.8],[296.1,846.0],[171.4,846.0],[221.3,814.8]]]},
+{"vung":[["m",-7.05,-4.45,3.45,3.45,1.02,1.3,"d",0.95],["m",-7.07,-4.43,3.2,3.2,2.28,0.98,"d",0.95],["m",-7.0,-4.5,2.25,2.25,0.06,0.95,"d",0.95],["m",-6.6,-4.9,1.13,1.13,4.36,1.4,"d",0.92],["m",-1.7,8.7,2.45,2.45,2.46,1.0,"d",0.92],["m",-1.45,0.5,0.6,0.6,1.9,1.25,"d",0.93],["m",-2.3,-1.6,0.15,0.15,0.97,1.0,"d",0.93],["m",-1.5,1.7,-0.02,-0.02,0.97,0.86,"d",0.93],["m",2.87,6.88,0.5,-0.7,2.0,1.2,"d",0.95],["m",-7.25,-5.45,-2.05,-2.6,1.12,1.1,"d",0.95],["m",5.95,7.15,-2.85,-3.15,1.58,1.1,"d",0.95],["s",-3.4,2.4,-1.6,-0.75,0.02,1.15,"d",0.96],["s",-8.2,-3.4,-0.2,0.75,0.02,1.15,"d",0.96],["s",-4.7,5.0,-3.5,-1.95,0.02,1.15,"d",0.96],["s",-6.8,5.4,-4.95,-3.85,0.02,1.08,"d",0.96],["s",7.35,8.3,-2.4,-0.6,0.02,1.15,"d",0.96],["p",0.7,0.7,1.2,1.2,7.2,1.05,"b",1],["p",2.5,2.5,1.2,1.2,6.0,0.95,"b",1],["p",3.6,3.6,1.2,1.2,7.5,1.0,"b",1],["p",-0.6,-0.6,1.2,1.2,7.75,0.85,"b",1],["p",1.4,1.4,1.2,1.2,4.6,0.9,"b",1],["p",5.4,5.4,1.2,1.2,6.6,1.0,"b",1],["p",6.7,6.7,1.2,1.2,4.6,0.85,"b",1],["p",3.6,3.6,1.2,1.2,4.4,0.85,"b",1]],"che":[]},
+{"vung":[["m",-7.15,-4.05,1.5,0.3,0.08,1.45,"d",0.95],["p",-3.85,-3.85,0.9,0.9,6.1,1.0,"t",1],["p",-1.15,-1.15,0.9,0.9,5.868,1.0,"t",1],["p",1.55,1.55,0.9,0.9,5.984,1.0,"t",1],["p",4.25,4.25,0.9,0.9,6.45,1.0,"t",1],["p",6.275,6.275,0.9,0.9,6.976,1.0,"t",1],["m",-2.05,1.25,0.3,0.3,0.98,1.15,"d",0.93],["m",-4.2,-2.9,-3.0,-3.4,0.93,1.1,"d",0.95],["m",3.55,7.5,0.05,0.05,1.0,0.92,"d",0.93],["m",3.4,7.65,0.45,-0.45,2.15,1.22,"d",0.95],["m",5.65,7.45,-2.35,-2.8,1.09,1.12,"d",0.95],["s",-2.4,3.2,-1.4,-0.6,0.02,1.15,"d",0.96],["s",-2.4,-0.5,-3.3,-1.8,0.02,1.15,"d",0.96],["s",2.5,5.2,-3.3,-1.6,0.02,1.15,"d",0.96],["s",-7.6,-4.6,-3.4,-1.7,0.02,1.15,"d",0.96],["s",-6.8,6.6,-5.0,-4.0,0.02,1.08,"d",0.96],["s",7.75,8.1,-2.0,-0.6,0.02,1.15,"d",0.96],["s",-2.3,3.6,6.4,9.6,-0.04,1.3,"n",0.96],["p",-1.4,-1.4,1.4,1.4,7.4,1.0,"b",1],["p",-3.2,-3.2,1.4,1.4,7.2,0.95,"b",1],["p",3.9,3.9,1.4,1.4,7.2,1.0,"b",1],["p",1.2,1.2,1.4,1.4,3.9,0.9,"b",1],["p",2.7,2.7,1.4,1.4,3.2,0.85,"b",1],["p",-0.8,-0.8,1.4,1.4,3.2,0.85,"b",1],["p",5.6,5.6,1.4,1.4,4.5,0.9,"b",1]],"che":[[-0.5,[4.7,777.4],[85.2,777.4],[142.0,625.9],[217.8,474.4],[260.4,379.8],[132.5,559.6]],[-0.5,[534.9,777.4],[454.4,777.4],[397.6,625.9],[321.9,474.4],[279.3,379.8],[407.1,559.6]],[-2.95,[758.0,865.5],[1041.6,865.5],[1036.4,799.1],[959.3,780.6],[931.9,659.3],[896.4,628.9],[860.9,659.3],[836.0,780.6],[758.9,799.1]]]},
+{"vung":[["m",-7.291,-6.251,1.22,1.22,1.85,1.12,"d",1.0],["m",-5.315,-4.275,1.22,1.22,1.537,1.12,"d",1.0],["m",3.2,5.9,0.75,-0.35,1.76,1.2,"d",0.94],["m",5.55,7.95,1.6,0.7,3.46,1.25,"d",0.94],["m",2.25,3.85,2.0,1.5,3.21,1.2,"d",0.93],["m",-0.75,1.45,0.25,0.25,1.12,1.1,"d",0.95],["s",-7.4,7.3,-2.3,-1.0,0.02,1.15,"d",0.96],["s",-6.8,6.8,-3.9,-2.7,0.02,1.15,"d",0.96],["s",-6.6,6.6,-5.05,-4.4,0.02,1.08,"d",0.96],["s",-5.0,-2.6,-0.7,0,0.02,1.15,"d",0.96],["p",-1.2,-1.2,0.9,0.9,7.2,1.15,"w",1],["p",1.0,1.0,0.9,0.9,6.9,1.2,"w",1],["p",3.4,3.4,0.9,0.9,7.3,1.15,"w",1],["p",5.6,5.6,0.9,0.9,6.6,1.15,"w",1],["p",-2.0,-2.0,0.9,0.9,5.6,1.1,"w",1],["p",0.2,0.2,0.9,0.9,5.2,1.2,"w",1],["p",2.0,2.0,0.9,0.9,5.0,1.0,"w",1],["p",4.4,4.4,0.9,0.9,5.5,1.05,"w",1],["p",-0.7,-0.7,0.9,0.9,3.9,1.1,"w",1],["p",1.2,1.2,0.9,0.9,3.5,1.0,"w",1],["p",-5.4,-5.4,0.9,0.9,7.4,1.0,"w",1],["p",7.6,7.6,0.9,0.9,7.6,1.05,"w",1],["p",-3.6,-3.6,0.9,0.9,3.6,1.0,"w",1],["p",-7.4,-7.4,0.9,0.9,6.6,1.0,"w",1]],"che":[[-0.805,[1056.6,592.0],[1063.0,599.4],[1075.6,606.8],[1094.0,613.7],[1117.6,619.9],[1145.6,625.1],[1176.9,629.0],[1210.1,631.4],[1243.6,632.2],[1275.9,631.4],[1305.5,629.0],[1331.1,625.1],[1351.6,619.9],[1366.3,613.7],[1374.7,606.8],[1376.6,599.4],[1372.2,592.0],[1319.6,611.1],[1244.5,645.0],[1259.5,748.7],[1169.3,748.7],[1184.4,645.0],[1109.2,611.1]],[0.3,[1254.1,421.9],[1262.0,426.5],[1275.1,431.0],[1293.2,435.2],[1315.6,439.0],[1341.5,442.1],[1369.7,444.5],[1399.2,446.0],[1428.5,446.5],[1456.4,446.0],[1481.5,444.5],[1502.8,442.1],[1519.3,439.0],[1530.6,435.2],[1536.2,431.0],[1536.1,426.5],[1530.5,421.9],[1484.5,440.3],[1418.6,525.2],[1431.8,722.0],[1352.8,722.0],[1366.0,525.2],[1300.2,440.3]],[1.165,[967.5,435.5],[970.7,438.7],[977.4,441.9],[987.6,444.8],[1000.9,447.4],[1016.8,449.6],[1034.6,451.2],[1053.7,452.2],[1073.2,452.6],[1092.2,452.2],[1110.0,451.2],[1125.8,449.6],[1138.9,447.4],[1148.9,444.8],[1155.4,441.9],[1158.1,438.7],[1157.2,435.5],[1125.6,453.5],[1080.4,529.2],[1089.5,708.2],[1035.3,708.2],[1044.3,529.2],[999.1,453.5]]]},
+{"vung":[["m",-8.45,-6.85,1.35,1.35,5.45,1.42,"d",0.98],["m",-6.4,-5.05,1.35,1.35,5.45,1.42,"d",0.98],["m",-8.45,-6.85,1.35,1.35,2.95,1.42,"d",0.98],["m",-6.4,-5.05,1.35,1.35,2.95,1.42,"d",0.98],["m",5.3,8.25,1.35,1.35,7.21,0.92,"d",0.95],["m",-4.25,4.25,1.05,1.05,3.03,0.98,"d",0.93],["m",-8.5,-4.85,1.0,1.0,2.15,0.86,"d",0.93],["m",-8.3,-6.875,0.45,0.45,0.34,1.2,"d",0.98],["m",-6.475,-5.05,0.45,0.45,0.34,1.2,"d",0.98],["m",4.85,8.5,1.0,1.0,2.15,0.62,"d",0.93],["m",5.05,6.475,0.45,0.45,0.34,1.2,"d",0.98],["m",6.875,8.3,0.45,0.45,0.34,1.2,"d",0.98],["m",-1.5,1.5,-2.35,-3.1,1.66,1.1,"d",0.94],["m",-6.1,-4.5,-2.05,-2.6,1.06,1.12,"d",0.95],["m",4.75,6.35,-2.2,-2.75,1.06,1.12,"d",0.95],["s",-7.4,7.4,-1.7,-0.75,0.02,1.15,"d",0.96],["s",-3.9,-2.1,-3.8,-1.9,0.02,1.15,"d",0.96],["s",2.1,4.0,-3.8,-1.9,0.02,1.15,"d",0.96],["s",-6.8,6.8,-5.0,-4.2,0.02,1.08,"d",0.96],["s",-7.3,-6.4,-3.4,-1.9,0.02,1.15,"d",0.96],["p",-3.1,-3.1,-0.2,-0.2,6.5,1.1,"z",1],["p",-0.9,-0.9,-0.2,-0.2,7.0,1.05,"z",1],["p",1.4,1.4,-0.2,-0.2,6.7,1.1,"z",1],["p",3.3,3.3,-0.2,-0.2,6.1,1.1,"z",1],["p",-1.9,-1.9,-0.2,-0.2,5.0,1.1,"z",1],["p",0.4,0.4,-0.2,-0.2,5.2,1.15,"z",1],["p",2.5,2.5,-0.2,-0.2,4.8,1.05,"z",1],["p",-0.5,-0.5,-0.2,-0.2,4.2,0.9,"z",1],["p",-3.9,-3.9,-1.2,-1.2,3.4,1.0,"z",1],["p",3.9,3.9,-1.2,-1.2,3.5,1.0,"z",1],["p",-1.7,-1.7,-2.6,-2.6,3.6,1.0,"z",1],["p",1.8,1.8,-2.6,-2.6,3.4,1.0,"z",1]],"che":[[-3.45,[618.3,680.6],[619.1,690.5],[627.1,700.4],[642.3,709.6],[664.3,718.0],[692.3,725.0],[725.2,730.3],[761.7,733.6],[800.0,734.8],[838.3,733.6],[874.8,730.3],[907.7,725.0],[935.7,718.0],[957.7,709.6],[972.9,700.4],[980.9,690.5],[981.7,680.6],[949.7,705.4],[861.9,732.3],[845.4,783.9],[898.1,833.4],[908.4,845.8],[691.6,845.8],[701.9,833.4],[754.6,783.9],[738.1,732.3],[650.3,705.4]]]}]};
+var W=1600,H=1000,GOC='/assets/tim-do-vat/',BAN={'bong.webp':2};   // số bản của ảnh đã đổi (ảnh không ghi ở đây là bản 1)
+function anhO(t){return GOC+t+'?v='+(BAN[t]||1)}
+/* ============ KHO ĐỒ VẬT ============ */
+var VAT=DL.vat.map(function(a,i){return{i:i,ma:a[0],ten:a[1],en:a[2],goi:a[3],co:a[4],cho:a[5],canh:a[6],bang:a[7],x:a[8],y:a[9],w:a[10],h:a[11],dx:a[12],dr:a[13],bong:a[14]}});
+var CANH=[
+  {ma:'b',ten:'Phòng của bé'},{ma:'p',ten:'Gian bếp'},{ma:'v',ten:'Vườn sau nhà'},
+  {ma:'n',ten:'Bãi biển'},{ma:'t',ten:'Chợ Tết'},{ma:'g',ten:'Gác xép thám tử'},
+  {ma:'l',ten:'Lớp học'},{ma:'k',ten:'Tiệm bánh'},{ma:'r',ten:'Nông trại'},
+  {ma:'d',ten:'Đêm cắm trại'},{ma:'s',ten:'Đáy đại dương'},{ma:'u',ten:'Trạm vũ trụ'}],CHANG=6;   // mỗi chặng 6 cảnh, hai cảnh đầu chặng mở sẵn
+CANH.forEach(function(c,i){c.so=i+1;c.vung=DL.canh[i].vung;c.che=DL.canh[i].che});
+var KIEU=[
+  {ma:'hinh',ten:'Nhìn hình',mt:'Có sẵn hình và tên từng món',n:10,thay:.84,day:.8,ov:.1,hinh:'khunganh'},
+  {ma:'ten',ten:'Đọc tên',mt:'Đọc tên rồi tự nhớ hình',n:10,thay:.78,day:.9,ov:.16,hinh:'butchi'},
+  {ma:'bong',ten:'Đoán bóng',mt:'Chỉ thấy cái bóng đen',n:10,thay:.74,day:.94,ov:.2,hinh:'khunglong'},
+  {ma:'ta',ten:'Câu đố',mt:'Đọc lời đố, đoán xem là gì',n:8,thay:.74,day:.94,ov:.2,hinh:'sach'},
+  {ma:'anh',ten:'Tiếng Anh',mt:'Danh sách toàn từ tiếng Anh',n:10,thay:.72,day:.97,ov:.22,hinh:'diacau'},
+  {ma:'den',ten:'Đèn pin',mt:'Tối om, soi đèn để tìm',n:12,thay:.8,day:.9,ov:.14,hinh:'denpin'}];
+function soMon(c,k){var n=KIEU[k].n;return c%CHANG<3?n:n===8?10:n+(n===10?2:3)}   // ba cảnh cuối mỗi chặng phải tìm nhiều món hơn
+var theoMa={};VAT.forEach(function(v){theoMa[v.ma]=v});
+
+/* ============ KHUNG CHUNG ============ */
+var ung=KTC.tao({ma:'hidden-objects',ten:'Tìm đồ vật',bieu:'🔍',mau:['#fbbf24','#f97316'],
+  huongDan:{
+    mucTieu:'Tìm đủ các món trong danh sách đang lẫn giữa mấy chục đồ vật khác.',
+    cachChoi:'Chạm vào món em tìm thấy. Chụm hai ngón tay, lăn chuột hoặc bấm nút + để phóng to, kéo để xem chỗ khác. Màn <b>Đèn pin</b>: rê ngón tay hoặc chuột để soi, thấy món cần tìm thì chạm vào.',
+    meo:'Chọn một món, nhớ màu và hình dáng rồi đảo mắt theo từng kệ, từ trái sang phải. Chạm nhầm từ 2 lần trở xuống và không dùng gợi ý thì được 3 sao.'},
+  khiThoat:function(){dungLai()}});
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function $(id){return document.getElementById(id)}
+var IC={
+  sao:'<svg class="sao" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+  so:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 21.5A2.5 2.5 0 0 0 7.5 22H19v-3M9 7h6"/></svg>',
+  khoa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+  cong:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  tru:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  het:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>',
+  goi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.7.6 1 1.3 1 2.1h5.8c0-.8.3-1.5 1-2.1A6.5 6.5 0 0 0 12 2.5z"/></svg>',
+  luoi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>',
+  loa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>'};
+
+/* ============ TIẾN ĐỘ ============
+   ktc:hidden-objects → man3: {"<cảnh 1–12>-<kiểu>": [sao, giây nhanh nhất]}, vat: [mã món đã tìm được] */
+var tienDo=ung.doc('man3',{}),soVat={};ung.doc('vat',[]).forEach(function(m){if(theoMa[m])soVat[m]=1});
+var moCu=2;try{var cu=JSON.parse(localStorage.getItem('tim-do-v2')||'{}');if(cu.mo>=7)moCu=4;else if(cu.mo>=4)moCu=3}catch(e){}   // người đã chơi bản cũ (9 màn) được mở sẵn cảnh tương ứng
+function khoa(c,k){return CANH[c].so+'-'+KIEU[k].ma}
+function saoMan(c,k){var d=tienDo[khoa(c,k)];return d?d[0]:0}
+function soXong(c){var n=0;KIEU.forEach(function(_,k){if(saoMan(c,k))n++});return n}
+function saoCanh(c){var n=0;KIEU.forEach(function(_,k){n+=saoMan(c,k)});return n}
+var moHet=/[?&]mo=tat-ca(&|$)/.test(location.search);   // xem duyệt: mở sẵn mọi cảnh, mọi màn
+function moCanh(c){return moHet||c%CHANG<2||c<moCu||soXong(c-1)>=3||soXong(c)>0}
+function moMan(c,k){return moCanh(c)&&(k===0||moHet||saoMan(c,0)>0)}
+function gioChu(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+
+/* ============ HÌNH ============ */
+var BANG=[null,{t:'vat-1.webp',w:2048,h:DL.bang[0]},{t:'vat-2.webp',w:2048,h:DL.bang[1]},{t:'vat-3.webp',w:2048,h:DL.bang[2]}],ANH={};
+CANH.forEach(function(C){C.bang=[1,2,3].filter(function(b){return VAT.some(function(v){return v.bang===b&&v.canh.indexOf(C.ma)>=0})})});   // cảnh nào dùng bảng hình nào
+function napAnh(ten){
+  if(ANH[ten])return ANH[ten];
+  var p=new Promise(function(ok,loi){var i=new Image();i.decoding='async';i.onload=function(){ok(i)};i.onerror=function(){delete ANH[ten];loi(new Error(ten))};i.src=anhO(ten)});
+  ANH[ten]=p;return p}
+function kieuHinh(v,co){var b=BANG[v.bang],f=co/Math.max(v.w,v.h);
+  return'width:'+(v.w*f).toFixed(1)+'px;height:'+(v.h*f).toFixed(1)+'px;background-image:url('+anhO(b.t)+');background-size:'+(b.w*f).toFixed(1)+'px '+(b.h*f).toFixed(1)+'px;background-position:-'+(v.x*f).toFixed(1)+'px -'+(v.y*f).toFixed(1)+'px'}
+function hinhVat(v,co,lop){return'<i class="td-h'+(lop?' '+lop:'')+'" style="'+kieuHinh(v,co)+'"></i>'}
+
+/* mặt nạ trong suốt 32×32 của từng món: dùng để biết chạm trúng món nào, món nào bị che */
+var MN=32,matNa=[],coMatNa={};
+function dungMatNa(b,anh){
+  if(coMatNa[b])return;coMatNa[b]=1;
+  var ds=VAT.filter(function(v){return v.bang===b}),cot=16,c=document.createElement('canvas');c.width=cot*MN;c.height=Math.ceil(ds.length/cot)*MN;
+  var x=c.getContext('2d',{willReadFrequently:true});
+  ds.forEach(function(v,i){x.drawImage(anh,v.x,v.y,v.w,v.h,(i%cot)*MN,Math.floor(i/cot)*MN,MN,MN)});
+  var d=x.getImageData(0,0,c.width,c.height).data;
+  ds.forEach(function(v,i){var m=new Uint8Array(MN*MN),x0=(i%cot)*MN,y0=Math.floor(i/cot)*MN,n=0;
+    for(var r=0;r<MN;r++)for(var q=0;q<MN;q++)if(d[((y0+r)*c.width+x0+q)*4+3]>70){m[r*MN+q]=1;n++}
+    m.n=n;matNa[v.i]=m})}
+
+/* ============ XẾP ĐỒ VÀO CẢNH ============
+   Vùng đặt lấy từ bản dựng 3D (toạ độ thế giới), chiếu lên tranh 1600×1000 bằng đúng công thức máy ảnh.
+   m: mặt kệ, mặt bàn (xếp lần lượt từ trái sang) · s: khoảng sàn, mặt nước (rải tự do) · p: một điểm (treo, bay, bơi, trôi).
+   Loại chỗ: d đứng · t treo · b bay · n trên mặt nước · w bơi dưới nước · z trôi không trọng lực (nhận mọi món đứng được, xoay nghiêng) */
+function tl(y){return 2400/(y+26)}
+function cx(x,y){return 800+x*tl(y)}
+function cy(z,y){return 20-(z-8)*tl(y)}
+function xepDo(c,o,R){
+  var kho=ung.tron(VAT.filter(function(v){return v.canh.indexOf(CANH[c].ma)>=0}),R),dung={},ds=[];
+  function lay(loai,k,cao,rong,ty){
+    for(var i=0;i<kho.length;i++){var v=kho[i];if(dung[v.ma]||v.cho.indexOf(loai==='z'?'d':loai)<0)continue;
+      var f=v.co*k*ty/Math.max(v.w,v.h),w=v.w*f,h=v.h*f;
+      if(h>cao){var g=cao/h;if(g<.84)continue;w*=g;h*=g}
+      if(w>rong)continue;
+      dung[v.ma]=1;return{v:v,w:w,h:h}}
+    return null}
+  function dat(m,x,y,sau,loai){
+    var g={v:m.v,w:m.w,h:m.h,x:x,y:y,sau:sau,loai:loai,lat:R()<.5&&!/^(sach|bando|bao|thu|dongho|laban|mic|robot|tivi|radio|dienthoai|maytinh|khunganh|lixi|donghotay|xecuuhoa|xebuyt)/.test(m.v.ma),
+      nghieng:loai==='d'?0:(R()-.5)*(loai==='z'?.95:loai==='b'?.28:loai==='w'?.22:.1),thu:ds.length};
+    ds.push(g);return g}
+  function hop(g){return{x0:g.x-g.w*.42,x1:g.x+g.w*.42,y0:g.y-g.h*.92,y1:g.y,s:g.w*.84*g.h*.92}}
+  function chong(a,ov){for(var i=0;i<ds.length;i++){var b=hop(ds[i]),w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);
+      if(w>0&&h>0&&w*h/Math.min(a.s,b.s)>ov)return true}return false}
+  var vung=CANH[c].vung;
+  vung.forEach(function(u){if(u[0]!=='p')return;var y=u[3],k=tl(y),m=lay(u[7],k,9e9,9e9,u[6]*.95);if(!m)return;
+    var Y=cy(u[5],y);dat(m,cx(u[1],y),u[7]==='t'?Y+m.h*.97:Math.max(Y+m.h/2,m.h+14),-y,u[7])});
+  vung.forEach(function(u){if(u[0]!=='m')return;
+    var so2=u[3]!==u[4],ds2=[],tong=0,gan=so2?.74-o.ov*.25:1-o.ov*.55,alt=R()<.5?1:0,rong=(u[2]-u[1])*tl((u[3]+u[4])/2);
+    for(var n=0;n<24;n++){
+      var y=so2?(((n+alt)%2)?u[4]:u[3]):u[3],k=tl(y),con=rong*(.6+.4*o.day)-tong,m=con>40?lay(u[7],k,u[6]*k,Math.min(con*1.02,rong*.98),u[8]):null;
+      if(!m)break;m.y=y;m.r=n?m.w*gan:m.w;ds2.push(m);tong+=m.r}
+    if(!ds2.length)return;
+    var du=Math.max(0,rong-tong-2),khe=ds2.map(function(){return .35+R()}),t=0;khe.push(.35+R());khe.forEach(function(v){t+=v});
+    var x=u[1]*tl((u[3]+u[4])/2)+800+1;
+    ds2.forEach(function(m,i){x+=du*khe[i]/t;var mx=x+m.r-m.w/2;if(i===0)mx=x+m.w/2;x+=m.r;
+      dat(m,mx,cy(u[5],m.y),-m.y+(so2?0:R()*.01),u[7])})});
+  vung.forEach(function(u){if(u[0]!=='s')return;
+    var dt=(u[2]-u[1])*Math.max(.9,u[4]-u[3]),can=Math.round(dt/(u[7]==='n'?2.4:1.18)*o.day),y,k,m,x,dat_=0;
+    for(var n=0;n<can*16&&dat_<can;n++){
+      y=u[3]+R()*(u[4]-u[3]);k=tl(y);x=cx(u[1]+R()*(u[2]-u[1]),y);
+      var thu={x:x,y:cy(u[5],y),w:86,h:92};
+      if(chong(hop(thu),o.ov+.06))continue;
+      m=lay(u[7],k,u[6]*k,9e9,u[8]);if(!m)break;
+      thu.w=m.w;thu.h=m.h;
+      if(x-m.w/2<6||x+m.w/2>W-6||thu.y>H-6||chong(hop(thu),o.ov+.12)){dung[m.v.ma]=0;continue}
+      dat(m,x,thu.y,-y,u[7]);dat_++}});
+  ds.sort(function(a,b){return a.sau-b.sau});
+  ds.forEach(function(g,i){g.thu=i});
+  return ds}
+
+/* Bảng điểm ảnh thu nhỏ 4 lần: mỗi điểm ghi món đang nằm trên cùng */
+var BW=400,BH=250,PC=document.createElement('canvas').getContext('2d');
+function duongChe(q){var p=new Path2D();for(var i=1;i<q.length;i++)p[i===1?'moveTo':'lineTo'](q[i][0],q[i][1]);p.closePath();return p}
+function toBang(ds,c){
+  var b=new Int16Array(BW*BH).fill(-1),che=CANH[c].che.slice().sort(function(a,e){return -a[0]+e[0]}),j=0;
+  function phu(q){var x0=1e9,x1=0,y0=1e9,y1=0,p=duongChe(q);for(var i=1;i<q.length;i++){x0=Math.min(x0,q[i][0]);x1=Math.max(x1,q[i][0]);y0=Math.min(y0,q[i][1]);y1=Math.max(y1,q[i][1])}
+    for(var y=Math.max(0,y0>>2);y<Math.min(BH,y1/4);y++)for(var x=Math.max(0,x0>>2);x<Math.min(BW,x1/4);x++)if(PC.isPointInPath(p,x*4+2,y*4+2))b[y*BW+x]=-2}
+  ds.forEach(function(g,i){
+    while(j<che.length&&-che[j][0]<=g.sau){phu(che[j]);j++}
+    if(g.xong)return;
+    var m=matNa[g.v.i],x0=g.x-g.w/2,y0=g.y-g.h;
+    if(g.loai==='z'||g.loai==='w'){   // món xoay quanh tâm: quay ngược điểm về khung hình gốc
+      var X=g.x,Y=g.y-g.h/2,co=Math.cos(g.nghieng),si=Math.sin(g.nghieng),rx=(g.w*Math.abs(co)+g.h*Math.abs(si))/2,ry=(g.h*Math.abs(co)+g.w*Math.abs(si))/2;
+      for(var yy=Math.max(0,Math.floor((Y-ry)/4));yy<Math.min(BH,(Y+ry)/4);yy++)for(var xx=Math.max(0,Math.floor((X-rx)/4));xx<Math.min(BW,(X+rx)/4);xx++){
+        var a=xx*4+2-X,e=yy*4+2-Y,u=Math.floor(((a*co+e*si)/g.w+.5)*MN),w=Math.floor(((e*co-a*si)/g.h+.5)*MN);
+        if(u<0||u>=MN||w<0||w>=MN)continue;if(g.lat)u=MN-1-u;if(m[w*MN+u])b[yy*BW+xx]=i}
+      return}
+    for(var y=Math.max(0,Math.floor(y0/4));y<Math.min(BH,g.y/4);y++){var r=Math.floor((y*4+2-y0)/g.h*MN);if(r<0||r>=MN)continue;
+      for(var x=Math.max(0,Math.floor(x0/4));x<Math.min(BW,(x0+g.w)/4);x++){var q=Math.floor((x*4+2-x0)/g.w*MN);if(q<0||q>=MN)continue;if(g.lat)q=MN-1-q;if(m[r*MN+q])b[y*BW+x]=i}}});
+  while(j<che.length){phu(che[j]);j++}
+  return b}
+function doThay(ds,b){var n=new Float32Array(ds.length);for(var i=0;i<b.length;i++)if(b[i]>=0)n[b[i]]++;
+  ds.forEach(function(g,i){g.thay=n[i]/(matNa[g.v.i].n/(MN*MN)*g.w*g.h/16)})}
+/* Chọn món cần tìm: thấy đủ rõ, không nằm dưới nút phóng to ở góc trái, chia đều các khu của tranh */
+function chonMon(ds,k,n,R){
+  var K=KIEU[k],hop=ds.filter(function(g){return g.thay>=K.thay&&g.x>24&&g.x<W-24&&!(g.y-g.h/2>800&&g.x<200)&&(K.ma!=='ta'||g.v.goi)&&(K.ma!=='bong'||g.v.bong)}),o={};
+  ung.tron(hop,R).forEach(function(g){var z=Math.floor(g.x/400)+4*Math.floor(Math.min(H-1,g.y-g.h/2)/334);(o[z]=o[z]||[]).push(g)});
+  var z=ung.tron(Object.keys(o),R),kq=[];
+  for(var v=0;kq.length<n&&v<30;v++)z.forEach(function(q){if(kq.length<n&&o[q][v])kq.push(o[q][v])});
+  return kq}
+function taoMan(c,k,hat){
+  var R=ung.r(hat||(Math.random()*4294967295)>>>0),K=KIEU[k],n=soMon(c,k),tot=null;
+  /* mỗi lần chỉ bày khoảng 7/10 kho của cảnh để lần chơi sau có món khác */
+  var kho=VAT.filter(function(v){return v.canh.indexOf(CANH[c].ma)>=0}).length,tran=Math.min(k?72:62,Math.round(kho*.84)),day=K.day;
+  for(var l=0;l<9;l++){
+    var ds=xepDo(c,{day:Math.min(1,day),ov:Math.max(.04,K.ov+c%CHANG*.006-l*.02)},R);
+    if(ds.length>tran&&l<5){day=Math.max(.35,day*Math.pow(tran/ds.length,1.25));if(ds.length>tran*1.08)continue}
+    var b=toBang(ds,c);doThay(ds,b);
+    var tim=chonMon(ds,k,n,R);if(!tot||tim.length>tot.tim.length)tot={ds:ds,tim:tim,bang:b};
+    if(tim.length>=n)break}
+  tot.tim=ung.tron(tot.tim.slice(),R);tot.tim.forEach(function(g){g.can=true});return tot}
+
+/* ============ DỰNG TRANG ============ */
+ung.san.innerHTML='<div class="td" id="td"><section class="td-nha" id="tdNha"></section><section class="td-choi" id="tdChoi" hidden>'
+  +'<div class="td-khung" id="tdKhung"><canvas id="tdCv" role="img" tabindex="0"></canvas>'
+  +'<div class="td-zoom"><button type="button" id="tdPhong" aria-label="Phóng to" title="Phóng to (+)">'+IC.cong+'</button><button type="button" id="tdThu" aria-label="Thu nhỏ" title="Thu nhỏ (−)">'+IC.tru+'</button><button type="button" id="tdHet" aria-label="Xem cả tranh" title="Xem cả tranh (0)">'+IC.het+'</button></div>'
+  +'<div class="td-nho" id="tdNho" aria-hidden="true"><canvas width="208" height="130"></canvas><i></i></div>'
+  +'<div class="td-cham" id="tdCham"><span>Từ từ thôi, nhìn kĩ rồi hãy chạm</span></div>'
+  +'<div class="td-nap" id="tdNap"><span>Đang bày đồ ra…</span><div><i></i></div></div></div>'
+  +'<aside class="td-bang" id="tdBang"><div class="td-tren"><div class="td-dau"><div class="td-dau-chu"><b id="tdTen"></b><span id="tdPhu"></span></div><div class="td-gio" id="tdGio">0:00</div></div>'
+  +'<div class="td-tien"><div><i id="tdTien"></i></div><b id="tdSo">0/0</b></div>'
+  +'<div class="td-nut"><button type="button" class="goi" id="tdGoi">'+IC.goi+'<span>Gợi ý</span></button><button type="button" class="canh" id="tdDoi" aria-label="Chọn màn khác">'+IC.luoi+'<span>Màn khác</span></button></div></div>'
+  +'<ul class="td-list" id="tdList" aria-label="Các món cần tìm"></ul></aside></section></div>';
+var goc=$('td'),cv=$('tdCv'),ct=cv.getContext('2d'),khung=$('tdKhung'),list=$('tdList');
+/* Màn rộng: nút nằm cuối bảng */
+var nutHang=goc.querySelector('.td-nut'),tren=goc.querySelector('.td-tren');
+
+/* ---------- Màn chọn cảnh ---------- */
+function veNha(){
+  var t=0;CANH.forEach(function(_,c){t+=saoCanh(c)});
+  $('tdNha').innerHTML='<div class="td-chao"><p>Chọn một cảnh để bắt đầu. Mỗi lần chơi, đồ vật lại bày khác đi.</p><span class="td-vien" title="Số sao đã đạt">'+IC.sao+t+'/'+CANH.length*KIEU.length*3+'</span>'
+    +'<button type="button" class="td-vien" id="tdMoSo">'+IC.so+'Sổ đồ vật '+Object.keys(soVat).length+'/'+VAT.length+'</button></div>'
+    +'<div class="td-ds">'+CANH.map(function(C,c){var mo=moCanh(c);
+      return'<button type="button" class="td-the" data-c="'+c+'"'+(mo?'':' disabled aria-label="'+C.ten+' chưa mở"')+'><img src="'+anhO('nho-'+C.so+'.webp')+'" alt="" width="640" height="400" loading="'+(c<(innerWidth>760?12:4)?'eager':'lazy')+'">'
+        +(mo?(soXong(c)?'':'<span class="td-moi">Mới</span>'):'<div class="td-khoa">'+IC.khoa+'<span>Qua 3 màn ở '+CANH[c-1].ten+' để mở</span></div>')
+        +'<div class="td-the-duoi"><b>'+C.ten+'</b>'+(mo?'<span>'+IC.sao+saoCanh(c)+'/'+KIEU.length*3+'</span>':'')+'</div></button>'}).join('')+'</div>';
+  $('tdMoSo').onclick=function(){ung.am('cham');moSo()};
+  $('tdNha').querySelectorAll('.td-the').forEach(function(b){b.onclick=function(){ung.am('cham');chonKieu(+b.dataset.c)}});
+  coNha()}
+function coNha(){   // máy tính: 12 thẻ cảnh vừa một màn hình (4 cột × 3 hàng); điện thoại: hai cột, cuộn xuống
+  var ds=goc.querySelector('.td-ds');if(!ds||$('tdNha').hidden)return;ds.style.removeProperty('--cao');
+  if(innerWidth<=760||innerWidth<innerHeight)return;
+  var cho=innerHeight-ds.getBoundingClientRect().top-scrollY-12,cao=Math.floor((cho-2*14)/3)-4,w=ds.firstElementChild.clientWidth;
+  cao=Math.min(cao,Math.round(w/1.6));if(cao>=104){ds.style.setProperty('--cao',cao+'px');ds.querySelectorAll('img').forEach(function(i){i.style.aspectRatio='auto'})}}
+function veNhaChinh(){dungLai();$('tdChoi').hidden=true;$('tdNha').hidden=false;dongPhu();veNha();scrollTo(0,0)}
+
+/* ---------- Hộp phủ riêng (chọn kiểu, sổ đồ vật) ---------- */
+var phu=el('<div class="ktc-phu" hidden></div>'),truocPhu=null;document.body.appendChild(phu);
+function moPhu(lop,html,nhan){truocPhu=document.activeElement;phu.className='ktc-phu '+lop;phu.innerHTML='<div class="ktc-the" role="dialog" aria-modal="true" aria-label="'+nhan+'">'+html+'</div>';phu.hidden=false;
+  phu.querySelectorAll('[data-dong]').forEach(function(b){b.onclick=dongPhu})}
+function dongPhu(){if(phu.hidden)return;phu.hidden=true;phu.innerHTML='';if(truocPhu&&truocPhu.isConnected)truocPhu.focus({preventScroll:true})}
+phu.addEventListener('click',function(e){if(e.target===phu)dongPhu()});
+addEventListener('keydown',function(e){if(phu.hidden)return;
+  if(e.key==='Escape'){dongPhu();e.preventDefault()}
+  else if(e.key==='Tab'){var d=[].slice.call(phu.querySelectorAll('button:not(:disabled)')),a=document.activeElement;if(!d.length)return;
+    if(e.shiftKey&&(a===d[0]||!phu.contains(a))){e.preventDefault();d[d.length-1].focus()}else if(!e.shiftKey&&(a===d[d.length-1]||!phu.contains(a))){e.preventDefault();d[0].focus()}}});
+function chonKieu(c){
+  var C=CANH[c];
+  moPhu('td-hop','<div class="td-bia"><img src="'+anhO('nho-'+C.so+'.webp')+'" alt=""><button type="button" class="td-dong" data-dong aria-label="Đóng">'+IC.x+'</button><h2>'+C.ten+'</h2></div><div class="td-kieu">'
+    +KIEU.map(function(K,k){var s=saoMan(c,k),mo=moMan(c,k);
+      return'<button type="button" data-k="'+k+'"'+(mo?'':' disabled')+'><span class="o">'+hinhVat(theoMa[K.hinh],innerWidth<=520?42:54,K.ma==='bong'?'bong':'')+'</span><b>'+K.ten+'</b><small>'+K.mt+'</small>'+(mo?'':'<span class="td-kk">'+IC.khoa+'</span>')+'<i role="img" aria-label="'+s+' trên 3 sao">'
+        +[0,1,2].map(function(i){return IC.sao.replace('class="sao"',i<s?'class="on"':'')}).join('')+'</i></button>'}).join('')+'</div>'+(moMan(c,1)?'':'<p class="td-ghi">Qua màn Nhìn hình để mở năm kiểu còn lại</p>'),'Chọn kiểu chơi ở '+C.ten);
+  phu.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){ung.am('cham');dongPhu();batDau(c,+b.dataset.k)}});
+  var d=[].slice.call(phu.querySelectorAll('[data-k]:not(:disabled)')),n=d.filter(function(b){return!saoMan(c,+b.dataset.k)})[0]||d[0];if(n)n.focus()}
+
+/* ---------- Sổ đồ vật ---------- */
+var giongAnh=null;
+function timGiong(){try{var g=speechSynthesis.getVoices();giongAnh=g.filter(function(v){return/^en[-_](GB|US)/i.test(v.lang)})[0]||g.filter(function(v){return/^en/i.test(v.lang)})[0]||null}catch(e){}}
+if('speechSynthesis'in window){timGiong();try{speechSynthesis.addEventListener('voiceschanged',timGiong)}catch(e){}}
+function noi(t){if(!giongAnh||(window.GameFX&&GameFX.sound&&GameFX.sound.enabled===false))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.voice=giongAnh;u.lang=giongAnh.lang;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function moSo(){
+  var loc='',chon=null;
+  moPhu('td-so','<div class="td-so-dau"><h2>Sổ đồ vật</h2><button type="button" class="td-dong" data-dong aria-label="Đóng">'+IC.x+'</button></div><div class="td-tab">'
+    +[{ma:'',ten:'Tất cả'}].concat(CANH).map(function(C){return'<button type="button" data-l="'+C.ma+'">'+C.ten+'</button>'}).join('')+'</div><div class="td-xem" id="tdXem"></div><div class="td-luoi" id="tdLuoi"></div>','Sổ đồ vật');
+  function ve(){
+    phu.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===loc)});
+    var ds=VAT.filter(function(v){return!loc||v.canh.indexOf(loc)>=0}),co=ds.filter(function(v){return soVat[v.ma]});
+    if(!chon||(loc&&chon.canh.indexOf(loc)<0))chon=co[0]||null;
+    $('tdLuoi').innerHTML=co.concat(ds.filter(function(v){return!soVat[v.ma]})).map(function(v){var c=soVat[v.ma];return'<button type="button" class="'+(c?'':'chua')+(v===chon?' chon':'')+'" data-v="'+v.ma+'" aria-label="'+(c?v.ten:'Chưa tìm được')+'">'+hinhVat(v,54)+'</button>'}).join('');
+    $('tdLuoi').querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var v=theoMa[b.dataset.v];if(!soVat[v.ma]){ung.bao('Món này em chưa tìm được');return}
+      ung.am('cham');chon=v;phu.querySelectorAll('.chon').forEach(function(x){x.classList.remove('chon')});b.classList.add('chon');xem(co.length,ds.length)}});
+    xem(co.length,ds.length)}
+  function xem(a,b){var v=chon;$('tdXem').innerHTML=v?'<div class="o">'+hinhVat(v,innerWidth<=520?66:86)+'</div><div><b>'+v.ten+'</b><em>'+v.en+'</em><p>'+(v.goi||'')+'</p></div>'+(giongAnh?'<button type="button" id="tdNoi" aria-label="Nghe từ '+v.en+'">'+IC.loa+'</button>':'')
+      :'<div class="o">'+hinhVat(theoMa.kinhlup,80)+'</div><div><b>Chưa có món nào</b><p>Tìm được món nào trong tranh, món đó sẽ nằm lại ở đây cùng tên tiếng Việt và tiếng Anh.</p></div>';
+    if($('tdNoi'))$('tdNoi').onclick=function(){noi(v.en)};
+    phu.querySelector('h2').textContent='Sổ đồ vật '+a+'/'+b}
+  phu.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){ung.am('cham');loc=b.dataset.l;ve();$('tdLuoi').scrollTop=0}});
+  ve();phu.querySelector('[data-dong]').focus()}
+
+/* ============ VÁN CHƠI ============ */
+var G=null,V={s:1,x:0,y:0},dich=null,cw=0,ch=0,dpr=1,raf=0,dongHo=0,gocT=0,lanVe=0,demMan=0;
+var it=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function dungLai(){demMan++;if(G)G.dung=true;G=null;clearInterval(dongHo);cancelAnimationFrame(raf);raf=0;document.querySelectorAll('.td-bay').forEach(function(e){e.remove()})}
+function batDau(c,k,hat){
+  dungLai();ung.dong();dongPhu();var dem=demMan,C=CANH[c],K=KIEU[k];
+  $('tdNha').hidden=true;$('tdChoi').hidden=false;$('tdNap').classList.remove('tat');
+  var thanh=$('tdNap').querySelector('i'),n=0;thanh.style.width='8%';$('tdNap').firstElementChild.textContent='Đang bày đồ ra…';
+  list.innerHTML='';$('tdTen').textContent=K.ten;$('tdPhu').textContent=C.ten;$('tdGio').textContent='0:00';$('tdSo').textContent='0/'+soMon(c,k);$('tdTien').style.width='0';
+  list.className='td-list '+K.ma+(K.ma==='ten'||K.ma==='anh'?' chu':'')+(soMon(c,k)>10&&K.ma!=='ten'&&K.ma!=='anh'?' hang3':'')+(soMon(c,k)>K.n?' nhieu':'');
+  goc.dataset.kieu=K.ma;canCo();scrollTo(0,0);
+  var can=['canh-'+C.so+'.webp','bong.webp'].concat(C.bang.map(function(b){return BANG[b].t}));
+  Promise.all(can.map(function(t){return napAnh(t).then(function(i){n++;if(dem===demMan)thanh.style.width=8+n*92/can.length+'%';return i})})).then(function(a){
+    if(dem!==demMan)return;var bangA=[];C.bang.forEach(function(b,i){bangA[b]=a[2+i];dungMatNa(b,a[2+i])});
+    var m=taoMan(c,k,hat);
+    G={c:c,k:k,K:K,nen:a[0],anh:bangA,bongA:a[1],ds:m.ds,tim:m.tim,bang:m.bang,xong:0,sai:0,goi:0,giay:0,saiGan:[],bangDen:0,chuoi:0,cuoi:0,vao:performance.now(),den:K.ma==='den'?{x:W/2,y:H*.55,r:168}:null,vong:null,moi:0,tro:null};
+    nhuomMon();veList();canCo();dungNho();datV(null);if(!it&&cw/V.s<W*.9){dich={s:V.s,x:V.x,y:V.y,cham:.045};V={s:V.s,x:0,y:V.y};capNho()}
+    cv.setAttribute('aria-label',C.ten+': '+m.ds.length+' đồ vật, cần tìm '+m.tim.length+' món. Dùng phím mũi tên để di chuyển ô ngắm, Enter để chọn.');
+    $('tdNap').classList.add('tat');ve();
+    clearInterval(dongHo);dongHo=setInterval(function(){if(G&&!G.het&&!dangDung()){G.giay++;$('tdGio').textContent=gioChu(G.giay)}},1000);
+  }).catch(function(e){if(dem!==demMan)return;
+    var s=$('tdNap').firstElementChild;s.innerHTML='Mạng chập chờn, chưa tải được tranh. <button type="button" class="ktc-nut chinh" style="margin-top:10px">Tải lại</button>';s.querySelector('button').onclick=function(){batDau(c,k,hat)}})}
+function dangDung(){return document.hidden||ung.dangXemHd()||!phu.hidden||!$('ktcPhu').hidden||!!document.querySelector('.gyqc-phu:not([hidden]),.gsg-phu:not([hidden])')}
+
+function coHinhList(){   // cạnh hình lớn nhất còn chừa đủ chỗ cho tên món
+  var li=list.children;if(!li.length)return 40;var b=li[0].getBoundingClientRect(),chu=0;
+  [].forEach.call(li,function(x){var c=x.querySelector('.c');if(c&&c.offsetHeight>chu)chu=c.offsetHeight});
+  return Math.max(18,Math.min(b.width-10,b.height-(chu?chu+4:0)-(b.height<60?7:11),92))}
+function veList(){
+  var k=G.K.ma;
+  list.innerHTML=G.tim.map(function(g,i){var v=g.v;return'<li data-i="'+i+'"'+(g.xong?' class="xong"':'')+'>'
+    +(k==='hinh'||k==='den'?'<span class="h"></span><span class="c">'+v.ten+'</span>':k==='bong'?'<span class="h"></span>':'<span class="c">'+(k==='ta'?v.goi:k==='anh'?v.en:v.ten)+'</span>')
+    +(k==='anh'?'<button type="button" aria-label="Nghe từ '+v.en+'"></button>':'')+'</li>'}).join('');
+  veHinhList();
+  list.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){noi(G.tim[i].v.en)}});
+  capTien()}
+function vuaChu(){   // tên dài hơn ô: thu chữ vài nấc, vẫn chưa đủ thì cho xuống dòng thứ ba
+  list.querySelectorAll('.c').forEach(function(c){c.style.fontSize=c.style.webkitLineClamp='';if(!c.offsetHeight)return;
+    var f=parseFloat(getComputedStyle(c).fontSize),tran=function(){return c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1};
+    for(var i=0;i<3&&tran();i++){f*=.945;c.style.fontSize=f.toFixed(2)+'px'}
+    if(tran())c.style.webkitLineClamp=4})}
+function veHinhList(){if(!G)return;vuaChu();if(!list.querySelector('.h'))return;var co=coHinhList();
+  list.querySelectorAll('li').forEach(function(li,i){var g=G.tim[i];li.querySelector('.h').innerHTML=hinhVat(g.v,co,G.K.ma==='bong'&&!g.xong?'bong':'');if(G.K.ma==='bong')li.setAttribute('aria-label',g.xong?g.v.ten:'Bóng của món thứ '+(i+1))})}
+function capTien(){$('tdSo').textContent=G.xong+'/'+G.tim.length;$('tdTien').style.width=G.xong/G.tim.length*100+'%'}
+
+/* ============ BỐ CỤC: vừa một màn hình ============ */
+function canCo(){
+  if($('tdChoi').hidden){coNha();return}
+  var san=ung.san,top=san.getBoundingClientRect().top+scrollY,w=san.clientWidth,h=Math.max(250,innerHeight-top-10),bang=$('tdBang');
+  var rong=innerWidth>=innerHeight*1.12&&innerWidth>=640,lun=rong&&h<520;
+  goc.classList.toggle('rong',rong);goc.classList.toggle('hep',!rong);goc.classList.toggle('lun',lun);
+  if(rong&&nutHang.parentNode===tren)bang.appendChild(nutHang);else if(!rong&&nutHang.parentNode!==tren)tren.appendChild(nutHang);
+  if(rong){
+    var bw=lun?Math.max(210,Math.min(270,w*.28)):Math.max(270,Math.min(340,w*.24)),tw=w-bw-12,th=h;
+    if(tw>th*1.6)tw=Math.floor(th*1.6);else{th=tw/1.6;if(th<h*.82)th=Math.min(h*.82,tw/1.3)}   // giữ trọn tranh; màn vuông thì cho cắt bớt hai mép, kéo để xem
+    cw=Math.floor(tw);ch=Math.floor(th);bang.style.width=bw+'px';bang.style.height=ch+'px';list.classList.toggle('be',!lun&&bw<300)}
+  else{bang.style.width=bang.style.height='';list.style.removeProperty('--cong');
+    var bh=bang.offsetHeight||190,li=list.children,hang=li.length?new Set([].map.call(li,function(x){return x.offsetTop})).size:0,co=0,chuoi=list.classList.contains('chu');
+    if(hang&&!chuoi){var du=h-bh-8-(w>=600?w/1.25:0);if(w>=600&&du>0)co=Math.min(w>=900?60:44,du/hang);else if(h-bh-8<196)co=Math.max(list.classList.contains('ta')?-11:-8,(h-bh-8-196)/hang)}
+    if(co){list.style.setProperty('--cong',co.toFixed(1)+'px');bh+=co*hang}
+    ch=Math.max(180,h-bh-8);cw=Math.min(w,Math.floor(ch*1.6));ch=Math.min(ch,Math.floor(cw*(w>=600?.92:1.32)))}
+  khung.style.width=cw+'px';khung.style.height=ch+'px';
+  dpr=Math.min(2,window.devicePixelRatio||1);if(cw*ch*dpr*dpr>4.6e6)dpr=Math.sqrt(4.6e6/(cw*ch));
+  cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
+  if(G){veHinhList();datV(V)}}
+function sMin(){return Math.max(cw/W,ch/H)}
+function sMax(){return Math.max(sMin()*3.4,1.5)}
+function kep(v){var s=Math.max(sMin(),Math.min(sMax(),v.s)),w=cw/s,h=ch/s;return{s:s,x:Math.max(0,Math.min(W-w,v.x)),y:Math.max(0,Math.min(H-h,v.y))}}
+function datV(v){V=v?kep(v):kep({s:0,x:(W-cw/sMin())/2,y:(H-ch/sMin())/2});capNho();veLai()}
+var hNho=0;
+function capNho(){var het=cw/V.s>=W-2&&ch/V.s>=H-2,n=$('tdNho'),i=n.querySelector('i'),f=n.clientWidth/W||.065;var vua=V.s<=sMin()*1.01;n.classList.toggle('hien',!het);n.classList.toggle('bam',!vua);clearTimeout(hNho);if(!het&&vua)hNho=setTimeout(function(){n.classList.remove('hien')},1700);   // chưa phóng to thì bản đồ nhỏ chỉ hiện lúc kéo, để không che đồ vật
+
+  i.style.cssText='left:'+V.x*f+'px;top:'+V.y*f+'px;width:'+cw/V.s*f+'px;height:'+ch/V.s*f+'px';
+  $('tdHet').hidden=$('tdThu').hidden=V.s<=sMin()*1.01;$('tdPhong').disabled=V.s>=sMax()*.99}
+function phong(he,px,py){var a=dich||V,s=Math.max(sMin(),Math.min(sMax(),a.s*he));if(px==null){px=a.x+cw/a.s/2;py=a.y+ch/a.s/2}
+  dich=kep({s:s,x:px-(px-a.x)*a.s/s,y:py-(py-a.y)*a.s/s});if(it){V=dich;dich=null;capNho()}veLai()}
+
+/* ============ VẼ ============ */
+var bongTron=(function(){var c=document.createElement('canvas');c.width=128;c.height=32;var x=c.getContext('2d');x.scale(1,.25);var g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(20,14,30,.62)');g.addColorStop(.45,'rgba(20,14,30,.34)');g.addColorStop(1,'rgba(20,14,30,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return c})();
+function veBong(x,g,bx,by,m,X,Y){if(!g.lat){x.drawImage(G.bongA,bx,by,64,64,X-m/2,Y-m/2,m,m);return}x.save();x.translate(X,Y);x.scale(-1,1);x.drawImage(G.bongA,bx,by,64,64,-m/2,-m/2,m,m);x.restore()}
+function veMon(x,g,t){
+  if(g.xong)return;var v=g.v,w=g.w,h=g.h,p=1;
+  if(t<1){if(t<=0)return;p=1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2)}
+  x.globalAlpha=Math.min(1,t*1.6);
+  var i=v.i,bx=(i%16)*64,by=Math.floor(i/16)*64,m=Math.max(w,h)/40*64;
+  if(g.loai==='d'){var bw=Math.max(.34,v.dr)*w*1.22,dx=g.lat?1-v.dx:v.dx;
+    x.globalAlpha*=.4;veBong(x,g,bx,by,m,g.x+w*.07,g.y-h/2-h*.01);x.globalAlpha=Math.min(1,t*1.6);
+    x.drawImage(bongTron,g.x-w/2+dx*w-bw/2,g.y-bw*.1-1,bw,bw*.2)}
+  else if(g.loai==='t'){x.globalAlpha*=.36;veBong(x,g,bx,by,m,g.x+w*.1,g.y-h/2+h*.07);x.globalAlpha=Math.min(1,t*1.6)}
+  x.save();x.translate(g.x,g.loai==='d'||g.loai==='n'?g.y:g.loai==='t'?g.y-h:g.y-h/2);if(g.nghieng)x.rotate(g.nghieng);x.scale(g.lat?-p:p,p);
+  x.drawImage(g.nh?G.nhuom:G.anh[v.bang],g.nh?g.nh[0]:v.x,g.nh?g.nh[1]:v.y,v.w,v.h,-w/2,g.loai==='d'||g.loai==='n'?-h:g.loai==='t'?0:-h/2,w,h);x.restore();
+  if(g.loai==='n'){x.globalAlpha=.8*Math.min(1,t);x.fillStyle=CANH[G.c].ma==='d'?'rgba(58,92,176,.82)':'rgba(120,214,236,.75)';x.beginPath();x.ellipse(g.x,g.y-h*.03,w*.5,h*.075,0,0,6.3);x.fill();x.strokeStyle=CANH[G.c].ma==='d'?'rgba(168,190,250,.6)':'rgba(255,255,255,.75)';x.lineWidth=2;x.beginPath();x.ellipse(g.x,g.y-h*.035,w*.56,h*.095,0,0,6.3);x.stroke()}
+  x.globalAlpha=1}
+/* ánh đèn gác xép: tối dần ra mép, sáng ấm quanh đèn bàn để đồ vật ăn với cảnh */
+function phuMau(x,c){if(CANH[c].ma!=='g')return;x.globalCompositeOperation='multiply';var g=x.createRadialGradient(660,430,120,760,520,1000);g.addColorStop(0,'#fff6e6');g.addColorStop(.5,'#e6d6d6');g.addColorStop(1,'#a99fc4');x.fillStyle=g;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
+/* Ánh sáng riêng của từng cảnh phủ lên đồ vật cho ăn với tranh: tính một lần lúc vào màn, vẽ sẵn vào G.nhuom.
+   Mỗi hàm nhận tâm món (X, Y) trên tranh, trả [màu bên trái, màu bên phải, màu trên, màu dưới] để nhân vào hình. */
+function tron(a,b,t){t=Math.max(0,Math.min(1,t));return a.map(function(v,i){return v+(b[i]-v)*t})}
+var SANG={
+  r:function(){return[[255,250,236],[250,232,206],[255,255,250],[250,238,216]]},
+  d:function(X,Y){   // lửa trại ở (896, 720), đèn trong lều ở (300, 640): phía hướng về lửa ấm, phía kia xanh đêm
+    var L=[255,214,160],D=[150,164,226],a=1-Math.hypot(X-896,(Y-720)*1.15)/620,b=1-Math.hypot(X-300,(Y-640)*1.1)/300,k=Math.max(0,a,b),h=Math.max(-1,Math.min(1,((a>b?896:300)-X)/150)),
+      m=.30+.62*k;if(Y<430)D=[196,204,246];return[tron(D,L,m+(h<0?-h:-h)*.34*(1-k*.5)),tron(D,L,m+h*.34*(1-k*.5)),[255,255,255],tron([214,214,240],[255,246,232],k)]},
+  s:function(X,Y){var t=Y/1000;return[[226,250,252],[214,244,250],tron([240,255,252],[226,250,252],t),tron([206,240,248],[214,236,240],t)]},
+  u:function(X,Y){return[[250,232,255],[226,240,255],[250,248,255],[206,198,244]]}};
+var TUSANG=/^(denbao|denongsao|longden|bingo)$/;   // đồ có đèn bên trong thì không bị tối đi
+function nhuomMon(){
+  var f=SANG[CANH[G.c].ma];if(!f)return;
+  var rg=2048,x0=0,y0=0,cao=0,t=document.createElement('canvas'),o=t.getContext('2d'),c=document.createElement('canvas');
+  var ds=G.ds.filter(function(g){return!TUSANG.test(g.v.ma)});
+  ds.forEach(function(g){var v=g.v;if(x0+v.w+4>rg){x0=0;y0+=cao;cao=0}g.nh=[x0+2,y0+2];x0+=v.w+4;cao=Math.max(cao,v.h+4)});
+  c.width=rg;c.height=y0+cao;var x=c.getContext('2d');t.width=t.height=256;
+  function mau(a){return'rgb('+a.map(Math.round).join()+')'}
+  ds.forEach(function(g){var v=g.v,m=f(g.x,g.y-g.h/2),anh=G.anh[v.bang],l=g.lat?1:0;
+    o.globalCompositeOperation='source-over';o.clearRect(0,0,256,256);o.drawImage(anh,v.x,v.y,v.w,v.h,0,0,v.w,v.h);o.globalCompositeOperation='multiply';
+    var a=o.createLinearGradient(0,0,v.w,0);a.addColorStop(0,mau(m[l]));a.addColorStop(1,mau(m[1-l]));o.fillStyle=a;o.fillRect(0,0,v.w,v.h);
+    a=o.createLinearGradient(0,0,0,v.h);a.addColorStop(0,mau(m[2]));a.addColorStop(1,mau(m[3]));o.fillStyle=a;o.fillRect(0,0,v.w,v.h);
+    o.globalCompositeOperation='destination-in';o.drawImage(anh,v.x,v.y,v.w,v.h,0,0,v.w,v.h);
+    x.drawImage(t,0,0,v.w,v.h,g.nh[0],g.nh[1],v.w,v.h)});
+  G.nhuom=c}
+function veCanh(x,t,now){
+  x.drawImage(G.nen,0,0,W,H);var che=CANH[G.c].che.slice().sort(function(a,b){return b[0]-a[0]}),j=0;
+  function phuChe(q){x.save();x.clip(duongChe(q));x.drawImage(G.nen,0,0,W,H);x.restore()}
+  G.ds.forEach(function(g){while(j<che.length&&-che[j][0]<=g.sau){phuChe(che[j]);j++}
+    veMon(x,g,t>=1?1:Math.max(0,Math.min(1,(now-G.vao-g.x*.28-(g.thu%7)*26)/380)))});
+  while(j<che.length){phuChe(che[j]);j++}
+  phuMau(x,G.c)}
+var toiCv=document.createElement('canvas');
+function ve(now){
+  raf=0;if(!G)return;now=now||performance.now();var tiep=false,s=V.s*dpr;
+  if(dich){var d=dich,a=d.cham||.26;V={s:V.s+(d.s-V.s)*a,x:V.x+(d.x-V.x)*a,y:V.y+(d.y-V.y)*a};
+    if(Math.abs(d.s-V.s)<.002&&Math.abs(d.x-V.x)<(d.cham?3:.6)&&Math.abs(d.y-V.y)<.6){V=dich;dich=null}else{var kk=kep(V);V.x=kk.x;V.y=kk.y;tiep=true}
+    capNho();s=V.s*dpr}
+  if(G.den&&G.day){var vx=G.day.x,vy=G.day.y;if(vx||vy){var n=kep({s:V.s,x:V.x+vx/V.s,y:V.y+vy/V.s});if(n.x!==V.x||n.y!==V.y){G.den.x+=n.x-V.x;G.den.y+=n.y-V.y;V=n;capNho();tiep=true}}}
+  var t=it?1:Math.min(1,(now-G.vao)/1100);if(t<1)tiep=true;
+  ct.setTransform(s,0,0,s,-V.x*s,-V.y*s);ct.imageSmoothingQuality='high';veCanh(ct,t,now);
+  if(G.den&&!G.het)veToi();
+  if(G.vong){var e=(now-G.vong.t)/2800;if(e>=1||G.vong.g.xong)G.vong=null;else{veVong(e);tiep=true}}
+  if(G.tro)veNgam();
+  if(tiep)veLai()}
+function veLai(){if(!raf&&G)raf=requestAnimationFrame(ve)}
+function veToi(){
+  var q=.5,w=Math.max(1,Math.round(cv.width*q)),h=Math.max(1,Math.round(cv.height*q));if(toiCv.width!==w||toiCv.height!==h){toiCv.width=w;toiCv.height=h}
+  var x=toiCv.getContext('2d'),k=V.s*dpr*q,X=(G.den.x-V.x)*k,Y=(G.den.y-V.y)*k,r=banKinhDen()*k;
+  x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.fillStyle='rgba(5,9,24,.965)';x.fillRect(0,0,w,h);
+  x.globalCompositeOperation='destination-out';var g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.66,'rgba(0,0,0,.98)');g.addColorStop(.86,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  if(G.vong){var v=G.vong.g,R=Math.max(v.w,v.h)*.85*k,a=(v.x-V.x)*k,b=(v.y-v.h/2-V.y)*k;g=x.createRadialGradient(a,b,0,a,b,R);g.addColorStop(0,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+  ct.setTransform(1,0,0,1,0,0);ct.drawImage(toiCv,0,0,cv.width,cv.height);
+  ct.globalCompositeOperation='soft-light';var K=V.s*dpr,g2=ct.createRadialGradient((G.den.x-V.x)*K,(G.den.y-V.y)*K,0,(G.den.x-V.x)*K,(G.den.y-V.y)*K,banKinhDen()*K);g2.addColorStop(0,'rgba(255,226,150,.5)');g2.addColorStop(1,'rgba(255,226,150,0)');ct.fillStyle=g2;ct.fillRect(0,0,cv.width,cv.height);ct.globalCompositeOperation='source-over'}
+function banKinhDen(){return Math.max(G.den.r,Math.min(cw,ch)*.2/V.s)}
+function veVong(e){
+  var g=G.vong.g,k=V.s*dpr,X=(g.x-V.x)*k,Y=(g.y-g.h/2-V.y)*k,r0=Math.max(g.w,g.h)*.72*k,r=r0*(1+Math.max(0,1-e*3.2)*3.2),a=Math.min(1,e*8,(1-e)*5);
+  ct.setTransform(1,0,0,1,0,0);
+  if(!G.den){ct.save();ct.globalAlpha=.55*a;ct.fillStyle='#0a1230';ct.beginPath();ct.rect(0,0,cv.width,cv.height);ct.arc(X,Y,r,0,6.2832,true);ct.fill();ct.restore()}
+  ct.globalAlpha=a;ct.lineWidth=5*dpr;ct.strokeStyle='#fbbf24';ct.beginPath();ct.arc(X,Y,r*(1+.05*Math.sin(e*34)),0,6.2832);ct.stroke();ct.lineWidth=2*dpr;ct.strokeStyle='#fff';ct.beginPath();ct.arc(X,Y,r*(1+.05*Math.sin(e*34))+5*dpr,0,6.2832);ct.stroke();ct.globalAlpha=1}
+function veNgam(){var k=V.s*dpr,X=(G.tro.x-V.x)*k,Y=(G.tro.y-V.y)*k,r=17*dpr;ct.setTransform(1,0,0,1,0,0);
+  [['#0f172a',6],['#fff',2.6]].forEach(function(c){ct.strokeStyle=c[0];ct.lineWidth=c[1]*dpr;ct.beginPath();ct.arc(X,Y,r,0,6.2832);ct.moveTo(X-r*1.7,Y);ct.lineTo(X-r*.5,Y);ct.moveTo(X+r*.5,Y);ct.lineTo(X+r*1.7,Y);ct.moveTo(X,Y-r*1.7);ct.lineTo(X,Y-r*.5);ct.moveTo(X,Y+r*.5);ct.lineTo(X,Y+r*1.7);ct.stroke()})}
+function dungNho(){var c=$('tdNho').querySelector('canvas'),x=c.getContext('2d');x.setTransform(c.width/W,0,0,c.height/H,0,0);x.imageSmoothingQuality='high';
+  if(G.den){x.fillStyle='#0a1230';x.fillRect(0,0,W,H);x.globalAlpha=.32;x.drawImage(G.nen,0,0,W,H);x.globalAlpha=1}else veCanh(x,1,0)}
+
+/* ============ CHẠM, KÉO, PHÓNG ============ */
+var ngon=new Map(),cc=null;
+function toaDo(e){var r=khung.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function sangTranh(p){return{x:V.x+p.x/V.s,y:V.y+p.y/V.s}}
+function roi(p){var q=sangTranh(p);G.den.x=q.x;G.den.y=q.y;veLai()}
+function dayMep(p){if(!G||!G.den)return;var m=Math.min(cw,ch)*.16,f=function(v,L){return v<m?-(1-Math.max(0,v)/m)*11:v>L-m?(1-Math.max(0,L-v)/m)*11:0};G.day={x:f(p.x,cw),y:f(p.y,ch)};veLai()}
+khung.addEventListener('pointerdown',function(e){
+  if(!G||G.het||e.target.closest('button,.td-nho'))return;if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();try{khung.setPointerCapture(e.pointerId)}catch(x){}var p=toaDo(e);ngon.set(e.pointerId,p);dich=null;G.tro=null;
+  if(ngon.size===1)cc={l:'cham',p0:p,t:performance.now(),V0:V,chuot:e.pointerType==='mouse',trong:!G.den||trongDen(sangTranh(p))};
+  else if(ngon.size===2){var a=Array.from(ngon.values());cc={l:'chum',d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),m:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},V0:V};G.day=null}});
+khung.addEventListener('pointermove',function(e){
+  if(!G||G.het)return;var p=toaDo(e);
+  if(!ngon.has(e.pointerId)){if(G.den&&e.pointerType==='mouse'){roi(p);if(V.s>sMin()*1.02||cw/V.s<W-2)dayMep(p)}return}
+  ngon.set(e.pointerId,p);if(!cc)return;
+  if(cc.l==='chum'&&ngon.size>=2){var a=Array.from(ngon.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),m={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},s=Math.max(sMin(),Math.min(sMax(),cc.V0.s*d/Math.max(cc.d,1)));
+    V=kep({s:s,x:cc.V0.x+cc.m.x/cc.V0.s-m.x/s,y:cc.V0.y+cc.m.y/cc.V0.s-m.y/s});capNho();veLai();return}
+  if(cc.l==='cham'&&Math.hypot(p.x-cc.p0.x,p.y-cc.p0.y)>(cc.chuot?5:9))cc.l='keo';
+  if(cc.l==='keo'){if(G.den){roi(p);dayMep(p)}else{V=kep({s:cc.V0.s,x:cc.V0.x-(p.x-cc.p0.x)/cc.V0.s,y:cc.V0.y-(p.y-cc.p0.y)/cc.V0.s});capNho();khung.classList.add('keo');veLai()}}});
+function nha(e){
+  if(!ngon.has(e.pointerId))return;var p=ngon.get(e.pointerId);ngon.delete(e.pointerId);khung.classList.remove('keo');if(G)G.day=null;
+  if(cc&&cc.l==='cham'&&!ngon.size&&e.type==='pointerup'&&performance.now()-cc.t<900&&G&&!G.het){
+    if(G.den&&!cc.trong)roi(p);else cham(sangTranh(p),cc.chuot)}
+  if(!ngon.size)cc=null;else if(cc&&cc.l==='chum'){cc={l:'keo',p0:Array.from(ngon.values())[0],V0:V}}}
+khung.addEventListener('pointerup',nha);khung.addEventListener('pointercancel',nha);
+khung.addEventListener('pointerleave',function(){if(G)G.day=null});
+khung.addEventListener('wheel',function(e){if(!G||G.het)return;e.preventDefault();var q=sangTranh(toaDo(e));phong(Math.exp(-e.deltaY*(e.deltaMode===1?.05:.0018)),q.x,q.y)},{passive:false});
+khung.addEventListener('gesturestart',function(e){e.preventDefault()});
+khung.addEventListener('contextmenu',function(e){e.preventDefault()});
+khung.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault()},{passive:false});
+$('tdNho').addEventListener('pointerdown',function(e){if(!G)return;e.preventDefault();var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;dich=kep({s:V.s,x:x-cw/V.s/2,y:y-ch/V.s/2});if(G.den){G.den.x=x;G.den.y=y}veLai()});
+$('tdPhong').onclick=function(){if(G)phong(1.6)};$('tdThu').onclick=function(){if(G)phong(1/1.6)};
+$('tdHet').onclick=function(){if(!G)return;dich=kep({s:0,x:(W-cw/sMin())/2,y:(H-ch/sMin())/2});veLai()};
+function trongDen(q){return Math.hypot(q.x-G.den.x,q.y-G.den.y)<banKinhDen()*.95}
+
+function cham(q,chuot){
+  var now=performance.now();if(now<G.bangDen||now-G.vao<(it?0:700))return;
+  /* tìm món cần tìm gần chỗ chạm nhất, tính trên phần còn nhìn thấy; sai số vài điểm ảnh cho ngón tay */
+  var dung=chuot?7:15,R=Math.max(4,dung/V.s),X=q.x/4,Y=q.y/4,r=Math.ceil(R/4),tot=null,gan=1e9,b=G.bang;
+  for(var y=Math.max(0,Math.floor(Y-r));y<=Math.min(BH-1,Y+r);y++)for(var x=Math.max(0,Math.floor(X-r));x<=Math.min(BW-1,X+r);x++){var i=b[y*BW+x];if(i<0)continue;var g=G.ds[i],d=Math.hypot(x+.5-X,y+.5-Y)*4;
+    if(g.can&&!g.xong&&d<=R+3&&d<gan){gan=d;tot=g}}
+  if(tot){thay(tot);return}
+  var j=b[Math.min(BH-1,Math.floor(Y))*BW+Math.min(BW-1,Math.floor(X))];sai(q,j>=0?G.ds[j]:null)}
+function nhan(x,y,html,lop){var e=el('<div class="td-nhan '+(lop||'')+'">'+html+'</div>');khung.appendChild(e);var w=e.offsetWidth/2+6;e.style.left=Math.max(w,Math.min(cw-w,x))+'px';e.style.top=Math.max(52,y)+'px';setTimeout(function(){e.remove()},1750)}
+function thay(g){
+  var i=G.tim.indexOf(g),v=g.v,now=performance.now(),k=V.s,r=khung.getBoundingClientRect(),X=(g.x-V.x)*k,Y=(g.y-g.h/2-V.y)*k;
+  g.xong=true;G.xong++;G.chuoi=now-G.cuoi<7000?G.chuoi+1:1;G.cuoi=now;if(G.vong&&G.vong.g===g)G.vong=null;
+  if(!soVat[v.ma]){soVat[v.ma]=1;G.moi++;ung.luu('vat',Object.keys(soVat))}
+  G.bang=toBang(G.ds,G.c);veLai();dungNho();
+  ung.am('dung');ung.lap(r.left+X,r.top+Y,12);if(navigator.vibrate)try{navigator.vibrate(18)}catch(e){}
+  nhan(X,Y-g.h/2*k,(G.K.ma==='anh'?v.en:v.ten)+'<em>'+(G.K.ma==='anh'?v.ten:v.en)+'</em>');
+  if(G.K.ma==='anh')noi(v.en);
+  bay(g,i,r.left+X,r.top+Y,k);
+  var K=G;setTimeout(function(){if(G!==K)return;var li=list.children[i];if(li){li.classList.add('xong');if(K.K.ma==='bong')li.querySelector('.h').innerHTML=hinhVat(v,coHinhList());
+      /* màn chữ: tìm xong thì hiện luôn hình (câu đố: hiện lời giải) */
+      else if(K.K.ma==='ta'||(goc.classList.contains('rong')&&!li.querySelector('.h'))){var c=li.querySelector('.c');if(K.K.ma==='ta')c.textContent=v.ten;c.insertAdjacentHTML('beforebegin','<span class="hn">'+hinhVat(v,Math.max(18,Math.min(38,li.clientHeight-8)))+'</span>')}}},it?0:520);
+  capTien();if(G.xong===G.tim.length)thang()}
+function bay(g,i,x0,y0,k){
+  if(it||!document.body.animate)return;var v=g.v,co=Math.max(g.w,g.h)*k,li=list.children[i],t=(li.querySelector('.h')||li).getBoundingClientRect(),x1=t.left+t.width/2,y1=t.top+t.height/2,s1=Math.min(1,46/co);
+  var e=el('<div class="td-bay">'+hinhVat(v,co)+'</div>');document.body.appendChild(e);var w=g.w*k/2,h=g.h*k/2,f=g.lat?-1:1,mx=(x0+x1)/2,my=Math.min(y0,y1)-60;
+  function T(x,y,s,a){return'translate('+(x-w)+'px,'+(y-h)+'px) rotate('+a+'deg) scale('+s*f+','+s+')'}
+  e.animate([{transform:T(x0,y0,1,0),easing:'cubic-bezier(.2,.9,.3,1.3)'},{transform:T(x0,y0-14,1.32,-6),offset:.3,easing:'ease-in'},{transform:T(mx,my,.5+.5*s1,8),offset:.68,easing:'ease-out'},{transform:T(x1,y1,s1,0),opacity:1}],{duration:620}).onfinish=function(){e.remove()}}
+function sai(q,g){
+  var now=performance.now(),x=(q.x-V.x)*V.s,y=(q.y-V.y)*V.s;
+  G.sai++;G.chuoi=0;ung.am('sai');if(navigator.vibrate)try{navigator.vibrate([20,30,20])}catch(e){}
+  var e=el('<i class="td-x"></i>');e.style.left=x+'px';e.style.top=y+'px';khung.appendChild(e);setTimeout(function(){e.remove()},520);
+  if(g)nhan(x,y-14,'Đây là '+g.v.ten.charAt(0).toLowerCase()+g.v.ten.slice(1),'sai');
+  G.saiGan=G.saiGan.filter(function(t){return now-t<2600});G.saiGan.push(now);
+  if(G.saiGan.length>=4){G.saiGan=[];G.bangDen=now+1600;$('tdCham').classList.add('hien');setTimeout(function(){$('tdCham').classList.remove('hien')},1600)}}
+
+/* ============ GỢI Ý ============ */
+ung.ganGoiY($('tdGoi'),function(){
+  if(!G||G.het||G.vong)return false;var con=G.tim.filter(function(g){return!g.xong});if(!con.length)return false;
+  var g=con[Math.floor(Math.random()*con.length)];G.goi++;G.vong={g:g,t:performance.now()+(it?0:120)};ung.am('cham');
+  var w=cw/V.s,h=ch/V.s;if(g.x<V.x+w*.12||g.x>V.x+w*.88||g.y-g.h/2<V.y+h*.1||g.y-g.h/2>V.y+h*.92){dich=kep({s:V.s,x:g.x-w/2,y:g.y-g.h/2-h/2});if(it){V=dich;dich=null;capNho()}}
+  veLai()});
+$('tdDoi').onclick=function(){ung.am('cham');var c=G?G.c:0;veNhaChinh();chonKieu(c)};
+
+/* ============ XONG MÀN ============ */
+function thang(){
+  G.het=true;clearInterval(dongHo);dich=kep({s:0,x:(W-cw/sMin())/2,y:(H-ch/sMin())/2});veLai();
+  var K=G,m=khoa(G.c,G.k),sao=G.sai<=2&&!G.goi?3:G.sai<=6&&G.goi<=2?2:1,cu=tienDo[m],moiKL=!cu||G.giay<cu[1],truoc=CANH.map(function(_,c){return moCanh(c)});
+  tienDo[m]=[Math.max(sao,cu?cu[0]:0),cu?Math.min(cu[1],G.giay):G.giay];ung.luu('man3',tienDo);
+  var moThem=CANH.filter(function(_,c){return moCanh(c)&&!truoc[c]})[0];
+  setTimeout(function(){if(G!==K)return;if(window.GameFX&&GameFX.confetti&&!it)try{GameFX.confetti(2200)}catch(e){}
+    var c=K.c,k=K.k+1;if(k>=KIEU.length){k=0;c++}var co=c<CANH.length&&moMan(c,k);
+    ung.ketQua({sao:sao,tieuDe:sao===3?'Mắt tinh như cú mèo!':sao===2?'Giỏi lắm!':'Tìm đủ rồi!',
+      dong:['Thời gian <b>'+gioChu(K.giay)+'</b> · Chạm nhầm <b>'+K.sai+'</b> · Gợi ý <b>'+K.goi+'</b>',sao<3?'3 sao khi chạm nhầm tối đa 2 lần và không dùng gợi ý':'',K.moi?'Thêm <b>'+K.moi+'</b> món mới vào Sổ đồ vật':''].filter(Boolean),
+      moi:moThem?'Mở cảnh mới: '+moThem.ten:cu&&moiKL?'Nhanh hơn lần trước '+(cu[1]-K.giay)+' giây':'',
+      nut:[{chu:'Chọn màn',ham:function(){var x=K.c;veNhaChinh();chonKieu(x)}},{chu:'Chơi lại',ham:function(){batDau(K.c,K.k)}}].concat(co?[{chu:(c!==K.c?CANH[c].ten:KIEU[k].ten)+' ›',chinh:true,ham:function(){batDau(c,k)}}]:[])})},it?300:1250)}
+
+/* ============ BÀN PHÍM ============ */
+addEventListener('keydown',function(e){
+  if(!G||G.het||dangDung()||e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key,b=26/V.s,m={ArrowLeft:[-b,0],ArrowRight:[b,0],ArrowUp:[0,-b],ArrowDown:[0,b]}[k];
+  if(m){e.preventDefault();if(!G.tro)G.tro=G.den?{x:G.den.x,y:G.den.y}:{x:V.x+cw/V.s/2,y:V.y+ch/V.s/2};var t=G.tro;t.x=Math.max(4,Math.min(W-4,t.x+m[0]*(e.shiftKey?3:1)));t.y=Math.max(4,Math.min(H-4,t.y+m[1]*(e.shiftKey?3:1)));
+    if(G.den){G.den.x=t.x;G.den.y=t.y}var w=cw/V.s,h=ch/V.s;V=kep({s:V.s,x:Math.min(Math.max(V.x,t.x-w*.88),t.x-w*.12),y:Math.min(Math.max(V.y,t.y-h*.88),t.y-h*.12)});capNho();veLai()}
+  else if((k==='Enter'||k===' ')&&G.tro&&(document.activeElement===cv||document.activeElement===document.body)){e.preventDefault();cham(G.tro,false)}
+  else if(k==='h'||k==='H')$('tdGoi').click();else if(k==='+'||k==='=')phong(1.6);else if(k==='-')phong(1/1.6);else if(k==='0')$('tdHet').click()});
+
+var hCo=0;addEventListener('resize',function(){clearTimeout(hCo);hCo=setTimeout(canCo,60)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)veLai()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(canCo);
+veNha();napAnh('vat-1.webp').catch(function(){});napAnh('vat-2.webp').catch(function(){});
+})();
+</script>
+</body>
+</html>

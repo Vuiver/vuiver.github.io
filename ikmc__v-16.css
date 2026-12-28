@@ -1,0 +1,166 @@
+/* Luyện thi Toán Kangaroo IKMC lớp 1–2 và lớp 3–4 — Góc Học Tập (bản 10, 22/12/2026: bỏ ô chuyển lớp ở thanh bên vì đã có trang chọn lớp /ikmc; bản 9: ô câu hỏi đề giấy)
+   Trang dùng lại toàn bộ timo.css; tệp này chỉ thêm phần riêng: thanh bên tông xanh ngọc, lưới 5 đáp án, danh sách đề mẫu PDF. */
+.ik-body .tm-side { background: linear-gradient(180deg, #0f766e 0%, #0b5c7a 55%, #0b3fa8 100%); }
+.ik-body .tm-brand span { letter-spacing: .08em; padding: 3px 12px; }
+.ik-body .tm-hinh { max-width: 100%; height: auto; }
+
+/* Màn chơi: 5 đáp án A–E. Màn rộng xếp 5 ô một hàng khi đáp án ngắn, màn hẹp 2 cột và ô E trải hết hàng. */
+.tm-c-da.ik-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tm-c-da.ik-5 .tm-da { flex-direction: column; gap: 6px; padding: 10px 8px; text-align: center; min-height: 86px; justify-content: center; }
+.tm-c-da.ik-5 .tm-da b { flex: 0 0 auto; width: 34px; height: 34px; }
+.tm-c-da.ik-5.dai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tm-c-da.ik-5.dai .tm-da { flex-direction: row; text-align: left; min-height: 58px; padding: 9px 16px; justify-content: flex-start; gap: 12px; }
+.tm-c-da.ik-5.dai .tm-da:last-child { grid-column: 1 / -1; }
+.ik-tach { margin: 8px 0 0; font-size: 14px; color: var(--tm-nhat); }
+.ik-body .tm-hop-cd > div { grid-template-columns: 178px 1fr 34px; }
+.ik-body .tm-c-hinh .tm-hinh, .ik-body .tm-hinh-khung .tm-hinh { max-width: 100%; height: auto; }
+
+/* Đáp án là hình vẽ (q.oh) */
+.tm-c-da.ik-5.hinh .tm-da { min-height: 112px; padding: 8px 6px 10px; }
+.tm-c-da.ik-5.hinh .tm-da > span { display: flex; align-items: center; justify-content: center; width: 100%; }
+.tm-oh { display: block; max-width: 100%; height: auto; }
+.tm-c-da.ik-5.hinh .tm-oh { width: 100%; max-width: 96px; max-height: 84px; }
+.ik-body .tm-opts.hinh .tm-opt { flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px; }
+.ik-body .tm-opts.hinh .tm-oh { max-width: 76px; max-height: 70px; }
+
+/* Đáp án hình là một hàng ngang dài (kệ đồ chơi, hàng đồ chơi): xếp 2 cột cho hình đủ lớn */
+.tm-c-da.ik-5.hinh.rong { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tm-c-da.ik-5.hinh.rong .tm-da { flex-direction: row; min-height: 74px; padding: 8px 14px; gap: 12px; }
+.tm-c-da.ik-5.hinh.rong .tm-da:last-child { grid-column: 1 / -1; }
+.tm-c-da.ik-5.hinh.rong .tm-oh { max-width: 230px; max-height: 64px; }
+.ik-body .tm-opts.hinh.rong { grid-template-columns: repeat(2, 1fr); }
+.ik-body .tm-opts.hinh.rong .tm-oh { max-width: 200px; max-height: 60px; }
+/* Hình minh hoạ trong màn làm bài: phóng lớn cho dễ nhìn, vẫn giữ đúng tỉ lệ */
+.ik-body .tm-c-hinh .tm-hinh { width: clamp(280px, 82%, 480px); height: auto; max-height: 330px; }
+
+/* Xem lại bài làm và đề in trên màn hình: 5 đáp án */
+.ik-body .tm-opts { grid-template-columns: repeat(5, 1fr); }
+.ik-body .tm-opts.dai { grid-template-columns: repeat(2, 1fr); }
+
+/* Luyện tuỳ chọn: chọn số câu từng chủ đề */
+
+/* Đề theo năm: phiếu trả lời trên màn hình */
+
+/* Danh sách đề mẫu kèm PDF */
+.ik-tron-bo { margin: 12px 0 14px; }
+.ik-tron-bo a { text-decoration: none; }
+
+@media (max-width: 720px) {
+  .tm-c-da.ik-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tm-c-da.ik-5 .tm-da { flex-direction: row; text-align: left; min-height: 54px; padding: 8px 12px; justify-content: flex-start; gap: 12px; }
+  .tm-c-da.ik-5 .tm-da:last-child { grid-column: 1 / -1; }
+  .tm-c-da.ik-5.dai { grid-template-columns: 1fr; }
+  .tm-c-da.ik-5.hinh { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tm-c-da.ik-5.hinh .tm-da { flex-direction: column; text-align: center; justify-content: center; gap: 6px; min-height: 104px; padding: 8px 6px; }
+  .tm-c-da.ik-5.hinh .tm-da:last-child { grid-column: auto; }
+  .tm-c-da.ik-5.hinh.rong { grid-template-columns: 1fr; }
+  .tm-c-da.ik-5.hinh.rong .tm-da { flex-direction: row; min-height: 64px; }
+  .ik-body .tm-opts.hinh.rong { grid-template-columns: 1fr; }
+  .ik-body .tm-c-hinh .tm-hinh { width: 100%; }
+  .ik-body .tm-opts.hinh { grid-template-columns: repeat(3, 1fr); }
+  .ik-body .tm-opts { grid-template-columns: repeat(2, 1fr); } .ik-body .tm-opts.dai { grid-template-columns: 1fr; }
+  .ik-body .tm-hop-cd > div { grid-template-columns: 150px 1fr 34px; }
+  .ik-body .tm-c-dh { gap: 6px; } .ik-body .tm-c-dh .tm-nut { padding-left: 10px; padding-right: 10px; font-size: 14px; gap: 4px; }
+}
+
+/* Phần giới thiệu cuối trang gom vào nút ⓘ (gioi-thieu-mon.js): nút nằm giữa, bài viết trong hộp bỏ khung thẻ */
+.ik-body .tm-bai-ngoai > .gtm-nut { display: flex; margin: 6px auto 18px; }
+.gtm-than .ik-gioi-thieu { display: block; }
+.gtm-than .ik-gioi-thieu .tm-bai { margin: 0; padding: 0; background: none; box-shadow: none; border: 0; border-radius: 0; max-width: none; }
+
+/* Đề theo năm: thẻ từng năm, kết quả, lời giải từng câu */
+.ik-nam-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 14px; margin: 14px 0; }
+.ik-nam-the { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, #fff, #f1f7ff); box-shadow: inset 0 0 0 2px #dce8fa, 0 6px 16px rgba(16, 50, 107, .06); min-width: 0; }
+.ik-nam-dau { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ik-nam-dau b { font-size: 30px; line-height: 1; font-weight: 800; color: #0f766e; letter-spacing: -.02em; }
+.ik-nam-dau span { font-size: 13px; font-weight: 700; color: #10326b; background: #e6f4f1; padding: 4px 10px; border-radius: 99px; }
+.ik-nam-tien { display: flex; flex-direction: column; gap: 6px; }
+.ik-nam-tien small { font-size: 13px; color: var(--tm-nhat, #51607a); }
+.ik-nam-tien .tm-thanh { height: 8px; }
+.ik-nam-nut { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.ik-nam-nut .tm-nut { justify-content: center; text-decoration: none; padding-left: 10px; padding-right: 10px; font-size: 13.5px; min-width: 0; }
+.ik-nam-nut .tm-nut.cam { grid-column: 1 / -1; font-size: 15px; }
+.ik-nam-cau { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.ik-nam-cau > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 16px; background: #f1f7ff; box-shadow: inset 0 0 0 2px #dce8fa; }
+.ik-nam-cau b { font-size: 17px; color: #10326b; } .ik-nam-cau span { font-size: 14px; color: #10326b; } .ik-nam-cau small { font-size: 12.5px; color: var(--tm-nhat, #51607a); }
+.ik-nam-ls { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.ik-nam-ls li { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; padding: 8px 14px; border-radius: 12px; background: #f6f9ff; font-size: 14px; }
+.ik-kq-hero { display: flex; align-items: center; gap: 22px; padding: 18px 20px; border-radius: 22px; background: linear-gradient(135deg, #e8f7f1, #eef5ff); margin: 6px 0 14px; flex-wrap: wrap; }
+.ik-kq-hero h3 { margin: 0 0 4px; font-size: 22px; color: #10326b; } .ik-kq-hero p { margin: 0 0 10px; color: #33425e; }
+.ik-kq-hero .tm-hanh { margin: 0; }
+.ik-kq-diem { --pt: 0; width: 132px; height: 132px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, #fff 78%, transparent 79%), conic-gradient(#12a150 calc(var(--pt) * 1%), #dfe7f3 0); flex: 0 0 auto; }
+.ik-kq-diem b { font-size: 34px; line-height: 1; color: #10326b; } .ik-kq-diem span { font-size: 13px; color: var(--tm-nhat, #51607a); }
+.ik-kq-bang { width: 100%; border-collapse: separate; border-spacing: 0; margin: 8px 0 12px; font-size: 14.5px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 2px #dce8fa; }
+.ik-kq-bang th, .ik-kq-bang td { padding: 9px 12px; text-align: center; border-bottom: 1px solid #e6eef9; }
+.ik-kq-bang thead th { background: #eaf2ff; color: #10326b; font-size: 13.5px; }
+.ik-kq-bang tbody th { text-align: left; color: #10326b; } .ik-kq-bang small { color: var(--tm-nhat, #51607a); font-weight: 500; }
+.ik-kq-bang tfoot th { text-align: right; } .ik-kq-bang tfoot td b { font-size: 17px; color: #12703c; }
+.ik-dapan td { padding: 6px 4px; } .ik-dapan td small { display: block; font-size: 11.5px; color: var(--tm-nhat, #51607a); } .ik-dapan td b { font-size: 17px; color: #10326b; }
+.ik-lg-dau-muc { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.ik-lg-tieu { margin: 16px 0 8px; font-size: 18px; color: #10326b; } .ik-lg-dau-muc .ik-lg-tieu { margin: 0; }
+.ik-loc { display: inline-flex; padding: 4px; border-radius: 99px; background: #eaf2ff; gap: 4px; }
+.ik-loc button { border: 0; background: transparent; padding: 7px 14px; border-radius: 99px; font: 700 13.5px/1 inherit; color: #10326b; cursor: pointer; }
+.ik-loc button.bat { background: #fff; box-shadow: 0 1px 4px rgba(16, 50, 107, .15); }
+.ik-lg { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.ik-lg-muc { padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 2px #e3ecfa, inset 5px 0 0 #9db7e3; }
+.ik-lg-muc.dung { box-shadow: inset 0 0 0 2px #d4f0df, inset 5px 0 0 #23a35a; } .ik-lg-muc.sai { box-shadow: inset 0 0 0 2px #f8d9d9, inset 5px 0 0 #e03131; } .ik-lg-muc.bo { box-shadow: inset 0 0 0 2px #e8ecf2, inset 5px 0 0 #aab4c3; }
+.ik-lg-dau { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ik-lg-dau > b { font-size: 16px; color: #10326b; }
+.ik-lg-phan { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #eaf2ff; color: #1d4ea8; }
+.ik-lg-tt { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; } .ik-lg-tt .tm-ic { width: 16px; height: 16px; }
+.ik-lg-muc.dung .ik-lg-tt { color: #1b7f45; } .ik-lg-muc.sai .ik-lg-tt { color: #c92a2a; } .ik-lg-muc.bo .ik-lg-tt { color: #66758c; }
+.ik-lg-da { margin-left: auto; font-size: 14px; color: #33425e; } .ik-lg-da b { color: #10326b; }
+.ik-lg-muc p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #24324d; }
+@media (max-width: 720px) {
+  .ik-nam-cau { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ik-kq-diem { width: 104px; height: 104px; } .ik-kq-diem b { font-size: 26px; }
+  .ik-lg-da { margin-left: 0; width: 100%; }
+  .ik-nam-ls li { grid-template-columns: 1fr auto; } .ik-kq-bang { font-size: 13px; } .ik-kq-bang th, .ik-kq-bang td { padding: 7px 6px; }
+}
+
+
+/* Đề theo năm — màn thi giống #thi-thu với ảnh đề thi từng câu + nút phóng to + ảnh trong lời giải */
+.ik-nam-de-khung { position: relative; padding: 38px 16px 14px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2px #dce8fa; }
+.ik-nam-anh { display: block; max-width: 100%; max-height: 440px; width: auto; height: auto; margin: 0 auto; cursor: zoom-in; }
+.ik-zoom-nut { position: absolute; top: 8px; right: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1.5px solid #cbdcf3; border-radius: 99px; background: rgba(255, 255, 255, .95); color: #0f3a7a; font: 700 12.5px/1 var(--tm-than, inherit); cursor: pointer; box-shadow: 0 2px 6px rgba(15, 42, 92, .08); }
+.ik-zoom-nut:hover { background: #eaf2ff; border-color: #1668e3; }
+.ik-zoom-nut .tm-ic { width: 15px; height: 15px; }
+.tm-c-da.ik-5.ik-nam-da .tm-da { min-height: 68px; padding: 9px 6px; gap: 5px; }
+.tm-c-da.ik-5.ik-nam-da .tm-da b { width: 36px; height: 36px; font-size: 16px; }
+.tm-c-da.ik-5.ik-nam-da .tm-da span { font-size: 12.5px; font-weight: 700; color: #3a4f74; }
+.tm-c-da.ik-5.ik-nam-da .tm-da.chon span { color: #6b3d00; }
+.ik-lg-anh-khung { margin: 10px 0 8px; padding: 10px 12px; border-radius: 12px; background: #f8fbff; border: 1.5px solid #e1ebf8; }
+.ik-lg-anh { display: block; max-width: 100%; max-height: 400px; width: auto; height: auto; margin: 0 auto; }
+.ik-zoom-lop { position: fixed; inset: 0; z-index: 4300; display: grid; place-items: center; padding: 18px; background: rgba(6, 18, 48, .82); backdrop-filter: blur(4px); }
+.ik-zoom-lop[hidden] { display: none; }
+.ik-zoom-hop { position: relative; max-width: min(94vw, 960px); max-height: 92vh; padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); overflow: auto; }
+.ik-zoom-hop img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.ik-zoom-dong { position: sticky; top: 0; float: right; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #eef3fb; color: #10326b; display: grid; place-items: center; cursor: pointer; }
+.ik-zoom-dong:hover { background: #dce8fa; }
+@media (max-width: 720px) {
+  .ik-nam-de-khung { padding: 10px 8px; }
+  .ik-nam-anh { max-height: 360px; }
+  .ik-zoom-nut { position: static; margin: 0 0 8px auto; display: flex; width: fit-content; }
+  .tm-c-da.ik-5.ik-nam-da { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .tm-c-da.ik-5.ik-nam-da .tm-da { flex-direction: column; justify-content: center; text-align: center; min-height: 58px; padding: 7px 4px; gap: 4px; }
+  .tm-c-da.ik-5.ik-nam-da .tm-da:last-child { grid-column: auto; }
+  .tm-c-da.ik-5.ik-nam-da .tm-da span { font-size: 11px; }
+}
+
+/* Nút chuyển lớp 1–2 / 3–4 trong thẻ tên mục ở thanh bên */
+/* Đề theo năm không có ảnh câu (lớp 3–4): ô câu hỏi nhắc làm trên đề giấy */
+.ik-nam-giay { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ik-nam-giay b { font-size: 34px; line-height: 1; color: #0f766e; }
+.ik-nam-giay p { margin: 0; font-size: 16px; color: #24324d; }
+/* Nút “Đổi lớp” ở đầu trang: chỉ hiện khi thanh bên ẩn (màn hẹp); màn rộng dùng liên kết “Chọn lớp khác” ở thanh bên. */
+.ik-doi-lop { display: none; }
+@media (max-width: 900px) { .ik-body .tm-chip.ik-doi-lop { display: inline-flex; background: #e6f6f3; color: #0f766e; box-shadow: inset 0 0 0 1.5px #99d8cc; } .ik-doi-lop svg { width: 16px; height: 16px; } }
+
+/* Chân trang bản in của /ikmc (27/12/2026): ghi đè chữ "Luyện thi TIMO" của timo.css, các hộp khác lấy theo timo.css */
+@page {
+  @top-left { content: ""; }
+  @top-center { content: ""; }
+  @top-right { content: ""; }
+  @bottom-left { content: "gochoctap.vn · Luyện thi IKMC"; font: 600 8pt 'Be Vietnam Pro', sans-serif; color: #64748b; vertical-align: top; padding-top: 1.4mm; border-top: .2mm solid #cbd5e1; }
+  @bottom-right { content: "Trang " counter(page) "/" counter(pages); font: 600 8pt 'Be Vietnam Pro', sans-serif; color: #64748b; vertical-align: top; padding-top: 1.4mm; border-top: .2mm solid #cbd5e1; }
+}

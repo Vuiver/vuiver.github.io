@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Cân Bằng Toán Học – Giải ẩn số | Góc Học Tập</title>
+<meta name="description" content="Chơi Cân Bằng Toán Học miễn phí với 30 màn chơi 6 bậc khó và chế độ Vô tận. Kéo thả quả cân, giải mã ẩn số hình khối và rèn tư duy đại số trực quan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Cân Bằng Toán Học — Game giải phương trình thăng bằng | Góc Học Tập">
+<meta property="og:description" content="Trò chơi cân đĩa toán học 30 màn 6 bậc khó cùng chế độ Vô tận giúp học sinh hiểu bản chất dấu bằng và phương trình ẩn số.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+/* ====== Tactile Toy Design trên nền Slate tối: gỗ ấm, đồng thau, quả cân màu kẹo ====== */
+:root{--nen:#0f172a;--chu:#e2e8f0;--mo:#94a3b8;--vien:rgba(148,163,184,.16);--ngoc:#10b981;--vang:#fbbf24;--dong1:#fde68a;--dong2:#d97706;--dong3:#92400e;
+  --w:360px;--o:calc(var(--w) * .118);--goc:0deg;--so:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;height:auto}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);overflow-x:hidden;overflow-y:auto;user-select:none;-webkit-user-select:none;overscroll-behavior:none;
+  background:radial-gradient(110% 70% at 50% 10%,#273449 0%,var(--nen) 55%,#070b16 100%);background-color:var(--nen)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.trang{height:100vh;height:100dvh;min-height:540px;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+/* Đòn cân và hai đĩa xoay tạo vùng tràn ảo bên phải (37 px ở màn 375 px) khiến trang lắc ngang: cắt phần tràn ngang */
+.trang{overflow-x:clip}
+.dau{display:flex;align-items:center;gap:6px}
+.nut-tron{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#334155,#1e293b);border:1px solid var(--vien);box-shadow:0 3px 0 #070b16;transition:transform .1s,opacity .2s}
+.nut-tron:active{transform:translateY(2px)}.nut-tron svg{width:20px;height:20px}.nut-tron.tat{opacity:.45}
+.the-man{flex:1;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:12px;color:#3b1d02;
+  background:linear-gradient(180deg,var(--vang),#f59e0b);box-shadow:0 3px 0 #92400e,0 6px 14px rgba(245,158,11,.25)}
+.the-man b{font-family:"Baloo 2";font-size:18px;white-space:nowrap}.the-man small{font-size:11.5px;font-weight:800;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud{display:flex;gap:6px}
+.o-hud{flex:1;padding:4px 6px;border-radius:12px;text-align:center;background:rgba(15,23,42,.75);border:1px solid var(--vien)}
+.o-hud small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.4px;color:var(--mo);text-transform:uppercase}
+.o-hud b{font:800 17px/1.25 var(--so)}.o-hud b.nay{animation:nay .35s ease}@keyframes nay{40%{transform:scale(1.3)}}
+.nut{height:44px;padding:0 12px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:13px;white-space:nowrap;
+  background:linear-gradient(180deg,#334155,#1e293b);border:1px solid var(--vien);box-shadow:0 3px 0 #070b16;transition:transform .08s,opacity .2s}
+.nut:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #070b16}.nut:disabled{opacity:.4}
+.nut svg{width:18px;height:18px;flex:none}
+.nut.vang{background:linear-gradient(180deg,#f59e0b,#d97706);color:#3b1d02;box-shadow:0 3px 0 #92400e}
+.nut.xanh{background:linear-gradient(180deg,#34d399,#10b981);color:#022c22;box-shadow:0 3px 0 #065f46}
+/* manh mối ẩn số */
+.manh{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:14px;background:rgba(124,58,237,.14);border:1px dashed rgba(167,139,250,.5)}
+.manh:empty{display:none}
+.manh>span:first-child{font-size:11px;font-weight:800;color:#c4b5fd;letter-spacing:.4px}
+.pt{font:800 16px var(--so);padding:3px 10px;border-radius:10px;background:rgba(15,23,42,.7);display:inline-flex;align-items:center;gap:4px}
+.ky{display:inline-block;width:16px;height:16px;vertical-align:-2px}
+.ky.vuong{background:#3b82f6;border-radius:3px}.ky.tron{background:#ef4444;border-radius:50%}.ky.tamgiac{background:#eab308;clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* ---------- CHIẾC CÂN ---------- */
+.vung{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+.can{position:relative;width:var(--w);height:calc(var(--w) * .8)}
+/* trụ + đế */
+.tru{position:absolute;left:50%;top:calc(var(--w) * .2);bottom:calc(var(--w) * .05);width:calc(var(--w) * .05);transform:translateX(-50%);border-radius:8px 8px 2px 2px;
+  background:linear-gradient(90deg,#78350f,#b45309 35%,#d97706 50%,#92400e 80%,#451a03);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.de{position:absolute;left:50%;bottom:0;width:calc(var(--w) * .34);height:calc(var(--w) * .07);transform:translateX(-50%);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#b45309,#78350f);border-radius:4px}
+.de::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:#451a03}
+/* đồng hồ chỉ thị nghiêng */
+.mat-dh{position:absolute;left:50%;top:calc(var(--w) * .02);width:calc(var(--w) * .22);height:calc(var(--w) * .12);transform:translateX(-50%);border-radius:999px 999px 0 0;
+  background:radial-gradient(circle at 50% 100%,#fef3c7 0 58%,#fde68a 59% 62%,#78350f 63% 70%,transparent 71%);overflow:hidden}
+.vach{position:absolute;left:50%;bottom:0;width:2px;height:48%;background:#78350f;transform-origin:50% 100%;opacity:.8}
+.vach.giua{background:#10b981;width:3px}
+.kim{position:absolute;left:50%;top:calc(var(--w) * .035);width:calc(var(--w) * .012);height:calc(var(--w) * .1);margin-left:calc(var(--w) * -.006);border-radius:4px 4px 2px 2px;
+  background:linear-gradient(180deg,#ef4444,#991b1b);transform-origin:50% 100%;transform:rotate(var(--goc));transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s;z-index:3}
+.truc{position:absolute;left:50%;top:calc(var(--w) * .2);width:calc(var(--w) * .07);height:calc(var(--w) * .07);transform:translate(-50%,-50%);border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#fef3c7,#d97706 55%,#78350f);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+/* đòn cân */
+.don{position:absolute;left:19%;width:62%;top:calc(var(--w) * .2);height:calc(var(--w) * .026);margin-top:calc(var(--w) * -.013);border-radius:999px;z-index:2;
+  background:linear-gradient(180deg,#fde68a,#d97706 45%,#92400e);box-shadow:0 3px 6px rgba(0,0,0,.45);transform:rotate(var(--goc));transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s}
+.moc{position:absolute;top:50%;width:0;height:0}
+.moc.trai{left:0}.moc.phai{right:0}
+/* giá treo đĩa: xoay ngược -θ để đĩa luôn thẳng đứng */
+.treo{position:absolute;left:0;top:0;width:calc(var(--w) * .36);height:calc(var(--w) * .44);margin-left:calc(var(--w) * -.18);transform-origin:50% 0;
+  transform:rotate(calc(var(--goc) * -1));transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.treo::before{content:"";position:absolute;left:50%;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:3px solid #92400e;background:#0f172a}
+.day{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.day line{stroke:#a8a29e;stroke-width:1.6}
+.dia{position:absolute;left:0;right:0;bottom:0;height:calc(var(--w) * .045);border-radius:0 0 999px 999px;
+  background:linear-gradient(180deg,#fde68a,#d97706 50%,#92400e);box-shadow:0 6px 10px rgba(0,0,0,.45);transition:box-shadow .3s}
+.dia::before{content:"";position:absolute;left:-2%;right:-2%;top:-3px;height:7px;border-radius:6px;background:linear-gradient(180deg,#fef3c7,#d97706)}
+.treo.chon .dia{box-shadow:0 0 0 3px #38bdf8,0 0 22px rgba(56,189,248,.7),0 6px 10px rgba(0,0,0,.45)}
+.treo.gon .dia{animation:gon .55s ease-out}
+@keyframes gon{0%{box-shadow:0 0 0 0 rgba(253,230,138,.9),0 6px 10px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 16px rgba(253,230,138,0),0 6px 10px rgba(0,0,0,.45)}}
+.treo.day-roi .dia{animation:dayRoi .45s ease}
+@keyframes dayRoi{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.chua{position:absolute;left:4%;right:4%;bottom:calc(var(--w) * .045);display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:3px 2px}
+.tong{position:absolute;left:50%;bottom:calc(var(--w) * -.075);transform:translateX(-50%);font:800 13px var(--so);padding:2px 9px;border-radius:9px;background:rgba(15,23,42,.85);border:1px solid var(--vien);white-space:nowrap}
+.chon-nhan{position:absolute;left:50%;top:calc(var(--w) * .07);transform:translateX(-50%);font-size:10px;font-weight:800;color:#7dd3fc;opacity:0;transition:opacity .2s;white-space:nowrap;pointer-events:none}
+.treo.chon .chon-nhan{opacity:1}
+/* cân bằng */
+.can.bang .don{background:linear-gradient(180deg,#a7f3d0,#10b981 45%,#065f46);box-shadow:0 0 18px rgba(16,185,129,.9),0 3px 6px rgba(0,0,0,.4)}
+.can.bang .kim{background:linear-gradient(180deg,#34d399,#047857)}
+.dau-bang{position:absolute;left:50%;top:calc(var(--w) * .36);transform:translate(-50%,-50%) scale(0);font:900 calc(var(--w) * .2)/1 "Baloo 2";color:#34d399;z-index:6;pointer-events:none;
+  text-shadow:0 0 18px rgba(16,185,129,.9),0 4px 10px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.can.bang .dau-bang{transform:translate(-50%,-50%) scale(1)}
+.tia{position:absolute;left:50%;top:calc(var(--w) * .36);width:0;height:0;z-index:5;pointer-events:none}
+.tia i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:#fde68a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tia .9s ease-out forwards}
+@keyframes tia{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(120deg);opacity:0}}
+.on-dinh{position:absolute;left:50%;top:calc(var(--w) * .27);transform:translateX(-50%);width:calc(var(--w) * .2);height:5px;border-radius:5px;background:rgba(15,23,42,.8);overflow:hidden;opacity:0;transition:opacity .2s}
+.on-dinh.chay{opacity:1}.on-dinh i{display:block;height:100%;width:0;background:#34d399}
+.on-dinh.chay i{width:100%;transition:width .8s linear}
+
+/* ---------- QUẢ CÂN ---------- */
+.qc{position:relative;flex:none;display:grid;place-items:center;min-width:calc(var(--o) * var(--k,1));height:var(--o);padding:0 6px;margin-top:6px;border-radius:9px 9px 7px 7px;
+  font:800 calc(var(--o) * .44)/1 "Baloo 2";color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);cursor:grab;touch-action:none;
+  background:linear-gradient(180deg,var(--m1),var(--m2));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 4px 0 var(--m3),0 6px 8px rgba(0,0,0,.35);transition:transform .12s,opacity .2s}
+.qc::before{content:"";position:absolute;left:50%;top:-7px;width:36%;height:9px;margin-left:-18%;border:3px solid var(--m3);border-bottom:0;border-radius:9px 9px 0 0}
+.qc.bt{font-size:calc(var(--o) * .32);letter-spacing:-.3px;padding:0 9px;border-radius:12px}
+.qc.bt::before{width:24%;margin-left:-12%}
+.qc.an{min-width:var(--o);width:var(--o);padding:0;font-size:calc(var(--o) * .42)}
+.qc.an::before{display:none}
+.qc.an.tron{border-radius:50%}
+.qc.an.tamgiac{clip-path:polygon(50% 2%,100% 98%,0 98%);border-radius:0;box-shadow:none;padding-top:28%;font-size:calc(var(--o) * .34)}
+.qc.khoa{cursor:default}
+.qc.khoa::after{content:"🔒";position:absolute;right:-5px;top:-8px;font-size:11px;text-shadow:none}
+.qc.an.tamgiac.khoa::after{right:4px;top:auto;bottom:2px}
+.qc:not(.khoa):active{transform:scale(.96)}
+.qc.roi{animation:roi .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes roi{0%{transform:translateY(-22px) scale(1.1);opacity:.6}60%{transform:translateY(2px) scale(.97)}100%{transform:none}}
+.qc.goi-y{animation:goiYqc 1.3s ease}
+@keyframes goiYqc{0%,70%{box-shadow:0 0 0 3px #fbbf24,0 0 18px #fbbf24,0 4px 0 var(--m3)}}
+.qc.nhac{transform:scale(1.12);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 8px 0 var(--m3),0 18px 26px rgba(0,0,0,.55)}
+.keo{position:fixed;left:0;top:0;z-index:90;pointer-events:none;margin:0!important}
+.qc.mo{opacity:.25}
+/* khay */
+.khay{flex:none;padding:8px 10px 10px;border-radius:18px;background:rgba(30,41,59,.6);border:1px solid var(--vien);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .2s}
+.khay.nhan-tha{box-shadow:0 0 0 2px #38bdf8}
+.khay-dau{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mo);font-weight:700;margin-bottom:4px}
+.khay-ds{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:12px 10px;min-height:calc(var(--o) + 10px);padding-top:4px}
+.nhom{position:relative}
+.nhom .sl{position:absolute;right:-8px;bottom:-6px;z-index:2;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;font:800 11px var(--so);background:#f8fafc;color:#0f172a;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+/* thông báo & hộp thoại */
+.bao{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));z-index:75;max-width:min(92vw,420px);padding:10px 16px;border-radius:14px;font-size:13.5px;font-weight:700;text-align:center;
+  background:rgba(15,23,42,.96);border:1.5px solid var(--vang);box-shadow:0 12px 30px rgba(0,0,0,.45);transform:translate(-50%,-150%);opacity:0;transition:transform .3s cubic-bezier(.3,1.4,.6,1),opacity .25s;pointer-events:none}
+.bao.hien{transform:translate(-50%,0);opacity:1}
+.hop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.74);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.hop.hien{opacity:1;visibility:visible}
+.hop-khung{width:100%;max-width:430px;max-height:88vh;overflow:auto;border-radius:22px;padding:18px 14px 14px;background:linear-gradient(180deg,#273449,#1e293b);border:1px solid var(--vien);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);transform:translate3d(0,-40px,0) scale(.96);transition:transform .45s cubic-bezier(.2,1.2,.35,1)}
+.hop.hien .hop-khung{transform:none}
+.hop h3{font-family:"Baloo 2";font-size:23px;text-align:center;margin-bottom:6px}
+.thang{text-align:center}
+.thang .sao{font-size:34px;letter-spacing:6px;margin:4px 0}
+.thang .sao span{display:inline-block;animation:sao .5s cubic-bezier(.3,1.6,.6,1) both}.thang .sao span:nth-child(2){animation-delay:.15s}.thang .sao span:nth-child(3){animation-delay:.3s}
+@keyframes sao{from{transform:scale(0) rotate(-60deg);opacity:0}}
+.pt-ket{margin:8px 0 4px;padding:12px 10px;border-radius:14px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.45);font:800 20px var(--so);color:#a7f3d0;line-height:1.4;word-break:break-word}
+.pt-ket .bang-hieu{color:#34d399;font-size:24px;margin:0 6px}
+.giai-an{font-size:13px;color:#c4b5fd;font-weight:700;margin-bottom:6px}
+.tk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}
+.tk div{padding:7px 4px;border-radius:12px;background:rgba(15,23,42,.65)}.tk small{display:block;font-size:10.5px;color:var(--mo);font-weight:700}.tk b{font:800 17px var(--so)}
+.hang{display:flex;gap:8px}.hang .nut{flex:1;height:46px;font-size:14px}
+.mua{margin:10px 0 6px;font-size:12px;font-weight:800;color:var(--mo)}
+.ds-man{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.o-man{aspect-ratio:1;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(15,23,42,.7);border:1px solid var(--vien)}
+.o-man b{font:800 18px var(--so)}.o-man small{font-size:10px;color:var(--vang);letter-spacing:1px}
+.o-man.dang{box-shadow:0 0 0 2px var(--vang)}.o-man.khoa{opacity:.4}.o-man.xong{border-color:rgba(16,185,129,.5)}
+.o-man.vo-tan{grid-column:span 2;aspect-ratio:auto;padding:8px;background:linear-gradient(180deg,rgba(124,58,237,.35),rgba(15,23,42,.7))}
+@media (max-height:700px){.o-hud b{font-size:15px}.nut{height:40px}.khay{padding:6px 8px 8px}}
+@media (orientation:landscape) and (max-height:540px){
+  .trang{max-width:none;display:grid;grid-template-columns:1fr minmax(240px,330px);grid-template-rows:auto auto auto 1fr;gap:6px 12px;grid-template-areas:"vung dau" "vung hud" "vung manh" "vung khay"}
+  .dau{grid-area:dau}.hud{grid-area:hud;flex-wrap:wrap}.hud .o-hud{min-width:40%}.manh{grid-area:manh}.vung{grid-area:vung}.khay{grid-area:khay;align-self:start;overflow:auto}
+  .nut-tron{width:34px;height:34px}.the-man{height:34px}.the-man small{display:none}.nut{height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+<script src="/goi-y-qc.js?v=1"></script>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/can-bang-toan">
+  <meta property="og:url" content="https://gochoctap.vn/can-bang-toan">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cân bằng bàn cân toán học", "description": "Chơi Cân Bằng Toán Học miễn phí với 30 màn chơi 6 bậc khó và chế độ Vô tận. Kéo thả quả cân, giải mã ẩn số hình khối và rèn tư duy đại số trực quan.", "url": "https://gochoctap.vn/can-bang-toan", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Cân bằng bàn cân toán học", "item": "https://gochoctap.vn/can-bang-toan"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="trang">
+  <div class="dau">
+    <button class="nut-tron" id="btnLui" aria-label="Quay lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="the-man" id="btnMan" aria-label="Chọn màn"><b id="txtMan">Màn 1</b><small id="txtBac">…</small> ▾</button>
+    <button class="nut-tron" id="btnAm" aria-label="Tắt âm thanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+    <button class="nut-tron" id="btnMoHuongDan" aria-label="Hướng dẫn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+  </div>
+  <div class="hud">
+    <div class="o-hud"><small>Điểm</small><b id="hudDiem" style="color:#fde68a">0</b></div>
+    <div class="o-hud"><small>Thời gian</small><b id="hudGio" style="color:#7dd3fc">00:00</b></div>
+    <button class="nut" id="btnGo" title="Gỡ toàn bộ quả cân về khay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Gỡ hết</button>
+    <button class="nut vang" id="btnGoiY" title="Đặt đúng 1 quả cân (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>Gợi ý</button>
+  </div>
+  <div class="manh" id="manh"></div>
+  <div class="vung" id="vung">
+    <div class="can" id="can">
+      <div class="de"></div><div class="tru"></div>
+      <div class="mat-dh" id="matDh"></div><div class="kim" id="kim"></div>
+      <div class="don" id="don">
+        <div class="moc trai"><div class="treo" id="treoT" data-ben="trai"><svg class="day" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="0" x2="1" y2="99"/><line x1="50" y1="0" x2="99" y2="99"/></svg><div class="chon-nhan">▼ đĩa đang chọn</div><div class="chua" id="chuaT"></div><div class="dia"></div><div class="tong" id="tongT"></div></div></div>
+        <div class="moc phai"><div class="treo" id="treoP" data-ben="phai"><svg class="day" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="0" x2="1" y2="99"/><line x1="50" y1="0" x2="99" y2="99"/></svg><div class="chon-nhan">▼ đĩa đang chọn</div><div class="chua" id="chuaP"></div><div class="dia"></div><div class="tong" id="tongP"></div></div></div>
+      </div>
+      <div class="truc"></div>
+      <div class="on-dinh" id="onDinh"><i></i></div>
+      <div class="dau-bang">=</div><div class="tia" id="tia"></div>
+    </div>
+  </div>
+  <div class="khay" id="khay">
+    <div class="khay-dau"><span>🧺 Khay quả cân</span><span id="khayGoi">Kéo lên đĩa · hoặc chạm để đặt</span></div>
+    <div class="khay-ds" id="khayDs"></div>
+  </div>
+</div>
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Cân Bằng Toán Học">
+  <span class="game-seo-guide__badge">Toán học &amp; Đại số trực quan</span>
+  <h1>Cân Bằng Toán Học — Hiểu bản chất dấu bằng qua từng đĩa cân</h1>
+  <p><strong>Cân Bằng Toán Học</strong> biến những phép tính và phương trình khô khan thành chiếc cân đòn trực quan, phù hợp cho học sinh Tiểu học lớp 2–5 luyện tính nhẩm lẫn các bạn THCS mới làm quen với bài toán tìm x.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Hệ thống gồm <strong>30 màn chơi</strong> chia theo 6 bậc tăng tiến (Số học cơ bản, Phép tính &amp; nhân, Ẩn số, Ẩn số hai vế, Hai ẩn số, Thử thách) cùng chế độ <strong>Vô tận</strong> để luyện tập không giới hạn.</li>
+    <li>Trên cân có một số quả cân gắn khóa <strong>🔒</strong> đặt sẵn không thể tháo. Mỗi đĩa trái và phải chứa tối đa <strong>5 quả cân</strong>.</li>
+    <li>Bạn có thể kéo thả trực tiếp quả cân từ khay bên dưới lên đĩa, hoặc chạm chọn đĩa cân rồi chạm vào quả cân muốn đặt. Muốn gỡ bỏ, chỉ cần chạm lại quả cân đang nằm trên đĩa hoặc bấm nút <strong>Gỡ hết</strong>.</li>
+    <li>Khi tổng giá trị hai vế bằng nhau và cân đứng yên đủ <strong>0,8 giây</strong>, màn chơi hoàn tất và được chấm từ 1 đến 3 sao. Nếu gặp câu khó, bạn có thể nhấn nút <strong>Gợi ý</strong> (phím <strong>H</strong>) để đặt thử một quả cân chuẩn, hoặc mở bảng <strong>Chọn màn</strong> ở đầu trang.</li>
+  </ul>
+
+  <h3>Mẹo chơi &amp; chiến thuật đạt 3 sao</h3>
+  <ul>
+    <li>Từ màn có khối ẩn hình học (vuông xanh <strong>■</strong>, tròn đỏ <strong>●</strong>, tam giác vàng <strong>▲</strong>), hãy đọc kỹ khung manh mối phía trên bàn cân để tính giá trị từng khối trước khi xếp lên đĩa.</li>
+    <li>Tính nhẩm tổng vế có sẵn rồi tìm phần chênh lệch cần bù thay vì thử ngẫu nhiên từng quả cân, giúp tiết kiệm lượt gợi ý và giữ trọn 3 sao.</li>
+    <li>Chú ý khay quả cân luôn có quả gây nhiễu và cả những quả ghi biểu thức cộng, trừ, nhân; hãy quy đổi về một con số duy nhất trước khi chọn.</li>
+  </ul>
+
+  <h3>Lợi ích phát triển trí não</h3>
+  <p>Trò chơi giúp người học nắm vững ý nghĩa cân bằng của dấu bằng trong toán học, rèn phản xạ tính nhẩm đa phép tính và làm quen tự nhiên với tư duy phương trình hai vế.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Quả cân có ổ khóa trên đĩa có tháo ra được không?</strong> Không. Đó là dữ kiện cố định của đề bài, bạn chỉ đặt thêm hoặc tháo bớt các quả cân lấy từ khay.</p>
+  <p><strong>Chơi hết 30 màn thì còn đề mới không?</strong> Sau màn 30 hoặc khi chọn chế độ <em>Vô tận</em>, hệ thống tiếp tục sinh ngẫu nhiên các bàn cân mới có độ khó nâng cao.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/o-so-ma-thuat">Ma Phương Kỳ Diệu</a>
+    <a href="/sudoku">Sudoku Thiếu Nhi</a>
+    <a href="/ghep-so-2048">Ghép Số 2048</a>
+    <a href="/quy-luat-hinh">Tìm Quy Luật Hình</a>
+  </div>
+</section>
+<div class="bao" id="bao" role="status"></div>
+<div class="hop" id="hopMan"><div class="hop-khung"><h3>🗺️ Chọn màn</h3><div id="dsMan"></div><div class="hang" style="margin-top:14px"><button class="nut" id="btnDongMan">Đóng</button></div></div></div>
+<div class="hop" id="hopThang"><div class="hop-khung thang">
+  <h3 id="thangTD">Cân bằng rồi!</h3><div class="sao" id="thangSao"></div>
+  <div class="pt-ket" id="ptKet"></div><div class="giai-an" id="giaiAn"></div>
+  <div class="tk"><div><small>Thời gian</small><b id="tGio">0</b></div><div><small>Gợi ý</small><b id="tGoiY">0</b></div><div><small>Điểm màn</small><b id="tDiem">0</b></div></div>
+  <div class="hang"><button class="nut" id="btnChoiLai">🔄 Chơi lại</button><button class="nut xanh" id="btnTiep">Màn tiếp ➜</button></div>
+</div></div>
+
+<script>
+'use strict';
+/* ============ MÔ HÌNH DỮ LIỆU ============
+   Quả cân: {id, loai:'so'|'bt'|'an', v (trọng lượng thật), nhan (chữ in trên quả cân), hinh (khối ẩn số), khoa (đặt sẵn – không gỡ được)}
+   Màn: {lv, dat:{trai:[], phai:[]} (đặt sẵn), khay:[] (quả cân để dùng), giai:{trai:[id], phai:[id]} (một lời giải chắc chắn đúng),
+         an:{vuong:6,…} (giá trị khối ẩn), manh:[gợi ý phương trình cho khối ẩn]} */
+const SUC_CHUA=5;
+const AN={vuong:{ten:'Khối vuông xanh',mau:'#3b82f6'},tron:{ten:'Khối tròn đỏ',mau:'#ef4444'},tamgiac:{ten:'Khối tam giác vàng',mau:'#eab308'}};
+const KY={vuong:'■',tron:'●',tamgiac:'▲'};
+function prng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* Bậc khó theo màn */
+function bac(lv){return lv<=3?1:lv<=7?2:lv<=12?3:lv<=18?4:lv<=24?5:6}
+const TEN_BAC=['','Số học cơ bản','Phép tính & nhân','Ẩn số','Ẩn số hai vế','Hai ẩn số','Thử thách'];
+
+function sinhMan(lv,seed){
+  const R=prng(seed!=null?seed:(lv*7919+13)),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),chon=a=>a[Math.floor(R()*a.length)];
+  const B=bac(lv);let dem=0;const moi=(o)=>({id:'q'+(++dem),...o});
+  const so=v=>moi({loai:'so',v,nhan:String(v)});
+  /* biểu thức có giá trị v */
+  function bt(v){const kieu=[];if(v>=3)kieu.push('cong');kieu.push('tru');for(let a=2;a<=Math.sqrt(v);a++)if(v%a===0&&v/a<=10){kieu.push('nhan');break}
+    const k=chon(kieu);
+    if(k==='cong'){const a=ri(1,v-1);return moi({loai:'bt',v,nhan:a+' + '+(v-a)})}
+    if(k==='tru'){const b=ri(2,9);return moi({loai:'bt',v,nhan:(v+b)+' − '+b})}
+    const ds=[];for(let a=2;a<=10;a++)if(v%a===0&&v/a>=2&&v/a<=10)ds.push(a);const a=chon(ds);return moi({loai:'bt',v,nhan:a+' × '+(v/a)})}
+  const vatSo=(v,coBt)=>coBt&&v>=4&&R()<.5?bt(v):so(v);
+  let an={},manh=[];
+  const khoiAn=h=>moi({loai:'an',v:an[h],hinh:h,nhan:KY[h]});
+  if(B>=3){const hs=B>=5?['vuong',chon(['tron','tamgiac'])]:[chon(['vuong','tron','tamgiac'])];
+    an[hs[0]]=ri(2,B>=5?9:8);const h0=hs[0],a=an[h0];
+    const k=ri(2,7);manh.push(chon([`${KY[h0]} + ${k} = ${a+k}`,`2 × ${KY[h0]} = ${2*a}`,`${KY[h0]} + ${KY[h0]} + ${k} = ${2*a+k}`]));
+    if(hs[1]){const h1=hs[1];an[h1]=ri(3,12);const b=an[h1];
+      const k2=ri(2,6);manh.push(b>a?chon([`${KY[h1]} = ${KY[h0]} + ${b-a}`,`${KY[h1]} + ${KY[h0]} = ${a+b}`]):chon([`${KY[h1]} + ${KY[h0]} = ${a+b}`,`${KY[h1]} + ${k2} = ${b+k2}`]))}
+  }
+  const hsAn=Object.keys(an);
+  for(let lan=0;lan<500;lan++){
+    dem=0;
+    const maxV=B===1?20:30,coBt=B>=2;
+    let datT=[],datP=[],giaiT=[],giaiP=[];
+    /* vế trái đặt sẵn */
+    if(B===1)datT=[so(ri(6,8+lv*4))];
+    else if(B===2)datT=R()<.5?[vatSo(ri(8,20),true)]:[so(ri(4,12)),so(ri(3,10))];
+    else{const nA=B===3?ri(1,2):ri(1,2);for(let i=0;i<nA;i++)datT.push(khoiAn(chon(hsAn)));if(R()<.6||B>=4)datT.push(vatSo(ri(2,9),B>=4));
+      if(B>=5&&hsAn[1]&&!datT.some(x=>x.hinh===hsAn[1]))datT[0]=khoiAn(hsAn[1])}
+    /* đôi khi vế phải cũng có sẵn */
+    if(B>=4&&R()<.6)datP.push(R()<.5&&hsAn.length?khoiAn(chon(hsAn)):so(ri(2,8)));
+    /* lời giải: quả cân người chơi cần đặt */
+    const nP=B===1?(lv===3?3:2):ri(2,3),nT=B>=4&&R()<.55?1:0;
+    for(let i=0;i<nT;i++)giaiT.push(B>=5&&R()<.4?khoiAn(chon(hsAn)):vatSo(ri(1,9),coBt));
+    for(let i=0;i<nP-1;i++)giaiP.push(B>=3&&R()<.3?khoiAn(chon(hsAn)):vatSo(ri(1,B===1?9:12),coBt));
+    const tong=a=>a.reduce((s,x)=>s+x.v,0),D=tong(datT)+tong(giaiT)-tong(datP)-tong(giaiP);
+    if(D<1||D>maxV)continue;
+    /* quả cuối: số / biểu thức / nhiều quả giống nhau (hệ số nhân) */
+    let cuoi=[];
+    if(B===2&&R()<.45){const ds=[];for(let k=2;k<=3;k++)if(D%k===0&&D/k>=2&&D/k<=10)ds.push(k);if(ds.length){const k=chon(ds);for(let i=0;i<k;i++)cuoi.push(so(D/k))}}
+    if(!cuoi.length)cuoi=[vatSo(D,coBt)];
+    giaiP.push(...cuoi);
+    if(datT.length+giaiT.length>SUC_CHUA||datP.length+giaiP.length>SUC_CHUA)continue;
+    /* quả gây nhiễu */
+    const nhieu=[],soN=B===1?2:B<=3?3:4;
+    for(let i=0;i<soN;i++){const v=Math.max(1,D+ri(-5,5)||1);nhieu.push(B>=3&&R()<.25?khoiAn(chon(hsAn)):vatSo(Math.min(maxV,v),coBt))}
+    const khay=[...giaiT,...giaiP,...nhieu];for(let i=khay.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[khay[i],khay[j]]=[khay[j],khay[i]]}
+    datT.forEach(x=>x.khoa=true);datP.forEach(x=>x.khoa=true);
+    /* trạng thái ban đầu không được cân bằng sẵn */
+    if(tong(datT)===tong(datP))continue;
+    return {lv,bac:B,dat:{trai:datT,phai:datP},khay,giai:{trai:giaiT.map(x=>x.id),phai:giaiP.map(x=>x.id)},an,manh};
+  }
+  throw new Error('Không sinh được màn '+lv);
+}
+
+/* =====================================================================
+   CÂN BẰNG TOÁN HỌC – hiển thị, vật lý đòn cân, kéo thả
+   (Sinh màn có lời giải bảo đảm ở khối phía trên)
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const AM=(function(){let c=null,bat=true;try{bat=localStorage.getItem('can-toan-am')!=='0'}catch(e){}
+  const ctx=()=>{if(!bat)return null;if(!c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;c=new C()}if(c.state==='suspended')c.resume();return c};
+  const ton=(f,d,{k='sine',to=.1,f2=null,tre=0}={})=>{const a=ctx();if(!a)return;const t=a.currentTime+tre,o=a.createOscillator(),g=a.createGain();o.type=k;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(to,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)};
+  return {get bat(){return bat},doi(){bat=!bat;try{localStorage.setItem('can-toan-am',bat?'1':'0')}catch(e){}return bat},
+    nhac(){ton(620,.06,{k:'sine',to:.06,f2:900})},
+    dat(v){const f=Math.max(110,320-v*7);ton(f,.14,{k:'triangle',to:.12,f2:f*.7});ton(1800,.03,{k:'square',to:.015,tre:.01})},
+    go(){ton(500,.08,{k:'sine',to:.06,f2:320})},
+    day(){ton(160,.15,{k:'square',to:.05,f2:110})},
+    can(){ton(1046,.12,{k:'sine',to:.06});ton(1568,.2,{k:'sine',to:.05,tre:.08})},
+    goiY(){[660,880,1100].forEach((f,i)=>ton(f,.12,{k:'sine',to:.07,tre:i*.06}))},
+    thang(){[523,659,784,1047,1319].forEach((f,i)=>ton(f,.4,{k:'triangle',to:.09,tre:i*.09}))}};
+})();
+const KHOA='can-toan-v2';
+let LUU={mo:1,sao:{},tongDiem:0};try{LUU=Object.assign(LUU,JSON.parse(localStorage.getItem(KHOA)||'{}'))}catch(e){}
+const ghiLuu=()=>{try{localStorage.setItem(KHOA,JSON.stringify(LUU))}catch(e){}};
+const SO_MAN=30;
+const G={lv:1,M:null,dia:{trai:[],phai:[]},khay:[],chon:'phai',goiY:0,giay:0,dongHo:null,thang:false,henOn:0,keo:null};
+
+/* ---------- màu quả cân theo độ nặng ---------- */
+function mau(q){
+  if(q.loai==='an')return {vuong:['#60a5fa','#2563eb','#1e3a8a'],tron:['#f87171','#dc2626','#7f1d1d'],tamgiac:['#fde047','#eab308','#854d0e']}[q.hinh];
+  if(q.loai==='bt')return ['#c084fc','#7c3aed','#4c1d95'];
+  const v=q.v;return v<=5?['#86efac','#22c55e','#166534']:v<=10?['#5eead4','#0d9488','#134e4a']:v<=15?['#7dd3fc','#0284c7','#0c4a6e']:v<=20?['#fda4af','#e11d48','#881337']:['#fdba74','#ea580c','#7c2d12'];
+}
+function htmlQc(q,them){const m=mau(q),k=q.loai==='so'?(.82+Math.min(q.v,20)/20*.45).toFixed(2):1;
+  return `<div class="qc ${q.loai}${q.hinh?' '+q.hinh:''}${q.khoa?' khoa':''}${them||''}" data-id="${q.id}" style="--m1:${m[0]};--m2:${m[1]};--m3:${m[2]};--k:${k}" title="${q.loai==='an'?AN[q.hinh].ten:'Nặng '+q.v}">${q.loai==='an'?'?':q.nhan}</div>`}
+const kyHtml=s=>s.replace(/■/g,'<i class="ky vuong"></i>').replace(/●/g,'<i class="ky tron"></i>').replace(/▲/g,'<i class="ky tamgiac"></i>');
+
+/* ---------- nạp màn ---------- */
+function napMan(lv){
+  G.lv=lv;const M=lv>SO_MAN?sinhMan(25+((lv-1)%6),Math.floor(Math.random()*1e9)):sinhMan(lv);
+  if(lv>SO_MAN)M.lv=lv;G.M=M;
+  G.dia={trai:M.dat.trai.slice(),phai:M.dat.phai.slice()};G.khay=M.khay.slice();
+  G.chon='phai';G.goiY=0;G.giay=0;G.thang=false;clearTimeout(G.henOn);
+  clearInterval(G.dongHo);G.dongHo=setInterval(()=>{if(!G.thang&&document.visibilityState==='visible'&&!document.querySelector('.hop.hien')){G.giay++;capGio()}},1000);
+  $('can').classList.remove('bang');$('tia').innerHTML='';
+  $('manh').innerHTML=M.manh.length?'<span>🔍 MANH MỐI</span>'+M.manh.map(p=>`<span class="pt">${kyHtml(p)}</span>`).join(''):'';
+  $('txtMan').textContent=lv>SO_MAN?'Vô tận '+(lv-SO_MAN):'Màn '+lv;$('txtBac').textContent=TEN_BAC[M.bac];
+  ['hopThang','hopMan'].forEach(h=>$(h).classList.remove('hien'));
+  coCan();veTatCa(true);capGio();capDiem();
+}
+const tong=a=>a.reduce((s,q)=>s+q.v,0);
+function veTatCa(imLang){
+  ['trai','phai'].forEach(b=>{$(b==='trai'?'chuaT':'chuaP').innerHTML=G.dia[b].map(q=>htmlQc(q)).join('')});
+  const T=tong(G.dia.trai),P=tong(G.dia.phai),lo=G.M.bac===1;
+  $('tongT').textContent=lo?'Trái: '+T:G.dia.trai.length+' quả';$('tongP').textContent=lo?'Phải: '+P:G.dia.phai.length+' quả';
+  /* góc nghiêng tỉ lệ với hiệu số, giới hạn ±22° */
+  const goc=Math.max(-22,Math.min(22,(P-T)*2.2));const can=$('can');can.style.setProperty('--goc',goc+'deg');
+  $('kim').style.transform=`rotate(${(goc*2.4).toFixed(1)}deg)`;
+  $('treoT').classList.toggle('chon',G.chon==='trai');$('treoP').classList.toggle('chon',G.chon==='phai');
+  veKhay();kiemCanBang();
+}
+/* khay: gộp các quả giống nhau, hiện số lượng ×n */
+function veKhay(){
+  const nhom=[];G.khay.forEach(q=>{const k=q.loai+'|'+q.nhan;const n=nhom.find(x=>x.k===k);n?n.ds.push(q):nhom.push({k,ds:[q]})});
+  $('khayDs').innerHTML=nhom.length?nhom.map(n=>`<div class="nhom">${htmlQc(n.ds[0])}${n.ds.length>1?`<span class="sl">×${n.ds.length}</span>`:''}</div>`).join(''):'<span style="font-size:12px;color:#64748b">Khay trống</span>';
+}
+function coCan(){const v=$('vung'),w=Math.floor(Math.min(v.clientWidth-8,(v.clientHeight-6)/.9,640));document.documentElement.style.setProperty('--w',Math.max(220,w)+'px');$('can').style.height=(Math.max(220,w)*.9)+'px';
+  const mt=$('matDh');if(!mt.children.length)mt.innerHTML=[-50,-37.5,-25,-12.5,0,12.5,25,37.5,50].map(a=>`<i class="vach${a===0?' giua':''}" style="transform:rotate(${a}deg)"></i>`).join('')}
+function capGio(){const m=Math.floor(G.giay/60),s=G.giay%60;$('hudGio').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function capDiem(){$('hudDiem').textContent=LUU.tongDiem}
+function baoNhanh(t){const b=$('bao');b.textContent=t;b.classList.add('hien');clearTimeout(baoNhanh.h);baoNhanh.h=setTimeout(()=>b.classList.remove('hien'),2200)}
+
+/* ---------- chuyển quả cân ---------- */
+function timQc(id){for(const b of ['trai','phai']){const i=G.dia[b].findIndex(q=>q.id===id);if(i>=0)return {o:b,i,q:G.dia[b][i]}}const i=G.khay.findIndex(q=>q.id===id);return i>=0?{o:'khay',i,q:G.khay[i]}:null}
+function lay(id){const v=timQc(id);if(!v)return null;(v.o==='khay'?G.khay:G.dia[v.o]).splice(v.i,1);return v}
+function datLen(q,ben,hieuUng){
+  if(G.dia[ben].length>=SUC_CHUA){const t=$(ben==='trai'?'treoT':'treoP');t.classList.remove('day-roi');void t.offsetWidth;t.classList.add('day-roi');AM.day();baoNhanh('Đĩa đầy rồi – mỗi đĩa tối đa '+SUC_CHUA+' quả cân');return false}
+  G.dia[ben].push(q);veTatCa();AM.dat(q.v);
+  if(hieuUng!==false){const e=document.querySelector(`#${ben==='trai'?'chuaT':'chuaP'} .qc[data-id="${q.id}"]`);e&&e.classList.add('roi');const t=$(ben==='trai'?'treoT':'treoP');t.classList.remove('gon');void t.offsetWidth;t.classList.add('gon')}
+  return true}
+function veKhayQ(q){G.khay.push(q);veTatCa();AM.go()}
+
+/* ---------- cân bằng: giữ 0,8 giây mới tính thắng ---------- */
+function kiemCanBang(){
+  clearTimeout(G.henOn);const od=$('onDinh');od.classList.remove('chay');
+  if(G.thang||G.keo&&G.keo.dang)return;
+  const T=tong(G.dia.trai),P=tong(G.dia.phai);
+  if(T===P&&G.dia.trai.length&&G.dia.phai.length){void od.offsetWidth;od.classList.add('chay');AM.can();
+    G.henOn=setTimeout(()=>{if(!G.thang&&!(G.keo&&G.keo.dang)&&tong(G.dia.trai)===tong(G.dia.phai))thangMan()},800)}
+}
+
+/* ---------- kéo thả + chạm ---------- */
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.qc');
+  if(!el){const t=e.target.closest('.treo');if(t&&!G.thang){G.chon=t.dataset.ben;veTatCa()}return}
+  if(G.thang||el.classList.contains('khoa')||el.closest('.hop'))return;
+  e.preventDefault();const r=el.getBoundingClientRect();
+  G.keo={id:el.dataset.id,x0:e.clientX,y0:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,pid:e.pointerId,dang:false,el,w:r.width,h:r.height};
+});
+addEventListener('pointermove',e=>{
+  const k=G.keo;if(!k||e.pointerId!==k.pid)return;
+  if(!k.dang){if(Math.hypot(e.clientX-k.x0,e.clientY-k.y0)<7)return;
+    const v=lay(k.id);if(!v){G.keo=null;return}k.tu=v.o;k.q=v.q;k.dang=true;veTatCa();
+    const c=document.createElement('div');c.innerHTML=htmlQc(v.q,' nhac keo');k.clone=c.firstElementChild;document.body.appendChild(k.clone);AM.nhac()}
+  e.preventDefault();
+  k.clone.style.transform=`translate(${e.clientX-k.dx}px,${e.clientY-k.dy}px) scale(1.12)`;
+  const ben=vungTha(e.clientX,e.clientY);
+  ['treoT','treoP'].forEach(id=>$(id).classList.toggle('chon',(ben==='trai'&&id==='treoT')||(ben==='phai'&&id==='treoP')));
+  $('khay').classList.toggle('nhan-tha',ben==='khay');
+});
+function vungTha(x,y){
+  for(const [id,ben] of [['treoT','trai'],['treoP','phai']]){const r=$(id).getBoundingClientRect();if(x>=r.left-18&&x<=r.right+18&&y>=r.top-30&&y<=r.bottom+24)return ben}
+  const r=$('khay').getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top-10&&y<=r.bottom)return 'khay';return null}
+function nhaKeo(e){
+  const k=G.keo;if(!k||(e&&e.pointerId!==k.pid))return;G.keo=null;$('khay').classList.remove('nhan-tha');
+  if(!k.dang){/* chạm nhanh */const v=timQc(k.id);if(!v){veTatCa();return}
+    if(v.o==='khay'){lay(k.id);if(!datLen(v.q,G.chon)){G.khay.splice(v.i,0,v.q);veTatCa()}}
+    else{lay(k.id);veKhayQ(v.q)}
+    return}
+  k.clone.remove();
+  const ben=e&&e.type==='pointerup'?vungTha(e.clientX,e.clientY):null;
+  if(ben==='trai'||ben==='phai'){if(!datLen(k.q,ben)){(k.tu==='khay'?G.khay:G.dia[k.tu]).push(k.q);veTatCa()}else G.chon=ben,veTatCa()}
+  else if(ben==='khay'){veKhayQ(k.q)}
+  else{(k.tu==='khay'?G.khay:G.dia[k.tu]).push(k.q);veTatCa();AM.go()}
+}
+addEventListener('pointerup',nhaKeo);addEventListener('pointercancel',nhaKeo);
+document.addEventListener('touchmove',e=>{if(G.keo&&G.keo.dang)e.preventDefault()},{passive:false});
+
+/* ---------- Gỡ hết & Gợi ý ---------- */
+$('btnGo').onclick=()=>{if(G.thang)return;let co=false;['trai','phai'].forEach(b=>{G.dia[b]=G.dia[b].filter(q=>{if(q.khoa)return true;G.khay.push(q);co=true;return false})});if(co){AM.go();veTatCa()}};
+const GY=window.GoiYQC?window.GoiYQC.khoiTao({ma:'math-balance',nut:'#btnGoiY'}):null;
+function goiY(){
+  if(G.thang)return;const M=G.M,id2q=Object.fromEntries(M.khay.map(q=>[q.id,q])),nhan=q=>q.loai+'|'+q.nhan;
+  const can={trai:M.giai.trai.map(i=>nhan(id2q[i])),phai:M.giai.phai.map(i=>nhan(id2q[i]))};
+  const thua={trai:[],phai:[]},thieu={trai:[],phai:[]};
+  ['trai','phai'].forEach(b=>{const con=can[b].slice();G.dia[b].filter(q=>!q.khoa).forEach(q=>{const j=con.indexOf(nhan(q));if(j>=0)con.splice(j,1);else thua[b].push(q)});thieu[b]=con});
+  const danhDau=q=>{setTimeout(()=>{const e=document.querySelector(`.qc[data-id="${q.id}"]`);e&&e.classList.add('goi-y')},30)};
+  for(const b of ['phai','trai']){if(!thieu[b].length)continue;const can1=thieu[b][0],kia=b==='trai'?'phai':'trai';
+    let q=G.khay.find(x=>nhan(x)===can1);if(!q)q=thua[kia].find(x=>nhan(x)===can1);if(!q)continue;
+    if(GY&&!GY.kiemTra())return;if(GY)GY.tru();
+    if(G.dia[b].length>=SUC_CHUA&&thua[b].length){const bo=thua[b][0];lay(bo.id);G.khay.push(bo)}
+    lay(q.id);datLen(q,b);G.goiY++;AM.goiY();danhDau(q);baoNhanh('💡 Đã đặt '+(q.loai==='an'?'một khối bí ẩn':'quả '+q.nhan)+' lên đĩa '+(b==='trai'?'trái':'phải'));return}
+  for(const b of ['trai','phai'])if(thua[b].length){const q=thua[b][0];if(GY&&!GY.kiemTra())return;if(GY)GY.tru();lay(q.id);veKhayQ(q);G.goiY++;AM.goiY();baoNhanh('💡 Bỏ bớt quả '+(q.loai==='an'?'khối bí ẩn':q.nhan)+' khỏi đĩa '+(b==='trai'?'trái':'phải'));return}
+}
+$('btnGoiY').onclick=goiY;
+
+/* ---------- Thắng ---------- */
+function thangMan(){
+  G.thang=true;clearInterval(G.dongHo);const can=$('can');can.classList.add('bang');$('onDinh').classList.remove('chay');
+  AM.thang();if(window.GameFX&&GameFX.confetti)GameFX.confetti(2400);
+  $('tia').innerHTML=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,r=60+Math.random()*50;return `<i style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;animation-delay:${(i%3)*.08}s"></i>`}).join('');
+  const sao=G.goiY===0&&G.giay<=60?3:G.goiY<=1?2:1,diem=Math.max(20,100+G.M.bac*20+Math.max(0,60-G.giay)*2-G.goiY*30);
+  LUU.tongDiem+=diem;if(G.lv<=SO_MAN){if(sao>(LUU.sao[G.lv]||0))LUU.sao[G.lv]=sao;LUU.mo=Math.max(LUU.mo,G.lv+1)}ghiLuu();capDiem();
+  const ve=b=>G.dia[b].map(q=>q.loai==='an'?`<i class="ky ${q.hinh}"></i>`:q.nhan).join(' + ');
+  $('ptKet').innerHTML=`${ve('trai')}<span class="bang-hieu">=</span>${ve('phai')}`;
+  const an=Object.entries(G.M.an);$('giaiAn').innerHTML=an.length?'Khối bí ẩn: '+an.map(([h,v])=>`<i class="ky ${h}"></i> = ${v}`).join(' · '):'Tổng mỗi bên: '+tong(G.dia.trai);
+  $('thangSao').innerHTML=[0,1,2].map(k=>'<span>'+(k<sao?'⭐':'☆')+'</span>').join('');
+  $('thangTD').textContent=sao===3?'Thăng bằng hoàn hảo!':'Cân bằng rồi!';
+  $('tGio').textContent=$('hudGio').textContent;$('tGoiY').textContent=G.goiY;$('tDiem').textContent='+'+diem;
+  $('btnTiep').textContent=G.lv>=SO_MAN?'Vô tận ➜':'Màn tiếp ➜';
+  const lv=G.lv;setTimeout(()=>{if(G.lv===lv&&G.thang)$('hopThang').classList.add('hien')},1300);
+}
+
+/* ---------- chọn màn & nút ---------- */
+function veDsMan(){const nhom=[[1,3],[4,7],[8,12],[13,18],[19,24],[25,30]];
+  $('dsMan').innerHTML=nhom.map(([a,b])=>`<div class="mua">${TEN_BAC[bac(a)]} · màn ${a}–${b}</div><div class="ds-man">`+Array.from({length:b-a+1},(_,k)=>{const i=a+k,khoa=i>LUU.mo,s=LUU.sao[i]||0;
+    return `<button class="o-man${i===G.lv?' dang':''}${khoa?' khoa':''}${s?' xong':''}" data-i="${i}"${khoa?' disabled':''}><b>${i}</b><small>${khoa?'🔒':'★'.repeat(s)+'☆'.repeat(3-s)}</small></button>`}).join('')+'</div>').join('')
+    +`<div class="mua">Chế độ vô tận – bài mới ngẫu nhiên mỗi lần</div><div class="ds-man"><button class="o-man vo-tan${LUU.mo>SO_MAN?'':' khoa'}" data-i="${SO_MAN+1}"${LUU.mo>SO_MAN?'':' disabled'}><b>∞</b><small>${LUU.mo>SO_MAN?'Chơi ngay':'🔒 qua màn 30'}</small></button></div>`}
+$('btnMan').onclick=()=>{veDsMan();$('hopMan').classList.add('hien')};
+$('btnDongMan').onclick=()=>$('hopMan').classList.remove('hien');
+$('hopMan').onclick=e=>{if(e.target.id==='hopMan')$('hopMan').classList.remove('hien')};
+$('dsMan').onclick=e=>{const b=e.target.closest('.o-man');if(b&&!b.disabled)napMan(+b.dataset.i)};
+$('btnChoiLai').onclick=()=>napMan(G.lv);
+$('btnTiep').onclick=()=>napMan(G.lv+1);
+$('btnAm').onclick=()=>{const on=AM.doi();$('btnAm').classList.toggle('tat',!on)};$('btnAm').classList.toggle('tat',!AM.bat);
+$('btnLui').onclick=()=>{try{if(window.parent&&window.parent!==window){window.parent.postMessage({ hanhDong: 'veLai' }, '*');return}}catch(e){}if(history.length>1)history.back();else location.href='/'};
+addEventListener('keydown',e=>{if(document.querySelector('.hop.hien'))return;const md=$('modalHuongDan');if(md&&md.classList.contains('show'))return;
+  if(e.key==='h'||e.key==='H')goiY();else if(e.key==='ArrowLeft'){G.chon='trai';veTatCa()}else if(e.key==='ArrowRight'){G.chon='phai';veTatCa()}});
+let hRs=0;addEventListener('resize',()=>{clearTimeout(hRs);hRs=setTimeout(coCan,60)});
+if(window.ResizeObserver)new ResizeObserver(()=>coCan()).observe($('vung'));
+napMan(Math.min(SO_MAN,Math.max(1,LUU.mo||1)));
+
+</script>
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">⚖️</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Đại số & Cân đĩa tư duy</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Cân Bằng Toán Học</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Đặt quả cân lên hai đĩa sao cho tổng hai bên bằng nhau – cân đứng thăng bằng 0,8 giây là qua màn. Quả cân có khoá 🔒 là đặt sẵn, không gỡ được.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Kéo quả cân từ khay lên đĩa (kéo ngược xuống khay để gỡ), hoặc chạm vào đĩa để chọn đĩa rồi chạm quả cân để đặt nhanh; chạm quả cân trên đĩa để gỡ. Mỗi đĩa chứa tối đa 5 quả. Nút <b>Gỡ hết</b> trả mọi quả về khay, <b>Gợi ý</b> đặt đúng 1 quả.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Quả cân có phép tính (3 + 5, 2 × 4, 15 − 6) nặng đúng bằng kết quả. Từ màn 8 có khối bí ẩn ■ ● ▲: đọc phương trình gợi ý để suy ra khối nặng bao nhiêu (ví dụ ■ + 4 = 10 → ■ = 6). Kim chỉ thị nghiêng càng nhiều là hai bên càng lệch.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

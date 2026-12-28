@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mẹ dặn mua gì – Trò chơi đi chợ rèn trí nhớ cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Mẹ dặn mua gì miễn phí: ghi nhớ các món mẹ dặn rồi ra chợ chọn đúng, không mua nhầm, không quên món nào. Cấp Khó phải chọn đúng thứ tự.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Mẹ dặn mua gì – Trò chơi đi chợ rèn trí nhớ cho bé | Góc Học Tập">
+<meta property="og:description" content="Mẹ nhờ bé đi chợ: nhớ đủ các món mẹ dặn rồi chọn đúng ở quầy hàng nhé!">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.md { width: min(100%, 640px); margin: 0 auto; text-align: center; }
+.md-me { display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+.md-ava { flex: none; font-size: 54px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+.md-bong { position: relative; flex: 1; min-width: 0; padding: 14px 16px; border-radius: 20px; background: #fff; color: #0f172a; font-size: 17px; line-height: 1.45;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+.md-bong::before { content: ''; position: absolute; left: -10px; top: 20px; border: 10px solid transparent; border-left: 0; border-right-color: #fff; }
+.md-ds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.md-mon { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 78px; padding: 8px 6px 6px; border-radius: 14px; background: #f1f5f9; }
+.md-mon span { font-size: 40px; line-height: 1.1; }
+.md-mon small { font: 800 14px/1.2 'Be Vietnam Pro', sans-serif; color: #334155; }
+.md-mon em { position: absolute; top: -7px; left: -7px; width: 22px; height: 22px; border-radius: 50%; background: #0ea5e9; color: #fff; font: 800 12px/22px 'Be Vietnam Pro', sans-serif; font-style: normal; }
+.md-mot { display: grid; place-items: center; min-height: 168px; margin-top: 8px; }
+.md-mot .md-mon { min-width: 150px; padding: 12px 10px 10px; background: #fef3c7; }
+.md-mot .md-mon span { font-size: 86px; }
+.md-mot .md-mon small { font-size: 21px; color: #78350f; }
+.md-mot .md-mon em { width: 32px; height: 32px; top: -11px; left: -11px; font-size: 17px; line-height: 32px; }
+.md-mot .md-mon.hien { animation: mdHien .35s ease; }
+@keyframes mdHien { from { transform: scale(.55); opacity: 0; } to { transform: none; opacity: 1; } }
+.md-cham { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.md-cham i { width: 11px; height: 11px; border-radius: 50%; background: #cbd5e1; }
+.md-cham i.qua { background: #94a3b8; } .md-cham i.nay { background: #f59e0b; }
+.md-dk { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.md-gio-dem { min-width: 64px; padding: 6px 12px; border-radius: 999px; font: 800 17px/1 'Baloo 2', sans-serif; color: #0f172a; background: #fde68a; }
+.md-dau { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 8px; }
+.md-dau b { font: 800 19px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; text-align: left; }
+.md-dau span { flex: none; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 14px; color: #0f172a; background: #fde68a; }
+.md-gio { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 10px; border-radius: 20px; min-height: 82px;
+  background: repeating-linear-gradient(45deg, #a16207 0 8px, #92400e 8px 16px); box-shadow: inset 0 0 0 3px #713f12, 0 10px 22px rgba(0, 0, 0, .35); }
+.md-o { position: relative; width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; font-size: 34px; line-height: 1; color: #fef3c7;
+  background: rgba(255, 255, 255, .14); border: 2px dashed rgba(254, 243, 199, .55); padding: 0; }
+.md-o.co { background: #fef3c7; border: 2px solid #fbbf24; }
+.md-o em { position: absolute; top: -8px; left: -8px; width: 21px; height: 21px; border-radius: 50%; background: #0ea5e9; color: #fff; font: 800 12px/21px 'Be Vietnam Pro', sans-serif; font-style: normal; }
+.md-o b { position: absolute; right: -7px; bottom: -7px; width: 21px; height: 21px; border-radius: 50%; color: #fff; font: 800 12px/21px sans-serif; }
+.md-o.dung { background: #dcfce7; border: 2px solid #22c55e; } .md-o.dung b { background: #16a34a; }
+.md-o.sai { background: #fee2e2; border: 2px solid #ef4444; } .md-o.sai b { background: #dc2626; }
+.md-ke { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding: 10px; border-radius: 18px;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .25); }
+.md-hang { min-height: 80px; padding: 4px 2px; border-radius: 14px; color: #0f172a; background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 3px 0 #94a3b8;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.md-hang span { font-size: 34px; line-height: 1.1; }
+.md-hang small { font: 700 12.5px/1.15 'Be Vietnam Pro', sans-serif; color: #334155; }
+.md-hang.da { background: #dcfce7; box-shadow: 0 0 0 3px #22c55e, 0 3px 0 #16a34a; }
+.md-nhac { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: #fef3c7; color: #78350f; font-weight: 700; line-height: 1.6; animation: ktcHien .2s ease; }
+.md-kq { margin-top: 12px; padding: 12px 14px; border-radius: 18px; text-align: left; color: #e2e8f0; background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.md-kq p { margin: 0; font-weight: 700; }
+.md-kq .md-mon { background: #1e293b; } .md-kq .md-mon small { color: #e2e8f0; }
+.md-kq .md-mon.ok { box-shadow: 0 0 0 2px #22c55e; } .md-kq .md-mon.quen { box-shadow: 0 0 0 2px #f87171; } .md-kq .md-mon.sai-tt { box-shadow: 0 0 0 2px #fb923c; }
+.md-kq .md-mon.quen::after, .md-kq .md-mon.sai-tt::after { content: 'quên'; position: absolute; right: -6px; top: -8px; padding: 1px 6px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; }
+.md-kq .md-mon.sai-tt::after { content: '↔'; background: #ea580c; }
+.md-loi { margin-top: 10px !important; font-size: 16px; color: #fde68a; }
+@media (max-width: 520px) {
+  .md-ava { font-size: 42px; } .md-bong { font-size: 15.5px; padding: 12px 13px; }
+  .md-mon { min-width: 66px; } .md-mon span { font-size: 34px; }
+  .md-dau b { font-size: 16px; }
+  .md-ke { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 7px; }
+  .md-hang { min-height: 72px; } .md-hang span { font-size: 30px; }
+  .md-o { width: 50px; height: 50px; font-size: 28px; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/me-dan-mua-gi">
+  <meta property="og:url" content="https://gochoctap.vn/me-dan-mua-gi">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Mẹ dặn mua gì", "description": "Chơi Mẹ dặn mua gì miễn phí: ghi nhớ các món mẹ dặn rồi ra chợ chọn đúng, không mua nhầm, không quên món nào. Cấp Khó phải chọn đúng thứ tự.", "url": "https://gochoctap.vn/me-dan-mua-gi", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Mẹ dặn mua gì", "item": "https://gochoctap.vn/me-dan-mua-gi"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Mẹ dặn mua gì">
+  <span class="game-seo-guide__badge">Trí nhớ · 5–10 tuổi</span>
+  <h1>Mẹ dặn mua gì – Trò chơi đi chợ rèn trí nhớ ngắn hạn</h1>
+  <p><strong>Mẹ dặn mua gì</strong> đưa bé vào một tình huống quen thuộc: mẹ nhờ ra chợ mua vài món, bé phải nhớ đủ và chọn đúng ở quầy hàng. Ở cấp Dễ, mẹ đưa cả danh sách một lúc; ở cấp Vừa và Khó, từng món hiện lần lượt rồi biến mất. Cấp Khó còn yêu cầu bỏ hàng vào giỏ đúng thứ tự mẹ dặn.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Mỗi lượt có 5 lần đi chợ, danh sách dài dần: Dễ 3–4 món, Vừa 4–6 món, Khó 5–7 món.</li>
+    <li>Ở quầy hàng, chạm vào một món để bỏ vào giỏ, chạm lần nữa (hoặc chạm món trong giỏ) để bỏ ra, rồi bấm <strong>Mua xong</strong>.</li>
+    <li>Sau mỗi lần đi chợ, trò chơi cho biết món nào đúng, món nào mua nhầm và món nào bị quên.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Đọc thầm các món thành một câu có nhịp, ví dụ “táo – sữa – bánh mì”, rồi nhắc lại vài lần.</li>
+    <li>Nhớ cả số món mẹ dặn: biết còn thiếu mấy món sẽ dễ nhớ ra món bị quên.</li>
+    <li>Ghép các món thành nhóm như hoa quả, rau củ, đồ ăn sáng để nhớ nhanh hơn.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn trí nhớ ngắn hạn và trí nhớ theo trình tự, hai kỹ năng bé cần khi làm theo chỉ dẫn nhiều bước của thầy cô hay bố mẹ. Bé cũng làm quen với tên gọi các loại hoa quả, rau củ và thực phẩm hằng ngày.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Vì sao cấp Khó chọn đủ món mà vẫn bị trừ?</strong> Ở cấp Khó, các món phải nằm trong giỏ theo đúng thứ tự mẹ dặn. Món bị đảo chỗ được tính là sai thứ tự để bé luyện nhớ trình tự.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/den-nhac">Bậc thầy ghi nhớ</a>
+    <a href="/nhin-tranh-nho-chi-tiet">Nhìn tranh nhớ chi tiết</a>
+    <a href="/vat-bien-mat">Tìm vật vừa biến mất</a>
+    <a href="/di-cho-tinh-tien">Đi chợ tính tiền</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var HANG = [['🍎', 'táo'], ['🍌', 'chuối'], ['🍇', 'nho'], ['🍉', 'dưa hấu'], ['🍊', 'cam'], ['🍓', 'dâu tây'], ['🍍', 'dứa'], ['🥭', 'xoài'],
+    ['🍋', 'chanh'], ['🥕', 'cà rốt'], ['🌽', 'ngô'], ['🍅', 'cà chua'], ['🥔', 'khoai tây'], ['🍆', 'cà tím'], ['🥒', 'dưa chuột'], ['🥦', 'súp lơ'],
+    ['🍄', 'nấm'], ['🥚', 'trứng'], ['🥛', 'sữa'], ['🍞', 'bánh mì'], ['🐟', 'cá'], ['🍗', 'đùi gà'], ['🍯', 'mật ong'], ['🍪', 'bánh quy']];
+  var CAP = {
+    de: { ten: 'Dễ', dai: [3, 3, 4, 4, 4], ke: 12, mot: false, ms: 3000, thuTu: false },
+    vua: { ten: 'Vừa', dai: [4, 5, 5, 6, 6], ke: 15, mot: true, ms: 1900, thuTu: false },
+    kho: { ten: 'Khó', dai: [5, 6, 6, 7, 7], ke: 18, mot: true, ms: 1900, thuTu: true }
+  };
+  /* Mỗi lần đi chợ: danh sách mẹ dặn (không trùng) và quầy hàng gồm các món đó cùng món gây nhiễu */
+  function taoLuot(C) {
+    return C.dai.map(function (n) {
+      var tat = KTC.tron(HANG.map(function (x, i) { return i; }));
+      return { ds: tat.slice(0, n), ke: KTC.tron(tat.slice(0, C.ke)) };
+    });
+  }
+  /* Dãy con chung dài nhất: món nào trong giỏ và trong lời dặn được tính đúng thứ tự */
+  function lcs(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d.push([]); for (j = 0; j <= n; j++) d[i].push(0); }
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = a[i - 1] === b[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]);
+    var ta = [], tb = []; i = m; j = n;
+    while (i > 0 && j > 0) { if (a[i - 1] === b[j - 1]) { ta[i - 1] = tb[j - 1] = true; i--; j--; } else if (d[i - 1][j] >= d[i][j - 1]) i--; else j--; }
+    return { n: d[m][n], ta: ta, tb: tb };
+  }
+  function cham(C, ds, gio) {
+    /* dung: món tính đúng; nham: món trong giỏ không được tính (gồm cả saiTT: có trong lời dặn nhưng sai thứ tự); quen: món mẹ dặn mà giỏ không có */
+    var quen = ds.filter(function (x) { return gio.indexOf(x) < 0; }).length;
+    if (C.thuTu) {
+      var l = lcs(gio, ds), saiTT = gio.filter(function (x, i) { return !l.ta[i] && ds.indexOf(x) >= 0; }).length;
+      return { dung: l.n, nham: gio.length - l.n, saiTT: saiTT, quen: quen, gio: gio.map(function (x, i) { return !!l.ta[i]; }), ds: ds.map(function (x, i) { return !!l.tb[i]; }) };
+    }
+    var g = gio.map(function (x) { return ds.indexOf(x) >= 0; }), d = g.filter(Boolean).length;
+    return { dung: d, nham: gio.length - d, saiTT: 0, quen: quen, gio: g, ds: ds.map(function (x) { return gio.indexOf(x) >= 0; }) };
+  }
+
+  var T = KTC.tao({
+    ma: 'me-dan-mua-gi', ten: 'Mẹ dặn mua gì', bieu: '🧺', mau: ['#34d399', '#f59e0b'],
+    huongDan: {
+      mucTieu: 'Nhớ các món mẹ dặn rồi ra chợ chọn đủ: không mua nhầm, không quên món nào.',
+      cachChoi: 'Cấp Dễ hiện cả danh sách, cấp Vừa và Khó hiện lần lượt từng món. Ở quầy hàng, chạm vào món để bỏ vào giỏ, chạm lần nữa để bỏ ra, rồi bấm <b>Mua xong</b>. Cấp Khó phải bỏ vào giỏ <b>đúng thứ tự</b> mẹ dặn.',
+      meo: 'Đọc thầm các món thành một câu có nhịp, ví dụ “táo – sữa – bánh mì”, và nhớ luôn số món mẹ dặn.'
+    },
+    khiThoat: function () { dungLai(); }
+  });
+  T.datSo([['luot', 'Lượt', '–'], ['dung', 'Đúng', '0'], ['nham', 'Nhầm', '0'], ['quen', 'Quên', '0']]);
+
+  /* Đọc lời dặn bằng giọng tiếng Việt của máy (nếu có và chưa tắt âm) */
+  var giong = null;
+  function timGiong() { try { giong = window.speechSynthesis.getVoices().filter(function (v) { return /^vi/i.test(v.lang); })[0] || null; } catch (e) { giong = null; } }
+  if (window.speechSynthesis) { timGiong(); try { window.speechSynthesis.addEventListener('voiceschanged', timGiong); } catch (e) { } }
+  function noi(t) {
+    if (!giong || !window.GameFX || !GameFX.sound || !GameFX.sound.enabled) return;
+    try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.voice = giong; u.lang = giong.lang; u.rate = .9; window.speechSynthesis.speak(u); } catch (e) { }
+  }
+  function imLang() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { } }
+
+  var st = null, hen = 0, henNhac = 0;
+  function dungLai() { clearTimeout(hen); clearTimeout(henNhac); hen = 0; imLang(); if (st) st.pha = 'dung'; }
+  function moBatDau() {
+    dungLai(); st = null;
+    T.dat('luot', '–'); ['dung', 'nham', 'quen'].forEach(function (k) { T.dat(k, '0'); }); T.tien(0);
+    T.san.innerHTML = '';
+    T.batDau({
+      moTa: 'Mẹ nhờ bé đi chợ! Ghi nhớ các món mẹ dặn rồi chọn đúng ở quầy hàng. Mỗi lượt 5 lần đi chợ.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 3–4 món'], ['vua', 'Vừa · 4–6 món'], ['kho', 'Khó · 5–7 món, đúng thứ tự']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': đúng ' + k + '% số món' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { noi('Con ơi, ra chợ mua giúp mẹ nhé!'); batDauLuot(c.cap); }
+    });
+  }
+  function monHtml(i, so, lop) { return '<div class="md-mon' + (lop ? ' ' + lop : '') + '">' + (so ? '<em>' + so + '</em>' : '') + '<span aria-hidden="true">' + HANG[i][0] + '</span><small>' + HANG[i][1] + '</small></div>'; }
+  function khungMe(loi, than) { return '<div class="md"><div class="md-me"><span class="md-ava" aria-hidden="true">👩</span><div class="md-bong">' + loi + than + '</div></div>'; }
+  function batDauLuot(cap) {
+    dungLai();
+    var C = CAP[cap];
+    st = { cap: cap, C: C, luot: taoLuot(C), k: 0, dung: 0, nham: 0, quen: 0, tong: C.dai.reduce(function (s, n) { return s + n; }, 0), pha: 'cho-dem' };
+    ['dung', 'nham', 'quen'].forEach(function (k) { T.dat(k, '0'); }); T.dat('luot', '1/' + C.dai.length); T.tien(0);
+    T.san.innerHTML = khungMe('Con ơi, chuẩn bị nghe mẹ dặn nhé…', '') + '</div>';
+    var luot = st.luot;
+    T.dem(function () { if (st && st.luot === luot) dan(0); });
+  }
+  function dan(k) {
+    var C = st.C, ds = st.luot[k].ds;
+    st.k = k; st.gio = []; st.pha = 'dan'; st.xacNhan = false;
+    T.dat('luot', (k + 1) + '/' + C.dai.length);
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    if (!C.mot) {
+      st.t = C.ms * ds.length;
+      T.san.innerHTML = khungMe('Con ơi, ra chợ mua giúp mẹ <b>' + ds.length + ' món</b> nhé:', '<div class="md-ds">' + ds.map(function (i) { return monHtml(i); }).join('') + '</div>')
+        + '<div class="md-dk"><span class="md-gio-dem" id="mdDem">⏱ ' + Math.ceil(st.t / 1000) + '</span><button type="button" class="ktc-nut xanh" id="mdNho">✅ Con nhớ rồi</button></div></div>';
+      document.getElementById('mdNho').onclick = raCho;
+      noi('Mua giúp mẹ: ' + ds.map(function (i) { return HANG[i][1]; }).join(', '));
+    } else {
+      st.i = 0; st.t = C.ms;
+      T.san.innerHTML = khungMe('Con ơi, mẹ dặn <b>' + ds.length + ' món</b>' + (C.thuTu ? ', bỏ vào giỏ <b>đúng thứ tự</b> nhé' : '') + ':',
+        '<div class="md-mot" id="mdMot" aria-live="polite"></div><div class="md-cham" id="mdCham" aria-hidden="true">' + ds.map(function () { return '<i></i>'; }).join('') + '</div>') + '</div>';
+      hienMon();
+    }
+    st.truoc = performance.now(); vongLap();
+  }
+  function hienMon() {
+    var ds = st.luot[st.k].ds, i = st.i;
+    document.getElementById('mdMot').innerHTML = monHtml(ds[i], st.C.thuTu ? i + 1 : 0, 'hien');
+    document.querySelectorAll('#mdCham i').forEach(function (c, j) { c.className = j < i ? 'qua' : j === i ? 'nay' : ''; });
+    noi(HANG[ds[i]][1]);
+  }
+  /* Đồng hồ ghi nhớ, dừng khi mở Luật chơi hoặc rời tab */
+  function vongLap() {
+    clearTimeout(hen);
+    if (!st || st.pha !== 'dan') return;
+    var nay = performance.now(), dt = Math.min(150, nay - st.truoc); st.truoc = nay;
+    if (!T.dangXemHd() && !document.hidden) st.t -= dt;
+    if (!st.C.mot) {
+      var g = document.getElementById('mdDem'); if (g) g.textContent = '⏱ ' + Math.max(0, Math.ceil(st.t / 1000));
+      if (st.t <= 0) { raCho(); return; }
+    } else if (st.t <= 0) {
+      st.i++;
+      if (st.i >= st.luot[st.k].ds.length) { raCho(); return; }
+      st.t = st.C.ms; hienMon();
+    }
+    hen = setTimeout(vongLap, 100);
+  }
+  function raCho() {
+    if (!st || st.pha !== 'dan') return;
+    clearTimeout(hen); st.pha = 'cho';
+    var L = st.luot[st.k];
+    T.san.innerHTML = '<div class="md"><div class="md-dau"><b>🧺 Giỏ của bé</b><span id="mdSo"></span></div>'
+      + '<div class="md-gio" id="mdGio" aria-live="polite"></div><div id="mdNhac"></div>'
+      + '<div class="md-ke" id="mdKe">' + L.ke.map(function (i) { return '<button type="button" class="md-hang" data-i="' + i + '" aria-label="' + HANG[i][1] + '" aria-pressed="false"><span aria-hidden="true">' + HANG[i][0] + '</span><small>' + HANG[i][1] + '</small></button>'; }).join('') + '</div>'
+      + '<div class="md-dk"><button type="button" class="ktc-nut" id="mdGoiY">👀 Nhìn lại lời dặn</button><button type="button" class="ktc-nut xanh" id="mdXong">✔ Mua xong</button></div></div>';
+    veGio();
+    document.getElementById('mdKe').onclick = function (e) { var b = e.target.closest('.md-hang'); if (b) chonHang(Number(b.getAttribute('data-i'))); };
+    document.getElementById('mdGio').onclick = function (e) { var b = e.target.closest('[data-g]'); if (b) boRa(Number(b.getAttribute('data-g'))); };
+    document.getElementById('mdXong').onclick = traHang;
+    T.ganGoiY(document.getElementById('mdGoiY'), function () {
+      var o = document.getElementById('mdNhac');
+      if (!st || st.pha !== 'cho' || o.innerHTML) return false;
+      o.innerHTML = '<div class="md-nhac">Mẹ dặn: ' + L.ds.map(function (i, k) { return (st.C.thuTu ? (k + 1) + '. ' : '') + HANG[i][0] + ' ' + HANG[i][1]; }).join(' · ') + '</div>';
+      clearTimeout(henNhac); henNhac = setTimeout(function () { o.innerHTML = ''; }, 2000);
+    });
+  }
+  function veGio() {
+    var n = st.luot[st.k].ds.length, h = '';
+    for (var k = 0; k < n; k++) {
+      var x = st.gio[k], so = st.C.thuTu ? '<em>' + (k + 1) + '</em>' : '';
+      h += x == null ? '<span class="md-o">' + so + '</span>'
+        : '<button type="button" class="md-o co" data-g="' + k + '" aria-label="Bỏ ' + HANG[x][1] + ' ra khỏi giỏ">' + so + HANG[x][0] + '</button>';
+    }
+    document.getElementById('mdGio').innerHTML = h;
+    document.getElementById('mdSo').textContent = st.gio.length + '/' + n + ' món';
+    document.querySelectorAll('#mdKe .md-hang').forEach(function (b) { var co = st.gio.indexOf(Number(b.getAttribute('data-i'))) >= 0; b.classList.toggle('da', co); b.setAttribute('aria-pressed', co ? 'true' : 'false'); });
+  }
+  function chonHang(i) {
+    if (!st || st.pha !== 'cho') return;
+    var n = st.luot[st.k].ds.length, vt = st.gio.indexOf(i);
+    st.xacNhan = false;
+    if (vt >= 0) { boRa(vt); return; }
+    if (st.gio.length >= n) { T.bao('Giỏ đã đủ ' + n + ' món. Chạm món trong giỏ để bỏ ra.', 'sai'); T.am('sai'); return; }
+    st.gio.push(i); T.am('cham'); veGio();
+  }
+  function boRa(k) { if (!st || st.pha !== 'cho') return; st.gio.splice(k, 1); st.xacNhan = false; T.am('cham'); veGio(); }
+  function traHang() {
+    if (!st || st.pha !== 'cho') return;
+    var L = st.luot[st.k], n = L.ds.length;
+    if (!st.gio.length) { T.bao('Giỏ đang trống, con chọn món mẹ dặn nhé!', 'sai'); return; }
+    if (st.gio.length < n && !st.xacNhan) { st.xacNhan = true; T.bao('Mẹ dặn ' + n + ' món, giỏ mới có ' + st.gio.length + ' món. Bấm Mua xong lần nữa nếu chắc chắn.', 'sai', 2600); return; }
+    clearTimeout(henNhac); st.pha = 'xem';
+    var r = cham(st.C, L.ds, st.gio), cuoi = st.k === st.C.dai.length - 1;
+    st.dung += r.dung; st.nham += r.nham; st.quen += r.quen;
+    T.dat('dung', String(st.dung)); T.dat('nham', String(st.nham)); T.dat('quen', String(st.quen));
+    var daXong = st.C.dai.slice(0, st.k + 1).reduce(function (s, x) { return s + x; }, 0); T.tien(daXong / st.tong);
+    var tron = r.dung === n && !r.nham;
+    T.am(tron ? 'dung' : 'sai');
+    var gioH = st.gio.map(function (x, k) { return '<span class="md-o ' + (r.gio[k] ? 'dung' : 'sai') + '" role="img" aria-label="' + HANG[x][1] + (r.gio[k] ? ' đúng' : ' sai') + '">' + (st.C.thuTu ? '<em>' + (k + 1) + '</em>' : '') + HANG[x][0] + '<b>' + (r.gio[k] ? '✔' : '✘') + '</b></span>'; }).join('');
+    var loi = tron ? 'Tuyệt vời! Con mua đủ và đúng' + (st.C.thuTu ? ' thứ tự' : '') + ' tất cả các món.'
+      : 'Đúng ' + r.dung + '/' + n + ' món' + (r.saiTT ? ' · ' + r.saiTT + ' món sai thứ tự' : '') + (r.nham - r.saiTT ? ' · ' + (r.nham - r.saiTT) + ' món mua nhầm' : '') + (r.quen ? ' · quên ' + r.quen + ' món' : '') + '.';
+    T.san.innerHTML = '<div class="md"><div class="md-dau"><b>Lần ' + (st.k + 1) + '/' + st.C.dai.length + ' · Giỏ của bé</b><span>' + r.dung + '/' + n + ' đúng</span></div>'
+      + '<div class="md-gio">' + gioH + '</div>'
+      + '<div class="md-kq"><p>Mẹ đã dặn' + (st.C.thuTu ? ' (theo thứ tự)' : '') + ':</p><div class="md-ds">'
+      + L.ds.map(function (i, k) { var co = st.gio.indexOf(i) >= 0; return monHtml(i, st.C.thuTu ? k + 1 : 0, r.ds[k] ? 'ok' : co ? 'sai-tt' : 'quen'); }).join('')
+      + '</div><p class="md-loi">' + loi + '</p></div>'
+      + '<div class="md-dk"><button type="button" class="ktc-nut xanh" id="mdTiep">' + (cuoi ? '🏁 Xem kết quả' : 'Đi chợ lần tiếp ▶') + '</button></div></div>';
+    var b = document.getElementById('mdTiep'); b.onclick = function () { if (cuoi) ketThuc(); else dan(st.k + 1); }; b.focus({ preventScroll: true });
+  }
+  function ketThuc() {
+    dungLai(); T.tien(1);
+    var pt = Math.round(st.dung / st.tong * 100), sao = pt >= 90 ? 3 : pt >= 75 ? 2 : pt >= 60 ? 1 : 0, cap = st.cap, kl = T.doc('kyLuc', {}), moi = '';
+    if (kl[cap] == null || pt > kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = pt; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Con đi chợ giỏi quá!' : sao ? 'Hoàn thành!' : 'Thử lại nhé!',
+      dong: ['Cấp ' + st.C.ten + ' · mua đúng <b>' + st.dung + '/' + st.tong + '</b> món (' + pt + '%)', (st.C.thuTu ? 'Mua nhầm hoặc sai thứ tự <b>' : 'Mua nhầm <b>') + st.nham + '</b> · quên <b>' + st.quen + '</b>',
+        sao < 3 ? 'Đúng từ 90% số món trở lên để được 3 sao.' : 'Mẹ rất vui vì con nhớ giỏi!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Chơi lại', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

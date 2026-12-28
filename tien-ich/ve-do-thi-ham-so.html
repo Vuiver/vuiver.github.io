@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vẽ đồ thị hàm số bậc nhất, bậc hai online | Góc Học Tập</title>
+<meta name="description" content="Vẽ đồ thị hàm số bậc nhất y = ax + b và bậc hai y = ax² + bx + c: giao điểm với các trục, đỉnh, trục đối xứng, bảng giá trị, nhiều đồ thị cùng lúc, in A4.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/ve-do-thi-ham-so">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Vẽ đồ thị hàm số bậc nhất, bậc hai online | Góc Học Tập">
+<meta property="og:description" content="Vẽ đồ thị hàm số bậc nhất y = ax + b và bậc hai y = ax² + bx + c: giao điểm với các trục, đỉnh, trục đối xứng, bảng giá trị, nhiều đồ thị cùng lúc, in A4.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/ve-do-thi-ham-so">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/ve-do-thi-ham-so#app", "name": "Vẽ đồ thị hàm số bậc nhất và bậc hai online", "url": "https://gochoctap.vn/tien-ich/ve-do-thi-ham-so", "description": "Vẽ đồ thị hàm số bậc nhất y = ax + b và bậc hai y = ax² + bx + c: giao điểm với các trục, đỉnh, trục đối xứng, bảng giá trị, nhiều đồ thị cùng lúc, in A4.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "vẽ đồ thị hàm số, đồ thị hàm số bậc hai, parabol", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Vẽ đồ thị hàm số", "item": "https://gochoctap.vn/tien-ich/ve-do-thi-ham-so"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vì sao kết quả có lúc hiện phân số, có lúc hiện số thập phân?", "acceptedAnswer": {"@type": "Answer", "text": "Trang ưu tiên hiện phân số khi giá trị đúng bằng một phân số có mẫu nhỏ, như −1/2 hay 9/4. Nếu là số vô tỉ, chẳng hạn nghiệm có căn, trang hiện số thập phân làm tròn ba chữ số."}}, {"@type": "Question", "name": "Có vẽ được hàm số y = ax² (lớp 9) không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Chọn Bậc hai, nhập a và để b, c bằng 0; đồ thị là parabol có đỉnh tại gốc tọa độ O."}}, {"@type": "Question", "name": "Góc α trong phần tính chất là góc gì?", "acceptedAnswer": {"@type": "Answer", "text": "Đó là góc tạo bởi đường thẳng y = ax + b với tia Ox, tính theo tan α = a; với a âm, góc tù được tính là 180° cộng arctan a."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="ti-hero"><div class="ti-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/ve-do-thi-ham-so">Vẽ đồ thị hàm số</a></nav><span class="ti-hero-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1.5 9L14 3l12.5 6L14 15z" fill="#1e3a8a"/><path d="M7 11.6v5c0 1.9 3.1 3.4 7 3.4s7-1.5 7-3.4v-5L14 15z" fill="#1e40af"/><path d="M24.6 9.8v6.4" stroke="#f5b400" stroke-width="1.6" stroke-linecap="round"/><circle cx="24.6" cy="17.4" r="1.7" fill="#f5b400"/></svg>Học sinh</span><h1>Vẽ đồ thị hàm số bậc nhất và bậc hai online</h1><p>Nhập hệ số để vẽ đồ thị hàm số bậc nhất y = ax + b và hàm số bậc hai y = ax² + bx + c, tối đa ba đồ thị cùng lúc. Trang tự tìm giao điểm với các trục, đỉnh parabol, trục đối xứng, giao điểm giữa các đồ thị và lập bảng giá trị.</p></div><div class="ti-hero-hinh" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Minh họa Vẽ đồ thị hàm số" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cchsMan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#e1edff"/></linearGradient><linearGradient id="cchsVo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset="1" stop-color="#1d3fb8"/></linearGradient><linearGradient id="cchsDe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cf7"/><stop offset="1" stop-color="#2346c2"/></linearGradient><linearGradient id="cchsNhan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b8cff"/><stop offset="1" stop-color="#1f5fd9"/></linearGradient><linearGradient id="cchsCoc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><filter id="cchsBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1e3a8a" flood-opacity=".18"/></filter></defs><circle cx="300" cy="140" r="128" fill="#e6f1ff" opacity=".85"/><circle cx="120" cy="190" r="70" fill="#e9f3ff" opacity=".9"/><ellipse cx="270" cy="288" rx="236" ry="12" fill="#c6dcfb" opacity=".75"/><g transform="translate(108 238) rotate(-118)"><path d="M0 0C21.0 -23.520000000000003 63.0 -23.520000000000003 84 0C63.0 23.520000000000003 21.0 23.520000000000003 0 0Z" fill="#34d399"/><path d="M0 0C33.6 -3.36 58.8 -3.36 79.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(112 240) rotate(-92)"><path d="M0 0C24.0 -26.880000000000003 72.0 -26.880000000000003 96 0C72.0 26.880000000000003 24.0 26.880000000000003 0 0Z" fill="#34d399"/><path d="M0 0C38.400000000000006 -3.84 67.19999999999999 -3.84 91.19999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(116 240) rotate(-62)"><path d="M0 0C20.0 -22.400000000000002 60.0 -22.400000000000002 80 0C60.0 22.400000000000002 20.0 22.400000000000002 0 0Z" fill="#34d399"/><path d="M0 0C32.0 -3.2 56.0 -3.2 76.0 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 242) rotate(-150)"><path d="M0 0C16.0 -17.92 48.0 -17.92 64 0C48.0 17.92 16.0 17.92 0 0Z" fill="#34d399"/><path d="M0 0C25.6 -2.56 44.8 -2.56 60.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="34" y="250" width="160" height="28" rx="9" fill="#fbbf24"/><rect x="42" y="256" width="140" height="16" rx="5" fill="#fff7e0"/><rect x="48" y="220" width="150" height="30" rx="9" fill="#3b82f6"/><rect x="56" y="226" width="132" height="17" rx="5" fill="#eaf2ff"/><rect x="160" y="58" width="250" height="178" rx="18" fill="url(#cchsVo)"/><rect x="172" y="70" width="226" height="154" rx="11" fill="url(#cchsMan)"/><path d="M142 238h286l-14 22H156z" fill="url(#cchsDe)"/><rect x="252" y="238" width="66" height="6" rx="3" fill="#1b3596"/><rect x="186" y="84" width="104" height="104" rx="22" fill="#fff" filter="url(#cchsBong)"/><rect x="186" y="84" width="104" height="104" rx="22" fill="none" stroke="#e6f0ff" stroke-width="3"/><text x="238" y="152" text-anchor="middle" font-size="60" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">📈</text><rect x="304" y="90" width="80" height="16" rx="8" fill="url(#cchsNhan)"/><rect x="304" y="116" width="72" height="10" rx="5" fill="#c9d9f2"/><rect x="304" y="134" width="56" height="10" rx="5" fill="#dbe6f6"/><rect x="304" y="158" width="36" height="28" rx="8" fill="#e6f0ff"/><rect x="346" y="158" width="38" height="28" rx="8" fill="#eef3fb"/><rect x="186" y="200" width="198" height="12" rx="6" fill="#e3ecf9"/><rect x="186" y="200" width="120" height="12" rx="6" fill="url(#cchsNhan)"/><g transform="translate(466 246) rotate(-70)"><path d="M0 0C18.5 -20.720000000000002 55.5 -20.720000000000002 74 0C55.5 20.720000000000002 18.5 20.720000000000002 0 0Z" fill="#34d399"/><path d="M0 0C29.6 -2.96 51.8 -2.96 70.3 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(470 248) rotate(-40)"><path d="M0 0C20.5 -22.96 61.5 -22.96 82 0C61.5 22.96 20.5 22.96 0 0Z" fill="#34d399"/><path d="M0 0C32.800000000000004 -3.2800000000000002 57.4 -3.2800000000000002 77.89999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(462 250) rotate(-105)"><path d="M0 0C14.5 -16.240000000000002 43.5 -16.240000000000002 58 0C43.5 16.240000000000002 14.5 16.240000000000002 0 0Z" fill="#34d399"/><path d="M0 0C23.200000000000003 -2.32 40.599999999999994 -2.32 55.099999999999994 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="420" y="180" width="9" height="72" rx="3" fill="#ef4444" transform="rotate(-12 424 216)"/><path d="M412 176l9-17 8 19z" fill="#fde68a" transform="rotate(-12 424 216)"/><rect x="438" y="172" width="9" height="78" rx="3" fill="#f59e0b"/><path d="M438 172l4.5-17 4.5 17z" fill="#fde68a"/><rect x="454" y="180" width="9" height="72" rx="3" fill="#22c55e" transform="rotate(12 458 216)"/><path d="M454 180l4.5-17 4.5 17z" fill="#fde68a" transform="rotate(12 458 216)"/><path d="M410 216h68l-6 64h-56z" fill="url(#cchsCoc)"/><rect x="408" y="210" width="72" height="12" rx="6" fill="#60a5fa"/><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M142 74l8 12M128 98l14 3M152 56l2 13"/></g><path d="M430 58C433.36 66.64 433.36 66.64 442 70C433.36 73.36 433.36 73.36 430 82C426.64 73.36 426.64 73.36 418 70C426.64 66.64 426.64 66.64 430 58Z" fill="#fbbf24"/><path d="M470 123C471.96 128.04 471.96 128.04 477 130C471.96 131.96 471.96 131.96 470 137C468.04 131.96 468.04 131.96 463 130C468.04 128.04 468.04 128.04 470 123Z" fill="#93c5fd"/><path d="M120 134C121.68 138.32 121.68 138.32 126 140C121.68 141.68 121.68 141.68 120 146C118.32 141.68 118.32 141.68 114 140C118.32 138.32 118.32 138.32 120 134Z" fill="#93c5fd"/><path d="M496 34C497.68 38.32 497.68 38.32 502 40C497.68 41.68 497.68 41.68 496 46C494.32 41.68 494.32 41.68 490 40C494.32 38.32 494.32 38.32 496 34Z" fill="#fbbf24"/></svg></div></div>
+<style>
+.dt-khung{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.dt-khung{grid-template-columns:1fr}}
+.dt-ham{display:grid;gap:10px}
+.dt-f{padding:12px 14px;border-radius:18px;background:#fff;border:2px solid var(--m);box-shadow:0 4px 12px rgba(16,50,107,.06)}
+.dt-f.an{opacity:.55}
+.dt-f-dau{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dt-f-dau i{width:14px;height:14px;border-radius:50%;background:var(--m)}
+.dt-f-dau b{font:800 16px 'Baloo 2',sans-serif;color:#10326b;flex:1}
+.dt-f-dau button{width:34px;height:34px;border-radius:10px;border:1.5px solid #dbe7f6;background:#fff;cursor:pointer;font-size:15px}
+.dt-loai{display:flex;gap:4px;margin-bottom:8px}
+.dt-loai button{flex:1;min-height:34px;border-radius:10px;border:1.5px solid #dbe7f6;background:#fff;font:700 13.5px 'Be Vietnam Pro',sans-serif;color:#41557a;cursor:pointer}
+.dt-loai button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
+.dt-cong{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:800 19px 'Baloo 2',sans-serif;color:#10326b}
+.dt-cong input{width:62px;height:40px;text-align:center;font:800 17px 'Baloo 2',sans-serif;border-radius:10px;padding:0 4px}
+.dt-san{position:relative;border-radius:22px;background:#fff;border:1.5px solid #dbe7f6;overflow:hidden}
+.dt-svg{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:grab;user-select:none}
+.dt-svg.keo{cursor:grabbing}
+.dt-nut{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.dt-nut button{width:40px;height:40px;border-radius:12px;border:1.5px solid #dbe7f6;background:rgba(255,255,255,.92);font:800 18px 'Baloo 2',sans-serif;color:#10326b;cursor:pointer}
+.dt-toa{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.92);border:1px solid #dbe7f6;font:700 13px 'Be Vietnam Pro',sans-serif;color:#334155;pointer-events:none}
+.dt-tc{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dt-tc section{padding:12px 16px;border-radius:18px;background:#f7fbff;border:1.5px solid #e1ecfb;border-left:6px solid var(--m)}
+.dt-tc h4{margin:0 0 6px;font:800 17px 'Baloo 2',sans-serif;color:#10326b}
+.dt-tc ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14.5px;line-height:1.5;color:#1f2937}
+.dt-tc table{margin-top:8px;border-collapse:collapse;font-size:14px}
+.dt-tc td,.dt-tc th{border:1px solid #d3e2f6;padding:3px 9px;text-align:center}
+.dt-tc th{background:#eef5ff;color:#10326b}
+.dt-giao{margin-top:12px;padding:10px 14px;border-radius:14px;background:#fff7ed;border:1.5px solid #fed7aa;font-size:14.5px;color:#7c2d12}
+.dt-giao[hidden]{display:none}
+.ti-tool:fullscreen .dt-svg,.ti-tool.gia-toan-mh .dt-svg{aspect-ratio:auto;height:calc(100vh - 190px)}
+</style>
+<section class="ti-tool" id="dtTool" aria-labelledby="tdDt">
+  <div class="ti-tool-dau"><div class="ti-tool-trai"><span class="ti-tool-ic" aria-hidden="true">📈</span><h2 id="tdDt">Vẽ đồ thị hàm số</h2></div><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div>
+  <div class="dt-khung">
+    <div>
+      <div class="dt-ham" id="dtHam"></div>
+      <div class="ti-hang" style="margin-top:10px"><button type="button" class="ti-btn nho" id="dtThem">＋ Thêm đồ thị</button><button type="button" class="ti-btn nho" id="dtVua">⤢ Vừa khung</button></div>
+      <p class="ti-ghi-chu" style="margin:8px 0 0">Hệ số nhập được số nguyên, số thập phân (0,5) hoặc phân số (1/2).</p>
+    </div>
+    <div>
+      <div class="dt-san"><svg class="dt-svg" id="dtSvg" viewBox="0 0 800 600" role="img" aria-label="Mặt phẳng tọa độ và đồ thị hàm số"></svg>
+        <div class="dt-nut"><button type="button" id="dtTo" aria-label="Phóng to">＋</button><button type="button" id="dtNho" aria-label="Thu nhỏ">−</button><button type="button" id="dtGoc" aria-label="Về gốc tọa độ">⌂</button></div>
+        <div class="dt-toa" id="dtToa">Kéo để di chuyển</div></div>
+      <div class="dt-giao" id="dtGiao" hidden></div>
+    </div>
+  </div>
+  <div class="dt-tc" id="dtTc"></div>
+</section>
+<section class="ti-tool tin" data-ten="Đồ thị hàm số" data-duong="gochoctap.vn/tien-ich/ve-do-thi-ham-so" id="dpIn" aria-labelledby="dpInTd">
+  <div class="tin-dau"><span class="ti-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg></span><div><h2 id="dpInTd">Tải và in đồ thị</h2><p>In đồ thị đang vẽ kèm tính chất và bảng giá trị, hoặc in giấy kẻ ô có hệ trục tọa độ để vẽ tay.</p></div></div>
+  <div class="tin-khung">
+    <div>
+      <p class="tin-buoc"><i>1</i>Chọn mẫu</p>
+      <div class="tin-mau" role="radiogroup" aria-label="Mẫu in"><button type="button" role="radio" aria-checked="false" data-mau="do-thi"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Đồ thị đang vẽ</b><small>Kèm tính chất, bảng giá trị</small></button><button type="button" role="radio" aria-checked="false" data-mau="giay"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Giấy kẻ ô tọa độ</b><small>4 hệ trục mỗi trang</small></button><button type="button" role="radio" aria-checked="false" data-mau="giay1"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Giấy tọa độ lớn</b><small>1 hệ trục khổ A4</small></button></div>
+      <p class="tin-buoc"><i>2</i>Tùy chỉnh</p>
+      <div class="tin-tc"><div class="tin-dong" data-cho="do-thi"><span>Màu in</span><div><div class="tin-phan" id="dpMauIn" role="group"><button type="button" data-v="mau" aria-pressed="true">In màu</button><button type="button" data-v="den" aria-pressed="false">Đen trắng</button></div></div></div><div class="tin-dong"><span>Thông tin phiếu</span><div><div class="tin-hs"><input type="text" id="dpHsTen" maxlength="40" placeholder="Họ và tên (không bắt buộc)" autocomplete="off" aria-label="Họ và tên"><input type="text" id="dpHsLop" maxlength="12" placeholder="Lớp" autocomplete="off" aria-label="Lớp"><input type="date" id="dpHsNgay" aria-label="Ngày in trên phiếu"></div></div></div><p class="tin-ghi" id="dpGhiMau"></p></div>
+    </div>
+    <div class="tin-xem">
+      <div class="tin-xem-dau"><p class="tin-buoc" style="margin:0"><i>3</i>Xem trước và in</p>
+        <span class="tin-trang"><button type="button" id="dpTruoc" aria-label="Trang trước">‹</button><span id="dpSo">Trang 1/1</span><button type="button" id="dpSau" aria-label="Trang sau">›</button></span></div>
+      <div class="tin-giay"><canvas id="dpXem" width="840" height="1188" role="img" aria-label="Xem trước trang in"></canvas></div>
+      <div class="tin-nut"><button type="button" class="chinh" id="dpInNgay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg>In ngay</button><button type="button" class="phu" id="dpPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải PDF</button><button type="button" class="phu" id="dpPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải ảnh PNG</button></div>
+      <p class="tin-ghi" style="margin-top:10px">Khi in: chọn khổ A4, tỉ lệ 100% (kích thước thực), tắt mục “Đầu trang và chân trang” của trình duyệt. Ảnh PNG tải trang đang xem.</p>
+    </div>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-in.js?v=5"></script>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Cách vẽ đồ thị hàm số bậc nhất và bậc hai chính xác</h2><p>Vẽ đồ thị là dạng bài quen thuộc khi học hàm số bậc nhất ở lớp 8 và hàm số bậc hai ở lớp 9, lớp 10. Công cụ giúp học sinh kiểm tra lại hình vẽ của mình: nhập hệ số, đồ thị hiện ngay trên mặt phẳng tọa độ cùng các điểm đặc biệt như giao điểm với trục Ox, Oy và đỉnh parabol.</p><p>Phần tính chất được tính tự động: hàm đồng biến hay nghịch biến, hệ số góc, biệt thức Δ, trục đối xứng, giá trị lớn nhất hoặc nhỏ nhất và bảng giá trị năm điểm. Khi vẽ hai, ba đồ thị cùng lúc, trang tìm luôn giao điểm giữa chúng, tiện cho bài toán tương giao giữa đường thẳng và parabol.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Nhập hàm số:</b> chọn bậc nhất hay bậc hai rồi gõ hệ số a, b, c; nhận cả số thập phân và phân số như 1/2.</li><li><b>Xem đồ thị:</b> kéo để di chuyển, bấm ＋ − để phóng to thu nhỏ, bấm <i>Vừa khung</i> để thấy đủ các điểm đặc biệt.</li><li><b>Đọc tính chất và in:</b> đối chiếu bảng giá trị với bài làm, in đồ thị hoặc giấy kẻ ô tọa độ ở khối Tải và in.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Với hàm bậc nhất, chỉ cần hai điểm: thường lấy giao điểm với Oy (0; b) và một điểm có hoành độ dễ tính.</li><li>Với parabol, vẽ đỉnh và trục đối xứng trước, rồi lấy các điểm đối xứng nhau qua trục để vẽ cho cân.</li><li>Dùng chức năng nhiều đồ thị để kiểm tra nghiệm của phương trình hoành độ giao điểm trong bài toán tương giao.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Vì sao kết quả có lúc hiện phân số, có lúc hiện số thập phân?</summary><p>Trang ưu tiên hiện phân số khi giá trị đúng bằng một phân số có mẫu nhỏ, như −1/2 hay 9/4. Nếu là số vô tỉ, chẳng hạn nghiệm có căn, trang hiện số thập phân làm tròn ba chữ số.</p></details><details><summary>Có vẽ được hàm số y = ax² (lớp 9) không?</summary><p>Có. Chọn Bậc hai, nhập a và để b, c bằng 0; đồ thị là parabol có đỉnh tại gốc tọa độ O.</p></details><details><summary>Góc α trong phần tính chất là góc gì?</summary><p>Đó là góc tạo bởi đường thẳng y = ax + b với tia Ox, tính theo tan α = a; với a âm, góc tù được tính là 180° cộng arctan a.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/may-tinh-giai-toan"><span class="bieu" aria-hidden="true">🧮</span><span><b>Máy tính giải toán &amp; hình học</b><small>Giải phương trình bậc 1, 2, ƯCLN – BCNN, rút gọn phân số; chu vi, diện tích, thể tích có hình vẽ.</small></span></a><a class="ti-lq" href="/tien-ich/may-tinh-phan-so"><span class="bieu" aria-hidden="true">➗</span><span><b>Máy tính phân số</b><small>Cộng, trừ, nhân, chia phân số và hỗn số; rút gọn, quy đồng, so sánh kèm lời giải từng bước và hình minh họa.</small></span></a><a class="ti-lq" href="/tien-ich/the-ghi-nho-cong-thuc"><span class="bieu" aria-hidden="true">📐</span><span><b>Thẻ ghi nhớ công thức</b><small>Công thức trọng tâm Toán, Vật lí, Hóa học, Tiếng Anh theo lớp và chương, tìm nhanh, in thẻ.</small></span></a><a class="ti-lq" href="/phieu-bai-tap"><span class="bieu" aria-hidden="true">🖨️</span><span><b>Phiếu bài tập in A4</b><small>Tạo và in phiếu tính nhẩm, Tiếng Việt, bảng cửu chương, từ vựng Tiếng Anh lớp 1–5 có đáp án.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg', svg = $('dtSvg'), W = 800, H = 600;
+  var MAU = ['#1b62e8', '#e8590c', '#0f9f72'];
+  var S = TI.doc('do-thi', null) || { fns: [{ loai: 2, a: '1', b: '-2', c: '-3' }, { loai: 1, a: '2', b: '1', c: '0' }], v: { cx: 0, cy: 0, s: 40 } };
+  /* ---------- Số ---------- */
+  function docSo(s) {
+    s = String(s == null ? '' : s).trim().replace(/−/g, '-').replace(',', '.');
+    if (s === '' || s === '-' || s === '+') return s === '-' ? -1 : 1;
+    var m = /^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/.exec(s); if (m) return +m[2] ? +m[1] / +m[2] : NaN;
+    return /^[-+]?\d*\.?\d+$/.test(s) ? +s : NaN;
+  }
+  function heSo(s) { var v = docSo(s); return String(s).trim() === '' ? 0 : v; }
+  function phanSo(x) {   /* x gần p/q (q ≤ 64) → chuỗi p/q, ngược lại số thập phân làm tròn */
+    if (!isFinite(x)) return '?';
+    if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x)).replace('-', '−');
+    for (var q = 2; q <= 64; q++) { var p = Math.round(x * q); if (Math.abs(x - p / q) < 1e-9) return (p < 0 ? '−' : '') + Math.abs(p) + '/' + q; }
+    return (Math.round(x * 1000) / 1000).toString().replace('.', ',').replace('-', '−');
+  }
+  function f(F, x) { return F.loai === 2 ? F.A * x * x + F.B * x + F.C : F.A * x + F.B; }
+  function chuan(F) { F.A = heSo(F.a); F.B = heSo(F.b); F.C = F.loai === 2 ? heSo(F.c) : 0; F.ok = [F.A, F.B, F.C].every(isFinite) && !(F.loai === 2 && F.A === 0); return F; }
+  function cong(F) {   /* chuỗi y = … đẹp */
+    function hang(k, bien, dau) { if (k === 0) return ''; var s = phanSo(Math.abs(k)); if (bien && s === '1') s = ''; if (bien && s.indexOf('/') >= 0) s = '(' + s + ')'; return (dau ? (k < 0 ? ' − ' : ' + ') : (k < 0 ? '−' : '')) + s + bien; }
+    var p = F.loai === 2 ? [[F.A, 'x²'], [F.B, 'x'], [F.C, '']] : [[F.A, 'x'], [F.B, '']], s = '', co = false;
+    p.forEach(function (h) { if (h[0] === 0) return; s += hang(h[0], h[1], co); co = true; });
+    return 'y = ' + (s || '0');
+  }
+  /* ---------- Nghiệm và điểm đặc biệt ---------- */
+  function nghiem2(a, b, c) { if (Math.abs(a) < 1e-12) return Math.abs(b) < 1e-12 ? [] : [-c / b]; var d = b * b - 4 * a * c; if (d < -1e-12) return []; if (Math.abs(d) < 1e-12) return [-b / (2 * a)]; var r = Math.sqrt(d); return [(-b - r) / (2 * a), (-b + r) / (2 * a)].sort(function (x, y) { return x - y; }); }
+  function dacBiet(F) {   /* [{x, y, nhan}] */
+    var ds = [{ x: 0, y: f(F, 0), nhan: 'cắt Oy' }];
+    if (F.loai === 2) { var xd = -F.B / (2 * F.A); ds.push({ x: xd, y: f(F, xd), nhan: 'đỉnh' }); nghiem2(F.A, F.B, F.C).forEach(function (x) { ds.push({ x: x, y: 0, nhan: 'cắt Ox' }); }); }
+    else if (F.A !== 0) ds.push({ x: -F.B / F.A, y: 0, nhan: 'cắt Ox' });
+    var thay = {}; return ds.filter(function (p) { var k = p.x.toFixed(6) + ',' + p.y.toFixed(6); if (thay[k]) return false; thay[k] = 1; return true; });
+  }
+  function giao(F, G) { var a = (F.loai === 2 ? F.A : 0) - (G.loai === 2 ? G.A : 0), b = (F.loai === 2 ? F.B : F.A) - (G.loai === 2 ? G.B : G.A), c = (F.loai === 2 ? F.C : F.B) - (G.loai === 2 ? G.C : G.B); if (Math.abs(a) < 1e-12 && Math.abs(b) < 1e-12) return Math.abs(c) < 1e-12 ? 'trung' : []; return nghiem2(a, b, c).map(function (x) { return { x: x, y: f(F, x) }; }); }
+  /* ---------- Vẽ ---------- */
+  function el(t, a, cha) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (cha || svg).appendChild(e); return e; }
+  function px(x) { return W / 2 + (x - S.v.cx) * S.v.s; } function py(y) { return H / 2 - (y - S.v.cy) * S.v.s; }
+  function buocLuoi(s) { var dk = 60 / s, mu = Math.pow(10, Math.floor(Math.log10(dk))), b = [1, 2, 5, 10].map(function (k) { return k * mu; }).filter(function (k) { return k >= dk * .5; })[0]; return b || mu * 10; }
+  function td(x, y) { return '(' + phanSo(x) + '; ' + phanSo(y) + ')'; }
+  /* Đặt nhãn tránh chồng: mỗi điểm thử 8 hướng, chấm điểm theo chồng lên nhãn/điểm đã có (nặng), đường cong & số trục (nhẹ), tràn khung (rất nặng) */
+  function datNhan(ds, khung, mem) {
+    var HU = { duoi: [0, 1], tren: [0, -1], phai: [1, 0], trai: [-1, 0], dp: [1, 1], dt: [-1, 1], tp: [1, -1], tt: [-1, -1] };
+    function chong(a, b) { var w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); return w > 0 && h > 0 ? w * h : 0; }
+    var cung = ds.map(function (p) { return { x0: p.x - p.r, y0: p.y - p.r, x1: p.x + p.r, y1: p.y + p.r }; }), dat = [];
+    ds.forEach(function (p) {
+      var tot = null, dm = 1e18, thu = (p.uu || []).concat(['duoi', 'tren', 'phai', 'trai', 'dp', 'dt', 'tp', 'tt']);
+      thu.forEach(function (k, i) {
+        var d = HU[k], cx = p.x + d[0] * (p.g + p.w / 2), cy = p.y + d[1] * (p.g + p.h / 2), b = { x0: cx - p.w / 2, y0: cy - p.h / 2, x1: cx + p.w / 2, y1: cy + p.h / 2 }, s = i;
+        if (b.x0 < khung.x0 || b.x1 > khung.x1 || b.y0 < khung.y0 || b.y1 > khung.y1) s += 1e6;
+        dat.concat(cung).forEach(function (o) { s += chong(b, o) * 1000; });
+        mem.forEach(function (o) { s += chong(b, o) * 20; });
+        if (s < dm) { dm = s; tot = { cx: cx, cy: cy, b: b }; }
+      });
+      p.lx = tot.cx; p.ly = tot.cy; dat.push(tot.b);
+    });
+    return ds;
+  }
+  function ve() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var s = S.v.s, x0 = S.v.cx - W / 2 / s, x1 = S.v.cx + W / 2 / s, y0 = S.v.cy - H / 2 / s, y1 = S.v.cy + H / 2 / s, st = buocLuoi(s), nho = st / (st >= 1 && String(st)[0] === '2' ? 4 : 5), i, v;
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: '#fff' });
+    for (v = Math.ceil(x0 / nho) * nho; v <= x1; v += nho) el('line', { x1: px(v), y1: 0, x2: px(v), y2: H, stroke: '#f0f4fa', 'stroke-width': 1 });
+    for (v = Math.ceil(y0 / nho) * nho; v <= y1; v += nho) el('line', { x1: 0, y1: py(v), x2: W, y2: py(v), stroke: '#f0f4fa', 'stroke-width': 1 });
+    for (v = Math.ceil(x0 / st) * st; v <= x1; v += st) el('line', { x1: px(v), y1: 0, x2: px(v), y2: H, stroke: '#dbe5f3', 'stroke-width': 1 });
+    for (v = Math.ceil(y0 / st) * st; v <= y1; v += st) el('line', { x1: 0, y1: py(v), x2: W, y2: py(v), stroke: '#dbe5f3', 'stroke-width': 1 });
+    var ox = Math.min(Math.max(px(0), 0), W), oy = Math.min(Math.max(py(0), 0), H);
+    el('line', { x1: 0, y1: oy, x2: W, y2: oy, stroke: '#10326b', 'stroke-width': 2 }); el('line', { x1: ox, y1: 0, x2: ox, y2: H, stroke: '#10326b', 'stroke-width': 2 });
+    el('path', { d: 'M' + (W - 2) + ' ' + oy + ' l-12 -6 v12 z', fill: '#10326b' }); el('path', { d: 'M' + ox + ' 2 l-6 12 h12 z', fill: '#10326b' });
+    function chu(s2, x, y, a) { var t = el('text', Object.assign({ x: x, y: y, 'font-family': 'Be Vietnam Pro, sans-serif', 'font-size': 13, 'font-weight': 600, fill: '#64748b' }, a || {})); t.textContent = s2; return t; }
+    chu('x', W - 16, oy - 10, { 'font-size': 17, 'font-weight': 800, fill: '#10326b' }); chu('y', ox + 10, 18, { 'font-size': 17, 'font-weight': 800, fill: '#10326b' }); chu('O', ox - 16, oy + 17, { 'font-weight': 800, fill: '#10326b' });
+    for (v = Math.ceil(x0 / st) * st; v <= x1; v += st) { if (Math.abs(v) < st / 2) continue; el('line', { x1: px(v), y1: oy - 4, x2: px(v), y2: oy + 4, stroke: '#10326b' }); chu(phanSo(+v.toFixed(10)), px(v), oy + 18, { 'text-anchor': 'middle' }); }
+    for (v = Math.ceil(y0 / st) * st; v <= y1; v += st) { if (Math.abs(v) < st / 2) continue; el('line', { x1: ox - 4, y1: py(v), x2: ox + 4, y2: py(v), stroke: '#10326b' }); chu(phanSo(+v.toFixed(10)), ox - 8, py(v) + 4, { 'text-anchor': 'end' }); }
+    var nhanDs = [], mem = [], cv = document.createElement('canvas').getContext('2d'); cv.font = '800 13px "Be Vietnam Pro", sans-serif';
+    mem.push({ x0: ox - 20, y0: oy + 4, x1: ox - 2, y1: oy + 22 }, { x0: ox - 20, y0: oy + 4, x1: ox - 2, y1: oy + 22 });
+    for (v = Math.ceil(x0 / st) * st; v <= x1; v += st) if (Math.abs(v) >= st / 2) { var wv = phanSo(+v.toFixed(10)).length * 7.5; mem.push({ x0: px(v) - wv / 2, y0: oy + 6, x1: px(v) + wv / 2, y1: oy + 22 }); }
+    for (v = Math.ceil(y0 / st) * st; v <= y1; v += st) if (Math.abs(v) >= st / 2) { var wv2 = phanSo(+v.toFixed(10)).length * 7.5; mem.push({ x0: ox - 8 - wv2, y0: py(v) - 6, x1: ox - 8, y1: py(v) + 8 }); }
+    S.fns.forEach(function (F, k) {
+      chuan(F); if (!F.ok || F.an) return;
+      var d = '', truoc = false;
+      for (var X = 0; X <= W; X += 2) { var x = S.v.cx + (X - W / 2) / s, Y = py(f(F, x)); if (Y < -2000 || Y > H + 2000) { truoc = false; continue; } d += (truoc ? 'L' : 'M') + X + ' ' + Y.toFixed(1); truoc = true; if (X % 8 === 0 && Y > -10 && Y < H + 10) mem.push({ x0: X - 4, y0: Y - 4, x1: X + 4, y1: Y + 4 }); }
+      el('path', { d: d, fill: 'none', stroke: MAU[k], 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      if (F.loai === 2) { var xd = -F.B / (2 * F.A); el('line', { x1: px(xd), y1: 0, x2: px(xd), y2: H, stroke: MAU[k], 'stroke-width': 1.4, 'stroke-dasharray': '6 5', opacity: .6 }); }
+      dacBiet(F).forEach(function (p) {
+        if (px(p.x) < -10 || px(p.x) > W + 10 || py(p.y) < -10 || py(p.y) > H + 10) return;
+        var t = td(p.x, p.y);
+        nhanDs.push({ x: px(p.x), y: py(p.y), r: 7, g: 5, w: cv.measureText(t).width + 4, h: 15, t: t, m: MAU[k], vong: MAU[k], uu: p.nhan === 'cắt Ox' ? ['duoi', 'tren'] : p.nhan === 'đỉnh' ? [F.A > 0 ? 'duoi' : 'tren'] : ['phai', 'trai'] });
+      });
+    });
+    S.fns.forEach(function (F, i) { S.fns.forEach(function (G, j) { if (j <= i || !F.ok || !G.ok || F.an || G.an) return; var g = giao(F, G); if (g === 'trung') return; g.forEach(function (p) { if (px(p.x) < -10 || px(p.x) > W + 10 || py(p.y) < -10 || py(p.y) > H + 10) return; var t = td(p.x, p.y); nhanDs.push({ x: px(p.x), y: py(p.y), r: 7, g: 5, w: cv.measureText(t).width + 4, h: 15, t: t, m: '#111827', giao: true, uu: ['trai', 'phai'] }); }); }); });
+    nhanDs.forEach(function (p) { if (p.giao) el('circle', { cx: p.x, cy: p.y, r: 6, fill: '#111827', stroke: '#fff', 'stroke-width': 2 }); else el('circle', { cx: p.x, cy: p.y, r: 5.5, fill: '#fff', stroke: p.vong, 'stroke-width': 3 }); });
+    datNhan(nhanDs, { x0: 2, y0: 2, x1: W - 2, y1: H - 2 }, mem).forEach(function (p) {
+      chu(p.t, p.lx, p.ly, { fill: p.m, 'font-weight': 800, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+    });
+    TI.luu('do-thi', { fns: S.fns.map(function (F) { return { loai: F.loai, a: F.a, b: F.b, c: F.c, an: F.an }; }), v: S.v });
+  }
+  /* ---------- Bảng điều khiển ---------- */
+  function veHam() {
+    $('dtHam').innerHTML = S.fns.map(function (F, k) {
+      return '<div class="dt-f' + (F.an ? ' an' : '') + '" style="--m:' + MAU[k] + '" data-k="' + k + '"><div class="dt-f-dau"><i></i><b>Đồ thị ' + (k + 1) + '</b>'
+        + '<button type="button" data-an title="Ẩn/hiện">' + (F.an ? '🙈' : '👁') + '</button>' + (S.fns.length > 1 ? '<button type="button" data-xoa title="Xóa">✕</button>' : '') + '</div>'
+        + '<div class="dt-loai" role="group"><button type="button" data-loai="1" aria-pressed="' + (F.loai === 1) + '">Bậc nhất</button><button type="button" data-loai="2" aria-pressed="' + (F.loai === 2) + '">Bậc hai</button></div>'
+        + '<div class="dt-cong">y =' + (F.loai === 2 ? '<input class="ti-o" data-h="a" value="' + TI.e(F.a) + '" aria-label="Hệ số a">x² +<input class="ti-o" data-h="b" value="' + TI.e(F.b) + '" aria-label="Hệ số b">x +<input class="ti-o" data-h="c" value="' + TI.e(F.c) + '" aria-label="Hệ số c">'
+          : '<input class="ti-o" data-h="a" value="' + TI.e(F.a) + '" aria-label="Hệ số a">x +<input class="ti-o" data-h="b" value="' + TI.e(F.b) + '" aria-label="Hệ số b">') + '</div></div>';
+    }).join('');
+    $('dtThem').disabled = S.fns.length >= 3;
+  }
+  function veTc() {
+    var h = '', giaoDs = [];
+    S.fns.forEach(function (F, k) {
+      chuan(F); if (!F.ok) { h += '<section style="--m:' + MAU[k] + '"><h4>Đồ thị ' + (k + 1) + '</h4><ul><li>' + (F.loai === 2 && F.A === 0 ? 'Hàm số bậc hai cần hệ số a khác 0.' : 'Hệ số chưa hợp lệ.') + '</li></ul></section>'; return; }
+      var li = [], bang;
+      if (F.loai === 1) {
+        if (F.A === 0) li.push('Hàm hằng: đồ thị là đường thẳng song song với trục Ox, cắt Oy tại (0; ' + phanSo(F.B) + ').');
+        else {
+          li.push('Hàm số ' + (F.A > 0 ? '<b>đồng biến</b> (a > 0)' : '<b>nghịch biến</b> (a < 0)') + ' trên ℝ.');
+          li.push('Hệ số góc a = ' + phanSo(F.A) + '; góc tạo với tia Ox: α ≈ ' + (Math.round((Math.atan(F.A) * 180 / Math.PI + (F.A < 0 ? 180 : 0)) * 10) / 10).toString().replace('.', ',') + '°.');
+          li.push('Cắt trục Oy tại (0; ' + phanSo(F.B) + '), cắt trục Ox tại (' + phanSo(-F.B / F.A) + '; 0).');
+        }
+        var xs = F.A === 0 ? [-2, -1, 0, 1, 2] : [-2, -1, 0, 1, 2].map(function (d) { return d; });
+        bang = xs;
+      } else {
+        var D = F.B * F.B - 4 * F.A * F.C, xd = -F.B / (2 * F.A), yd = -D / (4 * F.A), ng = nghiem2(F.A, F.B, F.C);
+        li.push('Parabol có bề lõm hướng ' + (F.A > 0 ? '<b>lên trên</b> (a > 0)' : '<b>xuống dưới</b> (a < 0)') + '.');
+        li.push('Đỉnh I' + td(xd, yd) + '; trục đối xứng x = ' + phanSo(xd) + '.');
+        li.push('Δ = b² − 4ac = ' + phanSo(D) + (D > 0 ? ' > 0: cắt Ox tại hai điểm x = ' + ng.map(phanSo).join(' và x = ') : D === 0 ? ': tiếp xúc Ox tại x = ' + phanSo(xd) : ' < 0: không cắt trục Ox') + '.');
+        li.push('Cắt trục Oy tại (0; ' + phanSo(F.C) + ').');
+        li.push(F.A > 0 ? 'Nghịch biến khi x < ' + phanSo(xd) + ', đồng biến khi x > ' + phanSo(xd) + '; giá trị nhỏ nhất y = ' + phanSo(yd) + '.' : 'Đồng biến khi x < ' + phanSo(xd) + ', nghịch biến khi x > ' + phanSo(xd) + '; giá trị lớn nhất y = ' + phanSo(yd) + '.');
+        var b0 = Math.abs(xd - Math.round(xd)) < 1e-9 ? Math.round(xd) : xd; bang = [b0 - 2, b0 - 1, b0, b0 + 1, b0 + 2];
+      }
+      h += '<section style="--m:' + MAU[k] + '"><h4>Đồ thị ' + (k + 1) + ': ' + cong(F) + '</h4><ul>' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'
+        + '<table><tr><th>x</th>' + bang.map(function (x) { return '<td>' + phanSo(x) + '</td>'; }).join('') + '</tr><tr><th>y</th>' + bang.map(function (x) { return '<td>' + phanSo(f(F, x)) + '</td>'; }).join('') + '</tr></table></section>';
+    });
+    S.fns.forEach(function (F, i) { S.fns.forEach(function (G, j) { if (j <= i || !F.ok || !G.ok) return; var g = giao(F, G); giaoDs.push('Đồ thị ' + (i + 1) + ' và ' + (j + 1) + ': ' + (g === 'trung' ? 'trùng nhau' : g.length ? 'cắt nhau tại ' + g.map(function (p) { return td(p.x, p.y); }).join(' và ') : 'không cắt nhau')); }); });
+    $('dtTc').innerHTML = h; $('dtGiao').hidden = !giaoDs.length; $('dtGiao').innerHTML = '🔶 <b>Giao điểm</b> – ' + giaoDs.join('; ') + '.';
+  }
+  function capNhat() { ve(); veTc(); if (window.dpVe) window.dpVe(); }
+  $('dtHam').addEventListener('input', function (e) { var i = e.target.closest('[data-h]'); if (!i) return; var k = +i.closest('[data-k]').dataset.k; S.fns[k][i.dataset.h] = i.value; capNhat(); });
+  $('dtHam').addEventListener('click', function (e) {
+    var hop = e.target.closest('[data-k]'); if (!hop) return; var k = +hop.dataset.k, F = S.fns[k], b;
+    if ((b = e.target.closest('[data-loai]'))) { F.loai = +b.dataset.loai; if (F.loai === 2 && (F.a === '0' || F.a === '')) F.a = '1'; if (F.c == null) F.c = '0'; }
+    else if (e.target.closest('[data-an]')) F.an = !F.an;
+    else if (e.target.closest('[data-xoa]')) S.fns.splice(k, 1);
+    else return;
+    veHam(); capNhat();
+  });
+  $('dtThem').addEventListener('click', function () { if (S.fns.length >= 3) return; S.fns.push({ loai: 1, a: '-1', b: '2', c: '0' }); veHam(); capNhat(); });
+  function vua() {
+    var ds = []; S.fns.forEach(function (F) { chuan(F); if (F.ok && !F.an) ds = ds.concat(dacBiet(F)); });
+    S.fns.forEach(function (F, i) { S.fns.forEach(function (G, j) { if (j > i && F.ok && G.ok) { var g = giao(F, G); if (g !== 'trung') ds = ds.concat(g); } }); });
+    ds.push({ x: 0, y: 0 });
+    var xs = ds.map(function (p) { return p.x; }), ys = ds.map(function (p) { return p.y; }), a = Math.min.apply(null, xs), b = Math.max.apply(null, xs), c = Math.min.apply(null, ys), d = Math.max.apply(null, ys);
+    var rx = Math.max(b - a, 4) * 1.5, ry = Math.max(d - c, 4) * 1.5;
+    S.v = { cx: (a + b) / 2, cy: (c + d) / 2, s: Math.max(4, Math.min(120, Math.min(W / rx, H / ry))) }; capNhat();
+  }
+  $('dtVua').addEventListener('click', vua);
+  $('dtTo').addEventListener('click', function () { S.v.s = Math.min(400, S.v.s * 1.4); capNhat(); });
+  $('dtNho').addEventListener('click', function () { S.v.s = Math.max(2, S.v.s / 1.4); capNhat(); });
+  $('dtGoc').addEventListener('click', function () { S.v = { cx: 0, cy: 0, s: 40 }; capNhat(); });
+  var keo = null;
+  function toaDo(e) { var r = svg.getBoundingClientRect(); return { X: (e.clientX - r.left) / r.width * W, Y: (e.clientY - r.top) / r.height * H }; }
+  svg.addEventListener('pointerdown', function (e) { var t = toaDo(e); keo = { X: t.X, Y: t.Y, cx: S.v.cx, cy: S.v.cy }; svg.setPointerCapture(e.pointerId); svg.classList.add('keo'); });
+  svg.addEventListener('pointermove', function (e) {
+    var t = toaDo(e), x = S.v.cx + (t.X - W / 2) / S.v.s, y = S.v.cy - (t.Y - H / 2) / S.v.s;
+    $('dtToa').textContent = 'x = ' + (Math.round(x * 100) / 100).toString().replace('.', ',') + ' ; y = ' + (Math.round(y * 100) / 100).toString().replace('.', ',');
+    if (!keo) return; S.v.cx = keo.cx - (t.X - keo.X) / S.v.s; S.v.cy = keo.cy + (t.Y - keo.Y) / S.v.s; ve();
+  });
+  function tha() { if (keo) { keo = null; svg.classList.remove('keo'); if (window.dpVe) window.dpVe(); } }
+  svg.addEventListener('pointerup', tha); svg.addEventListener('pointercancel', tha);
+  veHam(); capNhat();
+  window.DT_TEST = { phanSo: phanSo, giao: giao, dacBiet: dacBiet, chuan: chuan, cong: cong };
+
+  /* ---------- In ---------- */
+  function luoiIn(K, x, y, w, h, n, den) {   /* hệ trục với n ô mỗi nửa trục ngang; nửa trục dọc lấy theo chiều cao (10/12, trước đây vuông); trả về hàm chuyển tọa độ */
+    var o = w / (2 * n), ny = Math.floor(h / (2 * o)); h = ny * 2 * o; var cx = x + w / 2, cy = y + h / 2;
+    for (var i = -n; i <= n; i++) K.duong(cx + i * o, y, cx + i * o, y + h, den ? '#ccc' : '#d6e2f3', .18);
+    for (var j = -ny; j <= ny; j++) K.duong(x, cy + j * o, x + w, cy + j * o, den ? '#ccc' : '#d6e2f3', .18);
+    K.duong(x, cy, x + w, cy, '#10326b', .4); K.duong(cx, y, cx, y + h, '#10326b', .4);
+    var c = K.c; c.fillStyle = '#10326b'; c.beginPath(); c.moveTo(x + w, cy); c.lineTo(x + w - 2.5, cy - 1.2); c.lineTo(x + w - 2.5, cy + 1.2); c.fill(); c.beginPath(); c.moveTo(cx, y); c.lineTo(cx - 1.2, y + 2.5); c.lineTo(cx + 1.2, y + 2.5); c.fill();
+    K.T('x', x + w - 3, cy - 2, 3.4, { c: '#10326b' }); K.T('y', cx + 2, y + 3.5, 3.4, { c: '#10326b' }); K.T('O', cx - 3.2, cy + 3.6, 3, { c: '#10326b' });
+    return { o: o, cx: cx, cy: cy };
+  }
+  function inDoThi(K, t, o) {
+    var den = o.den; K.nen();
+    var y = K.dauTrang('ĐỒ THỊ HÀM SỐ', S.fns.filter(function (F) { return chuan(F).ok; }).map(cong).join('   ·   ') || 'Chưa có hàm số hợp lệ', { co: 12, m1: '#3b8cff', m2: '#1f5fd9', den: den });
+    K.oTen(14, y + 2, o.hs, { den: o.den }); y += 6;
+    var bw = 182, bh = 130, x = 14, s = S.v.s * bw / W, cx0 = S.v.cx, cy0 = S.v.cy;
+    K.hop(x, y, bw, bh, 2, '#fff', '#cbd5e1', .3);
+    K.c.save(); K.R(x, y, bw, bh, 2); K.c.clip();
+    function X(v) { return x + bw / 2 + (v - cx0) * s; } function Y(v) { return y + bh / 2 - (v - cy0) * s; }
+    var st = buocLuoi(S.v.s), v;
+    for (v = Math.ceil((cx0 - bw / 2 / s) / st) * st; v <= cx0 + bw / 2 / s; v += st) K.duong(X(v), y, X(v), y + bh, den ? '#ddd' : '#dbe5f3', .2);
+    for (v = Math.ceil((cy0 - bh / 2 / s) / st) * st; v <= cy0 + bh / 2 / s; v += st) K.duong(x, Y(v), x + bw, Y(v), den ? '#ddd' : '#dbe5f3', .2);
+    var ox = Math.min(Math.max(X(0), x), x + bw), oy = Math.min(Math.max(Y(0), y), y + bh);
+    K.duong(x, oy, x + bw, oy, '#10326b', .45); K.duong(ox, y, ox, y + bh, '#10326b', .45);
+    var nhanDs = [], mem = [{ x0: ox - 3.4, y0: oy + 1.4, x1: ox - .4, y1: oy + 4.2 }];
+    for (v = Math.ceil((cx0 - bw / 2 / s) / st) * st; v <= cx0 + bw / 2 / s; v += st) if (Math.abs(v) > st / 2) { var sv = phanSo(+v.toFixed(10)), wv = K.rong(sv, 2.4, { w: 600, f: 'v' }); if (X(v) - wv / 2 < x + .8 || X(v) + wv / 2 > x + bw - .8) continue; K.T(sv, X(v), oy + 3.6, 2.4, { w: 600, f: 'v', c: '#64748b', a: 'center' }); mem.push({ x0: X(v) - wv / 2, y0: oy + 1.6, x1: X(v) + wv / 2, y1: oy + 4.2 }); }
+    for (v = Math.ceil((cy0 - bh / 2 / s) / st) * st; v <= cy0 + bh / 2 / s; v += st) if (Math.abs(v) > st / 2) { if (Y(v) < y + 2 || Y(v) > y + bh - 1.5) continue; var sv2 = phanSo(+v.toFixed(10)), wv2 = K.rong(sv2, 2.4, { w: 600, f: 'v' }); K.T(sv2, ox - 1.5, Y(v) + .9, 2.4, { w: 600, f: 'v', c: '#64748b', a: 'right' }); mem.push({ x0: ox - 1.5 - wv2, y0: Y(v) - 1, x1: ox - 1.5, y1: Y(v) + 1.2 }); }
+    K.T('O', ox - 3, oy + 3.6, 2.8, { c: '#10326b' }); K.T('x', x + bw - 3, oy - 1.6, 3.2, { c: '#10326b' }); K.T('y', ox + 1.6, y + 4, 3.2, { c: '#10326b' });
+    S.fns.forEach(function (F, k) {
+      if (!chuan(F).ok || F.an) return; var c = K.c, m = den ? ['#111', '#555', '#888'][k] : MAU[k]; c.beginPath(); var tr = false;
+      for (var i = 0; i <= 400; i++) { var xx = cx0 + (i / 400 - .5) * bw / s, yy = Y(f(F, xx)); if (yy < y - 300 || yy > y + bh + 300) { tr = false; continue; } tr ? c.lineTo(X(xx), yy) : c.moveTo(X(xx), yy); tr = true; }
+      c.strokeStyle = m; c.lineWidth = .7; c.stroke();
+      for (var j = 0; j <= 400; j += 4) { var xj = cx0 + (j / 400 - .5) * bw / s, yj = Y(f(F, xj)); if (yj > y && yj < y + bh) mem.push({ x0: X(xj) - .8, y0: yj - .8, x1: X(xj) + .8, y1: yj + .8 }); }
+      dacBiet(F).forEach(function (p) { if (X(p.x) < x || X(p.x) > x + bw || Y(p.y) < y || Y(p.y) > y + bh) return; var t = td(p.x, p.y); nhanDs.push({ x: X(p.x), y: Y(p.y), r: 1.2, g: 1, w: K.rong(t, 2.6) + .8, h: 3, t: t, m: m, uu: p.nhan === 'cắt Ox' ? ['duoi', 'tren'] : p.nhan === 'đỉnh' ? [F.A > 0 ? 'duoi' : 'tren'] : ['phai', 'trai'] }); });
+    });
+    S.fns.forEach(function (F, i) { S.fns.forEach(function (G, j) { if (j <= i || !chuan(F).ok || !chuan(G).ok || F.an || G.an) return; var g = giao(F, G); if (g === 'trung') return; g.forEach(function (p) { if (X(p.x) < x || X(p.x) > x + bw || Y(p.y) < y || Y(p.y) > y + bh) return; var t = td(p.x, p.y); nhanDs.push({ x: X(p.x), y: Y(p.y), r: 1.2, g: 1, w: K.rong(t, 2.6) + .8, h: 3, t: t, m: den ? '#000' : '#111827', giao: true, uu: ['trai', 'phai'] }); }); }); });
+    nhanDs.forEach(function (p) { if (p.giao) K.tron(p.x, p.y, 1, p.m, '#fff', .3); else K.tron(p.x, p.y, .9, '#fff', p.m, .4); });
+    datNhan(nhanDs, { x0: x + 1, y0: y + 1, x1: x + bw - 1, y1: y + bh - 1 }, mem).forEach(function (p) {
+      var c2 = K.c; c2.save(); K.font(2.6); c2.lineWidth = .8; c2.strokeStyle = '#fff'; c2.lineJoin = 'round'; c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.strokeText(p.t, p.lx, p.ly); c2.restore();
+      K.T(p.t, p.lx, p.ly, 2.6, { c: p.m, a: 'center', b: 'middle' });
+    });
+    K.c.restore(); y += bh + 6;
+    S.fns.forEach(function (F, k) {
+      if (!chuan(F).ok) return; var m = den ? '#111' : MAU[k];
+      K.T('Đồ thị ' + (k + 1) + ': ' + cong(F), 14, y + 3, 4.2, { c: m }); y += 6;
+      var pts = dacBiet(F).map(function (p) { return p.nhan + ' ' + td(p.x, p.y); }).join(' · ');
+      y += K.vanBan(pts, 16, y + 2, 178, 3.2, 4.4, { w: 600, f: 'v', c: '#334155' }) + 1;
+      var xs = F.loai === 2 ? (function () { var xd = -F.B / (2 * F.A); return [xd - 2, xd - 1, xd, xd + 1, xd + 2]; })() : [-2, -1, 0, 1, 2], cw = 24;
+      K.T('x', 18, y + 4, 3.2, { c: '#10326b' }); K.T('y', 18, y + 9.5, 3.2, { c: '#10326b' });
+      xs.forEach(function (xv, i) { K.hop(26 + i * cw, y, cw, 11, 0, null, '#cbd5e1', .25); K.T(phanSo(xv), 26 + i * cw + cw / 2, y + 4, 3, { w: 700, f: 'v', c: '#0f172a', a: 'center' }); K.T(phanSo(f(F, xv)), 26 + i * cw + cw / 2, y + 9.5, 3, { w: 700, f: 'v', c: m, a: 'center' }); });
+      K.duong(26, y + 5.5, 26 + 5 * cw, y + 5.5, '#cbd5e1', .25); y += 16;
+    });
+    K.chan(null, den);
+  }
+  function inGiay(K, t, o, mot) {
+    K.nen(); var y = K.dauTrang('GIẤY KẺ Ô TỌA ĐỘ', mot ? 'Một hệ trục, mỗi ô 1 đơn vị' : 'Bốn hệ trục, mỗi ô 1 đơn vị', { co: 12, m1: '#2fcf93', m2: '#0c9a6c' });
+    K.oTen(14, y + 2, o.hs, { den: o.den }); y += 8;
+    if (mot) { luoiIn(K, 14, y, 182, 279 - y, 12, false); K.chan(); return; }
+    for (var i = 0; i < 4; i++) { var x = 14 + (i % 2) * 94, yy = y + Math.floor(i / 2) * 112; luoiIn(K, x, yy, 88, 88, 8, false); K.duong(x, yy + 96, x + 88, yy + 96, '#94a3b8', .3, [.7, .8]); K.T('Hàm số: ……………………………', x, yy + 95, 3.2, { w: 600, f: 'v', c: '#64748b' }); }
+    K.chan();
+  }
+  var dk = TIIN.tao({
+    ma: 'dp',
+    mau: [
+      { id: 'do-thi', trang: function () { return [{}]; }, ve: inDoThi, ghi: 'In đúng vùng đồ thị đang xem ở trên; kéo hoặc phóng to trước khi in để chọn vùng.' },
+      { id: 'giay', trang: function () { return [{}]; }, ve: function (K, t, o) { inGiay(K, t, o, false); }, ghi: 'Bốn hệ trục 16 × 16 ô để học sinh tự vẽ đồ thị.' },
+      { id: 'giay1', trang: function () { return [{}]; }, ve: function (K, t, o) { inGiay(K, t, o, true); }, ghi: 'Một hệ trục 24 × 24 ô khổ lớn.' }
+    ],
+    doc: function () { return { den: TIIN.gt('dpMauIn') === 'den', hs: TIIN.hs('dp'), k: JSON.stringify(S) }; },
+    tenTep: function (o, m) { return m === 'do-thi' ? 'do-thi-ham-so' : 'giay-ke-o-toa-do'; }
+  });
+  window.dpVe = function () { clearTimeout(window.__dpH); window.__dpH = setTimeout(dk.ve, 300); };
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gấp giấy đục lỗ – Trò chơi tư duy không gian cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Gấp giấy đục lỗ miễn phí: xem tờ giấy được gấp và đục lỗ, đoán hình khi mở ra. Gấp đôi, gấp tư, gấp chéo; có lời giải mở từng nếp gấp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Gấp giấy đục lỗ – Trò chơi tư duy không gian cho bé | Góc Học Tập">
+<meta property="og:description" content="Tờ giấy được gấp rồi đục lỗ. Mở ra sẽ có mấy lỗ, nằm ở đâu?">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.gg { width: min(100%, 620px); margin: 0 auto; text-align: center; }
+.gg-hoi { margin: 0 0 10px; font: 800 19px/1.35 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.gg-buoc { display: flex; justify-content: center; align-items: stretch; gap: 8px; flex-wrap: wrap; padding: 10px; border-radius: 20px;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .22); }
+.gg-o { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 118px; }
+.gg-o svg { width: 118px; height: 118px; display: block; border-radius: 14px; background: #0b1530; }
+.gg-o small { font-size: 12.5px; font-weight: 700; color: #cbd5e1; line-height: 1.3; }
+.gg-mui { align-self: center; color: #7dd3fc; font-size: 22px; font-weight: 800; margin-top: -18px; }
+.gg-chon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.gg-chon button { position: relative; padding: 6px; border-radius: 16px; background: #0b1530; border: 2px solid rgba(148, 163, 184, .3);
+  transition: transform .12s, border-color .15s, box-shadow .15s; }
+.gg-chon button:hover { transform: translateY(-2px); border-color: #7dd3fc; }
+.gg-chon button svg { width: 100%; height: auto; display: block; }
+.gg-chon button b { position: absolute; left: 8px; top: 6px; font: 800 15px/1 'Baloo 2', sans-serif; color: #94a3b8; }
+.gg-chon button.dung { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .45), 0 0 22px rgba(34, 197, 94, .35); }
+.gg-chon button.sai { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, .4); animation: ktcRung .38s; }
+.gg-chon button.mo { opacity: .25; pointer-events: none; }
+.gg-gt { margin-top: 12px; padding: 12px; border-radius: 16px; color: #e2e8f0; font-size: 15px; line-height: 1.6;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.gg-gt b.ok { color: #4ade80; } .gg-gt b.no { color: #fca5a5; }
+.gg-gt .gg-buoc { background: none; border: 0; padding: 6px 0 0; }
+.gg-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .gg-o, .gg-o svg { width: 96px; } .gg-o svg { height: 96px; }
+  .gg-chon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .gg-chon button { padding: 4px; }
+  .gg-chon button svg { max-width: 150px; margin: 0 auto; } .gg-hoi { font-size: 17px; } .gg-buoc { gap: 4px; padding: 8px 4px; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/gap-giay-duc-lo">
+  <meta property="og:url" content="https://gochoctap.vn/gap-giay-duc-lo">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Gấp giấy đục lỗ", "description": "Chơi Gấp giấy đục lỗ miễn phí: xem tờ giấy được gấp và đục lỗ, đoán hình khi mở ra. Gấp đôi, gấp tư, gấp chéo; có lời giải mở từng nếp gấp.", "url": "https://gochoctap.vn/gap-giay-duc-lo", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Gấp giấy đục lỗ", "item": "https://gochoctap.vn/gap-giay-duc-lo"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Gấp giấy đục lỗ">
+  <span class="game-seo-guide__badge">Không gian · Lớp 1–5</span>
+  <h1>Gấp giấy đục lỗ – Đoán hình tờ giấy khi mở ra</h1>
+  <p><strong>Gấp giấy đục lỗ</strong> là dạng câu hỏi tư duy không gian hay gặp trong các bài kiểm tra trí tuệ: một tờ giấy vuông được gấp đôi, gấp tư hoặc gấp chéo, sau đó đục một vài lỗ. Bé phải tưởng tượng khi mở tờ giấy ra thì các lỗ nằm ở đâu. Mỗi lần mở một nếp gấp, các lỗ được lật đối xứng qua đường gấp, nên số lỗ tăng gấp đôi.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Xem các bước gấp từ trái sang phải: đường nét đứt màu đỏ là nếp gấp, mũi tên chỉ phần giấy được lật sang.</li>
+    <li>Ô cuối cho thấy tờ giấy đã gấp và vị trí các lỗ đục. Chọn một trong bốn tờ giấy mở ra.</li>
+    <li>Sau mỗi câu, trò chơi mở lại từng nếp gấp để bé thấy vì sao. Mỗi lượt có 8 câu, nút Gợi ý loại bớt một đáp án sai.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Mở ngược từ nếp gấp cuối cùng: mỗi lỗ sinh thêm một lỗ đối xứng với nó qua nếp gấp.</li>
+    <li>Đếm trước số lỗ: gấp 1 lần thì mỗi lỗ thành 2, gấp 2 lần thì thành 4, gấp 3 lần thì thành 8.</li>
+    <li>Lỗ ở gần nếp gấp thì khi mở ra hai lỗ cũng nằm gần nhau, lỗ ở xa nếp gấp thì cách xa nhau.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng hình dung không gian và hiểu trực quan về <strong>phép đối xứng</strong>, nền tảng cho các bài trục đối xứng, hình học trong môn Toán và các câu hỏi gấp giấy trong đề thi tư duy.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có thể thử với giấy thật không?</strong> Rất nên. Bé lấy một tờ giấy vuông, gấp đúng như hình, dùng bút chì chọc lỗ rồi mở ra để so với đáp án. Làm vài lần bé sẽ tự rút ra quy luật đối xứng.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/xoay-hinh-doi-xung">Xoay hình &amp; đối xứng</a>
+    <a href="/dem-hinh">Đếm hình</a>
+    <a href="/tangram">Xếp hình Tangram</a>
+    <a href="/ve-mot-net">Vẽ hình một nét</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Tờ giấy vuông [0,100]². Nếp gấp là đường thẳng a·x + b·y = c, phần giữ lại thoả s·(a·x + b·y − c) ≥ 0.
+     Phần giữ lại không di chuyển nên lỗ đục trên giấy đã gấp nằm đúng toạ độ gốc; mở ngược từng nếp thì lật thêm lỗ đối xứng. */
+  var EPS = 1e-6, SO_CAU = 8;
+  function V(k, s) { return { a: 1, b: 0, c: k, s: s, loai: 'V' }; }
+  function H(k, s) { return { a: 0, b: 1, c: k, s: s, loai: 'H' }; }
+  function D1(k, s) { return { a: 1, b: -1, c: k, s: s, loai: 'D1' }; }
+  function D2(k, s) { return { a: 1, b: 1, c: k, s: s, loai: 'D2' }; }
+  function phan(f, p) { return f.a * p[0] + f.b * p[1] - f.c; }
+  function lat(f, p) { var d = 2 * phan(f, p) / (f.a * f.a + f.b * f.b); return [p[0] - d * f.a, p[1] - d * f.b]; }
+  function cat(poly, f, s) {
+    var out = [];
+    for (var i = 0; i < poly.length; i++) {
+      var A = poly[i], B = poly[(i + 1) % poly.length], da = s * phan(f, A), db = s * phan(f, B);
+      if (da >= -EPS) out.push(A);
+      if ((da > EPS && db < -EPS) || (da < -EPS && db > EPS)) { var t = da / (da - db); out.push([A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]); }
+    }
+    return out;
+  }
+  var GIAY = [[0, 0], [100, 0], [100, 100], [0, 100]];
+  function vung(folds) { var r = [GIAY]; folds.forEach(function (f) { r.push(cat(r[r.length - 1], f, f.s)); }); return r; }
+  function trong(poly, p, le) {
+    for (var i = 0; i < poly.length; i++) {
+      var A = poly[i], B = poly[(i + 1) % poly.length], ex = B[0] - A[0], ey = B[1] - A[1];
+      var cross = ex * (p[1] - A[1]) - ey * (p[0] - A[0]), len = Math.hypot(ex, ey);
+      if (cross / len < le) return false;   /* đa giác đi theo chiều kim đồng hồ trên màn hình (y hướng xuống) */
+    }
+    return true;
+  }
+  function chieu(poly) { var s = 0; for (var i = 0; i < poly.length; i++) { var A = poly[i], B = poly[(i + 1) % poly.length]; s += A[0] * B[1] - B[0] * A[1]; } return s; }
+  function chon(ds) { return ds[Math.floor(Math.random() * ds.length)]; }
+  function dau() { return Math.random() < .5 ? 1 : -1; }
+  function taoNep(cap) {
+    var r = Math.random(), s1, s2, f1, f2;
+    if (cap === 'de') return { nep: [Math.random() < .5 ? V(50, dau()) : H(50, dau())], lo: 1 };
+    if (cap === 'vua') {
+      if (r < .4) { f1 = V(50, dau()); f2 = H(50, dau()); return { nep: Math.random() < .5 ? [f1, f2] : [f2, f1], lo: 1 }; }
+      if (r < .75) return { nep: [Math.random() < .5 ? D1(0, dau()) : D2(100, dau())], lo: Math.random() < .5 ? 1 : 2 };
+      return { nep: [Math.random() < .5 ? V(50, dau()) : H(50, dau())], lo: 2 };
+    }
+    if (r < .3) { s1 = dau(); var k2 = s1 > 0 ? 75 : 25; return Math.random() < .5 ? { nep: [V(50, s1), V(k2, dau())], lo: 2 } : { nep: [H(50, s1), H(k2, dau())], lo: 2 }; }
+    if (r < .5) { f1 = V(50, dau()); f2 = H(50, dau()); return { nep: Math.random() < .5 ? [f1, f2] : [f2, f1], lo: 2 }; }
+    if (r < .8) {
+      s1 = dau(); s2 = dau(); f1 = V(50, s1); f2 = H(50, s2);
+      var x0 = s1 > 0 ? 50 : 0, y0 = s2 > 0 ? 50 : 0, f3 = Math.random() < .5 ? D1(x0 - y0, dau()) : D2(x0 + y0 + 50, dau());
+      return { nep: Math.random() < .5 ? [f1, f2, f3] : [f2, f1, f3], lo: 1 };
+    }
+    return Math.random() < .5 ? { nep: [D1(0, dau()), D2(100, dau())], lo: 1 } : { nep: [D2(100, dau()), D1(0, dau())], lo: 1 };
+  }
+  function k(h) { return Math.round(h.x * 10) + ',' + Math.round(h.y * 10) + ',' + h.h; }
+  function gon(ds) { var co = {}, ra = []; ds.forEach(function (h) { var kk = k(h); if (!co[kk]) { co[kk] = 1; ra.push(h); } }); return ra; }
+  function bang(a, b) { return a.length === b.length && a.map(k).sort().join(';') === b.map(k).sort().join(';'); }
+  function trongGiay(ds) {
+    if (!ds.every(function (h) { return h.x >= 6 && h.x <= 94 && h.y >= 6 && h.y <= 94; })) return false;
+    for (var i = 0; i < ds.length; i++) for (var j = i + 1; j < ds.length; j++) if (Math.hypot(ds[i].x - ds[j].x, ds[i].y - ds[j].y) < 11.5) return false;
+    return true;
+  }
+  function moRa(lo, nep, bo, thay) {
+    var S = lo.slice();
+    for (var i = nep.length - 1; i >= 0; i--) {
+      if (i === bo) continue;
+      var f = thay && thay.i === i ? thay.f : nep[i];
+      S = S.concat(S.map(function (h) { var p = lat(f, [h.x, h.y]); return { x: p[0], y: p[1], h: h.h }; }));
+    }
+    return gon(S);
+  }
+  function khac(f) {
+    if (f.loai === 'V') return H(f.c, f.s);
+    if (f.loai === 'H') return V(f.c, f.s);
+    if (f.loai === 'D1') return D2(100 + f.c, f.s);
+    return D1(f.c - 100, f.s);
+  }
+  function taoCau(cap) {
+    for (var lan = 0; lan < 300; lan++) {
+      var t = taoNep(cap), R = vung(t.nep), cuoi = R[R.length - 1];
+      if (chieu(cuoi) < 0) cuoi = cuoi.slice().reverse();
+      var ung = [];
+      for (var i = 0; i < 8; i++) for (var j = 0; j < 8; j++) { var p = [6.25 + 12.5 * i, 6.25 + 12.5 * j]; if (trong(cuoi, p, 6)) ung.push(p); }
+      if (ung.length < t.lo) continue;
+      KTC.tron(ung);
+      var lo = ung.slice(0, t.lo).map(function (p, n) { return { x: p[0], y: p[1], h: cap === 'kho' && n === 1 ? 'vuong' : 'tron' }; });
+      var dung = moRa(lo, t.nep);
+      if (!trongGiay(dung)) continue;
+      /* phương án nhiễu: quên mở một nếp, mở sai trục, lật cả tờ, xoay, dời một lỗ */
+      var ds = [];
+      t.nep.forEach(function (f, i) { ds.push(moRa(lo, t.nep, i)); ds.push(moRa(lo, t.nep, -1, { i: i, f: khac(f) })); });
+      ds.push(dung.map(function (h) { return { x: 100 - h.x, y: h.y, h: h.h }; }));
+      ds.push(dung.map(function (h) { return { x: h.x, y: 100 - h.y, h: h.h }; }));
+      ds.push(dung.map(function (h) { return { x: 100 - h.y, y: h.x, h: h.h }; }));
+      for (var d = 0; d < 6; d++) {
+        var mo = dung.map(function (h) { return { x: h.x, y: h.y, h: h.h }; }), q = mo[Math.floor(Math.random() * mo.length)];
+        if (Math.random() < .5) q.x += Math.random() < .5 ? 12.5 : -12.5; else q.y += Math.random() < .5 ? 12.5 : -12.5;
+        ds.push(gon(mo));
+      }
+      var nhieu = [];
+      ds.forEach(function (x) {
+        if (nhieu.length >= 3 || !trongGiay(x) || bang(x, dung)) return;
+        if (nhieu.some(function (y) { return bang(x, y); })) return;
+        nhieu.push(x);
+      });
+      if (nhieu.length < 3) continue;
+      var pa = KTC.tron([dung].concat(nhieu));
+      return { nep: t.nep, R: R, lo: lo, dung: dung, pa: pa, dap: pa.indexOf(dung) };
+    }
+    return null;
+  }
+
+  /* ---------- Vẽ ---------- */
+  var MAU_GIAY = '#fde68a', VIEN = '#d97706';
+  function diem(poly) { return poly.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  function tam(poly) { var x = 0, y = 0; poly.forEach(function (p) { x += p[0]; y += p[1]; }); return [x / poly.length, y / poly.length]; }
+  function veLo(ds, mau) {
+    return ds.map(function (h) {
+      return h.h === 'vuong' ? '<rect x="' + (h.x - 5).toFixed(1) + '" y="' + (h.y - 5).toFixed(1) + '" width="10" height="10" rx="1.5" fill="' + (mau || '#0b1530') + '" stroke="#92400e" stroke-width="1.2"/>'
+        : '<circle cx="' + h.x.toFixed(1) + '" cy="' + h.y.toFixed(1) + '" r="5.2" fill="' + (mau || '#0b1530') + '" stroke="#92400e" stroke-width="1.2"/>';
+    }).join('');
+  }
+  function khung(noi) {
+    return '<svg viewBox="-8 -8 116 116" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="1" stroke-dasharray="3 3"/>' + noi + '</svg>';
+  }
+  /* Bước gấp: tờ giấy hiện tại, phần sẽ lật (nhạt), nếp gấp (đỏ đứt) và mũi tên */
+  function veBuoc(poly, f) {
+    var giu = cat(poly, f, f.s), lap = cat(poly, f, -f.s);
+    var a = tam(lap), b = lat(f, a), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    var cp = [m[0] - dy / L * 14, m[1] + dx / L * 14];
+    /* đoạn nếp gấp nằm trong tờ giấy: hai giao điểm của đường thẳng với đa giác */
+    var gd = [];
+    poly.forEach(function (A, i) {
+      var B = poly[(i + 1) % poly.length], da = phan(f, A), db = phan(f, B);
+      if (Math.abs(da) < EPS) gd.push(A);
+      else if (da * db < 0) { var t = da / (da - db); gd.push([A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]); }
+    });
+    var net = gd.length >= 2 ? '<line x1="' + gd[0][0].toFixed(1) + '" y1="' + gd[0][1].toFixed(1) + '" x2="' + gd[gd.length - 1][0].toFixed(1) + '" y2="' + gd[gd.length - 1][1].toFixed(1) + '" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5 4"/>' : '';
+    return khung('<defs><marker id="mt' + Math.random().toString(36).slice(2, 7) + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0ea5e9"/></marker></defs>'
+      + '<polygon points="' + diem(giu) + '" fill="' + MAU_GIAY + '" stroke="' + VIEN + '" stroke-width="1.6"/>'
+      + '<polygon points="' + diem(lap) + '" fill="#fef9c3" stroke="' + VIEN + '" stroke-width="1.2" stroke-dasharray="3 2"/>' + net
+      + '<path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' Q' + cp[0].toFixed(1) + ' ' + cp[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" marker-end="url(#MARK)"/>')
+      .replace(/id="(mt\w+)"([\s\S]*)url\(#MARK\)/, 'id="$1"$2url(#$1)');
+  }
+  function veDaGap(poly, lo) { return khung('<polygon points="' + diem(poly) + '" fill="#fcd34d" stroke="' + VIEN + '" stroke-width="1.8"/><polygon points="' + diem(poly) + '" fill="none" stroke="#b45309" stroke-width=".8" transform="translate(1.5 1.5)" opacity=".6"/>' + veLo(lo)); }
+  function veMo(lo) { return khung('<rect x="0" y="0" width="100" height="100" fill="' + MAU_GIAY + '" stroke="' + VIEN + '" stroke-width="1.6"/>' + veLo(lo)); }
+
+  var T = KTC.tao({
+    ma: 'gap-giay-duc-lo', ten: 'Gấp giấy đục lỗ', bieu: '📄', mau: ['#38bdf8', '#f59e0b'],
+    huongDan: {
+      mucTieu: 'Xem tờ giấy được gấp và đục lỗ, rồi chọn hình đúng của tờ giấy khi mở ra.',
+      cachChoi: 'Đường đỏ đứt là nếp gấp, mũi tên xanh chỉ phần giấy được lật sang. Ô cuối là tờ giấy đã gấp và các lỗ đục. Chọn 1 trong 4 tờ giấy mở ra.',
+      meo: 'Mở ngược từ nếp cuối: mỗi lỗ sinh thêm một lỗ đối xứng qua nếp gấp. Gấp 1 lần thì mỗi lỗ thành 2, gấp 2 lần thành 4.'
+    }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null, CAP = { de: 'Dễ', vua: 'Vừa', kho: 'Khó' };
+  function moBatDau() {
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0); T.san.innerHTML = '';
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_CAU + ' câu. Tưởng tượng tờ giấy khi mở các nếp gấp ra.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · gấp đôi'], ['vua', 'Vừa · gấp tư, gấp chéo'], ['kho', 'Khó · gấp 2–3 lần']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất cấp ' + CAP[c.cap] + ': ' + k + '/' + SO_CAU + ' câu đúng' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) { st = { cap: cap, i: 0, dung: 0, chuoi: 0, chuoiMax: 0 }; T.dat('dung', '0'); T.dat('chuoi', '0'); moCau(); }
+  function moCau() {
+    var c = taoCau(st.cap); st.c = c; st.xong = false;
+    T.dat('cau', (st.i + 1) + '/' + SO_CAU); T.tien(st.i / SO_CAU);
+    var buoc = c.nep.map(function (f, i) { return '<div class="gg-o">' + veBuoc(c.R[i], f) + '<small>Gấp lần ' + (i + 1) + '</small></div>'; }).join('<span class="gg-mui" aria-hidden="true">›</span>');
+    buoc += '<span class="gg-mui" aria-hidden="true">›</span><div class="gg-o">' + veDaGap(c.R[c.R.length - 1], c.lo) + '<small>Đục ' + c.lo.length + ' lỗ</small></div>';
+    T.san.innerHTML = '<div class="gg"><div class="gg-hoi">Mở tờ giấy ra, em sẽ thấy hình nào?</div>'
+      + '<div class="gg-buoc" aria-label="Các bước gấp và đục lỗ">' + buoc + '</div>'
+      + '<div class="gg-chon" id="ggChon">' + c.pa.map(function (x, i) { return '<button type="button" data-i="' + i + '" aria-label="Phương án ' + 'ABCD'[i] + '"><b>' + 'ABCD'[i] + '</b>' + veMo(x) + '</button>'; }).join('') + '</div>'
+      + '<div id="ggGt"></div><div class="gg-dk"><button type="button" class="ktc-nut cam" id="ggGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="ggTiep" hidden>' + (st.i + 1 < SO_CAU ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('ggChon').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) tra(Number(b.getAttribute('data-i'))); });
+    document.getElementById('ggTiep').onclick = function () { st.i++; if (st.i >= SO_CAU) ketThuc(); else moCau(); };
+    T.ganGoiY(document.getElementById('ggGoiY'), goiY);
+  }
+  function nutPa(i) { return document.querySelector('#ggChon button[data-i="' + i + '"]'); }
+  function tra(i) {
+    if (st.xong) return;
+    var c = st.c, dung = i === c.dap; st.xong = true;
+    nutPa(c.dap).classList.add('dung');
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); var r = nutPa(i).getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 12); }
+    else { st.chuoi = 0; nutPa(i).classList.add('sai'); T.am('sai'); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    /* Lời giải: mở ngược từng nếp gấp */
+    var S = c.lo.slice(), pan = '<div class="gg-o">' + veDaGap(c.R[c.R.length - 1], S) + '<small>Đã gấp</small></div>';
+    for (var k = c.nep.length - 1; k >= 0; k--) {
+      var f = c.nep[k];
+      S = gon(S.concat(S.map(function (h) { var p = lat(f, [h.x, h.y]); return { x: p[0], y: p[1], h: h.h }; })));
+      pan += '<span class="gg-mui" aria-hidden="true">›</span><div class="gg-o">' + (k === 0 ? veMo(S) : veDaGap(c.R[k], S)) + '<small>Mở nếp ' + (k + 1) + ' · ' + S.length + ' lỗ</small></div>';
+    }
+    document.getElementById('ggGt').innerHTML = '<div class="gg-gt">' + (dung ? '<b class="ok">✔ Chính xác!</b>' : '<b class="no">✘ Chưa đúng.</b> Đáp án là ' + 'ABCD'[c.dap] + '.')
+      + ' Mở ngược từng nếp gấp, mỗi lỗ lật thêm một lỗ đối xứng:<div class="gg-buoc">' + pan + '</div></div>';
+    document.getElementById('ggGoiY').hidden = true;
+    var t = document.getElementById('ggTiep'); t.hidden = false; t.focus();
+  }
+  function goiY() {
+    if (st.xong) return false;
+    var c = st.c, con = [];
+    c.pa.forEach(function (x, i) { if (i !== c.dap && !nutPa(i).classList.contains('mo')) con.push(i); });
+    if (con.length <= 1) { T.bao('Chỉ còn 2 phương án, bé tự chọn nhé!'); return false; }
+    nutPa(chon(con)).classList.add('mo');
+    T.bao('Đã loại một phương án sai. Hãy đếm số lỗ trước nhé!');
+    return true;
+  }
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.dung >= 7 ? 3 : st.dung >= 5 ? 2 : st.dung >= 4 ? 1 : 0, kl = T.doc('kyLuc', {}), moi = '', cap = st.cap;
+    if (kl[cap] == null || st.dung > kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = st.dung; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Tưởng tượng không gian giỏi quá!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố gắng thêm nhé!',
+      dong: ['Cấp ' + CAP[cap] + ' · đúng <b>' + st.dung + '/' + SO_CAU + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>', sao < 3 ? 'Đúng từ 7 câu trở lên để được 3 sao.' : 'Thử gấp giấy thật để kiểm tra lại nhé!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tìm Từ Ẩn – 30 chủ đề tiếng Việt | Góc Học Tập</title>
+<meta name="description" content="Chơi Tìm Từ Ẩn Bảng Chữ miễn phí với 30 chủ đề từ vựng tiếng Việt trên lưới 8x8 đến 11x11. Quét từ theo 8 hướng ngang, dọc, chéo cùng nút gợi ý trực quan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tìm Từ Ẩn Bảng Chữ — Game tìm từ tiếng Việt 30 chủ đề | Góc Học Tập">
+<meta property="og:description" content="Trò chơi tìm từ tiếng Việt 30 chủ đề gần gũi cho học sinh Tiểu học luyện quan sát và ghi nhớ chính tả.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #0f172a;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-sub: #94a3b8;
+  --accent-pink: #ec4899;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #06b6d4;
+  --accent-gold: #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #0f172a 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+.header-bar {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateX(-2px);
+}
+
+.game-title {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f472b6, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-bar {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.topic-badge {
+  display: flex;
+  flex-direction: column;
+}
+
+.topic-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.topic-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.level-badge {
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #c084fc;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.board-container {
+  position: relative;
+  touch-action: none;
+  background: #090d16;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  margin-bottom: 14px;
+}
+
+.word-grid {
+  display: grid;
+  gap: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.letter-cell {
+  width: 34px;
+  height: 34px;
+  background: #1e293b;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.1s;
+}
+
+.letter-cell.selecting {
+  background: #6366f1;
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.letter-cell.found {
+  color: #fff;
+  font-weight: 900;
+}
+
+.word-list-box {
+  width: 100%;
+  max-width: 540px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.word-list-title {
+  font-size: 12px;
+  color: var(--text-sub);
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.word-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.word-tag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.word-tag.found {
+  text-decoration: line-through;
+  opacity: 0.6;
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
+
+.controls {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-ctrl {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 12px;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-ctrl:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-ctrl.primary {
+  background: #8b5cf6;
+  border-color: #8b5cf6;
+}
+
+.btn-ctrl.primary:hover {
+  background: #7c3aed;
+}
+
+/* Modal hoàn thành */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.win-modal-card {
+  background: #1e293b;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 28px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.win-modal-card h2 {
+  font-size: 24px;
+  font-weight: 900;
+  color: #34d399;
+  margin-bottom: 8px;
+}
+
+.win-modal-card p {
+  color: var(--text-sub);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.btn-next-level {
+  width: 100%;
+  background: #8b5cf6;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-next-level:hover {
+  background: #7c3aed;
+}
+
+canvas#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* Tinh chỉnh bảng tìm từ huỳnh quang neon */
+.header-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; max-width: 480px; width: 100%; }
+.word-grid {
+  border-radius: 18px !important;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.03) !important;
+  touch-action: none;
+}
+.grid-letter {
+  transition: all 0.12s ease !important;
+  cursor: pointer;
+}
+.grid-letter.selected {
+  background: rgba(59,130,246,0.5) !important;
+  box-shadow: 0 0 12px #3b82f6 !important;
+}
+.word-chip {
+  transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+  border-radius: 999px;
+}
+.word-chip.found {
+  opacity: 0.45;
+  text-decoration: line-through;
+  filter: grayscale(0.8);
+}
+@media (max-width: 480px) {
+  body { padding: 8px; }
+  .game-title { font-size: 17px; }
+}
+
+
+.letter-cell {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease !important;
+}
+.letter-cell.selected {
+  transform: scale(1.12);
+  background: linear-gradient(135deg, #38bdf8, #2563eb) !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.8) !important;
+}
+.word-tag.found {
+  animation: wordFoundStrike 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes wordFoundStrike {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); filter: brightness(1.5); }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+</style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<script src="/goi-y-qc.js?v=1"></script>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/tim-tu">
+  <meta property="og:url" content="https://gochoctap.vn/tim-tu">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tìm từ ẩn bảng chữ", "description": "Chơi Tìm Từ Ẩn Bảng Chữ miễn phí với 30 chủ đề từ vựng tiếng Việt trên lưới 8x8 đến 11x11. Quét từ theo 8 hướng ngang, dọc, chéo cùng nút gợi ý trực quan.", "url": "https://gochoctap.vn/tim-tu", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tìm từ ẩn bảng chữ", "item": "https://gochoctap.vn/tim-tu"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="header-bar">
+  <a href="/tu-duy" class="btn-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    Thoát
+  </a>
+  <div class="game-title">
+    <span>🔍 Tìm Từ Ẩn Bảng Chữ</span>
+  
+    <button id="btnMoHuongDan" class="btn-huong-dan-chung" title="Hướng dẫn cách chơi" aria-label="Hướng dẫn cách chơi">
+  <svg class="icon-help" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+  <span class="btn-text-hd">Luật chơi</span>
+</button>
+  </div>
+  <div style="width: 60px;"></div>
+</div>
+
+<div class="status-bar">
+  <div class="topic-badge">
+    <div class="topic-label">Chủ đề</div>
+    <div class="topic-name" id="topicName">Động vật nuôi</div>
+  </div>
+  <div class="level-badge" id="levelBadge">Màn 1 / 30</div>
+</div>
+
+<div class="board-container" id="boardContainer">
+  <div class="word-grid" id="wordGrid"></div>
+</div>
+
+<div class="word-list-box">
+  <div class="word-list-title">
+    <span>CÁC TỪ CẦN TÌM</span>
+    <span id="foundRatio">0 / 5</span>
+  </div>
+  <div class="word-tags" id="wordTags"></div>
+</div>
+
+<div class="controls">
+  <button class="btn-ctrl" onclick="manTruoc()">⏮️ Trước</button>
+  <button class="btn-ctrl" id="btnGoiY" onclick="goiY()">💡 Gợi ý</button>
+  <button class="btn-ctrl" onclick="taiLaiMan()">🔄 Xếp lại</button>
+  <button class="btn-ctrl primary" onclick="manTiep()">Tiếp ⏭️</button>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tìm Từ Ẩn Bảng Chữ">
+  <span class="game-seo-guide__badge">Từ vựng tiếng Việt · 30 chủ đề</span>
+  <h1>Tìm Từ Ẩn Bảng Chữ — Săn từ khóa tiếng Việt theo 8 hướng</h1>
+  <p><strong>Tìm Từ Ẩn Bảng Chữ</strong> là trò chơi mở rộng vốn từ tiếng Việt sinh động dành cho học sinh Tiểu học lớp 1–5. Qua 30 chủ đề gần gũi như <em>Động vật nuôi</em>, <em>Trái cây ngọt ngào</em>, <em>Đồ dùng học tập</em>, <em>Nghề nghiệp tương lai</em> hay <em>Vũ trụ bao la</em>, các em vừa rèn mắt tinh anh vừa ôn luyện chính tả tự nhiên.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Mỗi màn bày ra một bảng chữ cái có kích thước tăng dần từ <strong>8×8</strong> đến <strong>11×11</strong> kèm danh sách <strong>CÁC TỪ CẦN TÌM</strong> ngay phía dưới.</li>
+    <li>Các từ vựng tiếng Việt được giấu ngẫu nhiên theo đủ <strong>8 hướng</strong>: ngang từ trái sang phải hoặc ngược lại, dọc từ trên xuống hoặc dưới lên và 4 đường chéo.</li>
+    <li>Để đánh dấu từ tìm thấy, bạn nhấn giữ vào chữ cái đầu tiên và kéo liền mạch qua hết dãy chữ cái của từ đó. Khi kéo trúng, dãy ô sáng màu rực rỡ và tên từ trong danh sách tự động được gạch ngang.</li>
+    <li>Thanh điều khiển hỗ trợ chuyển nhanh <strong>Trước / Tiếp</strong> qua 30 màn, bấm <strong>Gợi ý (💡)</strong> để nhấp nháy chữ cái mở đầu của một từ chưa tìm, hoặc nhấn <strong>Xếp lại (🔄)</strong> để trộn một ma trận hoàn toàn mới cho cùng chủ đề.</li>
+  </ul>
+
+  <h3>Mẹo chơi &amp; chiến thuật vượt màn khó</h3>
+  <ul>
+    <li>Quan sát trước các chữ cái có dấu đặc trưng của tiếng Việt (như <strong>Đ</strong>, <strong>Ư</strong>, <strong>Ơ</strong>, dấu nặng hoặc dấu ngã) để định vị nhanh cả cụm từ giữa ma trận chữ dày đặc.</li>
+    <li>Ưu tiên tìm các từ ghép dài gồm 6–8 chữ cái trước vì chúng dễ lộ hàng khi quét mắt ngang và chéo, sau đó mới xử lý nhóm từ ngắn 2–3 chữ.</li>
+    <li>Rà lần lượt từ trên xuống dưới theo từng dòng ngang trước, rồi mới quét trục dọc và đường chéo để không bỏ sót góc bảng.</li>
+  </ul>
+
+  <h3>Lợi ích phát triển trí não</h3>
+  <p>Thói quen tìm kiếm mẫu chữ giúp trẻ nâng cao tốc độ quét thị giác, rèn khả năng tập trung có chủ đích và ghi nhớ mặt chữ tiếng Việt chính xác hơn khi làm bài tập viết.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Các từ có bị bẻ góc hay viết gấp khúc không?</strong> Không. Mọi từ đều nằm trên một đường thẳng liên tục theo một trong 8 hướng cố định.</p>
+  <p><strong>Tìm nhầm từ ngoài danh sách có bị trừ điểm không?</strong> Không. Trò chơi không giới hạn số lần thử hay thời gian, rất phù hợp để học sinh thoải mái quan sát.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/ghep-chu">Ghép Chữ Cái Thành Từ</a>
+    <a href="/o-chu">Giải Ô Chữ Theo Gợi Ý</a>
+    <a href="/nhin-hinh-doan-chu">Nhìn Hình Đoán Chữ</a>
+    <a href="/tim-do-vat">Truy Tìm Đồ Vật</a>
+  </div>
+</section>
+
+<div class="modal-overlay" id="winModal">
+  <div class="win-modal-card">
+    <div style="font-size: 48px; margin-bottom: 8px;">🎉</div>
+    <h2>Xuất Sắc!</h2>
+    <p>Bạn đã tìm thấy toàn bộ các từ ẩn trong bảng chữ!</p>
+    <button class="btn-next-level" onclick="manTiep()">Chơi Màn Kế Tiếp</button>
+  </div>
+</div>
+
+<script>
+const DANH_SACH_CHU_DE = [
+  { ten: 'Động vật nuôi', tu: ['MÈO', 'CHÓ', 'GÀ', 'VỊT', 'BÒ', 'HEO', 'THỎ'], size: 8 },
+  { ten: 'Muông thú rừng', tu: ['HỔ', 'BÁO', 'VOI', 'KHỈ', 'SƯ TỬ', 'HƯƠU', 'GẤU'], size: 9 },
+  { ten: 'Trái cây ngọt ngào', tu: ['XOÀI', 'CAM', 'CHUỐI', 'TÁO', 'BƯỞI', 'NHO', 'CHANH'], size: 9 },
+  { ten: 'Rau củ dinh dưỡng', tu: ['CÀ RỐT', 'BÍ ĐỎ', 'SU HÀO', 'KHOAI', 'HÀNH', 'BẮP CẢI'], size: 9 },
+  { ten: 'Đồ dùng học tập', tu: ['BÚT CHÌ', 'THƯỚC', 'TẨY', 'VỞ', 'CẶP', 'KÉO', 'BÀN'], size: 9 },
+  { ten: 'Các loài hoa ngát hương', tu: ['HOA HỒNG', 'HOA SEN', 'HOA MAI', 'HOA ĐÀO', 'HOA CÚC', 'LAN'], size: 10 },
+  { ten: 'Gia đình thân yêu', tu: ['ÔNG BÀ', 'BỐ MẸ', 'CON CÁI', 'ANH CHỊ', 'CHÁU', 'CÔ CHÚ'], size: 9 },
+  { ten: 'Nghề nghiệp tương lai', tu: ['BÁC SĨ', 'CÔNG AN', 'KỸ SƯ', 'GIÁO VIÊN', 'ĐẦU BẾP', 'CA SĨ'], size: 10 },
+  { ten: 'Phương tiện đi lại', tu: ['XE ĐẠP', 'XE MÁY', 'Ô TÔ', 'TÀU HOẢ', 'MÁY BAY', 'TÀU THỦY'], size: 10 },
+  { ten: 'Sắc màu cuộc sống', tu: ['ĐỎ', 'CAM', 'VÀNG', 'LỤC', 'LAM', 'TÍM', 'TRẮNG', 'ĐEN'], size: 9 },
+  { ten: 'Vũ trụ bao la', tu: ['MẶT TRỜI', 'MẶT TRĂNG', 'TRÁI ĐẤT', 'SAO HOẢ', 'SAO KIM'], size: 10 },
+  { ten: 'Cảm xúc tích cực', tu: ['VUI VẺ', 'HẠNH PHÚC', 'TỰ TIN', 'DŨNG CẢM', 'YÊU THƯƠNG'], size: 10 },
+  { ten: 'Bốn mùa tươi đẹp', tu: ['MÙA XUÂN', 'MÙA HẠ', 'MÙA THU', 'MÙA ĐÔNG', 'NẮNG', 'GIÓ'], size: 9 },
+  { ten: 'Đại dương kỳ thú', tu: ['CÁ VOI', 'CÁ HEO', 'TÔM', 'CUA', 'MỰC', 'RÙA BIỂN'], size: 9 },
+  { ten: 'Ẩm thực Việt Nam', tu: ['PHỞ', 'BÁNH MÌ', 'BÚN CHẢ', 'NEM RÁN', 'GỎI CUỐN', 'XÔI'], size: 10 },
+  { ten: 'Thể thao năng động', tu: ['BÓNG ĐÁ', 'BƠI LỘI', 'CẦU LÔNG', 'BÓNG RỔ', 'CHẠY BỘ'], size: 10 },
+  { ten: 'Nhạc cụ du dương', tu: ['ĐÀN GUITAR', 'PIANO', 'TRỐNG', 'SÁO', 'KÈN', 'ĐÀN TRANH'], size: 10 },
+  { ten: 'Thời tiết quanh năm', tu: ['NẮNG GẮST', 'MƯA RÀO', 'BÃO', 'SẤM SÉT', 'SƯƠNG MÙ'], size: 10 },
+  { ten: 'Thiên nhiên tươi đẹp', tu: ['NÚI CAO', 'RỪNG CÂY', 'SÔNG DÀI', 'BIỂN RỘNG', 'THÁC NƯỚC'], size: 10 },
+  { ten: 'Thế giới côn trùng', tu: ['BƯỚM', 'ONG', 'CHUỒN CHUỒN', 'KIẾN', 'BỌ RÙA', 'DẾ MÈN'], size: 10 },
+  { ten: 'Vật dụng gia đình', tu: ['TIVI', 'TỦ LẠNH', 'MÁY GIẶT', 'QUẠT', 'ĐIỀU HOÀ', 'NỒI'], size: 10 },
+  { ten: 'Kỳ quan Việt Nam', tu: ['VỊNH HẠ LONG', 'PHONG NHA', 'TRÀNG AN', 'SƠN ĐOÒNG', 'SA PA'], size: 11 },
+  { ten: 'Hành tinh hệ Mặt Trời', tu: ['THỦY TINH', 'KIM TINH', 'HOẢ TINH', 'MỘC TINH', 'THỔ TINH'], size: 11 },
+  { ten: 'Phẩm chất đáng quý', tu: ['TRUNG THỰC', 'CHĂM CHỈ', 'KHIÊM TỐN', 'KIÊN TRÌ', 'TỐT BỤNG'], size: 11 },
+  { ten: 'Động vật thời tiền sử', tu: ['KHỦNG LONG', 'VOI MA MÚT', 'THẰN LẰN SẤM', 'HỔ RĂNG KIẾM'], size: 11 },
+  { ten: 'Khoa học công nghệ', tu: ['ROBOT', 'MÁY TÍNH', 'INTERNET', 'VỆ TINH', 'TÊN LỬA'], size: 11 },
+  { ten: 'Địa lý Việt Nam', tu: ['HÀ NỘI', 'SÀI GÒN', 'ĐÀ NẴNG', 'HUẾ', 'CẦN THƠ', 'HẢI PHÒNG'], size: 11 },
+  { ten: 'Vương quốc bánh ngọt', tu: ['DONUT', 'SU KEM', 'TIRAMISU', 'CUPCAKE', 'PANCAKE'], size: 11 },
+  { ten: 'Thế giới cổ tích', tu: ['HOÀNG TỬ', 'CÔNG CHÚA', 'BÀ TIÊN', 'PHÙ THỦY', 'RỒNG LỬA'], size: 11 },
+  { ten: 'Ước mơ tuổi thơ', tu: ['PHI HÀNH GIA', 'THÁM HIỂM', 'NHÀ KHOA HỌC', 'PHI CÔNG'], size: 11 }
+];
+
+const MAU_NEN_TU = [
+  '#f43f5e', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6',
+  '#06b6d4', '#ec4899', '#84cc16', '#eab308', '#a855f7'
+];
+
+let manHienTai = 0;
+let bangChu = [];
+let danhSachTu = [];
+let tuDaTim = new Set();
+let dangChon = false;
+let oBatDau = null;
+let cacODangChon = [];
+
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function phatAm(loai) {
+  try {
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (loai === 'select') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(400, now);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } else if (loai === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.15);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else if (loai === 'win') {
+      const freqs = [523.25, 659.25, 783.99, 1046.50];
+      freqs.forEach((f, idx) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, now + idx * 0.1);
+        g.gain.setValueAtTime(0.12, now + idx * 0.1);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(now + idx * 0.1);
+        o.stop(now + idx * 0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function chuanHoaTu(str) {
+  return str.replace(/\s+/g, '').toUpperCase();
+}
+
+function khoiTaoMan(idx) {
+  manHienTai = idx;
+  const chuDe = DANH_SACH_CHU_DE[manHienTai];
+  document.getElementById('topicName').innerText = chuDe.ten;
+  document.getElementById('levelBadge').innerText = 'Màn ' + (manHienTai + 1) + ' / ' + DANH_SACH_CHU_DE.length;
+  document.getElementById('winModal').classList.remove('active');
+
+  tuDaTim.clear();
+  danhSachTu = chuDe.tu.map(t => ({
+    goc: t,
+    chuan: chuanHoaTu(t),
+    found: false,
+    color: '#fff',
+    coords: []
+  }));
+
+  const size = chuDe.size;
+  bangChu = Array(size).fill(null).map(() => Array(size).fill(''));
+
+  // 8 hướng: ngang phải, ngang trái, dọc xuống, dọc lên, chéo phải xuống, chéo trái xuống, chéo phải lên, chéo trái lên
+  const huong = [
+    [0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1], [-1, 1]
+  ];
+
+  // Xếp các từ vào bảng
+  for (let tObj of danhSachTu) {
+    const tu = tObj.chuan;
+    const len = tu.length;
+    let datThanhCong = false;
+    let thuLan = 0;
+
+    while (!datThanhCong && thuLan < 200) {
+      thuLan++;
+      const [dr, dc] = huong[Math.floor(Math.random() * huong.length)];
+      const r = Math.floor(Math.random() * size);
+      const c = Math.floor(Math.random() * size);
+
+      const endR = r + dr * (len - 1);
+      const endC = c + dc * (len - 1);
+
+      if (endR >= 0 && endR < size && endC >= 0 && endC < size) {
+        let hopLe = true;
+        for (let i = 0; i < len; i++) {
+          const currR = r + dr * i;
+          const currC = c + dc * i;
+          const existingChar = bangChu[currR][currC];
+          if (existingChar !== '' && existingChar !== tu[i]) {
+            hopLe = false;
+            break;
+          }
+        }
+
+        if (hopLe) {
+          const coords = [];
+          for (let i = 0; i < len; i++) {
+            const currR = r + dr * i;
+            const currC = c + dc * i;
+            bangChu[currR][currC] = tu[i];
+            coords.push([currR, currC]);
+          }
+          tObj.coords = coords;
+          datThanhCong = true;
+        }
+      }
+    }
+  }
+
+  // Điền các chữ ngẫu nhiên vào ô trống
+  const kyTuTiengViet = 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY';
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (bangChu[r][c] === '') {
+        bangChu[r][c] = kyTuTiengViet[Math.floor(Math.random() * kyTuTiengViet.length)];
+      }
+    }
+  }
+
+  veBang();
+  veDanhSachTu();
+}
+
+function veBang() {
+  const size = DANH_SACH_CHU_DE[manHienTai].size;
+  const grid = document.getElementById('wordGrid');
+  grid.innerHTML = '';
+  grid.style.gridTemplateColumns = 'repeat(' + size + ', 1fr)';
+
+  // Kích thước ô linh hoạt theo màn hình
+  const maxW = Math.min(window.innerWidth - 48, 480);
+  const cellSize = Math.floor((maxW - (size - 1) * 4) / size);
+
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'letter-cell';
+      cell.style.width = cellSize + 'px';
+      cell.style.height = cellSize + 'px';
+      cell.style.fontSize = Math.round(cellSize * 0.52) + 'px';
+      cell.innerText = bangChu[r][c];
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+      cell.id = 'wc-' + r + '-' + c;
+      grid.appendChild(cell);
+    }
+  }
+}
+
+function veDanhSachTu() {
+  const container = document.getElementById('wordTags');
+  container.innerHTML = '';
+  let countFound = 0;
+
+  danhSachTu.forEach((item, idx) => {
+    const tag = document.createElement('div');
+    tag.className = 'word-tag' + (item.found ? ' found' : '');
+    tag.innerText = item.goc;
+    tag.id = 'tag-' + idx;
+    if (item.found) {
+      countFound++;
+      tag.style.borderColor = item.color;
+    }
+    container.appendChild(tag);
+  });
+
+  document.getElementById('foundRatio').innerText = countFound + ' / ' + danhSachTu.length;
+}
+
+// Bắt sự kiện chuột và cảm ứng trên lưới
+const boardContainer = document.getElementById('boardContainer');
+
+function layToaDoCell(e) {
+  let clientX = e.clientX;
+  let clientY = e.clientY;
+  if (e.touches && e.touches.length > 0) {
+    clientX = e.touches[0].clientX;
+    clientY = e.touches[0].clientY;
+  }
+  const el = document.elementFromPoint(clientX, clientY);
+  if (el && el.classList.contains('letter-cell')) {
+    return [parseInt(el.dataset.r), parseInt(el.dataset.c)];
+  }
+  return null;
+}
+
+function batDauChon(e) {
+  const coord = layToaDoCell(e);
+  if (!coord) return;
+  dangChon = true;
+  oBatDau = coord;
+  capNhatVungChon([coord]);
+  phatAm('select');
+}
+
+function diChuyenChon(e) {
+  if (!dangChon || !oBatDau) return;
+  const current = layToaDoCell(e);
+  if (!current) return;
+
+  const [r0, c0] = oBatDau;
+  const [r1, c1] = current;
+  const dr = r1 - r0;
+  const dc = c1 - c0;
+
+  // Tính đường thẳng theo 8 hướng
+  let stepR = 0, stepC = 0, steps = 0;
+  if (dr === 0 && dc !== 0) {
+    stepC = dc > 0 ? 1 : -1;
+    steps = Math.abs(dc);
+  } else if (dc === 0 && dr !== 0) {
+    stepR = dr > 0 ? 1 : -1;
+    steps = Math.abs(dr);
+  } else if (Math.abs(dr) === Math.abs(dc) && dr !== 0) {
+    stepR = dr > 0 ? 1 : -1;
+    stepC = dc > 0 ? 1 : -1;
+    steps = Math.abs(dr);
+  } else {
+    // Không thẳng hàng
+    return;
+  }
+
+  const list = [];
+  for (let i = 0; i <= steps; i++) {
+    list.push([r0 + stepR * i, c0 + stepC * i]);
+  }
+  capNhatVungChon(list);
+}
+
+function capNhatVungChon(list) {
+  // Xóa class selecting cũ
+  document.querySelectorAll('.letter-cell.selecting').forEach(el => el.classList.remove('selecting'));
+  cacODangChon = list;
+  list.forEach(([r, c]) => {
+    const el = document.getElementById('wc-' + r + '-' + c);
+    if (el) el.classList.add('selecting');
+  });
+}
+
+function ketThucChon() {
+  if (!dangChon) return;
+  dangChon = false;
+
+  if (cacODangChon.length > 0) {
+    const tuChon = cacODangChon.map(([r, c]) => bangChu[r][c]).join('');
+    const tuDaoNguoc = tuChon.split('').reverse().join('');
+
+    let matchIdx = -1;
+    danhSachTu.forEach((item, idx) => {
+      if (!item.found && (item.chuan === tuChon || item.chuan === tuDaoNguoc)) {
+        matchIdx = idx;
+      }
+    });
+
+    if (matchIdx !== -1) {
+      // Tìm đúng từ!
+      const item = danhSachTu[matchIdx];
+      item.found = true;
+      const mau = MAU_NEN_TU[matchIdx % MAU_NEN_TU.length];
+      item.color = mau;
+
+      cacODangChon.forEach(([r, c]) => {
+        const el = document.getElementById('wc-' + r + '-' + c);
+        if (el) {
+          el.classList.add('found');
+          el.style.background = mau;
+          el.style.boxShadow = '0 0 10px ' + mau;
+        }
+      });
+
+      phatAm('correct');
+      veDanhSachTu();
+      kiemTraThang();
+    }
+  }
+
+  document.querySelectorAll('.letter-cell.selecting').forEach(el => el.classList.remove('selecting'));
+  cacODangChon = [];
+  oBatDau = null;
+}
+
+boardContainer.addEventListener('mousedown', batDauChon);
+window.addEventListener('mousemove', diChuyenChon);
+window.addEventListener('mouseup', ketThucChon);
+
+boardContainer.addEventListener('touchstart', (e) => {
+  batDauChon(e);
+}, { passive: false });
+
+window.addEventListener('touchmove', (e) => {
+  if (dangChon) {
+    e.preventDefault();
+    diChuyenChon(e);
+  }
+}, { passive: false });
+
+window.addEventListener('touchend', ketThucChon);
+
+function kiemTraThang() {
+  const tatCa = danhSachTu.every(t => t.found);
+  if (tatCa) {
+    phatAm('win');
+    banPhaoHoa();
+    setTimeout(() => {
+      document.getElementById('winModal').classList.add('active');
+    }, 600);
+  }
+}
+
+const GY = window.GoiYQC ? window.GoiYQC.khoiTao({ ma: 'word-search', nut: '#btnGoiY' }) : null;
+function goiY() {
+  const tuChuaTim = danhSachTu.find(t => !t.found);
+  if (!tuChuaTim || !tuChuaTim.coords || tuChuaTim.coords.length === 0) return;
+  if (GY && !GY.kiemTra()) return;
+  if (GY) GY.tru();
+
+  const [fr, fc] = tuChuaTim.coords[0];
+  const el = document.getElementById('wc-' + fr + '-' + fc);
+  if (el) {
+    el.style.transform = 'scale(1.3)';
+    el.style.outline = '3px solid #facc15';
+    el.style.zIndex = '10';
+    setTimeout(() => {
+      el.style.transform = '';
+      el.style.outline = '';
+      el.style.zIndex = '';
+    }, 1200);
+  }
+}
+
+function taiLaiMan() {
+  khoiTaoMan(manHienTai);
+}
+
+function manTiep() {
+  let next = (manHienTai + 1) % DANH_SACH_CHU_DE.length;
+  khoiTaoMan(next);
+}
+
+function manTruoc() {
+  let prev = (manHienTai - 1 + DANH_SACH_CHU_DE.length) % DANH_SACH_CHU_DE.length;
+  khoiTaoMan(prev);
+}
+
+// Pháo hoa
+function banPhaoHoa() {
+  const canvas = document.getElementById('fireworks');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#f472b6', '#c084fc', '#38bdf8', '#34d399', '#fbbf24'];
+
+  for (let i = 0; i < 90; i++) {
+    particles.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      vx: (Math.random() - 0.5) * 12,
+      vy: (Math.random() - 0.5) * 12 - 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 1,
+      size: Math.random() * 4 + 2
+    });
+  }
+
+  let frames = 0;
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.15;
+      p.alpha -= 0.015;
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    frames++;
+    if (frames < 70) requestAnimationFrame(loop);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  loop();
+}
+
+khoiTaoMan(0);
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">🔤</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Săn tìm từ vựng</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Tìm Từ Trong Bảng Chữ</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Tìm ra tất cả các từ vựng tiếng Việt có nghĩa đang ẩn giấu trong lưới chữ cái theo các chiều ngang, dọc hoặc chéo.</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm vào chữ cái đầu tiên và vuốt kéo thẳng đến chữ cái cuối cùng của từ để bôi sáng từ vựng.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Tìm kiếm theo chữ cái đầu tiên của từ trong danh sách, hoặc tìm chữ cái hiếm gặp (như Q, R, X, G) trong bảng chữ sẽ giúp bạn định vị từ cực nhanh.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>

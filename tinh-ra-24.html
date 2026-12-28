@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tính ra 24 – Trò chơi tính nhẩm ghép 4 số thành 24 | Góc Học Tập</title>
+<meta name="description" content="Chơi Tính ra 24 miễn phí: dùng cả 4 số với cộng, trừ, nhân, chia để được 24 (cấp Dễ ra 10). Có gợi ý từng bước, rèn tính nhẩm cho học sinh tiểu học.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tính ra 24 – Trò chơi tính nhẩm ghép 4 số thành 24 | Góc Học Tập">
+<meta property="og:description" content="Ghép 4 lá số bằng cộng, trừ, nhân, chia để được đúng 24. Có cấp Dễ ra 10 cho bé lớp 1–2.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.t24 { width: min(100%, 560px); margin: 0 auto; }
+.t24-dich { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; color: #cbd5e1; font-weight: 700; }
+.t24-dich b { padding: 2px 16px; border-radius: 14px; font: 800 30px/1.2 'Baloo 2', sans-serif; color: #052e16; background: linear-gradient(180deg, #86efac, #22c55e);
+  box-shadow: 0 6px 16px rgba(34, 197, 94, .35); }
+.t24-la { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.t24-o { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; display: grid; place-items: center; transition: transform .15s, box-shadow .15s, opacity .2s;
+  background: linear-gradient(180deg, #fefce8, #fde68a); color: #78350f; box-shadow: 0 8px 0 #b45309, 0 12px 22px rgba(0, 0, 0, .35); }
+.t24-o b { font: 800 clamp(30px, 9vw, 52px)/1 'Baloo 2', sans-serif; }
+.t24-o.dai b { font-size: clamp(24px, 6.6vw, 40px); }
+.t24-o.chon { transform: translateY(-8px); box-shadow: 0 0 0 4px #38bdf8, 0 8px 0 #b45309, 0 18px 28px rgba(56, 189, 248, .35); }
+.t24-o.goi-y { box-shadow: 0 0 0 4px #f97316, 0 8px 0 #b45309, 0 14px 26px rgba(249, 115, 22, .45); animation: t24Nhay 1s ease-in-out infinite; }
+@keyframes t24Nhay { 50% { transform: translateY(-5px); } }
+.t24-o.moi { animation: t24Moi .35s ease; }
+@keyframes t24Moi { 0% { transform: scale(.6); } 70% { transform: scale(1.08); } 100% { transform: none; } }
+.t24-o.trong { background: none; box-shadow: inset 0 0 0 2px rgba(148, 163, 184, .25); cursor: default; }
+.t24-o small { position: absolute; left: 6px; right: 6px; bottom: 8px; font-size: 11px; font-weight: 700; color: #92400e; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t24-pt { display: flex; justify-content: center; gap: 12px; margin: 22px 0 6px; }
+.t24-pt button { width: 60px; height: 60px; border-radius: 50%; font: 800 30px/1 'Baloo 2', sans-serif; color: #fff;
+  background: linear-gradient(180deg, #475569, #1e293b); border: 1px solid rgba(148, 163, 184, .35); box-shadow: 0 5px 0 #0f172a; transition: transform .1s; }
+.t24-pt button.chon { background: linear-gradient(180deg, #38bdf8, #2563eb); box-shadow: 0 5px 0 #1e3a8a, 0 0 18px rgba(56, 189, 248, .55); }
+.t24-pt button.goi-y { box-shadow: 0 0 0 4px #f97316, 0 5px 0 #0f172a; }
+.t24-pt button:active { transform: translateY(3px); }
+.t24-ls { min-height: 26px; margin: 10px 0 0; text-align: center; color: #cbd5e1; font-size: 14.5px; }
+.t24-ls span { display: inline-block; margin: 2px 4px; padding: 2px 10px; border-radius: 999px; background: rgba(148, 163, 184, .14); }
+.t24-dk { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .t24-la { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 300px; margin: 0 auto; }
+  .t24-o { aspect-ratio: 5 / 4; }
+  .t24-o b { font-size: 46px; }
+  .t24-pt button { width: 56px; height: 56px; }
+  .t24-dk .ktc-nut { padding: 0 12px; font-size: 14px; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/tinh-ra-24">
+  <meta property="og:url" content="https://gochoctap.vn/tinh-ra-24">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tính ra 24", "description": "Chơi Tính ra 24 miễn phí: dùng cả 4 số với cộng, trừ, nhân, chia để được 24 (cấp Dễ ra 10). Có gợi ý từng bước, rèn tính nhẩm cho học sinh tiểu học.", "url": "https://gochoctap.vn/tinh-ra-24", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tính ra 24", "item": "https://gochoctap.vn/tinh-ra-24"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tính ra 24">
+  <span class="game-seo-guide__badge">Toán học · Lớp 1–5</span>
+  <h1>Tính ra 24 – Trò chơi tính nhẩm dùng 4 số và 4 phép tính</h1>
+  <p><strong>Tính ra 24</strong> là trò chơi toán quen thuộc: cho 4 lá số, bé dùng <strong>đủ cả 4 số</strong>, mỗi số đúng một lần, kết hợp các phép cộng, trừ, nhân, chia để được kết quả 24. Ví dụ với 4 lá 5, 1, 4, 2 có thể làm (5 − 1) × (4 + 2) = 24. Trên Góc Học Tập có thêm cấp <strong>Dễ: ra 10</strong> chỉ dùng cộng, trừ cho bé lớp 1–2.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chạm một lá số, chọn phép tính, rồi chạm lá số thứ hai: hai lá gộp thành một lá mới mang kết quả.</li>
+    <li>Tiếp tục gộp đến khi còn một lá. Lá cuối bằng số đích (24, hoặc 10 ở cấp Dễ) là giải xong đề.</li>
+    <li>Chỉ dùng số tự nhiên: phép trừ cần số bị trừ không nhỏ hơn số trừ, phép chia phải chia hết.</li>
+    <li>Mỗi lượt có 10 đề. Có thể Hoàn tác, Làm lại, Bỏ qua đề khó hoặc dùng Gợi ý để biết bước tiếp theo.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Nghĩ ngược từ 24: 24 = 3 × 8 = 4 × 6 = 2 × 12 = 20 + 4 = 30 − 6… rồi tìm cách tạo các số đó từ các lá.</li>
+    <li>Số 1 rất hữu ích: nhân hoặc chia cho 1 không làm thay đổi số.</li>
+    <li>Nếu gộp xong mà không ra, bấm Hoàn tác để thử cặp số khác thay vì làm lại từ đầu.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi giúp bé thuộc bảng cửu chương, tính nhẩm nhanh, hiểu thứ tự thực hiện phép tính và rèn tư duy thử – sai có kế hoạch. Cấp Khó có những đề cần dùng phép chia, thử thách cả học sinh lớp 5.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Đề nào cũng có đáp án chứ?</strong> Có. Mọi đề đều được máy kiểm tra trước là giải được với các phép tính của cấp độ đó.</p>
+  <p><strong>Có được dùng phân số hay số âm không?</strong> Không. Trò chơi chỉ dùng số tự nhiên cho phù hợp chương trình tiểu học.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/can-bang-toan">Cân bằng toán học</a>
+    <a href="/o-so-ma-thuat">Ô số ma thuật</a>
+    <a href="/sudoku">Sudoku</a>
+    <a href="/ghep-so-2048">Ghép số 2048</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Kho đề (4 số 1–9) đã được kiểm tra trước là giải được với phép tính của từng cấp, chỉ dùng số tự nhiên.
+     Vừa: có từ 6 cách gộp trở lên. Khó: ít cách gộp hoặc bắt buộc dùng phép chia. */
+  var KHO = {
+    de: '1117 1119 1126 1128 1135 1137 1139 1144 1146 1148 1155 1157 1166 1225 1227 1229 1234 1236 1238 1245 1247 1249 1256 1258 1267 1333 1335 1339 1344 1348 1357 1359 1366 1368 1377 1449 1458 1467 1469 1478 1559 1568 1577 1579 1588 1669 1678 1689 1779 1788 1799 1889 1999 2224 2228 2233 2237 2239 2246 2255 2259 2268 2277 2336 2338 2345 2347 2349 2356 2369 2378 2444 2448 2457 2459 2466 2479 2488 2558 2567 2569 2589 2668 2677 2679 2699 2778 2789 2888 2899 3337 3346 3348 3355 3359 3379 3388 3445 3447 3456 3458 3469 3489 3557 3566 3568 3579 3599 3667 3678 3689 3777 3788 3799 3889 4446 4455 4457 4468 4479 4499 4556 4567 4578 4589 4666 4677 4688 4699 4778 4789 5555 5566 5577 5588 5599 5667 5678 5689 5779 6668 6679',
+    vua: '1126 1128 1136 1137 1138 1139 1144 1145 1146 1147 1148 1155 1156 1157 1166 1224 1225 1226 1227 1229 1233 1234 1235 1236 1237 1238 1239 1244 1246 1247 1248 1249 1256 1257 1258 1259 1266 1267 1269 1279 1288 1333 1334 1335 1336 1337 1339 1344 1345 1347 1348 1349 1358 1359 1366 1367 1368 1444 1445 1447 1448 1449 1455 1468 1478 1488 1556 1566 1569 1588 1599 1666 1669 1688 1689 1699 1779 1788 1789 1799 1888 1889 2223 2224 2225 2227 2228 2229 2233 2236 2237 2238 2239 2244 2245 2246 2247 2248 2249 2255 2256 2259 2268 2277 2278 2288 2289 2333 2336 2337 2338 2339 2344 2345 2346 2347 2348 2355 2356 2357 2359 2366 2368 2369 2377 2388 2399 2444 2445 2446 2447 2448 2456 2458 2459 2466 2467 2468 2469 2479 2488 2499 2559 2567 2568 2589 2666 2668 2669 2679 2688 2778 2788 2889 2899 3333 3334 3335 3336 3337 3338 3344 3345 3346 3347 3348 3349 3356 3359 3367 3369 3389 3399 3444 3445 3446 3447 3448 3455 3457 3458 3466 3477 3479 3489 3499 3558 3566 3569 3578 3579 3588 3666 3667 3668 3669 3678 3679 3699 3777 3778 3788 3888 3889 3899 3999 4444 4446 4447 4448 4449 4455 4456 4457 4458 4468 4478 4479 4488 4489 4555 4556 4559 4566 4569 4577 4578 4579 4666 4667 4668 4669 4677 4678 4688 4699 4788 4888 4889 5556 5559 5566 5567 5568 5577 5578 5589 5667 5688 5789 5888 6666 6668 6669 6679 6799 6888',
+    kho: '1118 1127 1129 1134 1135 1149 1158 1168 1169 1188 1228 1245 1255 1268 1277 1278 1289 1338 1356 1357 1369 1377 1378 1379 1388 1389 1399 1446 1457 1458 1459 1466 1467 1469 1477 1479 1489 1559 1567 1568 1578 1579 1589 1679 2234 2235 2257 2258 2266 2267 2269 2335 2349 2358 2367 2378 2379 2389 2449 2455 2457 2477 2478 2489 2557 2558 2566 2569 2577 2578 2579 2588 2667 2678 2689 2699 2789 2888 3339 3355 3357 3366 3368 3378 3379 3449 3456 3459 3468 3469 3478 3556 3557 3559 3567 3568 3589 3599 3677 3688 3689 3779 3789 3799 4445 4469 4557 4558 4567 4568 4588 4589 4599 4679 4689 4777 4778 4789 4799 4899 5555 5588 5599 5666 5668 5669 5677 5678 5679 5689 5699 5779 5788 5889 6688 6689 6789 6889 6899 7889'
+  };
+  var CAP = {
+    de: { dich: 10, pt: ['+', '−'], ten: 'Dễ · ra 10' },
+    vua: { dich: 24, pt: ['+', '−', '×'], ten: 'Vừa · ra 24' },
+    kho: { dich: 24, pt: ['+', '−', '×', '÷'], ten: 'Khó · ra 24' }
+  };
+  var SO_DE = 10;
+  var T = KTC.tao({
+    ma: 'tinh-ra-24', ten: 'Tính ra 24', bieu: '🧮', mau: ['#4ade80', '#0f766e'],
+    huongDan: {
+      mucTieu: 'Dùng đủ cả 4 lá số, mỗi lá một lần, để được số đích (24, cấp Dễ là 10).',
+      cachChoi: 'Chạm lá số, chọn phép tính, chạm lá số thứ hai: hai lá gộp thành lá mới. Gộp đến khi còn một lá bằng số đích.',
+      meo: 'Nghĩ ngược từ số đích: 24 = 3 × 8 = 4 × 6 = 20 + 4… Gộp sai thì bấm Hoàn tác để thử cặp khác.'
+    },
+    khiThoat: function () { dungGio(); }
+  });
+  T.datSo([['de', 'Đề', '–'], ['giai', 'Đã giải', '0'], ['tg', 'Thời gian', '0:00']]);
+
+  function tinh(a, op, b) {
+    if (op === '+') return a + b;
+    if (op === '×') return a * b;
+    if (op === '−') return a >= b ? a - b : null;
+    if (op === '÷') return b !== 0 && a % b === 0 ? a / b : null;
+  }
+  /* Tìm một lời giải từ các lá hiện có: trả về dãy bước [chỉ số lá A, phép, chỉ số lá B] */
+  function timLoiGiai(ds, dich, pt) {
+    if (ds.length === 1) return ds[0].v === dich ? [] : null;
+    for (var i = 0; i < ds.length; i++) for (var j = 0; j < ds.length; j++) {
+      if (i === j) continue;
+      for (var k = 0; k < pt.length; k++) {
+        var op = pt[k];
+        if ((op === '+' || op === '×') && i > j) continue;
+        var r = tinh(ds[i].v, op, ds[j].v); if (r === null) continue;
+        var con = ds.filter(function (_, x) { return x !== i && x !== j; }).concat([{ v: r, id: 1000 + ds.length }]);
+        var sau = timLoiGiai(con, dich, pt);
+        if (sau) return [[ds[i].id, op, ds[j].id]].concat(sau);
+      }
+    }
+    return null;
+  }
+  function bieuThuc(ds, lg) {
+    var la = ds.map(function (l) { return { v: l.v, e: String(l.v), id: l.id }; });
+    lg.forEach(function (b) {
+      var A = la.filter(function (l) { return l.id === b[0]; })[0], B = la.filter(function (l) { return l.id === b[2]; })[0];
+      la = la.filter(function (l) { return l !== A && l !== B; }).concat([{ v: tinh(A.v, b[1], B.v), e: '(' + A.e + ' ' + b[1] + ' ' + B.e + ')', id: 1000 + la.length }]);
+    });
+    return boNgoac(la[0].e);
+  }
+  function boNgoac(e) { return e.charAt(0) === '(' && e.charAt(e.length - 1) === ')' ? e.slice(1, -1) : e; }
+
+  var st = null;
+  function moBatDau() {
+    dungGio();
+    T.dat('de', '–'); T.dat('giai', '0'); T.dat('tg', '0:00'); T.tien(0);
+    T.batDau({
+      moTa: 'Ghép 4 lá số bằng các phép tính để được số đích. Mỗi lượt có ' + SO_DE + ' đề.',
+      mac: { cap: 'vua' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · ra 10 · + −'], ['vua', 'Vừa · ra 24 · + − ×'], ['kho', 'Khó · ra 24 · + − × ÷']] }],
+      kyLuc: function (c) {
+        var k = T.doc('kyLuc', {})[c.cap];
+        return k ? '🏆 Tốt nhất: giải ' + k.giai + '/' + SO_DE + ' đề' + (k.giay ? ' trong ' + dongHo(k.giay) : '') : 'Chưa có kỷ lục ở cấp này';
+      },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function dongHo(giay) { return Math.floor(giay / 60) + ':' + ('0' + (giay % 60)).slice(-2); }
+  function batDauLuot(ma) {
+    var kho = KTC.tron(KHO[ma].split(' '));
+    st = { ma: ma, cap: CAP[ma], ds: kho.slice(0, SO_DE), so: 0, giai: 0, boQua: 0, giay: 0, hen: 0 };
+    T.dat('giai', '0'); T.dat('tg', '0:00');
+    st.hen = setInterval(function () {
+      if (document.hidden || !st || st.dung || T.dangXemHd()) return;
+      st.giay++; T.dat('tg', dongHo(st.giay));
+    }, 1000);
+    moDe();
+  }
+  function dungGio() { if (st) { clearInterval(st.hen); st.dung = true; } }
+  function moDe() {
+    var cap = st.cap, so = st.ds[st.so].split('').map(Number);
+    KTC.tron(so);
+    st.la = so.map(function (v, i) { return { v: v, e: String(v), id: i }; });
+    st.vt = [0, 1, 2, 3]; st.chon = null; st.op = null; st.lichSu = []; st.buoc = []; st.daXong = false; st.idMoi = 4;
+    T.dat('de', (st.so + 1) + '/' + SO_DE); T.tien(st.so / SO_DE);
+    T.san.innerHTML = '<div class="t24"><div class="t24-dich">Mục tiêu <b>' + cap.dich + '</b></div>'
+      + '<div class="t24-la" id="t24La"></div>'
+      + '<div class="t24-pt" id="t24Pt">' + cap.pt.map(function (p) { return '<button type="button" data-op="' + p + '" aria-label="' + ({ '+': 'cộng', '−': 'trừ', '×': 'nhân', '÷': 'chia' })[p] + '">' + p + '</button>'; }).join('') + '</div>'
+      + '<div class="t24-ls" id="t24Ls"></div>'
+      + '<div class="t24-dk"><button type="button" class="ktc-nut" id="t24Hoan">↶ Hoàn tác</button>'
+      + '<button type="button" class="ktc-nut" id="t24Lai">↺ Làm lại</button>'
+      + '<button type="button" class="ktc-nut cam" id="t24GoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut" id="t24Bo">⏭ Bỏ qua</button></div></div>';
+    document.getElementById('t24La').addEventListener('click', function (e) {
+      var o = e.target.closest('.t24-o[data-id]'); if (!o || st.daXong) return;
+      chamLa(Number(o.getAttribute('data-id')));
+    });
+    document.getElementById('t24Pt').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-op]'); if (!b || st.daXong) return;
+      if (st.chon === null) { T.bao('Chọn một lá số trước nhé'); return; }
+      st.op = st.op === b.getAttribute('data-op') ? null : b.getAttribute('data-op'); T.am('cham'); boGoiY(); ve();
+    });
+    document.getElementById('t24Hoan').onclick = function () {
+      if (!st.lichSu.length || st.daXong) return;
+      var cu = st.lichSu.pop(); st.la = cu.la; st.vt = cu.vt; st.buoc.pop(); st.chon = null; st.op = null; T.am('cham'); boGoiY(); ve();
+    };
+    document.getElementById('t24Lai').onclick = function () {
+      if (!st.lichSu.length || st.daXong) return;
+      var dau = st.lichSu[0]; st.la = dau.la; st.vt = dau.vt; st.lichSu = []; st.buoc = []; st.chon = null; st.op = null; T.am('cham'); boGoiY(); ve();
+    };
+    document.getElementById('t24Bo').onclick = function () {
+      if (st.daXong) return;
+      /* Bỏ qua: cho xem một cách giải của đề rồi mới sang đề sau */
+      var dau = st.lichSu.length ? st.lichSu[0].la : st.la, lg = timLoiGiai(dau, st.cap.dich, st.cap.pt);
+      st.boQua++; st.daXong = true; st.chon = null; st.op = null; boGoiY(); ve();
+      document.getElementById('t24Ls').innerHTML = '<span>Một cách giải: <b>' + bieuThuc(dau, lg) + ' = ' + st.cap.dich + '</b></span>';
+      setTimeout(sangDe, 2600);
+    };
+    T.ganGoiY(document.getElementById('t24GoiY'), function () {
+      if (st.daXong) return false;
+      var lg = timLoiGiai(st.la, st.cap.dich, st.cap.pt);
+      if (!lg) { T.bao('Từ các lá hiện tại không ra được ' + st.cap.dich + '. Bấm Hoàn tác nhé!', 'sai', 2600); return false; }
+      var b = lg[0]; st.chon = null; st.op = null; ve(); boGoiY();
+      document.querySelector('.t24-o[data-id="' + b[0] + '"]').classList.add('goi-y');
+      document.querySelector('.t24-o[data-id="' + b[2] + '"]').classList.add('goi-y');
+      document.querySelector('#t24Pt [data-op="' + b[1] + '"]').classList.add('goi-y');
+      T.bao('Thử lấy ' + giaTri(b[0]) + ' ' + b[1] + ' ' + giaTri(b[2]), '', 2600);
+      return true;
+    });
+    ve();
+  }
+  function giaTri(id) { for (var i = 0; i < st.la.length; i++) if (st.la[i].id === id) return st.la[i].v; }
+  function boGoiY() { document.querySelectorAll('.t24 .goi-y').forEach(function (x) { x.classList.remove('goi-y'); }); }
+  function chamLa(id) {
+    boGoiY();
+    if (st.chon === null || (st.op === null && st.chon !== id)) { st.chon = id; T.am('cham'); return ve(); }
+    if (st.chon === id) { st.chon = null; st.op = null; T.am('cham'); return ve(); }
+    var A, B; st.la.forEach(function (l) { if (l.id === st.chon) A = l; if (l.id === id) B = l; });
+    var r = tinh(A.v, st.op, B.v);
+    if (r === null) {
+      T.am('sai'); T.rung(document.querySelector('.t24-o[data-id="' + id + '"]'));
+      T.bao(st.op === '−' ? A.v + ' nhỏ hơn ' + B.v + ', không trừ được' : A.v + ' không chia hết cho ' + B.v, 'sai');
+      st.op = null; return ve();
+    }
+    st.lichSu.push({ la: st.la.map(function (l) { return Object.assign({}, l); }), vt: st.vt.slice() });
+    var moi = { v: r, e: '(' + A.e + ' ' + st.op + ' ' + B.e + ')', id: st.idMoi++ };
+    st.buoc.push(A.v + ' ' + st.op + ' ' + B.v + ' = ' + r);
+    st.vt[st.vt.indexOf(A.id)] = null; st.vt[st.vt.indexOf(B.id)] = moi.id;
+    st.la = st.la.filter(function (l) { return l.id !== A.id && l.id !== B.id; }).concat([moi]);
+    st.chon = st.la.length > 1 ? moi.id : null; st.op = null; st.vuaGop = moi.id;
+    T.am('cham'); ve();
+    if (st.la.length === 1) {
+      if (r === st.cap.dich) giaiXong();
+      else { T.am('sai'); T.rung(document.getElementById('t24La')); T.bao('Ra ' + r + ', chưa bằng ' + st.cap.dich + '. Hoàn tác để thử cách khác!', 'sai', 2400); }
+    }
+  }
+  function ve() {
+    var html = st.vt.map(function (id) {
+      if (id === null) return '<div class="t24-o trong" aria-hidden="true"></div>';
+      var l = st.la.filter(function (x) { return x.id === id; })[0];
+      return '<button type="button" class="t24-o' + (st.chon === id ? ' chon' : '') + (st.vuaGop === id ? ' moi' : '') + (String(l.v).length > 2 ? ' dai' : '')
+        + '" data-id="' + id + '" aria-label="Lá số ' + l.v + '"><b>' + l.v + '</b>' + (l.e.length > 2 ? '<small>' + boNgoac(l.e) + '</small>' : '') + '</button>';
+    }).join('');
+    st.vuaGop = null;
+    document.getElementById('t24La').innerHTML = html;
+    document.querySelectorAll('#t24Pt button').forEach(function (b) { b.classList.toggle('chon', b.getAttribute('data-op') === st.op); });
+    document.getElementById('t24Ls').innerHTML = st.buoc.map(function (b) { return '<span>' + b + '</span>'; }).join('');
+  }
+  function giaiXong() {
+    st.daXong = true; st.giai++; T.dat('giai', String(st.giai));
+    var bt = boNgoac(st.la[0].e) + ' = ' + st.cap.dich;
+    document.getElementById('t24Ls').innerHTML = '<span style="background:rgba(34,197,94,.22);color:#bbf7d0;font-weight:800">✔ ' + bt + '</span>';
+    T.am('dung');
+    var o = document.querySelector('.t24-o:not(.trong)'); if (o) { var r = o.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 14); }
+    setTimeout(sangDe, 1300);
+  }
+  function sangDe() {
+    st.so++;
+    if (st.so >= SO_DE) return ketThuc();
+    moDe();
+  }
+  function ketThuc() {
+    dungGio(); T.tien(1);
+    var sao = st.giai >= 9 ? 3 : st.giai >= 6 ? 2 : st.giai >= 3 ? 1 : 0;
+    var kl = T.doc('kyLuc', {}), k = kl[st.ma], moi = '';
+    var tot = !k || st.giai > k.giai || (st.giai === k.giai && st.giai === SO_DE && st.giay < (k.giay || 1e9));
+    if (tot && st.giai > 0) { if (k) moi = 'Kỷ lục mới!'; kl[st.ma] = { giai: st.giai, giay: st.giai === SO_DE ? st.giay : 0 }; T.luu('kyLuc', kl); }
+    var ma = st.ma;
+    T.ketQua({
+      sao: sao, thang: sao > 0,
+      tieuDe: sao === 3 ? 'Siêu tính nhẩm!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố lên nào!',
+      dong: ['Giải đúng: <b>' + st.giai + '/' + SO_DE + '</b> đề' + (st.boQua ? ' · bỏ qua ' + st.boQua : ''), 'Thời gian: <b>' + dongHo(st.giay) + '</b>',
+        sao < 3 ? 'Giải từ 9 đề trở lên để được 3 sao.' : 'Tính nhẩm nhanh và chính xác!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(ma); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gấp hộp lập phương – Trò chơi hình trải cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Gấp hộp lập phương miễn phí: chọn hình trải gấp được thành hộp, tìm mặt đối diện và chọn khối đúng khi gấp. Rèn tư duy không gian, có giải thích.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Gấp hộp lập phương – Trò chơi hình trải cho bé | Góc Học Tập">
+<meta property="og:description" content="Hình trải nào gấp được thành hộp? Mặt nào đối diện mặt nào? Thử tài tưởng tượng không gian!">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.gh { width: min(100%, 560px); margin: 0 auto; text-align: center; }
+.gh-hoi { margin: 0 0 10px; font: 800 19px/1.35 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.gh-hoi b { color: #fde68a; }
+.gh-hinh { display: flex; justify-content: center; padding: 12px; border-radius: 18px; background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .22); }
+.gh-hinh svg { max-width: 100%; height: auto; overflow: visible; }
+.gh-chon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.gh-chon.mau { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gh-chon button { position: relative; min-height: 64px; padding: 10px 8px; border-radius: 16px; color: #0f172a; font: 800 15px/1.2 'Be Vietnam Pro', sans-serif;
+  background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 4px 0 #94a3b8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.gh-chon button svg { width: 100%; max-width: 170px; height: 110px; }
+.gh-chon button i { width: 34px; height: 34px; border-radius: 8px; display: block; box-shadow: inset 0 0 0 2px rgba(15, 23, 42, .3); }
+.gh-chon button em { position: absolute; top: 6px; left: 8px; font: 800 13px 'Baloo 2', sans-serif; font-style: normal; color: #64748b; }
+.gh-chon button.dung { background: #dcfce7; box-shadow: 0 0 0 3px #22c55e, 0 4px 0 #16a34a; }
+.gh-chon button.sai { background: #fee2e2; box-shadow: 0 0 0 3px #ef4444, 0 4px 0 #b91c1c; animation: ktcRung .38s; }
+.gh-chon button.mo { opacity: .25; pointer-events: none; }
+.gh-chon.khoa button { cursor: default; }
+.gh-tb { min-height: 46px; margin-top: 12px; padding: 9px 12px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.5; color: #e2e8f0;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .2); }
+.gh-tb b { color: #fde68a; } .gh-tb b.ok { color: #4ade80; } .gh-tb b.no { color: #fca5a5; }
+.gh-dk { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+@media (max-width: 520px) { .gh-hoi { font-size: 17px; } .gh-chon { gap: 8px; } .gh-chon button svg { height: 92px; } .gh-chon.mau button { min-height: 58px; font-size: 13px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/gap-hop-lap-phuong">
+  <meta property="og:url" content="https://gochoctap.vn/gap-hop-lap-phuong">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Gấp hộp lập phương", "description": "Chơi Gấp hộp lập phương miễn phí: chọn hình trải gấp được thành hộp, tìm mặt đối diện và chọn khối đúng khi gấp. Rèn tư duy không gian, có giải thích.", "url": "https://gochoctap.vn/gap-hop-lap-phuong", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Gấp hộp lập phương", "item": "https://gochoctap.vn/gap-hop-lap-phuong"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Gấp hộp lập phương">
+  <span class="game-seo-guide__badge">Không gian · 7–12 tuổi</span>
+  <h1>Gấp hộp lập phương – Hình trải và mặt đối diện của khối lập phương</h1>
+  <p><strong>Gấp hộp lập phương</strong> cho bé tưởng tượng việc gấp một tấm bìa gồm 6 ô vuông thành chiếc hộp. Bé chọn hình trải nào gấp được thành hình lập phương, tìm mặt nào nằm đối diện với một mặt cho trước, và ở cấp Khó, chọn chiếc hộp trông đúng như khi gấp xong. Dạng bài này gắn với bài học về hình khai triển của hình lập phương trong Toán lớp 5.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Mỗi lượt có 8 câu. Đọc câu hỏi rồi chạm vào đáp án (máy tính: phím 1–4).</li>
+    <li>Cấp Dễ: chọn hình trải gấp được và tìm mặt đối diện trên các hình trải dạng chữ thập. Cấp Vừa: có thêm câu chọn hình KHÔNG gấp được và đủ 11 kiểu hình trải. Cấp Khó: thêm câu chọn chiếc hộp đúng nhìn từ một góc.</li>
+    <li>Trả lời xong, trò chơi đánh dấu các cặp mặt đối diện bằng cùng một chữ, hoặc tô đỏ hai ô sẽ chồng lên nhau ở hình không gấp được.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Trên một hàng ô liền nhau, hai ô cách nhau đúng một ô sẽ là hai mặt đối diện.</li>
+    <li>Một hình trải có 4 ô vuông tạo thành hình vuông 2×2 thì không bao giờ gấp được hình lập phương.</li>
+    <li>Hai mặt đối diện không bao giờ nhìn thấy cùng lúc trên chiếc hộp.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng tưởng tượng không gian, xoay và gấp hình trong đầu, một kỹ năng quan trọng khi học hình học và thường gặp trong các đề toán tư duy.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Có bao nhiêu hình trải của hình lập phương?</strong> Có đúng 11 hình trải khác nhau (không tính các hình chỉ khác nhau do xoay hoặc lật). Trò chơi dùng đủ cả 11 hình này.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/gap-giay-duc-lo">Gấp giấy đục lỗ</a>
+    <a href="/dem-hinh">Đếm hình</a>
+    <a href="/xoay-hinh-doi-xung">Xoay và đối xứng</a>
+    <a href="/xep-hinh-truot">Xếp hình trượt</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+/* Phần tính toán của Gấp hộp lập phương (ghép vào game.js; chạy riêng bằng node để kiểm tra) */
+function chuanO(o) {   /* dời về góc (0,0), sắp xếp, trả về khoá chuỗi */
+  var mr = Infinity, mc = Infinity;
+  o.forEach(function (p) { mr = Math.min(mr, p[0]); mc = Math.min(mc, p[1]); });
+  var d = o.map(function (p) { return [p[0] - mr, p[1] - mc]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  return d;
+}
+function khoaO(o) { return chuanO(o).map(function (p) { return p[0] + ',' + p[1]; }).join(';'); }
+function bienThe(o) {   /* 8 phép quay, lật */
+  var kq = [], cur = o;
+  for (var k = 0; k < 4; k++) {
+    cur = cur.map(function (p) { return [p[1], -p[0]]; });
+    kq.push(chuanO(cur)); kq.push(chuanO(cur.map(function (p) { return [p[0], -p[1]]; })));
+  }
+  return kq;
+}
+function khoaTuDo(o) { return bienThe(o).map(function (x) { return x.map(function (p) { return p[0] + ',' + p[1]; }).join(';'); }).sort()[0]; }
+/* Liệt kê 35 hình 6 ô (hexomino tự do) */
+function tatCaSauO() {
+  var tang = [[[0, 0]]];
+  for (var n = 1; n < 6; n++) {
+    var moi = {}, ds = [];
+    tang.forEach(function (o) {
+      var co = {}; o.forEach(function (p) { co[p[0] + ',' + p[1]] = 1; });
+      o.forEach(function (p) {
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+          var q = [p[0] + d[0], p[1] + d[1]], k = q[0] + ',' + q[1];
+          if (co[k]) return;
+          var o2 = chuanO(o.concat([q])), kk = khoaTuDo(o2);
+          if (!moi[kk]) { moi[kk] = 1; ds.push(o2); }
+        });
+      });
+    });
+    tang = ds;
+  }
+  return tang;
+}
+/* Gấp: mỗi ô nhận pháp tuyến n và hai hướng u (cột +1), v (hàng +1) trong không gian. Hình trải gấp được khi 6 pháp tuyến khác nhau. */
+function am(a) { return [-a[0], -a[1], -a[2]]; }
+function gap(o) {
+  var khung = {}, k0 = o[0][0] + ',' + o[0][1], co = {};
+  o.forEach(function (p) { co[p[0] + ',' + p[1]] = 1; });
+  khung[k0] = { n: [0, 0, -1], u: [1, 0, 0], v: [0, 1, 0] };
+  var hang = [o[0]];
+  while (hang.length) {
+    var p = hang.shift(), f = khung[p[0] + ',' + p[1]];
+    [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (d) {
+      var q = [p[0] + d[0], p[1] + d[1]], k = q[0] + ',' + q[1];
+      if (!co[k] || khung[k]) return;
+      var g;
+      if (d[1] === 1) g = { n: f.u, u: am(f.n), v: f.v };
+      else if (d[1] === -1) g = { n: am(f.u), u: f.n, v: f.v };
+      else if (d[0] === 1) g = { n: f.v, u: f.u, v: am(f.n) };
+      else g = { n: am(f.v), u: f.u, v: f.n };
+      khung[k] = g; hang.push(q);
+    });
+  }
+  return o.map(function (p) { return khung[p[0] + ',' + p[1]].n.join(','); });
+}
+function gapDuoc(o) { var n = gap(o); return new Set(n).size === 6; }
+/* Hai ô chồng nhau khi gấp (cùng pháp tuyến) */
+function oChong(o) { var n = gap(o), kq = []; for (var i = 0; i < 6; i++) for (var j = i + 1; j < 6; j++) if (n[i] === n[j]) kq.push([i, j]); return kq; }
+function co2x2(o) { var co = {}; o.forEach(function (p) { co[p[0] + ',' + p[1]] = 1; }); return o.some(function (p) { return co[(p[0] + 1) + ',' + p[1]] && co[p[0] + ',' + (p[1] + 1)] && co[(p[0] + 1) + ',' + (p[1] + 1)]; }); }
+/* 24 phép quay của hình lập phương (ma trận 3×3 nguyên) */
+function nhan(A, B) { var C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) for (var k = 0; k < 3; k++) C[i][j] += A[i][k] * B[k][j]; return C; }
+function quay24() {
+  var X = [[1, 0, 0], [0, 0, -1], [0, 1, 0]], Y = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], ds = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]]], thay = {};
+  thay[JSON.stringify(ds[0])] = 1;
+  for (var i = 0; i < ds.length; i++) [X, Y].forEach(function (R) { var M = nhan(R, ds[i]), k = JSON.stringify(M); if (!thay[k]) { thay[k] = 1; ds.push(M); } });
+  return ds;
+}
+function apQuay(M, v) { return [M[0][0] * v[0] + M[0][1] * v[1] + M[0][2] * v[2], M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2], M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]]; }
+var QUAY = quay24();
+/* Khối nhìn thấy 3 mặt: trên (+z), trái (−y), phải (+x). mauTheoPhap: { 'x,y,z': màu } */
+var NHIN = [[0, 0, 1], [0, -1, 0], [1, 0, 0]];
+function cacGocNhin(mauTheoPhap) {
+  var ds = {};
+  QUAY.forEach(function (M) {
+    var bo = NHIN.map(function (v) {
+      /* mặt có pháp tuyến n sau khi quay thành v: n = M^-1 v = M^T v */
+      var n = [M[0][0] * v[0] + M[1][0] * v[1] + M[2][0] * v[2], M[0][1] * v[0] + M[1][1] * v[1] + M[2][1] * v[2], M[0][2] * v[0] + M[1][2] * v[1] + M[2][2] * v[2]];
+      return mauTheoPhap[n.join(',')];
+    });
+    ds[bo.join('|')] = bo;
+  });
+  return ds;
+}
+  /* ---------- Kho hình ---------- */
+  var SAU_O = tatCaSauO();
+  var HINH_TRAI = SAU_O.filter(gapDuoc);                                   /* 11 hình trải */
+  function dongDai(o) { var r = {}, c = {}; o.forEach(function (p) { r[p[0]] = (r[p[0]] || 0) + 1; c[p[1]] = (c[p[1]] || 0) + 1; }); return Math.max.apply(null, Object.keys(r).map(function (k) { return r[k]; }).concat(Object.keys(c).map(function (k) { return c[k]; }))); }
+  var TRAI_DE = HINH_TRAI.filter(function (o) { return dongDai(o) >= 4; });  /* 6 hình có hàng 4 ô (dạng chữ thập) */
+  var HONG = SAU_O.filter(function (o) { return !gapDuoc(o); });
+  var HONG_DE = HONG.filter(function (o) { return co2x2(o) || dongDai(o) >= 5; });
+  var HONG_KHO = HONG.filter(function (o) { return !co2x2(o) && dongDai(o) < 5; });
+  var MAU = [['#ef4444', 'đỏ'], ['#facc15', 'vàng'], ['#22c55e', 'xanh lá'], ['#3b82f6', 'xanh dương'], ['#a855f7', 'tím'], ['#f97316', 'cam']];
+  function chon(ds, r) { return ds[Math.floor(r() * ds.length)]; }
+  function tronR(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function xoayNgauNhien(o, r) { return chon(bienThe(o), r); }
+  /* Cặp mặt đối diện: chỉ số ô theo nhóm pháp tuyến ±x, ±y, ±z */
+  function capDoiDien(o) {
+    var n = gap(o), kq = [];
+    for (var i = 0; i < 6; i++) for (var j = i + 1; j < 6; j++) {
+      var a = n[i].split(',').map(Number), b = n[j].split(',').map(Number);
+      if (a[0] === -b[0] && a[1] === -b[1] && a[2] === -b[2]) kq.push([i, j]);
+    }
+    return kq;
+  }
+  /* ---------- Tạo câu hỏi ---------- */
+  function cauGapDuoc(r, kho) {
+    var dung = xoayNgauNhien(chon(HINH_TRAI, r), r), ds = [dung], khoa = [khoaTuDo(dung)];
+    var nguon = kho ? HONG_KHO : HONG_DE;
+    while (ds.length < 4) { var x = xoayNgauNhien(chon(nguon, r), r), k = khoaTuDo(x); if (khoa.indexOf(k) < 0) { khoa.push(k); ds.push(x); } }
+    ds = tronR(ds, r);
+    return { kieu: 'gap', hoi: 'Hình trải nào gấp được thành <b>hình lập phương</b>?', chon: ds, dung: ds.indexOf(dung) };
+  }
+  function cauKhongGap(r) {
+    var sai = xoayNgauNhien(chon(HONG_KHO, r), r), ds = [sai], khoa = [khoaTuDo(sai)];
+    while (ds.length < 4) { var x = xoayNgauNhien(chon(HINH_TRAI, r), r), k = khoaTuDo(x); if (khoa.indexOf(k) < 0) { khoa.push(k); ds.push(x); } }
+    ds = tronR(ds, r);
+    return { kieu: 'khong', hoi: 'Hình trải nào <b>KHÔNG</b> gấp được thành hình lập phương?', chon: ds, dung: ds.indexOf(sai) };
+  }
+  function toMau(o, r) { var m = tronR(MAU.slice(), r); return o.map(function (p, i) { return m[i]; }); }
+  function cauDoiDien(r, deDang) {
+    var o = xoayNgauNhien(chon(deDang ? TRAI_DE : HINH_TRAI, r), r), mau = toMau(o, r), cap = capDoiDien(o), hoi = Math.floor(r() * 6), dd = -1;
+    cap.forEach(function (c) { if (c[0] === hoi) dd = c[1]; if (c[1] === hoi) dd = c[0]; });
+    var khac = tronR([0, 1, 2, 3, 4, 5].filter(function (i) { return i !== hoi && i !== dd; }), r).slice(0, 3), ds = tronR(khac.concat([dd]), r);
+    return { kieu: 'doi', o: o, mau: mau, hoiO: hoi, hoi: 'Khi gấp thành hộp, mặt nào <b>đối diện</b> với mặt <b>màu ' + mau[hoi][1] + '</b>?', chon: ds, dung: ds.indexOf(dd), cap: cap };
+  }
+  function cauKhoi(r) {
+    var o = xoayNgauNhien(chon(HINH_TRAI, r), r), mau = toMau(o, r), n = gap(o), theoPhap = {};
+    n.forEach(function (k, i) { theoPhap[k] = i; });
+    var dung = cacGocNhin(theoPhap), dsDung = Object.keys(dung).map(function (k) { return dung[k]; });
+    var dap = chon(dsDung, r), ds = [dap], thay = [dap.join('|')], cap = capDoiDien(o);
+    function doiDien(i) { var x = -1; cap.forEach(function (c) { if (c[0] === i) x = c[1]; if (c[1] === i) x = c[0]; }); return x; }
+    var lan = 0;
+    while (ds.length < 4 && lan++ < 200) {
+      var g = chon(dsDung, r), x;
+      if (r() < .5) x = [g[0], g[2], g[1]];                        /* soi gương: đổi chỗ hai mặt bên */
+      else { var vt = Math.floor(r() * 3), khac = (vt + 1 + Math.floor(r() * 2)) % 3; x = g.slice(); x[vt] = doiDien(g[khac]); }   /* hai mặt đối diện cùng lộ ra */
+      var k = x.join('|');
+      if (dung[k] || thay.indexOf(k) >= 0 || new Set(x).size < 3) continue;
+      thay.push(k); ds.push(x);
+    }
+    ds = tronR(ds, r);
+    return { kieu: 'khoi', o: o, mau: mau, hoi: 'Gấp hình trải này được chiếc hộp nào?', chon: ds, dung: ds.indexOf(dap), cap: cap, doiDien: doiDien };
+  }
+  var KE_HOACH = {
+    de: ['gap', 'gap', 'gap', 'gap', 'doiDe', 'doiDe', 'doiDe', 'doiDe'],
+    vua: ['gapKho', 'gapKho', 'gapKho', 'khong', 'khong', 'doi', 'doi', 'doi'],
+    kho: ['khong', 'khong', 'doi', 'doi', 'doi', 'khoi', 'khoi', 'khoi']
+  };
+  function taoCau(loai, r) {
+    if (loai === 'gap') return cauGapDuoc(r, false);
+    if (loai === 'gapKho') return cauGapDuoc(r, true);
+    if (loai === 'khong') return cauKhongGap(r);
+    if (loai === 'doiDe') return cauDoiDien(r, true);
+    if (loai === 'doi') return cauDoiDien(r, false);
+    return cauKhoi(r);
+  }
+  /* ---------- Vẽ ---------- */
+  function veTrai(o, kich, opt) {
+    opt = opt || {};
+    var R = 0, C = 0; o.forEach(function (p) { R = Math.max(R, p[0] + 1); C = Math.max(C, p[1] + 1); });
+    var s = '<svg viewBox="-4 -4 ' + (C * kich + 8) + ' ' + (R * kich + 8) + '"' + (opt.to ? ' width="' + (C * kich + 8) + '" height="' + (R * kich + 8) + '"' : '') + ' aria-hidden="true">';
+    o.forEach(function (p, i) {
+      var x = p[1] * kich, y = p[0] * kich, fill = opt.mau ? opt.mau[i][0] : '#f8fafc', vien = opt.do && opt.do.indexOf(i) >= 0 ? '#dc2626' : '#334155';
+      s += '<rect x="' + x + '" y="' + y + '" width="' + kich + '" height="' + kich + '" fill="' + fill + '" stroke="' + vien + '" stroke-width="' + (opt.do && opt.do.indexOf(i) >= 0 ? 4 : 2) + '"/>';
+      if (opt.do && opt.do.indexOf(i) >= 0) s += '<path d="M' + (x + 6) + ' ' + (y + 6) + 'l' + (kich - 12) + ' ' + (kich - 12) + 'M' + (x + kich - 6) + ' ' + (y + 6) + 'l' + (12 - kich) + ' ' + (kich - 12) + '" stroke="#dc2626" stroke-width="3" opacity=".7"/>';
+      if (opt.vong === i) s += '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (kich - 8) + '" height="' + (kich - 8) + '" fill="none" stroke="#0f172a" stroke-width="4" stroke-dasharray="6 4"/>';
+      if (opt.nhan && opt.nhan[i]) s += '<text x="' + (x + kich / 2) + '" y="' + (y + kich / 2 + kich * .14) + '" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="' + (kich * .42) + '" fill="' + (opt.mau ? '#0f172a' : '#2563eb') + '" opacity=".85">' + opt.nhan[i] + '</text>';
+    });
+    return s + '</svg>';
+  }
+  /* Hộp nhìn nghiêng: mặt trên, mặt trái (−y), mặt phải (+x) */
+  function veKhoi(bo, mau) {
+    return '<svg viewBox="0 0 100 106" aria-hidden="true"><g stroke="#0f172a" stroke-width="2" stroke-linejoin="round">'
+      + '<path d="M50 6 L90 29 L50 52 L10 29Z" fill="' + mau[bo[0]][0] + '"/>'
+      + '<path d="M10 29 L50 52 L50 100 L10 77Z" fill="' + mau[bo[1]][0] + '"/><path d="M10 29 L50 52 L50 100 L10 77Z" fill="#000" opacity=".16"/>'
+      + '<path d="M50 52 L90 29 L90 77 L50 100Z" fill="' + mau[bo[2]][0] + '"/><path d="M50 52 L90 29 L90 77 L50 100Z" fill="#000" opacity=".06"/></g></svg>';
+  }
+  function nhanCap(cap) { var n = [], chu = ['A', 'B', 'C']; cap.forEach(function (c, k) { n[c[0]] = chu[k]; n[c[1]] = chu[k]; }); return n; }
+
+  var T = KTC.tao({
+    ma: 'gap-hop-lap-phuong', ten: 'Gấp hộp lập phương', bieu: '📦', mau: ['#f59e0b', '#8b5cf6'],
+    huongDan: {
+      mucTieu: 'Tưởng tượng gấp tấm bìa 6 ô vuông thành chiếc hộp: chọn hình gấp được, tìm mặt đối diện, chọn chiếc hộp đúng.',
+      cachChoi: 'Đọc câu hỏi rồi chạm vào đáp án (máy tính: phím 1–4). Trả lời xong, các cặp mặt đối diện được đánh cùng một chữ A, B, C; ở hình không gấp được, hai ô chồng lên nhau được tô đỏ.',
+      meo: 'Trên một hàng ô liền nhau, hai ô cách nhau một ô là hai mặt đối diện. Có khối 2×2 thì không gấp được. Hai mặt đối diện không bao giờ cùng hiện trên hộp.'
+    },
+    khiThoat: function () { }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var SO_CAU = 8, st = null;
+  function moBatDau() {
+    st = null; T.san.innerHTML = ''; T.tien(0);
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0');
+    T.batDau({
+      moTa: 'Gấp tấm bìa 6 ô vuông thành hình lập phương trong tưởng tượng. Mỗi lượt ' + SO_CAU + ' câu.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · hình chữ thập'], ['vua', 'Vừa · đủ 11 hình trải'], ['kho', 'Khó · chọn chiếc hộp']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất: đúng ' + k + '/' + SO_CAU + ' câu' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    var ds = tronR(KE_HOACH[cap].slice(), Math.random);
+    st = { cap: cap, ds: ds, i: -1, dung: 0, chuoi: 0, chuoiMax: 0, goiY: 0 };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    cauTiep();
+  }
+  var TEN_CAP = { de: 'Dễ', vua: 'Vừa', kho: 'Khó' };
+  function cauTiep() {
+    st.i++;
+    if (st.i >= SO_CAU) { ketThuc(); return; }
+    var q = taoCau(st.ds[st.i], Math.random); st.q = q; q.daTra = false;
+    T.dat('cau', (st.i + 1) + '/' + SO_CAU); T.tien(st.i / SO_CAU);
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    var hinh = '', chon = '', lop = '';
+    if (q.kieu === 'gap' || q.kieu === 'khong') chon = q.chon.map(function (o, i) { return '<button type="button" data-i="' + i + '" aria-label="Hình ' + (i + 1) + '"><em>' + (i + 1) + '</em>' + veTrai(o, 30) + '</button>'; }).join('');
+    else if (q.kieu === 'doi') {
+      hinh = '<div class="gh-hinh" id="ghHinh">' + veTrai(q.o, 46, { mau: q.mau, vong: q.hoiO, to: 1 }) + '</div>'; lop = ' mau';
+      chon = q.chon.map(function (k, i) { return '<button type="button" data-i="' + i + '" aria-label="Mặt màu ' + q.mau[k][1] + '"><i style="background:' + q.mau[k][0] + '"></i>' + q.mau[k][1] + '</button>'; }).join('');
+    } else {
+      hinh = '<div class="gh-hinh" id="ghHinh">' + veTrai(q.o, 40, { mau: q.mau, to: 1 }) + '</div>';
+      chon = q.chon.map(function (bo, i) { return '<button type="button" data-i="' + i + '" aria-label="Hộp ' + (i + 1) + '"><em>' + (i + 1) + '</em>' + veKhoi(bo, q.mau) + '</button>'; }).join('');
+    }
+    T.san.innerHTML = '<div class="gh"><p class="gh-hoi">' + q.hoi + '</p>' + hinh
+      + '<div class="gh-chon' + lop + '" id="ghChon">' + chon + '</div>'
+      + '<div class="gh-tb" id="ghTb" aria-live="polite">' + ({ gap: 'Hình gấp được phải có đủ 6 mặt, không có hai ô chồng lên nhau.', khong: 'Ba hình gấp được, chỉ một hình không gấp được.', doi: 'Mặt được hỏi có viền nét đứt.', khoi: 'Chiếc hộp được nhìn từ một góc: thấy mặt trên và hai mặt bên.' })[q.kieu] + '</div>'
+      + '<div class="gh-dk"><button type="button" class="ktc-nut cam" id="ghGoiY">💡 Gợi ý</button><button type="button" class="ktc-nut chinh" id="ghTiep" hidden>' + (st.i + 1 < SO_CAU ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('ghChon').onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) traLoi(Number(b.getAttribute('data-i'))); };
+    document.getElementById('ghTiep').onclick = cauTiep;
+    T.ganGoiY(document.getElementById('ghGoiY'), function () {
+      if (!st.q || st.q.daTra) return false;
+      var sai = [], q2 = st.q;
+      document.querySelectorAll('#ghChon button').forEach(function (b) { var k = Number(b.getAttribute('data-i')); if (k !== q2.dung && !b.classList.contains('mo')) sai.push(b); });
+      if (sai.length <= 1) return false;
+      sai[Math.floor(Math.random() * sai.length)].classList.add('mo'); st.goiY++;
+      return true;
+    });
+  }
+  function traLoi(i) {
+    var q = st && st.q; if (!q || q.daTra) return;
+    q.daTra = true;
+    var dung = i === q.dung, ds = document.getElementById('ghChon');
+    ds.classList.add('khoa');
+    ds.querySelectorAll('button').forEach(function (b) { var k = Number(b.getAttribute('data-i')); if (k === q.dung) b.classList.add('dung'); else if (k === i) b.classList.add('sai'); });
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); } else { st.chuoi = 0; T.am('sai'); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    var tb = (dung ? '<b class="ok">✔ Đúng rồi!</b> ' : '<b class="no">✘ Chưa đúng.</b> ');
+    if (q.kieu === 'gap' || q.kieu === 'khong') {
+      /* vẽ lại các lựa chọn: hình gấp được ghi cặp mặt đối diện, hình không gấp được tô đỏ hai ô chồng nhau */
+      ds.querySelectorAll('button').forEach(function (b) {
+        var k = Number(b.getAttribute('data-i')), o = q.chon[k], duoc = gapDuoc(o);
+        var chong = duoc ? null : oChong(o)[0];
+        b.innerHTML = '<em>' + (k + 1) + '</em>' + veTrai(o, 30, duoc ? { nhan: nhanCap(capDoiDien(o)) } : { do: chong });
+      });
+      tb += q.kieu === 'gap' ? 'Hình đúng gấp được: các ô cùng chữ A, B, C là cặp mặt đối diện. Ở các hình còn lại, hai ô tô đỏ sẽ chồng lên nhau.'
+        : 'Ở hình không gấp được, hai ô tô đỏ sẽ chồng lên nhau khi gấp. Các hình còn lại ghi cặp mặt đối diện A, B, C.';
+    } else if (q.kieu === 'doi') {
+      document.getElementById('ghHinh').innerHTML = veTrai(q.o, 46, { mau: q.mau, vong: q.hoiO, nhan: nhanCap(q.cap), to: 1 });
+      tb += 'Mặt màu <b>' + q.mau[q.hoiO][1] + '</b> đối diện mặt màu <b>' + q.mau[q.chon[q.dung]][1] + '</b> (cùng chữ trên hình). Mỗi cặp mặt đối diện được ghi cùng một chữ.';
+    } else {
+      document.getElementById('ghHinh').innerHTML = veTrai(q.o, 40, { mau: q.mau, nhan: nhanCap(q.cap), to: 1 });
+      var bo = q.chon[i], lyDo = '';
+      if (!dung) {
+        var coDoi = false;
+        for (var a = 0; a < 3; a++) for (var b2 = a + 1; b2 < 3; b2++) if (q.doiDien(bo[a]) === bo[b2]) coDoi = true;
+        lyDo = coDoi ? 'Hộp bé chọn có hai mặt đối diện (cùng chữ trên hình trải) cùng lộ ra, điều này không thể xảy ra.' : 'Hộp bé chọn có thứ tự các mặt bị đảo như soi gương, gấp thật sẽ không ra như vậy.';
+      }
+      tb += (dung ? 'Ba mặt nhìn thấy đều kề nhau và đúng thứ tự khi gấp.' : lyDo) + ' Các cặp mặt đối diện được ghi cùng chữ A, B, C.';
+    }
+    document.getElementById('ghTb').innerHTML = tb;
+    document.getElementById('ghGoiY').hidden = true;
+    var t = document.getElementById('ghTiep'); t.hidden = false; t.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || !st.q || st.q.daTra || e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('ktcPhu').hidden || !document.getElementById('ghChon')) return;
+    if (/^[1-4]$/.test(e.key)) { e.preventDefault(); traLoi(Number(e.key) - 1); }
+  });
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.dung >= 7 ? 3 : st.dung >= 5 ? 2 : st.dung >= 4 ? 1 : 0, cap = st.cap, kl = T.doc('kyLuc', {}), moi = '';
+    if (kl[cap] == null || st.dung > kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = st.dung; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Kiến trúc sư nhí!' : sao ? 'Hoàn thành!' : 'Thử lại nhé!',
+      dong: ['Cấp ' + TEN_CAP[cap] + ' · đúng <b>' + st.dung + '/' + SO_CAU + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>' + (st.goiY ? ' · ' + st.goiY + ' gợi ý' : ''),
+        sao < 3 ? 'Đúng từ 7 câu trở lên để được 3 sao.' : 'Tưởng tượng không gian rất giỏi!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

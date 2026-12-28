@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tìm từ khác loại – Trò chơi phân loại từ tiếng Việt | Góc Học Tập</title>
+<meta name="description" content="Chơi Tìm từ khác loại miễn phí: trong 4 từ, chọn từ không cùng nhóm, có giải thích. 3 cấp độ từ sự vật quen thuộc đến từ loại, từ đồng nghĩa, từ láy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tìm từ khác loại – Trò chơi phân loại từ tiếng Việt | Góc Học Tập">
+<meta property="og:description" content="Chọn từ không cùng nhóm với các từ còn lại, kèm lời giải thích sau mỗi câu. Rèn vốn từ và tư duy phân loại.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.tk { width: min(100%, 560px); margin: 0 auto; }
+.tk-hoi { margin: 4px 0 14px; text-align: center; font: 800 22px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.tk-hoi small { display: block; font: 600 13.5px/1.4 'Be Vietnam Pro', sans-serif; color: #94a3b8; }
+.tk-ds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tk-ds button { min-height: 84px; padding: 10px 12px; border-radius: 20px; font: 800 21px/1.25 'Be Vietnam Pro', sans-serif; color: #0f172a; text-align: center;
+  background: linear-gradient(180deg, #ffffff, #e2e8f0); box-shadow: 0 6px 0 #94a3b8, 0 10px 22px rgba(0, 0, 0, .3); transition: transform .1s, opacity .25s; }
+.tk-ds button:active { transform: translateY(3px); box-shadow: 0 3px 0 #94a3b8, 0 6px 14px rgba(0, 0, 0, .3); }
+.tk-ds button.dung { background: linear-gradient(180deg, #bbf7d0, #4ade80); box-shadow: 0 6px 0 #15803d, 0 0 24px rgba(74, 222, 128, .45); }
+.tk-ds button.sai { background: linear-gradient(180deg, #fecaca, #f87171); box-shadow: 0 6px 0 #b91c1c; }
+.tk-ds button.mo { opacity: .35; }
+.tk-ds button.loai { opacity: .18; text-decoration: line-through; pointer-events: none; }
+.tk-gt { margin-top: 16px; padding: 14px 16px; border-radius: 18px; font-size: 15.5px; line-height: 1.55; color: #e2e8f0;
+  background: rgba(15, 23, 42, .7); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.tk-gt b.x { color: #4ade80; }
+.tk-gt b.o { color: #fca5a5; }
+.tk-gt .tk-nhan { display: inline-block; margin-bottom: 4px; font-weight: 800; }
+.tk-dk { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+@media (max-width: 520px) { .tk-ds button { min-height: 76px; font-size: 18.5px; border-radius: 18px; } .tk-hoi { font-size: 20px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/tim-tu-khac-loai">
+  <meta property="og:url" content="https://gochoctap.vn/tim-tu-khac-loai">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tìm từ khác loại", "description": "Chơi Tìm từ khác loại miễn phí: trong 4 từ, chọn từ không cùng nhóm, có giải thích. 3 cấp độ từ sự vật quen thuộc đến từ loại, từ đồng nghĩa, từ láy.", "url": "https://gochoctap.vn/tim-tu-khac-loai", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tìm từ khác loại", "item": "https://gochoctap.vn/tim-tu-khac-loai"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tìm từ khác loại">
+  <span class="game-seo-guide__badge">Ngôn ngữ · Lớp 1–5</span>
+  <h1>Tìm từ khác loại – Trò chơi phân loại từ ngữ tiếng Việt</h1>
+  <p>Mỗi câu có 4 từ: 3 từ thuộc cùng một nhóm, 1 từ không cùng nhóm. Bé tìm và chạm vào <strong>từ khác loại</strong>. Sau mỗi câu, trò chơi giải thích vì sao từ đó khác loại để bé hiểu và nhớ lâu. Mỗi lượt có 10 câu với 3 cấp độ bám theo chương trình Tiếng Việt tiểu học.</p>
+  <h3>Các cấp độ</h3>
+  <ul>
+    <li><strong>Dễ (lớp 1–2):</strong> các nhóm sự vật quen thuộc như con vật, loại quả, đồ dùng học tập, phương tiện giao thông, màu sắc, nghề nghiệp.</li>
+    <li><strong>Vừa (lớp 3):</strong> phân biệt từ chỉ sự vật, từ chỉ hoạt động, từ chỉ đặc điểm; các loài chim, cá, côn trùng, thú; đơn vị đo; hình phẳng và khối.</li>
+    <li><strong>Khó (lớp 4–5):</strong> từ đồng nghĩa và trái nghĩa, từ láy và từ ghép, danh từ chung và danh từ riêng.</li>
+  </ul>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Đọc kỹ 4 từ, tìm điểm chung của 3 từ rồi chạm vào từ còn lại.</li>
+    <li>Đúng được 1 điểm và tăng chuỗi. Sai thì trò chơi chỉ ra đáp án đúng và lời giải thích.</li>
+    <li>Nút Gợi ý loại bớt một từ chắc chắn không phải đáp án.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Tự hỏi: “Ba từ này cùng là gì?” — cùng là con vật, cùng chỉ hoạt động, hay cùng có nghĩa giống nhau.</li>
+    <li>Với từ láy, để ý các tiếng có lặp lại âm đầu hoặc vần không (lấp lánh, chênh vênh).</li>
+    <li>Danh từ riêng là tên riêng của người, nơi chốn và luôn được viết hoa.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi mở rộng vốn từ, rèn tư duy phân loại và khái quát hoá, đồng thời ôn lại các kiến thức về từ loại, từ đồng nghĩa, từ láy trong chương trình Tiếng Việt tiểu học một cách nhẹ nhàng.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Câu hỏi có lặp lại không?</strong> Câu hỏi được ghép ngẫu nhiên từ kho từ ngữ theo nhóm nên mỗi lượt chơi là một bộ câu khác nhau.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/noi-tu">Nối từ</a>
+    <a href="/o-chu">Ô chữ</a>
+    <a href="/tim-tu">Tìm từ</a>
+    <a href="/ghep-chu">Ghép chữ</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Kho từ theo nhóm. ho: họ nhóm (câu hỏi lấy 3 từ của một nhóm và 1 từ của nhóm KHÁC cùng họ, khác "loai").
+     Từ trong cùng họ được chọn để không thuộc hai nhóm cùng lúc. nhom: câu giải thích cho 3 từ; le: cho từ khác loại. */
+  var NHOM = [
+    /* ---- Dễ: sự vật quen thuộc (chỉ ghép các nhóm khác "loai") ---- */
+    { cap: 'de', ho: 'sv', loai: 'dong-vat', nhom: 'đều là con vật', le: 'là con vật',
+      tu: ['con mèo', 'con chó', 'con gà', 'con vịt', 'con voi', 'con khỉ', 'con thỏ', 'con ngựa', 'con bò', 'con hổ', 'con cá', 'con lợn'] },
+    { cap: 'de', ho: 'sv', loai: 'thuc-vat', nhom: 'đều là loại quả', le: 'là một loại quả',
+      tu: ['quả cam', 'quả chuối', 'quả táo', 'quả xoài', 'quả nho', 'quả lê', 'quả ổi', 'quả dứa', 'quả bưởi', 'quả dưa hấu', 'quả mít', 'quả chôm chôm'] },
+    { cap: 'de', ho: 'sv', loai: 'thuc-vat', nhom: 'đều là loài hoa', le: 'là một loài hoa',
+      tu: ['hoa hồng', 'hoa cúc', 'hoa sen', 'hoa mai', 'hoa đào', 'hoa lan', 'hoa huệ', 'hoa hướng dương', 'hoa súng', 'hoa phượng'] },
+    { cap: 'de', ho: 'sv', loai: 'thuc-vat', nhom: 'đều là rau, củ', le: 'là rau, củ',
+      tu: ['rau muống', 'rau cải', 'bắp cải', 'su hào', 'cà rốt', 'củ cải', 'khoai lang', 'khoai tây', 'súp lơ', 'rau ngót'] },
+    { cap: 'de', ho: 'sv', loai: 'do-dung', nhom: 'đều là đồ dùng học tập', le: 'là đồ dùng học tập',
+      tu: ['bút chì', 'thước kẻ', 'cục tẩy', 'quyển vở', 'cặp sách', 'hộp bút', 'bút mực', 'bảng con', 'bút màu', 'sách giáo khoa'] },
+    { cap: 'de', ho: 'sv', loai: 'do-dung', nhom: 'đều là đồ dùng trong nhà', le: 'là đồ dùng trong nhà',
+      tu: ['cái bàn', 'cái ghế', 'cái giường', 'cái tủ', 'cái nồi', 'cái bát', 'cái chổi', 'cái cốc', 'cái đĩa', 'cái chăn'] },
+    { cap: 'de', ho: 'sv', loai: 'giao-thong', nhom: 'đều là phương tiện giao thông', le: 'là phương tiện giao thông',
+      tu: ['xe đạp', 'xe máy', 'ô tô', 'tàu hoả', 'máy bay', 'tàu thuỷ', 'xe buýt', 'ca nô', 'thuyền buồm', 'xích lô'] },
+    { cap: 'de', ho: 'sv', loai: 'mau', nhom: 'đều là màu sắc', le: 'là một màu sắc',
+      tu: ['màu đỏ', 'màu xanh', 'màu vàng', 'màu tím', 'màu hồng', 'màu trắng', 'màu đen', 'màu nâu', 'màu cam'] },
+    { cap: 'de', ho: 'sv', loai: 'co-the', nhom: 'đều là bộ phận cơ thể người', le: 'là bộ phận cơ thể người',
+      tu: ['đôi mắt', 'cái mũi', 'cái tai', 'cái miệng', 'bàn tay', 'bàn chân', 'mái tóc', 'cái cổ', 'đầu gối', 'khuôn mặt'] },
+    { cap: 'de', ho: 'sv', loai: 'nghe', nhom: 'đều là nghề nghiệp', le: 'là một nghề',
+      tu: ['bác sĩ', 'giáo viên', 'công nhân', 'nông dân', 'bộ đội', 'kỹ sư', 'phi công', 'đầu bếp', 'thợ may', 'y tá'] },
+
+    /* ---- Vừa ---- */
+    { cap: 'vua', ho: 'loai-vat', loai: 'chim', nhom: 'đều là loài chim', le: 'là loài chim',
+      tu: ['chim sẻ', 'chim én', 'bồ câu', 'con vẹt', 'con cò', 'con công', 'chim gõ kiến', 'con quạ', 'đại bàng', 'chim sáo'] },
+    { cap: 'vua', ho: 'loai-vat', loai: 'ca', nhom: 'đều là loài cá', le: 'là loài cá',
+      tu: ['cá chép', 'cá rô', 'cá vàng', 'cá trắm', 'cá thu', 'cá mập', 'cá ngừ', 'cá trê', 'cá quả', 'cá bống'] },
+    { cap: 'vua', ho: 'loai-vat', loai: 'con-trung', nhom: 'đều là côn trùng', le: 'là côn trùng',
+      tu: ['con ong', 'con bướm', 'con kiến', 'con muỗi', 'con ruồi', 'chuồn chuồn', 'châu chấu', 'con dế', 'bọ rùa', 'con ve sầu'] },
+    { cap: 'vua', ho: 'loai-vat', loai: 'thu', nhom: 'đều là loài thú', le: 'là loài thú',
+      tu: ['con hổ', 'con voi', 'con khỉ', 'con gấu', 'con ngựa', 'con trâu', 'con thỏ', 'con sóc', 'con hươu', 'con sư tử'] },
+    { cap: 'vua', ho: 'tu-loai', loai: 'su-vat', nhom: 'đều là từ chỉ sự vật', le: 'là từ chỉ sự vật',
+      tu: ['cái bàn', 'quyển vở', 'con mèo', 'bông hoa', 'ngôi nhà', 'dòng sông', 'ngọn núi', 'cô giáo', 'bầu trời', 'cây bàng'] },
+    { cap: 'vua', ho: 'tu-loai', loai: 'hoat-dong', nhom: 'đều là từ chỉ hoạt động', le: 'là từ chỉ hoạt động',
+      tu: ['chạy', 'nhảy', 'đọc', 'viết', 'hát', 'múa', 'bơi', 'leo trèo', 'nấu cơm', 'quét nhà', 'tưới cây', 'đá bóng'] },
+    { cap: 'vua', ho: 'tu-loai', loai: 'dac-diem', nhom: 'đều là từ chỉ đặc điểm', le: 'là từ chỉ đặc điểm',
+      tu: ['chăm chỉ', 'ngoan ngoãn', 'thông minh', 'hiền lành', 'xinh đẹp', 'nhỏ bé', 'đỏ thắm', 'xanh biếc', 'trắng tinh', 'nhanh nhẹn', 'cao lớn', 'dũng cảm'] },
+    { cap: 'vua', ho: 'don-vi', loai: 'do-dai', nhom: 'đều là đơn vị đo độ dài', le: 'là đơn vị đo độ dài',
+      tu: ['mét', 'ki-lô-mét', 'xăng-ti-mét', 'đề-xi-mét', 'mi-li-mét'] },
+    { cap: 'vua', ho: 'don-vi', loai: 'khoi-luong', nhom: 'đều là đơn vị đo khối lượng', le: 'là đơn vị đo khối lượng',
+      tu: ['ki-lô-gam', 'gam', 'tấn', 'tạ', 'yến'] },
+    { cap: 'vua', ho: 'don-vi', loai: 'thoi-gian', nhom: 'đều là đơn vị đo thời gian', le: 'là đơn vị đo thời gian',
+      tu: ['giờ', 'phút', 'giây', 'ngày', 'tuần lễ', 'thế kỷ'] },
+    { cap: 'vua', ho: 'don-vi', loai: 'dung-tich', nhom: 'đều là đơn vị đo dung tích', le: 'là đơn vị đo dung tích',
+      tu: ['lít', 'mi-li-lít'], chiLe: true },
+    { cap: 'vua', ho: 'hinh', loai: 'phang', nhom: 'đều là hình phẳng', le: 'là hình phẳng',
+      tu: ['hình vuông', 'hình tròn', 'hình tam giác', 'hình chữ nhật', 'hình thoi', 'hình bình hành'] },
+    { cap: 'vua', ho: 'hinh', loai: 'khoi', nhom: 'đều là hình khối', le: 'là hình khối',
+      tu: ['khối lập phương', 'khối hộp chữ nhật', 'khối cầu', 'khối trụ'] },
+
+    /* ---- Khó: đồng nghĩa – trái nghĩa (chỉ ghép đúng cặp trái nghĩa đã khai báo ở "cap2") ---- */
+    { cap: 'kho', ho: 'chăm', loai: 'a', nhom: 'đều có nghĩa là chăm làm', le: 'lại có nghĩa trái ngược: chăm làm',
+      tu: ['chăm chỉ', 'siêng năng', 'cần cù', 'chịu khó'] },
+    { cap: 'kho', ho: 'chăm', loai: 'b', nhom: 'đều có nghĩa là lười', le: 'lại có nghĩa trái ngược: lười',
+      tu: ['lười biếng', 'lười nhác', 'biếng nhác'] },
+    { cap: 'kho', ho: 'to', loai: 'a', nhom: 'đều có nghĩa là to', le: 'lại có nghĩa trái ngược: to',
+      tu: ['to lớn', 'khổng lồ', 'to tướng', 'kếch xù'] },
+    { cap: 'kho', ho: 'to', loai: 'b', nhom: 'đều có nghĩa là nhỏ', le: 'lại có nghĩa trái ngược: nhỏ',
+      tu: ['nhỏ bé', 'bé tí', 'tí hon', 'nhỏ xíu'] },
+    { cap: 'kho', ho: 'vui', loai: 'a', nhom: 'đều có nghĩa là vui', le: 'lại có nghĩa trái ngược: vui',
+      tu: ['vui vẻ', 'vui mừng', 'phấn khởi', 'hân hoan', 'mừng rỡ'] },
+    { cap: 'kho', ho: 'vui', loai: 'b', nhom: 'đều có nghĩa là buồn', le: 'lại có nghĩa trái ngược: buồn',
+      tu: ['buồn bã', 'buồn rầu', 'rầu rĩ', 'ủ rũ', 'âu sầu'] },
+    { cap: 'kho', ho: 'gan', loai: 'a', nhom: 'đều có nghĩa là không sợ nguy hiểm', le: 'lại có nghĩa trái ngược: không sợ nguy hiểm',
+      tu: ['dũng cảm', 'gan dạ', 'can đảm', 'anh dũng', 'quả cảm'] },
+    { cap: 'kho', ho: 'gan', loai: 'b', nhom: 'đều có nghĩa là sợ sệt, thiếu can đảm', le: 'lại có nghĩa trái ngược: sợ sệt, thiếu can đảm',
+      tu: ['hèn nhát', 'nhát gan', 'nhút nhát'] },
+    { cap: 'kho', ho: 'hien', loai: 'a', nhom: 'đều có nghĩa là hiền, tốt bụng', le: 'lại có nghĩa trái ngược: hiền, tốt bụng',
+      tu: ['hiền lành', 'hiền hậu', 'hiền từ', 'nhân hậu'] },
+    { cap: 'kho', ho: 'hien', loai: 'b', nhom: 'đều có nghĩa là ác', le: 'lại có nghĩa trái ngược: ác',
+      tu: ['độc ác', 'hung ác', 'tàn ác'] },
+    { cap: 'kho', ho: 'nhanh', loai: 'a', nhom: 'đều có nghĩa là nhanh', le: 'lại có nghĩa trái ngược: nhanh',
+      tu: ['nhanh nhẹn', 'nhanh chóng', 'mau lẹ', 'lanh lẹ'] },
+    { cap: 'kho', ho: 'nhanh', loai: 'b', nhom: 'đều có nghĩa là chậm', le: 'lại có nghĩa trái ngược: chậm',
+      tu: ['chậm chạp', 'lề mề', 'ì ạch'] },
+    { cap: 'kho', ho: 'dep', loai: 'a', nhom: 'đều có nghĩa là đẹp', le: 'lại có nghĩa trái ngược: đẹp',
+      tu: ['xinh đẹp', 'xinh xắn', 'đẹp đẽ', 'xinh tươi'] },
+    { cap: 'kho', ho: 'dep', loai: 'b', nhom: 'đều có nghĩa là xấu', le: 'lại có nghĩa trái ngược: xấu',
+      tu: ['xấu xí'], chiLe: true },
+    /* ---- Khó: từ láy – từ ghép; danh từ riêng – danh từ chung ---- */
+    { cap: 'kho', ho: 'cau-tao', loai: 'lay', nhom: 'đều là từ láy (các tiếng lặp lại âm đầu, vần hoặc cả tiếng)', le: 'là từ láy (các tiếng lặp lại âm đầu, vần hoặc cả tiếng)',
+      tu: ['lấp lánh', 'long lanh', 'rì rào', 'thì thầm', 'líu lo', 'gập ghềnh', 'chênh vênh', 'lom khom', 'khúc khích', 'róc rách', 'lung linh', 'bập bềnh', 'ríu rít', 'lao xao', 'xanh xanh', 'đo đỏ'] },
+    { cap: 'kho', ho: 'cau-tao', loai: 'ghep', nhom: 'đều là từ ghép (ghép các tiếng có nghĩa)', le: 'là từ ghép (ghép các tiếng có nghĩa)',
+      tu: ['bàn ghế', 'sách vở', 'quần áo', 'nhà cửa', 'cha mẹ', 'ông bà', 'anh em', 'học tập', 'xe đạp', 'hoa hồng', 'bánh mì', 'sân trường', 'máy bay', 'đường phố'] },
+    { cap: 'kho', ho: 'danh-tu', loai: 'rieng', nhom: 'đều là danh từ riêng (tên riêng, viết hoa)', le: 'là danh từ riêng (tên riêng, viết hoa)',
+      tu: ['Hà Nội', 'Việt Nam', 'Huế', 'Đà Lạt', 'Sa Pa', 'Hạ Long', 'Cần Thơ', 'Phú Quốc', 'Hồ Gươm', 'Đà Nẵng'] },
+    { cap: 'kho', ho: 'danh-tu', loai: 'chung', nhom: 'đều là danh từ chung (tên gọi chung, không viết hoa)', le: 'là danh từ chung (tên gọi chung, không viết hoa)',
+      tu: ['thành phố', 'đất nước', 'dòng sông', 'ngọn núi', 'hòn đảo', 'cái hồ', 'ngôi trường', 'cánh đồng', 'con đường', 'thủ đô'] }
+  ];
+  var CAP = { de: 'Dễ', vua: 'Vừa', kho: 'Khó' };
+  var SO_CAU = 10;
+  var T = KTC.tao({
+    ma: 'tim-tu-khac-loai', ten: 'Tìm từ khác loại', bieu: '🔎', mau: ['#38bdf8', '#0e7490'],
+    huongDan: {
+      mucTieu: 'Trong 4 từ, tìm 1 từ không cùng nhóm với 3 từ còn lại.',
+      cachChoi: 'Đọc 4 từ, nghĩ xem 3 từ nào có điểm chung rồi chạm vào từ còn lại. Sau mỗi câu có lời giải thích.',
+      meo: 'Hỏi: “Ba từ này cùng là gì?” — cùng là con vật, cùng chỉ hoạt động, hay cùng có nghĩa giống nhau. Gợi ý sẽ loại bớt một từ.'
+    }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+
+  function taoCau(cap, daDung) {
+    var ds = NHOM.filter(function (n) { return n.cap === cap; });
+    for (var lan = 0; lan < 200; lan++) {
+      var A = ds[Math.floor(Math.random() * ds.length)];
+      if (A.chiLe || A.tu.length < 3) continue;
+      var Bs = ds.filter(function (n) { return n.ho === A.ho && n.loai !== A.loai; });
+      if (cap === 'de') Bs = ds.filter(function (n) { return n.loai !== A.loai; });
+      if (!Bs.length) continue;
+      var B = Bs[Math.floor(Math.random() * Bs.length)];
+      var ba = KTC.tron(A.tu.slice()).slice(0, 3), le = B.tu[Math.floor(Math.random() * B.tu.length)];
+      var khoa = A.loai + A.ho + '|' + ba.slice().sort().join() + '|' + le;
+      if (daDung[khoa] || ba.indexOf(le) >= 0) continue;
+      daDung[khoa] = 1;
+      return { tu: KTC.tron(ba.concat([le])), le: le, A: A, B: B };
+    }
+  }
+  var st = null;
+  function moBatDau() {
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0);
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_CAU + ' câu. Trong 4 từ, tìm từ không cùng nhóm với các từ còn lại.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · lớp 1–2'], ['vua', 'Vừa · lớp 3'], ['kho', 'Khó · lớp 4–5']] }],
+      kyLuc: function (c) {
+        var k = T.doc('kyLuc', {})[c.cap];
+        return k ? '🏆 Tốt nhất cấp ' + CAP[c.cap] + ': ' + k + '/' + SO_CAU + ' câu đúng' : 'Chưa chơi cấp này';
+      },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    st = { cap: cap, so: 0, dung: 0, chuoi: 0, chuoiMax: 0, daDung: {} };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    moCau();
+  }
+  function moCau() {
+    var c = st.cau = taoCau(st.cap, st.daDung); st.daTra = false;
+    T.dat('cau', (st.so + 1) + '/' + SO_CAU); T.tien(st.so / SO_CAU);
+    T.san.innerHTML = '<div class="tk"><div class="tk-hoi">Từ nào khác loại?<small>Ba từ cùng một nhóm, một từ không cùng nhóm</small></div>'
+      + '<div class="tk-ds" id="tkDs">' + c.tu.map(function (t, i) { return '<button type="button" data-i="' + i + '">' + t + '</button>'; }).join('') + '</div>'
+      + '<div id="tkGt"></div>'
+      + '<div class="tk-dk"><button type="button" class="ktc-nut cam" id="tkGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="tkTiep" hidden>' + (st.so + 1 < SO_CAU ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('tkDs').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]'); if (!b || st.daTra) return;
+      tra(b);
+    });
+    document.getElementById('tkTiep').onclick = function () { st.so++; if (st.so >= SO_CAU) ketThuc(); else moCau(); };
+    T.ganGoiY(document.getElementById('tkGoiY'), function () {
+      if (st.daTra) return false;
+      var con = Array.prototype.filter.call(document.querySelectorAll('#tkDs button:not(.loai)'), function (b) { return b.textContent !== c.le; });
+      if (con.length <= 1) { T.bao('Chỉ còn hai từ, bé chọn nhé!'); return false; }
+      con[Math.floor(Math.random() * con.length)].classList.add('loai');
+      return true;
+    });
+  }
+  function tra(b) {
+    var c = st.cau, dung = b.textContent === c.le;
+    st.daTra = true;
+    document.querySelectorAll('#tkDs button').forEach(function (x) {
+      if (x.textContent === c.le) x.classList.add('dung'); else if (x !== b) x.classList.add('mo');
+    });
+    if (dung) {
+      st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung');
+      var r = b.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 10);
+    } else { b.classList.add('sai'); st.chuoi = 0; T.am('sai'); T.rung(b); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    var ba = c.tu.filter(function (t) { return t !== c.le; });
+    document.getElementById('tkGt').innerHTML = '<div class="tk-gt"><span class="tk-nhan" style="color:' + (dung ? '#4ade80' : '#fca5a5') + '">'
+      + (dung ? '✔ Chính xác!' : '✘ Chưa đúng, từ khác loại là “' + c.le + '”') + '</span><br>'
+      + '<b class="x">' + ba.join(', ') + '</b> ' + c.A.nhom + '; còn <b class="o">' + c.le + '</b> ' + c.B.le + '.</div>';
+    document.getElementById('tkGoiY').hidden = true;
+    var tiep = document.getElementById('tkTiep'); tiep.hidden = false; tiep.focus();
+  }
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.dung >= 9 ? 3 : st.dung >= 7 ? 2 : st.dung >= 5 ? 1 : 0;
+    var kl = T.doc('kyLuc', {}), k = kl[st.cap], moi = '';
+    if (st.dung > (k || 0)) { if (k) moi = 'Kỷ lục mới!'; kl[st.cap] = st.dung; T.luu('kyLuc', kl); }
+    var cap = st.cap;
+    T.ketQua({
+      sao: sao, thang: sao > 0,
+      tieuDe: sao === 3 ? 'Giỏi quá!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố gắng thêm nhé!',
+      dong: ['Đúng <b>' + st.dung + '/' + SO_CAU + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>',
+        sao < 3 ? 'Đúng từ 9 câu trở lên để được 3 sao.' : 'Vốn từ của bé thật phong phú!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

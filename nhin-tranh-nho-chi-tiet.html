@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nhìn tranh nhớ chi tiết – Trò chơi trí nhớ hình ảnh | Góc Học Tập</title>
+<meta name="description" content="Chơi Nhìn tranh nhớ chi tiết miễn phí: ngắm kệ đồ chơi vài giây, tranh che lại rồi trả lời có mấy quả bóng, cái diều màu gì, ngăn nào đựng gì. 3 cấp độ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Nhìn tranh nhớ chi tiết – Trò chơi trí nhớ hình ảnh | Góc Học Tập">
+<meta property="og:description" content="Ngắm kỹ kệ đồ chơi vài giây rồi trả lời: có mấy quả bóng, cái diều màu gì?">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.nt { width: min(100%, 600px); margin: 0 auto; text-align: center; }
+.nt-dau { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 10px; min-height: 32px; }
+.nt-dau b { font: 800 19px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; text-align: left; }
+.nt-gio { flex: none; min-width: 64px; padding: 6px 12px; border-radius: 999px; font: 800 17px/1 'Baloo 2', sans-serif; color: #0f172a; background: #fde68a; }
+.nt-khung { position: relative; width: min(100%, calc(var(--cot) * 150px + 20px)); margin: 0 auto; }
+.nt-ke { display: grid; grid-template-columns: repeat(var(--cot), minmax(0, 1fr)); gap: 10px 8px; padding: 10px; border-radius: 18px;
+  background: linear-gradient(180deg, #a86532, #7c4520); box-shadow: inset 0 0 0 3px #5c3115, 0 14px 30px rgba(0, 0, 0, .4); }
+.nt-o { aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; background: radial-gradient(circle at 50% 30%, #3f2412, #22120a 85%);
+  box-shadow: inset 0 5px 10px rgba(0, 0, 0, .6), 0 2px 0 rgba(255, 255, 255, .12); }
+.nt-o svg { width: 78%; height: 78%; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .45)); }
+.nt-o.nhac { outline: 3px solid #fbbf24; outline-offset: -3px; box-shadow: inset 0 0 22px rgba(251, 191, 36, .5); }
+.nt-man { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; align-content: center; gap: 6px; border-radius: 18px; color: #fff;
+  font: 800 17px/1.3 'Be Vietnam Pro', sans-serif; text-shadow: 0 2px 4px rgba(0, 0, 0, .4); transition: opacity .25s;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .25), transparent 22%), repeating-linear-gradient(90deg, #b91c1c 0 20px, #7f1d1d 20px 40px);
+  box-shadow: inset 0 0 0 3px #450a0a, 0 14px 30px rgba(0, 0, 0, .4); }
+.nt-man span { font-size: 46px; line-height: 1; }
+.nt-man.mo { opacity: 0; pointer-events: none; }
+.nt-hoi { margin: 14px 0 0; font: 800 20px/1.35 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.nt-chon { display: grid; grid-template-columns: repeat(var(--so, 4), minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.nt-chon button { min-height: 62px; padding: 6px; border-radius: 16px; color: #0f172a; font: 800 24px/1.1 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+  background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 4px 0 #94a3b8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.nt-chon button small { font: 700 13px/1.2 'Be Vietnam Pro', sans-serif; color: #334155; }
+.nt-chon button svg { width: 46px; height: 46px; }
+.nt-chon button i { width: 30px; height: 30px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 2px rgba(15, 23, 42, .35); }
+.nt-chon button.dung { background: #dcfce7; box-shadow: 0 0 0 3px #22c55e, 0 4px 0 #16a34a; }
+.nt-chon button.sai { background: #fee2e2; box-shadow: 0 0 0 3px #ef4444, 0 4px 0 #b91c1c; animation: ktcRung .38s; }
+.nt-chon.khoa button { cursor: default; }
+.nt-gt { margin-top: 12px; padding: 11px 14px; border-radius: 16px; font-size: 15px; line-height: 1.55; color: #e2e8f0; text-align: left;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.nt-gt div + div { margin-top: 5px; }
+.nt-gt b.ok { color: #4ade80; } .nt-gt b.no { color: #fca5a5; }
+.nt-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.nt-tien { display: flex; gap: 6px; flex: none; }
+.nt-tien i { width: 11px; height: 11px; border-radius: 50%; background: rgba(148, 163, 184, .35); }
+.nt-tien i.xong { background: #4ade80; } .nt-tien i.truot { background: #f87171; } .nt-tien i.nay { background: #fde68a; }
+@media (max-width: 520px) {
+  .nt-dau b { font-size: 16px; } .nt-hoi { font-size: 18px; }
+  .nt-ke { gap: 7px 5px; padding: 7px; }
+  .nt-chon { gap: 8px; } .nt-chon button { min-height: 56px; font-size: 22px; }
+  .nt-chon.rong { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nt-chon button svg { width: 40px; height: 40px; }
+}
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/nhin-tranh-nho-chi-tiet">
+  <meta property="og:url" content="https://gochoctap.vn/nhin-tranh-nho-chi-tiet">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Nhìn tranh nhớ chi tiết", "description": "Chơi Nhìn tranh nhớ chi tiết miễn phí: ngắm kệ đồ chơi vài giây, tranh che lại rồi trả lời có mấy quả bóng, cái diều màu gì, ngăn nào đựng gì. 3 cấp độ.", "url": "https://gochoctap.vn/nhin-tranh-nho-chi-tiet", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Nhìn tranh nhớ chi tiết", "item": "https://gochoctap.vn/nhin-tranh-nho-chi-tiet"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Nhìn tranh nhớ chi tiết">
+  <span class="game-seo-guide__badge">Trí nhớ · 5–11 tuổi</span>
+  <h1>Nhìn tranh nhớ chi tiết – Rèn trí nhớ hình ảnh và khả năng quan sát</h1>
+  <p><strong>Nhìn tranh nhớ chi tiết</strong> cho bé ngắm một kệ đồ chơi trong vài giây. Sau đó tranh được che lại và bé trả lời các câu hỏi về những gì vừa thấy: có mấy quả bóng, cái diều màu gì, ngăn ở hàng trên cùng đựng gì, ngay bên phải hộp quà là đồ vật nào. Trò chơi giống hoạt động “nhìn nhanh, nhớ lâu” ở lớp học nhưng có câu hỏi thay đổi mỗi lần chơi.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Mỗi lượt có 4 bức tranh. Đồng hồ đếm ngược cho biết còn bao nhiêu giây để ghi nhớ, nhớ xong có thể bấm <strong>Mình nhớ rồi</strong>.</li>
+    <li>Tranh che lại, trả lời lần lượt 3 câu (Dễ), 4 câu (Vừa) hoặc 5 câu (Khó) về số lượng, màu sắc và vị trí.</li>
+    <li>Trả lời xong, tranh mở lại để bé đối chiếu những chỗ nhớ nhầm.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Nhìn theo từng hàng từ trái sang phải và đọc thầm: “bóng đỏ, diều vàng, cá tím…”.</li>
+    <li>Đếm trước những đồ vật xuất hiện nhiều lần, vì câu hỏi “có mấy” rất hay gặp.</li>
+    <li>Gắn đồ vật với vị trí: “hàng trên có hai quả bóng”, nhớ theo cụm sẽ dễ hơn nhớ từng món.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn trí nhớ hình ảnh ngắn hạn, sự chú ý đến màu sắc, số lượng và vị trí, cùng vốn từ chỉ phương hướng như hàng trên, hàng dưới, bên trái, bên phải. Đây là những kỹ năng bé dùng khi đọc tranh, tả đồ vật và làm bài nhận biết hình trong môn Toán.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Trò này khác gì Tìm vật vừa biến mất?</strong> Tìm vật vừa biến mất chỉ hỏi món đồ nào đã mất. Ở đây bé phải nhớ nhiều chi tiết hơn của cả bức tranh: màu sắc, số lượng và vị trí từng đồ vật.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/vat-bien-mat">Tìm vật vừa biến mất</a>
+    <a href="/lat-the">Lật thẻ nhớ hình</a>
+    <a href="/vua-gap-chua">Vừa gặp chưa?</a>
+    <a href="/tim-diem-khac">Tìm điểm khác biệt</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* ---------- Đồ vật và màu ---------- */
+  var MAU = {
+    do: ['#dc2626', '#7f1d1d', 'đỏ'], cam: ['#fb923c', '#9a3412', 'cam'], vang: ['#facc15', '#a16207', 'vàng'],
+    la: ['#22c55e', '#14532d', 'xanh lá'], duong: ['#3b82f6', '#1e3a8a', 'xanh dương'], tim: ['#a855f7', '#581c87', 'tím']
+  };
+  var MAUS = Object.keys(MAU);
+  var TEN = { bong: ['quả', 'bóng'], sao: ['ngôi', 'sao'], hoa: ['bông', 'hoa'], ca: ['con', 'cá'], dieu: ['cái', 'diều'], coc: ['cái', 'cốc'], oto: ['chiếc', 'ô tô'], keo: ['viên', 'kẹo'], mu: ['cái', 'mũ'], qua: ['hộp', 'quà'] };
+  var LOAI = Object.keys(TEN);
+  var SAO_DIEM = (function () { var p = []; for (var k = 0; k < 10; k++) { var a = (-90 + k * 36) * Math.PI / 180, r = k % 2 ? 17 : 41; p.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (55 + r * Math.sin(a)).toFixed(1)); } return p.join(' '); })();
+  function nv(m, d, w) { return ' fill="' + m + '" stroke="' + d + '" stroke-width="' + (w || 4) + '" stroke-linejoin="round"'; }
+  var VE = {
+    bong: function (m, d) { return '<circle cx="50" cy="54" r="35"' + nv(m, d) + '/><path d="M18 45 Q50 64 82 45" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/><path d="M27 77 Q50 61 73 77" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><ellipse cx="37" cy="35" rx="8" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 37 35)"/>'; },
+    sao: function (m, d) { return '<polygon points="' + SAO_DIEM + '"' + nv(m, d) + '/><path d="M44 36 L49 26" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>'; },
+    hoa: function (m, d, k) {
+      var s = '<path d="M50 56 L50 96" stroke="#15803d" stroke-width="5" stroke-linecap="round"/><path d="M50 84 Q62 70 76 76 Q64 90 50 86 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>';
+      for (var i = 0; i < 5; i++) { var a = (-90 + i * 72) * Math.PI / 180; s += '<circle cx="' + (50 + 18 * Math.cos(a)).toFixed(1) + '" cy="' + (38 + 18 * Math.sin(a)).toFixed(1) + '" r="13.5"' + nv(m, d, 3) + '/>'; }
+      return s + '<circle cx="50" cy="38" r="9.5" fill="' + (k === 'vang' ? '#f97316' : '#fde047') + '" stroke="' + d + '" stroke-width="2.5"/>';
+    },
+    ca: function (m, d) { return '<path d="M70 55 L94 34 L89 55 L94 76 Z"' + nv(m, d) + '/><path d="M36 38 Q48 20 62 38 Z"' + nv(m, d, 3) + '/><ellipse cx="44" cy="55" rx="32" ry="22"' + nv(m, d) + '/><circle cx="28" cy="50" r="6.5" fill="#fff"/><circle cx="27" cy="50" r="3.2" fill="#0f172a"/><path d="M48 44 Q55 55 48 66" fill="none" stroke="' + d + '" stroke-width="3" stroke-linecap="round"/>'; },
+    dieu: function (m, d) { return '<path d="M50 78 Q38 86 50 92 Q60 97 52 100" fill="none" stroke="#e2e8f0" stroke-width="2.5"/><polygon points="50,5 82,38 50,79 18,38"' + nv(m, d) + '/><path d="M50 5 L50 79 M18 38 L82 38" stroke="' + d + '" stroke-width="3"/><path d="M45 85 l-8 -5 l0 10 Z M56 93 l8 -5 l0 10 Z" fill="' + m + '" stroke="' + d + '" stroke-width="1.5"/>'; },
+    coc: function (m, d) { return '<path d="M66 41 Q88 41 88 57 Q88 73 66 73" fill="none" stroke="' + d + '" stroke-width="7"/><path d="M22 29 L70 29 L66 85 Q66 89 62 89 L30 89 Q26 89 26 85 Z"' + nv(m, d) + '/><rect x="24.5" y="45" width="43.5" height="8" fill="#fff" opacity=".75"/><path d="M38 21 Q34 15 38 9 M50 21 Q46 15 50 9" stroke="#e2e8f0" stroke-width="3" fill="none" stroke-linecap="round"/>'; },
+    oto: function (m, d) { return '<path d="M7 71 L7 56 Q7 48 15 47 L28 46 L38 30 Q41 26 47 26 L66 26 Q72 26 75 31 L83 46 Q94 48 94 58 L94 71 Z"' + nv(m, d) + '/><path d="M41 44 L48 32 L58 32 L58 44 Z M63 44 L63 32 L71 32 L77 44 Z" fill="#dbeafe" stroke="' + d + '" stroke-width="2.5" stroke-linejoin="round"/><circle cx="28" cy="73" r="11" fill="#1f2937" stroke="#94a3b8" stroke-width="3"/><circle cx="74" cy="73" r="11" fill="#1f2937" stroke="#94a3b8" stroke-width="3"/><circle cx="28" cy="73" r="4" fill="#cbd5e1"/><circle cx="74" cy="73" r="4" fill="#cbd5e1"/>'; },
+    keo: function (m, d) { return '<path d="M30 55 L7 38 L12 55 L7 72 Z M70 55 L93 38 L88 55 L93 72 Z"' + nv(m, d, 3.5) + '/><ellipse cx="50" cy="55" rx="25" ry="20"' + nv(m, d) + '/><path d="M38 40 Q46 55 38 70 M54 36 Q62 55 54 74" fill="none" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/>'; },
+    mu: function (m, d) { return '<ellipse cx="50" cy="77" rx="41" ry="11"' + nv(m, d) + '/><path d="M28 77 L30 26 Q30 19 37 19 L63 19 Q70 19 70 26 L72 77 Z"' + nv(m, d) + '/><rect x="29.5" y="58" width="41" height="10" fill="' + d + '"/>'; },
+    qua: function (m, d, k) {
+      var r = k === 'vang' ? '#dc2626' : '#fde047';
+      return '<path d="M50 31 Q34 9 27 21 Q22 32 50 31 Q78 32 73 21 Q66 9 50 31 Z" fill="' + r + '" stroke="' + d + '" stroke-width="3"/><rect x="20" y="47" width="60" height="42" rx="3"' + nv(m, d) + '/><rect x="15" y="32" width="70" height="17" rx="3"' + nv(m, d) + '/><rect x="44" y="34" width="12" height="53" fill="' + r + '"/>';
+    }
+  };
+  function chon(ds) { return ds[Math.floor(Math.random() * ds.length)]; }
+  function hoaDau(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function tenL(l) { return TEN[l][0] + ' ' + TEN[l][1]; }
+  function tenVat(x) { return tenL(x.l) + ' ' + MAU[x.m][2]; }
+  function giong(a, b) { return a.l === b.l && a.m === b.m; }
+  function ve(x) { var c = MAU[x.m]; return '<svg viewBox="0 0 100 100" aria-hidden="true">' + VE[x.l](c[0], c[1], x.m) + '</svg>'; }
+
+  var CAP = {
+    de: { ten: 'Dễ', hang: 2, cot: 3, giay: 8, cau: 3, dem: [2, 2, 1, 1], kieu: ['dem', 'vitri', 'mau', 'co', 'thieu'] },
+    vua: { ten: 'Vừa', hang: 3, cot: 3, giay: 10, cau: 4, dem: [3, 2, 2, 1, 1], kieu: ['dem', 'vitri', 'mau', 'co', 'thieu', 'demmau'] },
+    kho: { ten: 'Khó', hang: 3, cot: 4, giay: 12, cau: 5, dem: [3, 3, 2, 2, 1, 1], kieu: ['dem', 'vitri', 'mau', 'co', 'thieu', 'demmau', 'canh'] }
+  };
+  var SO_TRANH = 4;
+  /* Kệ: các loại khác nhau; cùng một loại thì mỗi chiếc một màu để bé phải đếm theo hình chứ không theo màu */
+  function taoTranh(C) {
+    var loai = KTC.tron(LOAI.slice()).slice(0, C.dem.length), o = [];
+    C.dem.forEach(function (n, i) { KTC.tron(MAUS.slice()).slice(0, n).forEach(function (m) { o.push({ l: loai[i], m: m }); }); });
+    return KTC.tron(o);
+  }
+  function tenHang(C, r) { return C.hang === 2 ? (r ? 'hàng dưới' : 'hàng trên') : ['hàng trên cùng', 'hàng giữa', 'hàng dưới cùng'][r]; }
+  function viTri(C, i) { return hoaDau(tenHang(C, Math.floor(i / C.cot))) + ', ngăn thứ ' + (i % C.cot + 1) + ' từ trái sang'; }
+  function soLuaChon(a) { var bd = Math.max(1, a - Math.floor(Math.random() * 4)), r = []; for (var k = 0; k < 4; k++) r.push(bd + k); return r; }
+  function taoCau(C, o) {
+    var dem = {}, demM = {}, daDung = {};
+    o.forEach(function (x) { dem[x.l] = (dem[x.l] || 0) + 1; demM[x.m] = (demM[x.m] || 0) + 1; });
+    var co = Object.keys(dem), vang = LOAI.filter(function (l) { return !dem[l]; });
+    function oCua(f) { var r = []; o.forEach(function (x, i) { if (f(x)) r.push(i); }); return r; }
+    function boVat(dung, them) {
+      var ds = [dung];
+      them.forEach(function (x) { if (ds.length < 4 && x && !ds.some(function (y) { return giong(x, y); })) ds.push(x); });
+      while (ds.length < 4) { var x = { l: chon(LOAI), m: chon(MAUS) }; if (!ds.some(function (y) { return giong(x, y); })) ds.push(x); }
+      ds = KTC.tron(ds);
+      return { chon: ds.map(function (x) { return { kieu: 'vat', x: x }; }), dung: ds.indexOf(dung) };
+    }
+    function cauSo(hoi, a, lq, kt) { var so = soLuaChon(a); return { hoi: hoi, chon: so.map(function (s) { return { kieu: 'so', s: s }; }), dung: so.indexOf(a), lq: lq, tl: String(a), kt: kt }; }
+    var TAO = {
+      dem: function () {
+        var ds = co.filter(function (l) { return !daDung[l]; }); if (!ds.length) return null;
+        var l = chon(ds); daDung[l] = 1;
+        return cauSo('Có mấy ' + tenL(l) + ' trên kệ?', dem[l], oCua(function (x) { return x.l === l; }), { l: l });
+      },
+      mau: function () {
+        var ds = co.filter(function (l) { return dem[l] === 1 && !daDung[l]; }); if (!ds.length) return null;
+        var l = chon(ds); daDung[l] = 1;
+        var i = oCua(function (x) { return x.l === l; })[0], m = o[i].m;
+        var khac = KTC.tron(MAUS.filter(function (k) { return k !== m; })).sort(function (a, b) { return (demM[b] ? 1 : 0) - (demM[a] ? 1 : 0); });
+        var ms = KTC.tron([m].concat(khac.slice(0, 3)));
+        return { hoi: hoaDau(tenL(l)) + ' màu gì?', chon: ms.map(function (k) { return { kieu: 'mau', m: k }; }), dung: ms.indexOf(m), lq: [i], tl: MAU[m][2], kt: { l: l } };
+      },
+      vitri: function () {
+        var i = Math.floor(Math.random() * o.length), r = Math.floor(i / C.cot), c = i % C.cot, ke = [];
+        if (c > 0) ke.push(o[i - 1]); if (c < C.cot - 1) ke.push(o[i + 1]);
+        if (r > 0) ke.push(o[i - C.cot]); if (r < C.hang - 1) ke.push(o[i + C.cot]);
+        var cungLoai = { l: o[i].l, m: chon(MAUS.filter(function (k) { return k !== o[i].m; })) };
+        var b = boVat(o[i], KTC.tron(ke).slice(0, 2).concat([cungLoai], KTC.tron(o.slice())));
+        return { hoi: viTri(C, i) + ' đựng gì?', chon: b.chon, dung: b.dung, lq: [i], tl: tenVat(o[i]), kt: { i: i } };
+      },
+      co: function () {
+        var c = Math.random() < .5, hoi, lq, x = null, l;
+        if (C.hang === 2) {
+          l = c ? chon(co) : chon(vang); hoi = 'Trên kệ có ' + tenL(l) + ' không?'; lq = oCua(function (y) { return y.l === l; });
+        } else if (c) {
+          x = chon(o); hoi = 'Trên kệ có ' + tenVat(x) + ' không?'; lq = oCua(function (y) { return giong(x, y); });
+        } else {
+          l = chon(co);
+          var mm = MAUS.filter(function (k) { return !o.some(function (y) { return y.l === l && y.m === k; }); });
+          x = { l: l, m: chon(mm) }; hoi = 'Trên kệ có ' + tenVat(x) + ' không?'; lq = oCua(function (y) { return y.l === l; });
+        }
+        return { hoi: hoi, chon: [{ kieu: 'chu', t: 'Có' }, { kieu: 'chu', t: 'Không' }], dung: c ? 0 : 1, lq: lq, tl: c ? 'Có' : 'Không', kt: { x: x, l: l, c: c } };
+      },
+      thieu: function () {
+        if (!vang.length || co.length < 3) return null;
+        var l = chon(vang), ds = KTC.tron(KTC.tron(co.slice()).slice(0, 3).concat([l]));
+        return {
+          hoi: 'Đồ vật nào KHÔNG có trên kệ?', dung: ds.indexOf(l), lq: [], tl: tenL(l), kt: { l: l },
+          chon: ds.map(function (k) { var y = o.filter(function (z) { return z.l === k; })[0]; return { kieu: 'loai', x: y || { l: k, m: chon(MAUS) } }; })
+        };
+      },
+      demmau: function () {
+        var ds = MAUS.filter(function (k) { return demM[k] >= 2; }); if (!ds.length) ds = MAUS.filter(function (k) { return demM[k]; });
+        var m = chon(ds);
+        return cauSo('Có mấy đồ vật màu ' + MAU[m][2] + '?', demM[m], oCua(function (x) { return x.m === m; }), { m: m });
+      },
+      canh: function () {
+        var ds = []; o.forEach(function (x, i) { if (dem[x.l] === 1 && i % C.cot < C.cot - 1 && !daDung[x.l]) ds.push(i); });
+        if (!ds.length) return null;
+        var i = chon(ds), j = i + 1, ke = []; daDung[o[i].l] = 1;
+        if (i % C.cot > 0) ke.push(o[i - 1]);
+        if (j - C.cot >= 0) ke.push(o[j - C.cot]); if (j + C.cot < o.length) ke.push(o[j + C.cot]);
+        var b = boVat(o[j], KTC.tron(ke).concat(KTC.tron(o.filter(function (y, k) { return k !== i; }))));
+        return { hoi: 'Ngay bên phải ' + tenL(o[i].l) + ' là đồ vật gì?', chon: b.chon, dung: b.dung, lq: [i, j], tl: tenVat(o[j]), kt: { i: i } };
+      }
+    };
+    var kq = [];
+    ['dem', 'vitri'].concat(KTC.tron(C.kieu.slice(2))).forEach(function (k) { if (kq.length < C.cau) { var q = TAO[k](); if (q) { q.kieu = k; kq.push(q); } } });
+    return KTC.tron(kq);
+  }
+
+  var T = KTC.tao({
+    ma: 'nhin-tranh-nho-chi-tiet', ten: 'Nhìn tranh nhớ', bieu: '🧸', mau: ['#f472b6', '#f59e0b'],
+    huongDan: {
+      mucTieu: 'Ngắm kệ đồ chơi trong vài giây, nhớ thật nhiều chi tiết rồi trả lời đúng các câu hỏi khi tranh đã che lại.',
+      cachChoi: 'Đồng hồ đếm ngược thời gian ngắm tranh, nhớ xong có thể bấm <b>Mình nhớ rồi</b>. Tranh che lại thì chọn đáp án cho từng câu (máy tính: phím 1–4). Hết câu hỏi, tranh mở lại để bé đối chiếu những chỗ nhớ nhầm.',
+      meo: 'Nhìn lần lượt từng hàng từ trái sang phải, đọc thầm tên và màu từng đồ vật; đếm trước những thứ xuất hiện nhiều lần.'
+    },
+    khiThoat: function () { dungLai(); }
+  });
+  T.datSo([['tranh', 'Tranh', '–'], ['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['sai', 'Sai', '0']]);
+  var st = null, hen = 0;
+  function dungLai() { clearTimeout(hen); hen = 0; if (st) st.pha = 'dung'; }
+  function moBatDau() {
+    dungLai(); st = null;
+    T.dat('tranh', '–'); T.dat('cau', '–'); T.dat('dung', '0'); T.dat('sai', '0'); T.tien(0);
+    T.san.innerHTML = '';
+    T.batDau({
+      moTa: 'Ngắm kệ đồ chơi vài giây rồi trả lời các câu hỏi về <b>số lượng, màu sắc và vị trí</b> khi tranh đã che. Mỗi lượt 4 bức tranh.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 6 ngăn · 3 câu'], ['vua', 'Vừa · 9 ngăn · 4 câu'], ['kho', 'Khó · 12 ngăn · 5 câu']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k != null ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': đúng ' + k + '%' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  /* Kệ đồ chơi; che = nội dung tấm màn (nếu có) */
+  function keHtml(o, nhac, che) {
+    return '<div class="nt-khung" style="--cot:' + st.C.cot + '"><div class="nt-ke"' + (che ? ' aria-hidden="true"' : '') + '>' + o.map(function (x, i) { return '<div class="nt-o' + (nhac && nhac[i] ? ' nhac' : '') + '" role="img" aria-label="' + tenVat(x) + '">' + ve(x) + '</div>'; }).join('') + '</div>'
+      + (che ? '<div class="nt-man" id="ntMan">' + che + '</div>' : '') + '</div>';
+  }
+  function batDauLuot(cap) {
+    dungLai();
+    var C = CAP[cap], bo = [];
+    for (var k = 0; k < SO_TRANH; k++) { var o = taoTranh(C); bo.push({ o: o, cau: taoCau(C, o) }); }
+    st = { cap: cap, C: C, bo: bo, k: 0, dung: 0, sai: 0, xong: 0, tong: bo.reduce(function (s, b) { return s + b.cau.length; }, 0), pha: 'cho' };
+    T.dat('dung', '0'); T.dat('sai', '0'); T.dat('tranh', '1/' + SO_TRANH); T.dat('cau', '–'); T.tien(0);
+    T.san.innerHTML = '<div class="nt"><div class="nt-dau"><b>Tranh 1/' + SO_TRANH + ' · Chuẩn bị</b></div>' + keHtml(bo[0].o, null, '<span>👀</span>Sắp mở tranh…') + '</div>';
+    T.dem(function () { if (st && st.bo === bo) xemTranh(0); });
+  }
+  function xemTranh(k) {
+    st.k = k; st.pha = 'xem'; st.t = st.C.giay * 1000;
+    T.dat('tranh', (k + 1) + '/' + SO_TRANH); T.dat('cau', '–');
+    T.san.innerHTML = '<div class="nt"><div class="nt-dau"><b>Tranh ' + (k + 1) + '/' + SO_TRANH + ' · Ghi nhớ kệ đồ chơi</b><span class="nt-gio" id="ntGio">⏱ ' + st.C.giay + '</span></div>'
+      + keHtml(st.bo[k].o) + '<div class="nt-dk"><button type="button" class="ktc-nut xanh" id="ntNho">✅ Mình nhớ rồi</button></div></div>';
+    document.getElementById('ntNho').onclick = cheTranh;
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    st.truoc = performance.now(); vongLap();
+  }
+  /* Đếm ngược thời gian ngắm, dừng khi mở Luật chơi hoặc rời tab */
+  function vongLap() {
+    clearTimeout(hen);
+    if (!st || st.pha !== 'xem') return;
+    var nay = performance.now(), dt = Math.min(150, nay - st.truoc); st.truoc = nay;
+    if (!T.dangXemHd() && !document.hidden) st.t -= dt;
+    var g = document.getElementById('ntGio'); if (g) g.textContent = '⏱ ' + Math.max(0, Math.ceil(st.t / 1000));
+    if (st.t <= 0) { cheTranh(); return; }
+    hen = setTimeout(vongLap, 100);
+  }
+  function cheTranh() { if (!st || st.pha !== 'xem') return; clearTimeout(hen); st.pha = 'hoi'; st.qi = 0; hoiCau(); }
+  function tienHtml(b) {
+    return '<span class="nt-tien" aria-hidden="true">' + b.cau.map(function (q, i) { return '<i class="' + (q.dung_ === true ? 'xong' : q.dung_ === false ? 'truot' : i === st.qi && st.pha === 'hoi' ? 'nay' : '') + '"></i>'; }).join('') + '</span>';
+  }
+  function nutHtml(c) {
+    if (c.kieu === 'so') return String(c.s);
+    if (c.kieu === 'chu') return c.t;
+    if (c.kieu === 'mau') return '<i style="background:' + MAU[c.m][0] + '"></i><small>' + MAU[c.m][2] + '</small>';
+    if (c.kieu === 'loai') return ve(c.x) + '<small>' + tenL(c.x.l) + '</small>';
+    return ve(c.x) + '<small>' + tenVat(c.x) + '</small>';
+  }
+  function chuChon(c) { return c.kieu === 'so' ? String(c.s) : c.kieu === 'chu' ? c.t : c.kieu === 'mau' ? MAU[c.m][2] : c.kieu === 'loai' ? tenL(c.x.l) : tenVat(c.x); }
+  function hoiCau() {
+    var b = st.bo[st.k], q = b.cau[st.qi];
+    st.daTl = false; st.nhin = false;
+    T.dat('cau', (st.qi + 1) + '/' + b.cau.length);
+    var rong = q.chon[0].kieu === 'vat' || q.chon[0].kieu === 'loai' || q.chon[0].kieu === 'mau';
+    T.san.innerHTML = '<div class="nt"><div class="nt-dau"><b>Tranh ' + (st.k + 1) + '/' + SO_TRANH + ' · Câu ' + (st.qi + 1) + '/' + b.cau.length + '</b>' + tienHtml(b) + '</div>'
+      + keHtml(b.o, null, '<span>🙈</span>Tranh đã được che')
+      + '<p class="nt-hoi" id="ntHoi">' + q.hoi + '</p>'
+      + '<div class="nt-chon' + (rong ? ' rong' : '') + '" id="ntChon" style="--so:' + q.chon.length + '">' + q.chon.map(function (c, i) { return '<button type="button" data-i="' + i + '" aria-label="' + chuChon(c) + '">' + nutHtml(c) + '</button>'; }).join('') + '</div>'
+      + '<div class="nt-dk"><button type="button" class="ktc-nut" id="ntGoiY">👀 Xem lại 2 giây</button></div></div>';
+    document.getElementById('ntChon').onclick = function (e) { var n = e.target.closest('button[data-i]'); if (n) traLoi(Number(n.getAttribute('data-i'))); };
+    T.ganGoiY(document.getElementById('ntGoiY'), function () {
+      if (!st || st.pha !== 'hoi' || st.daTl || st.nhin) return false;
+      var man = document.getElementById('ntMan'); st.nhin = true; man.classList.add('mo');
+      setTimeout(function () { man.classList.remove('mo'); if (st) st.nhin = false; }, 2000);
+    });
+  }
+  function traLoi(i) {
+    if (!st || st.pha !== 'hoi' || st.daTl || T.dangXemHd()) return;
+    st.daTl = true;
+    var b = st.bo[st.k], q = b.cau[st.qi], dungRoi = i === q.dung, ds = document.getElementById('ntChon');
+    q.chon_ = i; q.dung_ = dungRoi; ds.classList.add('khoa');
+    ds.querySelectorAll('button').forEach(function (n, j) { if (j === q.dung) n.classList.add('dung'); else if (j === i) n.classList.add('sai'); });
+    if (dungRoi) { st.dung++; T.dat('dung', String(st.dung)); T.am('dung'); } else { st.sai++; T.dat('sai', String(st.sai)); T.am('sai'); }
+    st.xong++; T.tien(st.xong / st.tong);
+    var tien = document.querySelector('.nt-tien'); if (tien) tien.outerHTML = tienHtml(b);
+    hen = setTimeout(function () { if (!st || st.pha !== 'hoi') return; st.qi++; if (st.qi < b.cau.length) hoiCau(); else xemLai(); }, dungRoi ? 900 : 1600);
+  }
+  function xemLai() {
+    st.pha = 'lai';
+    var b = st.bo[st.k], nhac = {}, cuoi = st.k === SO_TRANH - 1, d = 0;
+    b.cau.forEach(function (q) { if (q.dung_) d++; else q.lq.forEach(function (i) { nhac[i] = 1; }); });
+    T.san.innerHTML = '<div class="nt"><div class="nt-dau"><b>Tranh ' + (st.k + 1) + '/' + SO_TRANH + ' · Đúng ' + d + '/' + b.cau.length + ' câu</b>' + tienHtml(b) + '</div>'
+      + keHtml(b.o, nhac)
+      + '<div class="nt-gt">' + b.cau.map(function (q) {
+        return q.dung_ ? '<div><b class="ok">✔</b> ' + q.hoi + ' → <b>' + q.tl + '</b></div>'
+          : '<div><b class="no">✘</b> ' + q.hoi + ' → đúng là <b>' + q.tl + '</b> (bé chọn ' + chuChon(q.chon[q.chon_]) + ')</div>';
+      }).join('') + (d < b.cau.length ? '<div style="color:#fde68a">Các ngăn viền vàng là chỗ bé nhớ nhầm.</div>' : '') + '</div>'
+      + '<div class="nt-dk"><button type="button" class="ktc-nut xanh" id="ntTiep">' + (cuoi ? '🏁 Xem kết quả' : 'Tranh tiếp theo ▶') + '</button></div></div>';
+    var n = document.getElementById('ntTiep'); n.onclick = function () { if (cuoi) ketThuc(); else xemTranh(st.k + 1); }; n.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!st || st.pha !== 'hoi' || e.ctrlKey || e.metaKey || e.altKey || !document.getElementById('ktcPhu').hidden) return;
+    if (/^[1-4]$/.test(e.key)) { var i = Number(e.key) - 1; if (i < st.bo[st.k].cau[st.qi].chon.length) { e.preventDefault(); traLoi(i); } }
+  });
+  function ketThuc() {
+    dungLai(); T.tien(1);
+    var pt = Math.round(st.dung / st.tong * 100), sao = pt >= 90 ? 3 : pt >= 75 ? 2 : pt >= 60 ? 1 : 0, cap = st.cap, kl = T.doc('kyLuc', {}), moi = '';
+    if (kl[cap] == null || pt > kl[cap]) { if (kl[cap] != null) moi = 'Kỷ lục mới!'; kl[cap] = pt; T.luu('kyLuc', kl); }
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Mắt tinh, nhớ giỏi!' : sao ? 'Hoàn thành!' : 'Thử lại nhé!',
+      dong: ['Cấp ' + st.C.ten + ' · trả lời đúng <b>' + st.dung + '/' + st.tong + '</b> câu (' + pt + '%)', sao < 3 ? 'Đúng từ 90% trở lên để được 3 sao.' : 'Bé nhớ rất nhiều chi tiết!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Chơi lại', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

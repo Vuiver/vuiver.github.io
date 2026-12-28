@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Tương thích ngược: tự chuyển link cũ dạng /#slug sang Clean URL (/slug) */
+    (function () {
+      var h = '';
+      try { h = decodeURIComponent((location.hash || '').slice(1)).trim(); } catch (e) { return; }
+      if (!h) return;
+      var low = h.replace(/\.html$/i, '').replace(/^\/+/, '');
+      if (/^(sgk|tv)-/i.test(low)) return;
+      var alias = { 'tro-choi': 'tu-duy', 'tro-choi-tu-duy': 'tu-duy', 'trang-chu': '' };
+      var dich = Object.prototype.hasOwnProperty.call(alias, low) ? alias[low] : low;
+      if (dich !== '' && !/^[a-z0-9-]+$/i.test(dich)) return;
+      var target = (dich ? '/' + dich : '/') + (location.search || '');
+      if (location.pathname !== (dich ? '/' + dich : '/')) window.location.replace(target);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Góc Học Tập – Toán, Tiếng Việt, Tiếng Anh lớp 1–5</title>
+  <meta name="description"
+    content="Học online cho bé tiểu học: Toán, Tiếng Việt lớp 1–5 sách Kết nối tri thức, Tiếng Anh Global Success, luyện nghe, đề kiểm tra và trò chơi tư duy.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1668e3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Góc Học Tập">
+  <meta property="og:title" content="Góc Học Tập – Toán, Tiếng Việt, Tiếng Anh lớp 1–5">
+  <meta property="og:description" content="Học online cho bé tiểu học: Toán, Tiếng Việt lớp 1–5 sách Kết nối tri thức, Tiếng Anh Global Success, luyện nghe, đề kiểm tra và trò chơi tư duy.">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese"
+    rel="stylesheet">
+
+  <!-- Mô-đun trò chơi dùng chung với mục /game của trang gia phả -->
+  <link rel="stylesheet" href="/game-chung.css?v=154">
+  <!-- Giao diện mới của trang chủ, Học tập, Trò chơi tư duy, Thư viện sách -->
+  <link rel="stylesheet" href="/giao-dien-2.css?v=50">
+  <link rel="stylesheet" href="/tim-kiem.css?v=1">
+  <link rel="stylesheet" href="/tai-khoan-hs.css?v=3">
+  <script src="/tai-khoan-hs.js?v=5"></script>
+  <script src="/giao-dien-2.js?v=65"></script>
+  <script src="/tim-kiem.js?v=2" defer></script>
+  <script src="/game-chung.js?v=294"></script>
+
+  <!--
+  TRANG GÓC ÔN TẬP
+  Chỉ có trò chơi và học tập, không có phần quản trị.
+  Cấp passcode, gia hạn, cấu hình bài kiểm tra đều làm ở trang gia phả
+  (mục /update). Hai trang dùng chung máy chủ Apps Script nên tài khoản
+  học sinh và lịch sử học là một.
+-->
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0
+    }
+
+    body {
+      background: var(--kem);
+      color: var(--chu);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-weight: 400;
+      overflow: hidden
+    }
+
+    button {
+      font-family: inherit
+    }
+
+    /* Một màn cố định chiếm trọn khung nhìn, cuộn bên trong như trang gia phả.
+   Giao diện trang nằm hết trong game-chung.css. */
+    #game {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: #eaf5ff
+    }
+
+    /* Khung chơi tràn hết màn, chừa phần tai thỏ trên điện thoại */
+    #game .khung-game {
+      top: env(safe-area-inset-top, 0px)
+    }
+  </style>
+  <link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="canonical" href="https://gochoctap.vn/">
+  <meta property="og:url" content="https://gochoctap.vn/">
+  <meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Góc Học Tập: Toán 1–5, Tiếng Anh & Luyện nghe, Trò chơi tư duy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Góc Học Tập – Toán, Tiếng Việt, Tiếng Anh lớp 1–5">
+  <meta name="twitter:description" content="Học online cho bé tiểu học: Toán, Tiếng Việt lớp 1–5 sách Kết nối tri thức, Tiếng Anh Global Success, luyện nghe, đề kiểm tra và trò chơi tư duy.">
+  <meta name="twitter:image" content="https://gochoctap.vn/og-gochoctap.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gochoctap.vn/#website", "url": "https://gochoctap.vn/", "name": "Góc Học Tập", "description": "Học online cho bé tiểu học: Toán, Tiếng Việt lớp 1–5 sách Kết nối tri thức, Tiếng Anh Global Success, luyện nghe, đề kiểm tra và trò chơi tư duy.", "inLanguage": "vi-VN", "publisher": {"@id": "https://gochoctap.vn/#to-chuc"}}, {"@type": "Organization", "@id": "https://gochoctap.vn/#to-chuc", "name": "Góc Học Tập", "url": "https://gochoctap.vn/", "logo": {"@type": "ImageObject", "url": "https://gochoctap.vn/favicon-512x512.png", "width": 512, "height": 512}, "contactPoint": {"@type": "ContactPoint", "telephone": "+84941835567", "contactType": "customer support", "areaServed": "VN", "availableLanguage": "Vietnamese"}}, {"@type": "ItemList", "name": "Bài học và trò chơi", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://gochoctap.vn/toan-lop-1", "name": "Học Toán lớp 1"}, {"@type": "ListItem", "position": 2, "url": "https://gochoctap.vn/toan-lop-2", "name": "Học Toán lớp 2"}, {"@type": "ListItem", "position": 3, "url": "https://gochoctap.vn/toan-lop-3", "name": "Học Toán lớp 3"}, {"@type": "ListItem", "position": 4, "url": "https://gochoctap.vn/toan-lop-4", "name": "Học Toán lớp 4"}, {"@type": "ListItem", "position": 5, "url": "https://gochoctap.vn/toan-lop-5", "name": "Học Toán lớp 5"}, {"@type": "ListItem", "position": 6, "url": "https://gochoctap.vn/tieng-viet-lop-1", "name": "Học Tiếng Việt lớp 1"}, {"@type": "ListItem", "position": 7, "url": "https://gochoctap.vn/tieng-viet-lop-2", "name": "Học Tiếng Việt lớp 2"}, {"@type": "ListItem", "position": 8, "url": "https://gochoctap.vn/tieng-viet-lop-3", "name": "Học Tiếng Việt lớp 3"}, {"@type": "ListItem", "position": 9, "url": "https://gochoctap.vn/tieng-viet-lop-4", "name": "Học Tiếng Việt lớp 4"}, {"@type": "ListItem", "position": 10, "url": "https://gochoctap.vn/tieng-viet-lop-5", "name": "Học Tiếng Việt lớp 5"}, {"@type": "ListItem", "position": 11, "url": "https://gochoctap.vn/tieng-anh-lop-1", "name": "Học Tiếng Anh lớp 1"}, {"@type": "ListItem", "position": 12, "url": "https://gochoctap.vn/tieng-anh-lop-2", "name": "Học Tiếng Anh lớp 2"}, {"@type": "ListItem", "position": 13, "url": "https://gochoctap.vn/tieng-anh-lop-3", "name": "Học Tiếng Anh lớp 3"}, {"@type": "ListItem", "position": 14, "url": "https://gochoctap.vn/tieng-anh-lop-4", "name": "Học Tiếng Anh lớp 4"}, {"@type": "ListItem", "position": 15, "url": "https://gochoctap.vn/tieng-anh-lop-5", "name": "Học Tiếng Anh lớp 5"}, {"@type": "ListItem", "position": 16, "url": "https://gochoctap.vn/tieng-anh-nghe", "name": "Luyện nghe Tiếng Anh"}, {"@type": "ListItem", "position": 17, "url": "https://gochoctap.vn/tieng-anh-pre-a1", "name": "Tiếng Anh PRE A1"}, {"@type": "ListItem", "position": 18, "url": "https://gochoctap.vn/luyen-giao-tiep-tieng-anh", "name": "Luyện giao tiếp tiếng Anh"}, {"@type": "ListItem", "position": 19, "url": "https://gochoctap.vn/tangram", "name": "Xếp hình Tangram"}, {"@type": "ListItem", "position": 20, "url": "https://gochoctap.vn/xep-bi", "name": "Xếp bi trí tuệ"}, {"@type": "ListItem", "position": 21, "url": "https://gochoctap.vn/ve-mot-net", "name": "Vẽ hình một nét"}, {"@type": "ListItem", "position": 22, "url": "https://gochoctap.vn/me-cung", "name": "Mê cung kỳ thú"}, {"@type": "ListItem", "position": 23, "url": "https://gochoctap.vn/xep-gach", "name": "Xếp gạch cổ điển"}, {"@type": "ListItem", "position": 24, "url": "https://gochoctap.vn/ghep-luc-giac", "name": "Lắp ghép mảnh lục giác"}, {"@type": "ListItem", "position": 25, "url": "https://gochoctap.vn/xoay-ong-nuoc", "name": "Xoay ống dẫn nước"}, {"@type": "ListItem", "position": 26, "url": "https://gochoctap.vn/dem-hinh", "name": "Đếm hình"}, {"@type": "ListItem", "position": 27, "url": "https://gochoctap.vn/xoay-hinh-doi-xung", "name": "Xoay hình & đối xứng"}, {"@type": "ListItem", "position": 28, "url": "https://gochoctap.vn/gap-giay-duc-lo", "name": "Gấp giấy đục lỗ"}, {"@type": "ListItem", "position": 29, "url": "https://gochoctap.vn/gap-hop-lap-phuong", "name": "Gấp hộp lập phương"}, {"@type": "ListItem", "position": 30, "url": "https://gochoctap.vn/xep-hinh-truot", "name": "Xếp hình trượt"}, {"@type": "ListItem", "position": 31, "url": "https://gochoctap.vn/tim-diem-khac", "name": "Tìm điểm khác biệt"}, {"@type": "ListItem", "position": 32, "url": "https://gochoctap.vn/tim-do-vat", "name": "Tìm đồ vật ẩn giấu"}, {"@type": "ListItem", "position": 33, "url": "https://gochoctap.vn/tim-hinh-khac", "name": "Tìm hình khác biệt"}, {"@type": "ListItem", "position": 34, "url": "https://gochoctap.vn/ghep-bong", "name": "Ghép bóng tương ứng"}, {"@type": "ListItem", "position": 35, "url": "https://gochoctap.vn/dem-nhanh", "name": "Đếm nhanh số lượng"}, {"@type": "ListItem", "position": 36, "url": "https://gochoctap.vn/lat-the", "name": "Lật thẻ nhớ hình"}, {"@type": "ListItem", "position": 37, "url": "https://gochoctap.vn/den-nhac", "name": "Bậc thầy ghi nhớ"}, {"@type": "ListItem", "position": 38, "url": "https://gochoctap.vn/nho-o-mau", "name": "Ghi nhớ vị trí ô màu"}, {"@type": "ListItem", "position": 39, "url": "https://gochoctap.vn/vat-bien-mat", "name": "Tìm vật vừa biến mất"}, {"@type": "ListItem", "position": 40, "url": "https://gochoctap.vn/nho-duong-di", "name": "Nhớ lộ trình đường đi"}, {"@type": "ListItem", "position": 41, "url": "https://gochoctap.vn/nhin-tranh-nho-chi-tiet", "name": "Nhìn tranh nhớ chi tiết"}, {"@type": "ListItem", "position": 42, "url": "https://gochoctap.vn/me-dan-mua-gi", "name": "Mẹ dặn mua gì"}, {"@type": "ListItem", "position": 43, "url": "https://gochoctap.vn/vua-gap-chua", "name": "Vừa gặp chưa?"}, {"@type": "ListItem", "position": 44, "url": "https://gochoctap.vn/noi-ong-nuoc", "name": "Nối ống nước"}, {"@type": "ListItem", "position": 45, "url": "https://gochoctap.vn/thap-ha-noi", "name": "Tháp Hà Nội"}, {"@type": "ListItem", "position": 46, "url": "https://gochoctap.vn/sokoban", "name": "Đẩy thùng vào kho"}, {"@type": "ListItem", "position": 47, "url": "https://gochoctap.vn/xe-canh-sat", "name": "Giải cứu xe cảnh sát"}, {"@type": "ListItem", "position": 48, "url": "https://gochoctap.vn/phan-loai-nuoc-mau", "name": "Phân loại nước màu"}, {"@type": "ListItem", "position": 49, "url": "https://gochoctap.vn/caro", "name": "Cờ caro chiến thuật"}, {"@type": "ListItem", "position": 50, "url": "https://gochoctap.vn/qua-song", "name": "Qua sông an toàn"}, {"@type": "ListItem", "position": 51, "url": "https://gochoctap.vn/lap-trinh-robot", "name": "Lập trình rô-bốt"}, {"@type": "ListItem", "position": 52, "url": "https://gochoctap.vn/tat-den", "name": "Tắt đèn"}, {"@type": "ListItem", "position": 53, "url": "https://gochoctap.vn/doan-ma-mau", "name": "Đoán mã màu"}, {"@type": "ListItem", "position": 54, "url": "https://gochoctap.vn/o-an-quan", "name": "Ô ăn quan"}, {"@type": "ListItem", "position": 55, "url": "https://gochoctap.vn/tham-tu-nhi", "name": "Thám tử nhí"}, {"@type": "ListItem", "position": 56, "url": "https://gochoctap.vn/boc-soi", "name": "Bốc sỏi"}, {"@type": "ListItem", "position": 57, "url": "https://gochoctap.vn/ghep-so-2048", "name": "Ghép số 2048"}, {"@type": "ListItem", "position": 58, "url": "https://gochoctap.vn/quy-luat-hinh", "name": "Tìm quy luật dãy hình"}, {"@type": "ListItem", "position": 59, "url": "https://gochoctap.vn/nonogram", "name": "Tô màu theo mẫu"}, {"@type": "ListItem", "position": 60, "url": "https://gochoctap.vn/sudoku", "name": "Giải đố Sudoku"}, {"@type": "ListItem", "position": 61, "url": "https://gochoctap.vn/kiem-tra-iq", "name": "Đánh giá tư duy · IQ ước lượng"}, {"@type": "ListItem", "position": 62, "url": "https://gochoctap.vn/can-bang-toan", "name": "Cân bằng bàn cân toán học"}, {"@type": "ListItem", "position": 63, "url": "https://gochoctap.vn/do-min", "name": "Dò mìn cổ điển"}, {"@type": "ListItem", "position": 64, "url": "https://gochoctap.vn/o-so-ma-thuat", "name": "Ô số ma thuật"}, {"@type": "ListItem", "position": 65, "url": "https://gochoctap.vn/tinh-ra-24", "name": "Tính ra 24"}, {"@type": "ListItem", "position": 66, "url": "https://gochoctap.vn/di-cho-tinh-tien", "name": "Đi chợ tính tiền"}, {"@type": "ListItem", "position": 67, "url": "https://gochoctap.vn/thap-so", "name": "Tháp số"}, {"@type": "ListItem", "position": 68, "url": "https://gochoctap.vn/duong-di-co-tong", "name": "Đường đi có tổng"}, {"@type": "ListItem", "position": 69, "url": "https://gochoctap.vn/tim-tu", "name": "Tìm từ ẩn bảng chữ"}, {"@type": "ListItem", "position": 70, "url": "https://gochoctap.vn/to-mau", "name": "Tô màu theo số"}, {"@type": "ListItem", "position": 71, "url": "https://gochoctap.vn/bang-schulte", "name": "Bảng Schulte"}, {"@type": "ListItem", "position": 72, "url": "https://gochoctap.vn/mau-chu-danh-lua", "name": "Màu chữ đánh lừa"}, {"@type": "ListItem", "position": 73, "url": "https://gochoctap.vn/tim-cap-giong-het", "name": "Tìm cặp giống hệt"}, {"@type": "ListItem", "position": 74, "url": "https://gochoctap.vn/go-roi-day", "name": "Gỡ rối dây"}, {"@type": "ListItem", "position": 75, "url": "https://gochoctap.vn/ghep-chu", "name": "Ghép chữ cái thành từ"}, {"@type": "ListItem", "position": 76, "url": "https://gochoctap.vn/o-chu", "name": "Giải ô chữ theo gợi ý"}, {"@type": "ListItem", "position": 77, "url": "https://gochoctap.vn/nhin-hinh-doan-chu", "name": "Nhìn hình đoán chữ"}, {"@type": "ListItem", "position": 78, "url": "https://gochoctap.vn/noi-tu", "name": "Nối từ"}, {"@type": "ListItem", "position": 79, "url": "https://gochoctap.vn/tim-tu-khac-loai", "name": "Tìm từ khác loại"}, {"@type": "ListItem", "position": 80, "url": "https://gochoctap.vn/ghep-tu-thanh-cau", "name": "Ghép từ thành câu"}, {"@type": "ListItem", "position": 81, "url": "https://gochoctap.vn/doan-tu-tieng-anh", "name": "Đoán từ tiếng Anh"}, {"@type": "ListItem", "position": 82, "url": "https://gochoctap.vn/ghep-cau-tieng-anh", "name": "Ghép câu tiếng Anh"}, {"@type": "ListItem", "position": 83, "url": "https://gochoctap.vn/dong-nghia-trai-nghia", "name": "Đồng nghĩa – trái nghĩa"}, {"@type": "ListItem", "position": 84, "url": "https://gochoctap.vn/dat-dau-cau", "name": "Đặt dấu câu"}, {"@type": "ListItem", "position": 85, "url": "https://gochoctap.vn/cau-do-dan-gian", "name": "Câu đố dân gian"}]}]}</script>
+  <script>if (location.hostname === 'gocontap.web.app') location.replace('https://gochoctap.vn' + location.pathname + location.search + location.hash);</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+
+<body>
+  <main id="game">
+<div style="max-width:880px;margin:0 auto;padding:28px 18px 40px;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d2b45;line-height:1.6">
+<h1 style="font-size:28px;margin:0 0 8px">Góc Học Tập – Vừa chơi vừa học</h1>
+<p style="margin:0 0 18px">Học online cho bé tiểu học: Toán, Tiếng Việt lớp 1–5 sách Kết nối tri thức, Tiếng Anh Global Success, luyện nghe, đề kiểm tra và trò chơi tư duy.</p>
+<h2 style="font-size:20px;margin:22px 0 6px"><a href="/hoc-tap">Học tập</a></h2><ul style="margin:0;padding-left:20px">
+<li><a href="/toan-lop-1">Học Toán lớp 1</a> – Đếm, so sánh, cộng trừ, hình khối, đo độ dài và xem giờ. Theo sách giáo khoa mới.</li>
+<li><a href="/toan-lop-2">Học Toán lớp 2</a> – Phép cộng trừ có nhớ, bảng nhân chia 2 và 5, khối trụ khối cầu, đo lường và thời gian. 14 chủ đề 75 bài theo SGK mới.</li>
+<li><a href="/toan-lop-3">Học Toán lớp 3</a> – Bảng nhân chia 6 đến 9, số đến 100 000, chu vi diện tích, tiền Việt Nam, chữ số La Mã. 16 chủ đề 81 bài theo SGK mới.</li>
+<li><a href="/toan-lop-4">Học Toán lớp 4</a> – Số có nhiều chữ số, phân số, hình bình hành, hình thoi, góc nhọn, góc tù, biểu đồ cột. 13 chủ đề 73 bài theo SGK mới.</li>
+<li><a href="/toan-lop-5">Học Toán lớp 5</a> – Số thập phân, tỉ số phần trăm, hình hộp chữ nhật, hình lập phương, toán chuyển động đều v-s-t. 12 chủ đề 75 bài theo SGK mới.</li>
+<li><a href="/tieng-viet-lop-1">Học Tiếng Việt lớp 1</a> – Âm vần, tập đọc, đọc hiểu, chính tả &amp; luyện nói theo SGK Tiếng Việt 1 Kết nối tri thức.</li>
+<li><a href="/tieng-viet-lop-2">Học Tiếng Việt lớp 2</a> – Bài đọc, nghe viết chính tả, luyện từ – câu và viết đoạn văn theo SGK Tiếng Việt 2 Kết nối tri thức.</li>
+<li><a href="/tieng-viet-lop-3">Học Tiếng Việt lớp 3</a> – Đọc hiểu, biện pháp so sánh, các kiểu câu và viết đoạn văn theo SGK Tiếng Việt 3 Kết nối tri thức.</li>
+<li><a href="/tieng-viet-lop-4">Học Tiếng Việt lớp 4</a> – Danh từ, động từ, tính từ, nhân hoá, trạng ngữ và tập làm văn theo SGK Tiếng Việt 4 Kết nối tri thức.</li>
+<li><a href="/tieng-viet-lop-5">Học Tiếng Việt lớp 5</a> – Câu ghép, liên kết câu, điệp từ điệp ngữ và bài văn tả người, phong cảnh SGK Kết nối tri thức.</li>
+<li><a href="/tieng-anh-lop-1">Học Tiếng Anh lớp 1</a> – 16 Unit theo sách Global Success: xem video từng bài, luyện nghe, làm bài tập SGK và chấm sao.</li>
+<li><a href="/tieng-anh-lop-2">Học Tiếng Anh lớp 2</a> – 16 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện nghe, làm bài tập SGK và chấm sao.</li>
+<li><a href="/tieng-anh-lop-3">Học Tiếng Anh lớp 3</a> – Starter, 20 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện từ vựng, mẫu câu, làm bài tập SGK và chấm sao.</li>
+<li><a href="/tieng-anh-lop-4">Học Tiếng Anh lớp 4</a> – Starter, 20 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện từ vựng, mẫu câu, làm bài tập SGK và chấm sao.</li>
+<li><a href="/tieng-anh-lop-5">Học Tiếng Anh lớp 5</a> – Starter, 20 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện từ vựng, mẫu câu, làm bài tập SGK và chấm sao.</li>
+<li><a href="/tieng-anh-nghe">Luyện nghe Tiếng Anh</a> – 21 bộ giáo trình, truyện đọc phân cấp &amp; hội thoại tiếng Anh chuẩn quốc tế. Hơn 2.700 bài nghe chất lượng cao cho thiếu nhi.</li>
+<li><a href="/tieng-anh-pre-a1">Tiếng Anh PRE A1</a> – Chương trình luyện nghe Tiếng Anh PRE A1: 12 tháng (Tháng 1 – 12), gần 2.900 bài nghe, truyện đọc phân cấp &amp; video trực quan sinh động.</li>
+<li><a href="/luyen-giao-tiep-tieng-anh">Luyện giao tiếp tiếng Anh</a> – Luyện phản xạ tiếng Anh qua 1.000 bài tập và tình huống thực tế.</li>
+</ul>
+<h2 style="font-size:20px;margin:22px 0 6px"><a href="/tu-duy">Trò chơi tư duy</a></h2><ul style="margin:0;padding-left:20px">
+<li><a href="/tangram">Xếp hình Tangram</a> – Kéo, xoay 45°, lật 7 mảnh Tangram chuẩn ghép kín 11 hình cổ điển: nhà, mèo, cá, thiên nga, thuyền, tên lửa, vũ công…</li>
+<li><a href="/xep-bi">Xếp bi trí tuệ</a> – Kéo, xoay, lật 12 mảnh bi nhiều màu lấp kín bàn 5×11: 50 màn Dễ – Trung bình – Khó, có gợi ý và bấm giờ.</li>
+<li><a href="/ve-mot-net">Vẽ hình một nét</a> – Nối tất cả các điểm để hoàn thiện hình mẫu chỉ bằng một nét vẽ duy nhất mà không nhấc tay hay đi lặp lại.</li>
+<li><a href="/me-cung">Mê cung kỳ thú</a> – Tìm đường đi ngắn nhất từ điểm xuất phát đến đích trước khi hết giờ. Rèn khả năng định hướng và nhìn tổng quan.</li>
+<li><a href="/xep-gach">Xếp gạch cổ điển</a> – Xếp gạch chuẩn: xoay có đá tường, túi 7 khối, bóng mờ, giữ khối, thả tức thì. Ăn 4 hàng một lúc ghi điểm lớn!</li>
+<li><a href="/ghep-luc-giac">Lắp ghép mảnh lục giác</a> – Kéo thả các mảnh lục giác nhiều màu sắc để khảm kín các ô trên bàn chơi.</li>
+<li><a href="/xoay-ong-nuoc">Xoay ống dẫn nước</a> – Xoay các đoạn ống để nước từ van nguồn chảy tới bể tua-bin, không để rò rỉ. 40 màn từ 5×5 đến 8×8.</li>
+<li><a href="/dem-hinh">Đếm hình</a> – Đếm đoạn thẳng, tam giác, hình vuông, hình chữ nhật và khối lập phương xếp chồng; xem lời giải tô từng hình.</li>
+<li><a href="/xoay-hinh-doi-xung">Xoay hình &amp; đối xứng</a> – Tìm hình sau khi xoay, soi hình qua gương và tô ô vuông cho đối xứng qua trục; 4 dạng bài, 3 cấp độ.</li>
+<li><a href="/gap-giay-duc-lo">Gấp giấy đục lỗ</a> – Xem tờ giấy được gấp rồi đục lỗ, đoán vị trí các lỗ khi mở ra; có hình mở từng nếp để đối chiếu, 3 cấp, 8 câu mỗi lượt.</li>
+<li><a href="/gap-hop-lap-phuong">Gấp hộp lập phương</a> – Nhìn hình trải phẳng, đoán xem có gấp được thành hộp lập phương không, mặt nào nằm đối diện mặt nào và khối nào đúng là hộp gấp ra.</li>
+<li><a href="/xep-hinh-truot">Xếp hình trượt</a> – Trượt các ô số hoặc mảnh tranh vào chỗ trống để xếp lại đúng thứ tự, từ bảng 3×3 đến 5×5; bí thì bấm gợi ý bước đi tiếp theo.</li>
+<li><a href="/tim-diem-khac">Tìm điểm khác biệt</a> – So sánh hai bức tranh và tìm 5 điểm khác nhau. Rèn luyện sự tinh mắt và tập trung.</li>
+<li><a href="/tim-do-vat">Tìm đồ vật ẩn giấu</a> – Tìm đồ vật lẫn trong 12 cảnh 3D bày kín đồ, từ phòng ngủ tới trạm vũ trụ: theo hình, tên, bóng, câu đố, tiếng Anh và đèn pin. Mỗi lần chơi đồ vật bày khác đi.</li>
+<li><a href="/tim-hinh-khac">Tìm hình khác biệt</a> – Tìm thật nhanh ô duy nhất khác biệt: lưới lớn dần 2×2 → 8×8, khác biệt tinh tế dần về màu, góc xoay, chi tiết, hình lật.</li>
+<li><a href="/ghep-bong">Ghép bóng tương ứng</a> – Quan sát đường nét đặc trưng để ghép đúng đồ vật với bóng đen tương ứng.</li>
+<li><a href="/dem-nhanh">Đếm nhanh số lượng</a> – Đếm thật nhanh các hình trước khi hết giờ: có hình gây nhiễu, hình trôi và chớp tắt. 30 lượt, 3 trái tim, nhân điểm combo.</li>
+<li><a href="/lat-the">Lật thẻ nhớ hình</a> – Lật và ghép các cặp hình giống nhau, hoặc ghép kiến thức: phép tính – kết quả, chữ hoa – chữ thường, từ tiếng Anh – hình. 4 mức từ 12 đến 36 thẻ.</li>
+<li><a href="/den-nhac">Bậc thầy ghi nhớ</a> – Lặp lại chuỗi đèn nhạc qua 40 màn, chế độ Vô tận, nhớ dãy số xuôi – ngược và sáng tác tự do. Rèn trí nhớ âm thanh, hình ảnh.</li>
+<li><a href="/nho-o-mau">Ghi nhớ vị trí ô màu</a> – Nhớ các ô vừa sáng trên lưới rồi chạm lại đúng – đồng thời hoặc theo thứ tự. Mỗi cấp thêm 1 ô, lưới lớn dần từ 3×3 tới 8×8.</li>
+<li><a href="/vat-bien-mat">Tìm vật vừa biến mất</a> – Ghi nhớ các vật trên bàn, màn che lật xuống rồi chỉ ra vật đã biến mất. Lên cấp: nhiều vật hơn, đổi chỗ, mất 2 vật, vật lạ chen vào.</li>
+<li><a href="/nho-duong-di">Nhớ lộ trình đường đi</a> – Ghi nhớ chuỗi ô đường đi sáng lên và lặp lại chính xác theo đúng thứ tự.</li>
+<li><a href="/nhin-tranh-nho-chi-tiet">Nhìn tranh nhớ chi tiết</a> – Ngắm kệ đồ chơi vài giây rồi trả lời về số lượng, màu sắc và vị trí đồ vật khi tranh đã che; 3 cấp, 4 tranh mỗi lượt.</li>
+<li><a href="/me-dan-mua-gi">Mẹ dặn mua gì</a> – Nhớ các món mẹ dặn rồi chọn đúng ở quầy hàng, không mua nhầm, không quên; cấp Khó phải bỏ vào giỏ đúng thứ tự.</li>
+<li><a href="/vua-gap-chua">Vừa gặp chưa?</a> – Các con vật hiện lần lượt, bấm Giống khi con vật trùng với con cách 1, 2 hoặc 3 lượt trước; rèn trí nhớ làm việc và sự tập trung.</li>
+<li><a href="/noi-ong-nuoc">Nối ống nước</a> – Nối các cặp điểm cùng màu sao cho lấp đầy bảng mà các đường kẻ không cắt nhau. Rèn tư duy quy hoạch không gian.</li>
+<li><a href="/thap-ha-noi">Tháp Hà Nội</a> – Di chuyển toàn bộ các đĩa sang cột đích theo quy tắc đĩa nhỏ luôn nằm trên đĩa lớn. Phát triển tư duy thuật toán.</li>
+<li><a href="/sokoban">Đẩy thùng vào kho</a> – Đẩy các thùng gỗ vào đúng vị trí đánh dấu. Chỉ đẩy được, không kéo được – tính trước từng bước! 40 màn từ 1 đến 4 thùng.</li>
+<li><a href="/xe-canh-sat">Giải cứu xe cảnh sát</a> – Đẩy xe dọn đường cho xe cảnh sát ra khỏi bãi. 200 màn, 5 mức từ Dễ đến Huyền thoại.</li>
+<li><a href="/phan-loai-nuoc-mau">Phân loại nước màu</a> – Rót nước giữa các ống nghiệm để gom các tầng màu đồng nhất. 60 màn tăng dần độ khó.</li>
+<li><a href="/caro">Cờ caro chiến thuật</a> – Xếp 5 quân liên tiếp: đấu máy 3 mức hoặc 2 người, luật Tự do / Chặn 2 đầu, bàn 15×15 · 19×19 · 3×3, giao diện Neon hoặc Gỗ.</li>
+<li><a href="/qua-song">Qua sông an toàn</a> – 15 câu đố qua sông từ dễ đến siêu khó: Sói – Cừu – Bắp cải, Thỏ và Cáo, cân nặng trên thuyền, gia đình và kẻ trộm.</li>
+<li><a href="/lap-trinh-robot">Lập trình rô-bốt</a> – Ghép lệnh Đi tới, Rẽ trái, Rẽ phải, Lặp lại để rô-bốt nhặt sao về đích. 30 màn làm quen tư duy lập trình.</li>
+<li><a href="/tat-den">Tắt đèn</a> – Chạm một bóng thì nó và các bóng kề bên đổi trạng thái. Tắt hết đèn với ít lượt nhất qua 30 màn từ 3×3 đến 5×5.</li>
+<li><a href="/doan-ma-mau">Đoán mã màu</a> – Phá mã màu bí mật nhờ chấm gợi ý: đúng màu đúng chỗ, đúng màu sai chỗ. 3 cấp độ rèn suy luận loại trừ.</li>
+<li><a href="/o-an-quan">Ô ăn quan</a> – Trò chơi dân gian rải quân, ăn dân, ăn quan: đấu với máy 3 cấp độ hoặc hai bạn chơi chung, có giải thích luật chơi dễ hiểu.</li>
+<li><a href="/tham-tu-nhi">Thám tử nhí</a> – Đọc manh mối, đánh dấu ✓ ✗ vào bảng suy luận để tìm ra mỗi bạn nuôi con gì, thích màu gì hay quả gì; mỗi vụ chỉ có đúng một đáp án.</li>
+<li><a href="/boc-soi">Bốc sỏi</a> – Thay phiên bốc sỏi với máy, mỗi lượt vài viên, tìm ra con số an toàn để luôn thắng; cấp Khó đổi luật: ai phải bốc viên cuối cùng là thua.</li>
+<li><a href="/ghep-so-2048">Ghép số 2048</a> – Trượt các ô vuông để cộng dồn các số giống nhau cho đến khi tạo ra ô 2048. Rèn tính toán nhanh và chiến thuật góc.</li>
+<li><a href="/quy-luat-hinh">Tìm quy luật dãy hình</a> – Quan sát sự biến đổi của các hình mẫu trong ma trận và chọn mảnh ghép còn thiếu. Phát triển tư duy logic trừu tượng.</li>
+<li><a href="/nonogram">Tô màu theo mẫu</a> – Dựa vào các con số gợi ý ở đầu hàng và cột để tô màu các ô ẩn và khám phá bức tranh bí mật. 30 tranh từ 5×5 đến 15×15.</li>
+<li><a href="/sudoku">Giải đố Sudoku</a> – Điền số 1 đến 9 vào lưới, không trùng theo hàng, cột và khối. Bốn mức khó.</li>
+<li><a href="/kiem-tra-iq">Đánh giá tư duy · IQ ước lượng</a> – Bài đánh giá tư duy theo phong cách ma trận Raven: 35 câu / 25 phút, điểm IQ ước lượng để tham khảo, kèm Giấy ghi nhận A4 có mã QR.</li>
+<li><a href="/can-bang-toan">Cân bằng bàn cân toán học</a> – Kéo quả cân số, phép tính và khối bí ẩn lên hai đĩa để cân thăng bằng. 30 màn từ cộng đơn giản tới hai ẩn số, thêm chế độ vô tận.</li>
+<li><a href="/do-min">Dò mìn cổ điển</a> – Tính toán vị trí các quả mìn ẩn sau những con số gợi ý. 3 cấp độ chuẩn quốc tế.</li>
+<li><a href="/o-so-ma-thuat">Ô số ma thuật</a> – Điền số 1 đến 9 không trùng vào bảng Lạc Thư 3×3 để mọi hàng, cột và đường chéo đều có tổng 15. 30 màn tăng dần độ khó.</li>
+<li><a href="/tinh-ra-24">Tính ra 24</a> – Dùng đủ 4 số với cộng, trừ, nhân, chia để được 24; cấp Dễ ra 10 cho bé lớp 1–2. Có gợi ý từng bước.</li>
+<li><a href="/di-cho-tinh-tien">Đi chợ tính tiền</a> – Trả đúng số tiền bằng các tờ tiền Việt Nam, tính tổng giá món hàng và tiền thối lại; từ 1.000 đến 500.000 đồng.</li>
+<li><a href="/thap-so">Tháp số</a> – Điền số còn thiếu vào tháp: mỗi viên gạch bằng tổng hai viên ngay bên dưới, luyện cộng trừ nhẩm; 3 cấp, 6 tháp mỗi lượt.</li>
+<li><a href="/duong-di-co-tong">Đường đi có tổng</a> – Tìm đường từ ô xuất phát đến ô về đích sao cho tổng các số đi qua đúng bằng số cho trước; luyện cộng nhẩm và tính trước bước đi.</li>
+<li><a href="/tim-tu">Tìm từ ẩn bảng chữ</a> – Nối các chữ cái theo 8 hướng để tìm các từ vựng tiếng Việt ẩn giấu. 30 chủ đề phong phú.</li>
+<li><a href="/to-mau">Tô màu theo số</a> – Chọn số màu rồi chạm đúng vùng có số đó để tô kín bức tranh: phóng to, gợi ý, lưu tiến độ, tua nhanh và tải ảnh khi xong.</li>
+<li><a href="/bang-schulte">Bảng Schulte</a> – Chạm các số theo thứ tự thật nhanh trên bảng xáo trộn 3×3 đến 7×7, có chế độ đếm ngược và chữ cái. Rèn tập trung, tầm nhìn rộng.</li>
+<li><a href="/mau-chu-danh-lua">Màu chữ đánh lừa</a> – Chữ ĐỎ lại tô màu xanh: chọn đúng màu của chữ, đừng đọc theo chữ! 3 cấp độ, cấp Khó đổi luật liên tục.</li>
+<li><a href="/tim-cap-giong-het">Tìm cặp giống hệt</a> – Trong bầy rô-bốt chỉ có đúng hai con giống hệt nhau: so ăng-ten, đầu, mắt, miệng, ngực và màu để tìm ra; 3 cấp, 8 bàn mỗi lượt.</li>
+<li><a href="/go-roi-day">Gỡ rối dây</a> – Dõi theo những sợi dây diều rối vào nhau để tìm xem bạn nhỏ nào cầm con diều nào; cấp cao có mây che dây và câu thử thách nối đủ các cặp.</li>
+<li><a href="/ghep-chu">Ghép chữ cái thành từ</a> – Vuốt nối các chữ cái trên vòng tròn để ghép thành từ tiếng Việt, tìm xong hiện từ có dấu; có xáo chữ và gợi ý.</li>
+<li><a href="/o-chu">Giải ô chữ theo gợi ý</a> – Giải ô chữ hàng ngang, hàng dọc theo gợi ý: 6 bộ Công nghệ, Khoa học, Đời sống, Động vật, Thiên nhiên, Trường học.</li>
+<li><a href="/nhin-hinh-doan-chu">Nhìn hình đoán chữ</a> – Ghép nghĩa của 2 hình ảnh trực quan sinh động để đoán ra từ ghép tiếng Việt bí ẩn.</li>
+<li><a href="/noi-tu">Nối từ</a> – Chọn từ bắt đầu bằng tiếng cuối của từ trước: học sinh → sinh nhật → nhật ký… Rèn vốn từ và chính tả s/x, ch/tr, dấu thanh.</li>
+<li><a href="/tim-tu-khac-loai">Tìm từ khác loại</a> – Trong 4 từ, tìm từ không cùng nhóm, có giải thích sau mỗi câu: từ sự vật quen thuộc đến từ loại, từ đồng nghĩa, từ láy.</li>
+<li><a href="/ghep-tu-thanh-cau">Ghép từ thành câu</a> – Sắp xếp các từ bị xáo trộn thành câu đúng: từ câu ngắn lớp 1 đến câu có cặp từ vì – nên, tuy – nhưng.</li>
+<li><a href="/doan-tu-tieng-anh">Đoán từ tiếng Anh</a> – Xem hình, đọc nghĩa, nghe phát âm rồi chọn chữ cái để cứu bóng bay; hơn 500 từ vựng tiếng Anh lớp 1–5 theo Unit.</li>
+<li><a href="/ghep-cau-tieng-anh">Ghép câu tiếng Anh</a> – Sắp xếp các từ thành câu tiếng Anh theo mẫu câu lớp 1–5, có nghĩa tiếng Việt và phát âm; ôn cả năm, theo học kỳ hoặc từng Unit.</li>
+<li><a href="/dong-nghia-trai-nghia">Đồng nghĩa – trái nghĩa</a> – Nối các cặp từ có nghĩa giống nhau hoặc trái ngược nhau, có cả từ địa phương lợn – heo, ngô – bắp; hơn 150 cặp từ.</li>
+<li><a href="/dat-dau-cau">Đặt dấu câu</a> – Chạm vào chỗ trống giữa các từ để đặt dấu chấm, dấu phẩy, dấu chấm hỏi, dấu chấm than; câu nào cũng có lời giải thích.</li>
+<li><a href="/cau-do-dan-gian">Câu đố dân gian</a> – Đọc câu đố dân gian quen thuộc về con vật, cây trái, đồ vật rồi chọn hình đáp án; có giải thích từng hình ảnh ví von và bộ sưu tập câu đố.</li>
+</ul>
+<h2 style="font-size:20px;margin:22px 0 6px">Góc phụ huynh &amp; Hướng dẫn ôn tập</h2><ul style="margin:0;padding-left:20px">
+<li><a href="/huong-dan">Hướng dẫn ôn tập &amp; Góc phụ huynh</a></li>
+<li><a href="/huong-dan/cach-day-be-hoc-tu-vung-tieng-anh-nho-lau">Cách dạy bé học từ vựng Tiếng Anh theo chủ đề nhớ lâu</a></li>
+<li><a href="/huong-dan/cach-doc-chi-so-iq-ren-tu-duy-tre-em">Đọc kết quả IQ 4 nhóm năng lực và rèn điểm yếu cho bé</a></li>
+<li><a href="/huong-dan/cach-giai-toan-co-loi-van-lop-2-4">Vẽ sơ đồ đoạn thẳng giải toán có lời văn lớp 2–4</a></li>
+<li><a href="/huong-dan/cach-ren-tri-nho-tap-trung-cho-be">Cách rèn trí nhớ và khả năng tập trung cho bé hay quên</a></li>
+<li><a href="/huong-dan/cach-sap-xep-goc-hoc-tap-tai-nha">Cách sắp xếp góc học tập tại nhà giúp bé tập trung</a></li>
+<li><a href="/huong-dan/chuan-bi-hanh-trang-cho-be-vao-lop-1">Chuẩn bị kiến thức và tâm lý cho bé vào lớp 1</a></li>
+<li><a href="/huong-dan/giam-xem-video-ngan-bang-tro-choi-tri-tue">Thay video ngắn bằng trò chơi trí tuệ cho bé trong 7 ngày</a></li>
+<li><a href="/huong-dan/huong-dan-choi-sudoku-nonogram-tieu-hoc">Hướng dẫn bé tiểu học giải Sudoku và Nonogram</a></li>
+<li><a href="/huong-dan/kem-con-hoc-tieng-anh-global-success">Kèm con học Tiếng Anh Global Success khi bố mẹ không giỏi</a></li>
+<li><a href="/huong-dan/ket-hop-tro-choi-giup-be-yeu-tieng-anh">Trò chơi ngôn ngữ giúp bé hết sợ môn Tiếng Anh</a></li>
+<li><a href="/huong-dan/kiem-tra-iq-tre-em-nhung-dieu-can-biet">Kiểm tra IQ trẻ em: phụ huynh cần hiểu đúng điều gì?</a></li>
+<li><a href="/huong-dan/lo-trinh-tieng-anh-pre-a1-starters">Lộ trình ôn Tiếng Anh Pre A1 Starters tại nhà cho bé</a></li>
+<li><a href="/huong-dan/loi-ich-tro-choi-xep-hinh-khong-gian">Lợi ích của trò chơi xếp hình với tư duy hình học</a></li>
+<li><a href="/huong-dan/luyen-giao-tiep-tieng-anh-phan-xa">6 bước luyện nói và phản xạ Tiếng Anh cho trẻ tiểu học</a></li>
+<li><a href="/huong-dan/luyen-nghe-tieng-anh-cho-be-tieu-hoc">Luyện nghe Tiếng Anh 15 phút mỗi ngày cho bé tiểu học</a></li>
+<li><a href="/huong-dan/meo-hoc-bang-cuu-chuong-khong-hoc-vet">Mẹo học bảng cửu chương không học vẹt cho bé lớp 2–3</a></li>
+<li><a href="/huong-dan/meo-luyen-nghe-pre-a1-starters-tai-nha">Mẹo luyện nghe Pre A1 Starters đạt 15 khiên tại nhà</a></li>
+<li><a href="/huong-dan/meo-tinh-nham-nhanh-toan-tieu-hoc">7 mẹo tính nhẩm nhanh cho học sinh tiểu học</a></li>
+<li><a href="/huong-dan/on-tap-so-thap-phan-hinh-hoc-lop-4-5">Ôn số thập phân, đổi đơn vị và diện tích lớp 4–5</a></li>
+<li><a href="/huong-dan/on-tap-toan-lop-4-5-phan-so-ti-so">Ôn phân số, số thập phân, tỉ số phần trăm lớp 4–5</a></li>
+<li><a href="/huong-dan/on-thi-giua-ky-cuoi-ky-toan-tieu-hoc">Ôn thi giữa kỳ, cuối kỳ Toán tiểu học không thức khuya</a></li>
+<li><a href="/huong-dan/on-toan-lop-1-hieu-qua">Giúp bé lớp 1 học cộng trừ phạm vi 100 không áp lực</a></li>
+<li><a href="/huong-dan/phuong-phap-khen-ngoi-tao-dong-luc-hoc">Khen ngợi đúng cách giúp trẻ tự tin và chăm tự học</a></li>
+<li><a href="/huong-dan/quan-ly-thoi-gian-man-hinh-an-toan">Quản lý thời gian dùng điện thoại an toàn cho bé</a></li>
+<li><a href="/huong-dan/ren-tu-duy-toan-lop-2-3">Rèn bảng nhân chia và toán có lời văn lớp 2–3</a></li>
+<li><a href="/huong-dan/sua-loi-phat-am-tieng-anh-hoc-sinh-tieu-hoc">10 lỗi phát âm Tiếng Anh của học sinh tiểu học và cách sửa</a></li>
+<li><a href="/huong-dan/thoi-khoa-bieu-on-tap-cuoi-tuan-tieu-hoc">Thời khóa biểu ôn tập cuối tuần cho học sinh tiểu học</a></li>
+<li><a href="/huong-dan/tro-choi-tu-duy-phat-trien-tri-nao">Trò chơi tư duy giúp bé rèn logic, trí nhớ, tập trung</a></li>
+<li><a href="/huong-dan/xay-dung-thoi-quen-tu-hoc-tai-nha">Xây thói quen tự học 20 phút mỗi tối không cần nhắc</a></li>
+<li><a href="/huong-dan/xu-ly-khi-con-mat-tap-trung-so-bai-tap">Khi con mất tập trung, chán làm bài tập về nhà</a></li>
+</ul>
+<p style="margin:18px 0 6px;font-size:14px">Chọn nhanh theo lớp: <a href="/lop-1">Lớp 1</a> · <a href="/lop-2">Lớp 2</a> · <a href="/lop-3">Lớp 3</a> · <a href="/lop-4">Lớp 4</a> · <a href="/lop-5">Lớp 5</a> · <a href="/tieng-viet">Tiếng Việt 1–5</a> · <a href="/phieu-bai-tap">Phiếu bài tập</a> · <a href="/de-cuong-on-tap">Đề cương ôn tập</a> · <a href="/de-thi">Kho đề kiểm tra</a> · <a href="/timo">Luyện thi TIMO lớp 1</a> · <a href="/ikmc">Luyện thi Kangaroo IKMC</a></p><p style="margin:12px 0 0;padding-top:14px;border-top:1px solid #d7e9ff;font-size:14px"><a href="/de-thi">Đề kiểm tra</a> · <a href="/huong-dan">Hướng dẫn ôn tập</a> · <a href="/gioi-thieu">Giới thiệu</a> · <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a> · <a href="/dieu-khoan">Điều khoản sử dụng</a> · <a href="/lien-he">Liên hệ</a></p>
+</div>
+</main>
+
+  <script>
+    'use strict';
+    const TEN_TRANG = 'Góc Học Tập';
+    const TIEU_DE_GOC = 'Góc Học Tập – Toán, Tiếng Việt, Tiếng Anh lớp 1–5';
+
+    GameChung.dung(document.getElementById('game'), {
+      tieuDe: 'Góc ôn tập',
+      moTa: 'Vừa chơi vừa học cho các con. Chọn một trò để bắt đầu.',
+      tenTrang: TEN_TRANG,
+      tieuDeGoc: TIEU_DE_GOC,
+      lienHe: { ten: 'Mr Hiền', so: '0941835567', zalo: '0941835567', email: 'kt.hienit@gmail.com' },
+      /* Trang con và từng trò có đường dẫn riêng (#hoc-tap, #toan-lop-1) để gửi
+         thẳng cho phụ huynh, và nút quay lại của điện thoại dùng được */
+      lichSu: true,
+      cleanUrl: true,
+      /* Mã trang: mục nào trong DS_MUC (game-chung.js) ghi anTren: 'gochoctap' thì không hiện ở đây */
+      maTrang: 'gochoctap',
+      /* Giao diện mới (giao-dien-2.js, giao-dien-2.css) */
+      gd2: true
+    });
+  </script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+
+</html>

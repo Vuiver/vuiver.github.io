@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ghép từ thành câu – Trò chơi sắp xếp từ tiếng Việt | Góc Học Tập</title>
+<meta name="description" content="Chơi Ghép từ thành câu miễn phí: chạm các từ theo đúng thứ tự để tạo câu tiếng Việt. Hơn 80 câu lớp 1–5, có câu dùng cặp từ vì – nên, tuy – nhưng.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Ghép từ thành câu – Trò chơi sắp xếp từ tiếng Việt | Góc Học Tập">
+<meta property="og:description" content="Sắp xếp các từ đã xáo trộn thành câu hoàn chỉnh, từ câu ngắn lớp 1 đến câu ghép lớp 5.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.gc { width: min(100%, 620px); margin: 0 auto; }
+.gc-hoi { margin: 2px 0 10px; text-align: center; font: 800 22px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.gc-hoi small { display: block; font: 600 13.5px/1.4 'Be Vietnam Pro', sans-serif; color: #94a3b8; }
+.gc-cau { min-height: 128px; padding: 16px 14px; border-radius: 22px; background: #fffdf5; box-shadow: inset 0 0 0 3px #fde68a, 0 12px 26px rgba(0, 0, 0, .3);
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 8px; }
+.gc-cau.dung { box-shadow: inset 0 0 0 4px #22c55e, 0 0 26px rgba(34, 197, 94, .4); }
+.gc-cau.sai { box-shadow: inset 0 0 0 4px #ef4444, 0 12px 26px rgba(0, 0, 0, .3); }
+.gc-trong { width: 100%; text-align: center; color: #a8a29e; font-size: 14px; }
+.gc-cau .gc-cham { font: 800 26px/1 'Baloo 2', sans-serif; color: #0f172a; }
+.gc-tu { min-height: 48px; padding: 6px 16px; border-radius: 14px; font: 700 19px/1.25 'Be Vietnam Pro', sans-serif; transition: transform .1s, opacity .2s; }
+.gc-cau .gc-tu { color: #1e3a8a; background: #dbeafe; box-shadow: 0 3px 0 #93c5fd; }
+.gc-cau .gc-tu.moi { animation: gcVao .18s ease; }
+.gc-cau .gc-tu.khop { color: #166534; background: #dcfce7; box-shadow: 0 3px 0 #86efac; }
+.gc-cau .gc-tu.lech { color: #991b1b; background: #fee2e2; box-shadow: 0 3px 0 #fca5a5; }
+@keyframes gcVao { from { transform: scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.gc-kho { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; min-height: 60px; }
+.gc-kho .gc-tu { color: #0f172a; background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 5px 0 #94a3b8, 0 8px 16px rgba(0, 0, 0, .28); }
+.gc-kho .gc-tu:active { transform: translateY(3px); }
+.gc-kho .gc-tu.dung-roi { opacity: .18; pointer-events: none; }
+.gc-gt { margin-top: 14px; padding: 12px 14px; border-radius: 16px; font-size: 15.5px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.gc-gt b.ok { color: #4ade80; } .gc-gt b.no { color: #fca5a5; } .gc-gt q { quotes: none; font-weight: 800; color: #fde68a; }
+.gc-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) { .gc-tu { min-height: 44px; padding: 5px 13px; font-size: 17.5px; } .gc-cau { min-height: 112px; padding: 12px 10px; } .gc-hoi { font-size: 20px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/ghep-tu-thanh-cau">
+  <meta property="og:url" content="https://gochoctap.vn/ghep-tu-thanh-cau">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ghép từ thành câu", "description": "Chơi Ghép từ thành câu miễn phí: chạm các từ theo đúng thứ tự để tạo câu tiếng Việt. Hơn 80 câu lớp 1–5, có câu dùng cặp từ vì – nên, tuy – nhưng.", "url": "https://gochoctap.vn/ghep-tu-thanh-cau", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Ghép từ thành câu", "item": "https://gochoctap.vn/ghep-tu-thanh-cau"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Ghép từ thành câu">
+  <span class="game-seo-guide__badge">Ngôn ngữ · Lớp 1–5</span>
+  <h1>Ghép từ thành câu – Trò chơi sắp xếp từ ngữ thành câu tiếng Việt</h1>
+  <p><strong>Ghép từ thành câu</strong> là dạng bài “sắp xếp các từ ngữ thành câu” quen thuộc trong sách Tiếng Việt tiểu học. Các từ trong câu bị xáo trộn, bé chạm lần lượt từng từ theo đúng thứ tự để tạo thành câu có nghĩa. Kho câu gồm hơn 80 câu chia ba cấp, từ câu ngắn ba bốn từ cho lớp 1 đến câu ghép có cặp từ <em>vì – nên</em>, <em>tuy – nhưng</em>, <em>không những – mà còn</em> cho lớp 4, lớp 5.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chạm vào từ ở bên dưới để đưa lên khung câu. Chạm vào từ trong khung để trả lại nếu chọn nhầm.</li>
+    <li>Dùng hết các từ rồi bấm <strong>Kiểm tra</strong>. Chữ cái đầu câu và dấu chấm được thêm tự động.</li>
+    <li>Câu nào có nhiều cách sắp xếp đúng (ví dụ đưa cụm chỉ thời gian, nơi chốn lên đầu câu) thì cách nào cũng được tính đúng.</li>
+    <li>Mỗi lượt có 10 câu. Nút Gợi ý đặt giúp từ tiếp theo vào đúng chỗ.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Tìm trước <strong>ai</strong> (hoặc cái gì) làm chủ câu, rồi tìm từ chỉ <strong>hoạt động</strong> hay <strong>đặc điểm</strong> đi sau.</li>
+    <li>Với câu ghép, các cặp từ luôn đi theo thứ tự: <em>vì … nên …</em>, <em>tuy … nhưng …</em>, <em>nếu … thì …</em>.</li>
+    <li>Đọc thầm cả câu trước khi bấm Kiểm tra để nghe xem đã xuôi tai chưa.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi giúp bé nắm cấu trúc câu tiếng Việt, phân biệt bộ phận trả lời câu hỏi <em>Ai?</em>, <em>Làm gì?</em>, <em>Thế nào?</em> và dùng đúng các cặp quan hệ từ trong câu ghép, hỗ trợ trực tiếp cho phân môn Luyện từ và câu.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Vì sao câu của bé đúng ngữ pháp mà vẫn bị tính sai?</strong> Mỗi câu được soạn để có một nghĩa rõ ràng; những cách sắp xếp làm đổi nghĩa (ví dụ đổi chỗ người làm và vật bị tác động) không được tính. Lời giải luôn hiện câu đúng để bé so sánh.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/noi-tu">Nối từ</a>
+    <a href="/tim-tu-khac-loai">Tìm từ khác loại</a>
+    <a href="/dong-nghia-trai-nghia">Nối từ đồng nghĩa, trái nghĩa</a>
+    <a href="/o-chu">Ô chữ</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Kho câu: mỗi câu là một hoặc nhiều cách sắp xếp được chấp nhận (dòng đầu là câu chuẩn), các ô từ cách nhau bởi "|".
+     Chữ thường trừ tên riêng; chữ cái đầu câu và dấu chấm thêm khi hiển thị. Tránh câu đổi chỗ người – người vẫn đúng ngữ pháp. */
+  var KHO = {
+    de: [
+      ['bé|ăn|cơm'], ['mẹ|nấu|canh'], ['bố|đọc|báo'], ['em|tưới|cây'], ['bà|quét|nhà'], ['chị|hát|rất hay'], ['gà|gáy|ò ó o'],
+      ['em|đi học|đúng giờ'], ['mèo|nằm|sưởi nắng'], ['cá|bơi|dưới nước', 'dưới nước|cá|bơi'], ['chim|hót|líu lo'], ['hoa hồng|rất|thơm'],
+      ['bé|chơi|đồ chơi'], ['Lan|viết|chữ|rất đẹp'], ['mẹ|mua|quả|cam'], ['bố|lái|xe|ô tô'], ['em|rửa|tay|sạch sẽ'], ['trời|đổ|mưa'],
+      ['con|mèo|kêu|meo meo'], ['chú bộ đội|đứng|gác'], ['cô giáo|giảng|bài'], ['bé|uống|sữa'], ['Hà|đọc|truyện tranh'], ['lá|rơi|xào xạc'],
+      ['em|đánh|răng'], ['bạn Nam|đá|bóng'], ['ông|trồng|cây|chuối'], ['mặt trời|mọc|ở|đằng đông'], ['chó|sủa|gâu gâu'], ['bé|ngủ|rất|ngon'],
+      ['bé|vẽ|ông mặt trời'], ['mẹ|cắm|hoa']
+    ],
+    vua: [
+      ['chúng em|xếp hàng|vào|lớp'], ['bà|kể|chuyện cổ tích|cho em|nghe', 'bà|kể|cho em|nghe|chuyện cổ tích'],
+      ['những chú chim|đang|hót|trên cành', 'trên cành|những chú chim|đang|hót'],
+      ['đàn vịt|tung tăng|bơi lội|dưới ao', 'đàn vịt|bơi lội|tung tăng|dưới ao', 'dưới ao|đàn vịt|tung tăng|bơi lội', 'dưới ao|đàn vịt|bơi lội|tung tăng'],
+      ['sân trường|em|rất|rộng'], ['chú công nhân|đang|sửa|đường'], ['em|cất|sách vở|vào|cặp'], ['gió|thổi|làm|lá cây|rung rinh'],
+      ['hôm nay|lớp em|đi|tham quan|bảo tàng', 'lớp em|đi|tham quan|bảo tàng|hôm nay'], ['chiếc|cặp|của em|màu xanh'], ['bác nông dân|đang|cày|ruộng'],
+      ['ngôi trường|em|học|rất|đẹp'], ['ông mặt trời|tỏa|nắng|vàng rực'], ['em|luôn|giữ gìn|sách vở|sạch đẹp', 'em|giữ gìn|sách vở|luôn|sạch đẹp'],
+      ['bạn Minh|chạy|nhanh|nhất lớp'], ['mẹ|may|cho em|chiếc áo|mới', 'mẹ|may|chiếc áo|mới|cho em'],
+      ['những bông hoa|nở|rực rỡ|trong vườn', 'trong vườn|những bông hoa|nở|rực rỡ'],
+      ['chúng em|thi|kéo co|trong giờ ra chơi', 'trong giờ ra chơi|chúng em|thi|kéo co'], ['đàn cá|bơi lượn|trong hồ', 'trong hồ|đàn cá|bơi lượn'],
+      ['cây bàng|trước|cổng trường|tỏa|bóng mát'], ['em|thích|đọc|truyện|cổ tích'], ['mây trắng|bay|lững lờ|trên trời', 'trên trời|mây trắng|bay|lững lờ'],
+      ['bạn Lan|đang|chăm chú|nghe giảng', 'bạn Lan|đang|nghe giảng|chăm chú'], ['chú mèo mướp|nằm|cuộn tròn|bên bếp', 'bên bếp|chú mèo mướp|nằm|cuộn tròn'],
+      ['những giọt sương|long lanh|trên lá', 'trên lá|những giọt sương|long lanh'],
+      ['cô bé|tung tăng|chạy|trên bãi cỏ', 'cô bé|chạy|tung tăng|trên bãi cỏ', 'trên bãi cỏ|cô bé|tung tăng|chạy', 'trên bãi cỏ|cô bé|chạy|tung tăng'],
+      ['chúng em|trồng|cây|trong vườn trường', 'trong vườn trường|chúng em|trồng|cây'],
+      ['ông nội|đang|đọc báo|ngoài hiên', 'ngoài hiên|ông nội|đang|đọc báo'], ['mùa đông|trời|rất|lạnh']
+    ],
+    kho: [
+      ['vì|trời|mưa to|nên|chúng em|nghỉ|tập thể dục'],
+      ['nhờ|chăm chỉ|học tập|mà|Lan|đạt|học sinh giỏi', 'nhờ|học tập|chăm chỉ|mà|Lan|đạt|học sinh giỏi'],
+      ['tuy|nhà|xa|nhưng|bạn Nam|chưa bao giờ|đi học muộn'],
+      ['không những|Hoa|học giỏi|mà còn|hát|rất hay', 'Hoa|không những|học giỏi|mà còn|hát|rất hay', 'không những|Hoa|hát|rất hay|mà còn|học giỏi', 'Hoa|không những|hát|rất hay|mà còn|học giỏi'],
+      ['nếu|em|chăm|luyện viết|thì|chữ|sẽ|đẹp hơn'], ['các bạn|học sinh|đang|trồng cây|để|bảo vệ|môi trường'],
+      ['bà|thường|kể|cho em nghe|những câu chuyện|cổ tích', 'bà|thường|kể|những câu chuyện|cổ tích|cho em nghe'],
+      ['hễ|trời|nắng|là|bà|lại|phơi thóc'], ['chúng em|phải|học tập|thật tốt|để|trở thành|con ngoan trò giỏi'],
+      ['do|ngủ dậy|muộn|nên|Minh|bị lỡ|chuyến xe buýt'],
+      ['mẹ|không chỉ|nấu ăn|ngon|mà còn|cắm hoa|rất đẹp', 'mẹ|không chỉ|cắm hoa|rất đẹp|mà còn|nấu ăn|ngon'],
+      ['dòng sông|quê em|uốn khúc|giữa|những cánh đồng|lúa'], ['tiếng ve|kêu|râm ran|báo hiệu|mùa hè|đã|đến'],
+      ['lớp em|đã|quyên góp|sách vở|giúp|các bạn|vùng lũ'], ['bạn Lan|vừa|xinh đẹp|lại|vừa|học giỏi', 'bạn Lan|vừa|học giỏi|lại|vừa|xinh đẹp'],
+      ['cánh đồng|lúa chín|vàng|như|một tấm thảm|khổng lồ'], ['em|cố gắng|đọc thêm|sách|để|mở rộng|hiểu biết'],
+      ['tuy|bài toán|khó|nhưng|em|vẫn|giải được'], ['vì|mải chơi|nên|Tí|quên|làm bài tập'],
+      ['ngày mai|cả lớp|sẽ|đi tham quan|vườn quốc gia', 'cả lớp|sẽ|đi tham quan|vườn quốc gia|ngày mai'],
+      ['nhờ có|bàn tay chăm sóc|của bác làm vườn|mà|cây cối|xanh tốt'],
+      ['nhờ|siêng năng|luyện tập|mà|đội bóng lớp em|giành|chiến thắng', 'nhờ|luyện tập|siêng năng|mà|đội bóng lớp em|giành|chiến thắng'],
+      ['tuy|trời|đã|khuya|nhưng|mẹ|vẫn|miệt mài|làm việc'], ['nếu|ngày mai|trời|đẹp|thì|cả nhà|sẽ|đi|dã ngoại'],
+      ['hoa sen|không những|đẹp|mà còn|tỏa|hương|thơm ngát', 'không những|hoa sen|đẹp|mà còn|tỏa|hương|thơm ngát']
+    ]
+  };
+  var CAP = { de: 'Dễ', vua: 'Vừa', kho: 'Khó' }, SO_CAU = 10;
+  function hoaDau(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function caoCau(ds) { return hoaDau(ds.join(' ')) + '.'; }
+  function thuong(s) { return s.toLowerCase(); }
+
+  var T = KTC.tao({
+    ma: 'ghep-tu-thanh-cau', ten: 'Ghép từ thành câu', bieu: '🧩', mau: ['#34d399', '#2563eb'],
+    huongDan: {
+      mucTieu: 'Sắp xếp các từ đã xáo trộn thành một câu hoàn chỉnh, đúng nghĩa.',
+      cachChoi: 'Chạm từ ở dưới để đưa lên khung câu, chạm từ trong khung để trả lại. Dùng hết các từ rồi bấm <b>Kiểm tra</b>. Chữ hoa đầu câu và dấu chấm được thêm tự động.',
+      meo: 'Tìm trước ai (cái gì) làm chủ câu, rồi đến từ chỉ hoạt động, đặc điểm. Cặp từ luôn theo thứ tự: vì … nên …, tuy … nhưng …, nếu … thì ….'
+    }
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null;
+  function moBatDau() {
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0);
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_CAU + ' câu. Chạm các từ theo đúng thứ tự để tạo thành câu.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · lớp 1'], ['vua', 'Vừa · lớp 2–3'], ['kho', 'Khó · lớp 4–5']] }],
+      kyLuc: function (c) { var k = T.doc('kyLuc', {})[c.cap]; return k ? '🏆 Tốt nhất cấp ' + CAP[c.cap] + ': ' + k + '/' + SO_CAU + ' câu đúng' : 'Chưa chơi cấp này'; },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    st = { cap: cap, ds: KTC.tron(KHO[cap].slice()).slice(0, SO_CAU), so: 0, dung: 0, chuoi: 0, chuoiMax: 0 };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    moCau();
+  }
+  function moCau() {
+    var muc = st.ds[st.so], cach = muc.map(function (c) { return c.split('|'); }), tu = cach[0].slice(), xao;
+    do { xao = KTC.tron(tu.map(function (t, i) { return { t: t, i: i }; })); } while (tu.length > 1 && xao.every(function (x, i) { return x.i === i; }));
+    st.c = { cach: cach, xao: xao, chon: [] }; st.daTra = false;
+    T.dat('cau', (st.so + 1) + '/' + SO_CAU); T.tien(st.so / SO_CAU);
+    T.san.innerHTML = '<div class="gc"><div class="gc-hoi">Sắp xếp các từ thành câu<small>Câu gồm ' + tu.length + ' ô từ</small></div>'
+      + '<div class="gc-cau" id="gcCau" aria-live="polite"></div><div class="gc-kho" id="gcKho"></div><div id="gcGt"></div>'
+      + '<div class="gc-dk"><button type="button" class="ktc-nut" id="gcXoa">↺ Làm lại</button><button type="button" class="ktc-nut cam" id="gcGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut xanh" id="gcKiem" disabled>✔ Kiểm tra</button>'
+      + '<button type="button" class="ktc-nut chinh" id="gcTiep" hidden>' + (st.so + 1 < SO_CAU ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('gcKho').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]'); if (!b || st.daTra) return;
+      st.c.chon.push(Number(b.getAttribute('data-k'))); T.am('cham'); ve(true);
+    });
+    document.getElementById('gcCau').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-vt]'); if (!b || st.daTra) return;
+      st.c.chon.splice(Number(b.getAttribute('data-vt')), 1); T.am('cham'); ve();
+    });
+    document.getElementById('gcXoa').onclick = function () { if (!st.daTra) { st.c.chon = []; ve(); } };
+    document.getElementById('gcKiem').onclick = kiemTra;
+    document.getElementById('gcTiep').onclick = function () { st.so++; if (st.so >= SO_CAU) ketThuc(); else moCau(); };
+    T.ganGoiY(document.getElementById('gcGoiY'), goiY);
+    ve();
+  }
+  function chuoiChon() { return st.c.chon.map(function (k) { return st.c.xao[k].t; }); }
+  function ve(them) {
+    var c = st.c, ds = chuoiChon();
+    document.getElementById('gcCau').innerHTML = ds.length
+      ? ds.map(function (t, i) { return '<button type="button" class="gc-tu' + (them && i === ds.length - 1 ? ' moi' : '') + '" data-vt="' + i + '" aria-label="Bỏ từ ' + t + '">' + (i === 0 ? hoaDau(t) : t) + '</button>'; }).join('') + (ds.length === c.xao.length ? '<span class="gc-cham">.</span>' : '')
+      : '<p class="gc-trong">Chạm các từ bên dưới theo đúng thứ tự</p>';
+    document.getElementById('gcKho').innerHTML = c.xao.map(function (x, k) {
+      return '<button type="button" class="gc-tu' + (c.chon.indexOf(k) >= 0 ? ' dung-roi' : '') + '" data-k="' + k + '">' + x.t + '</button>';
+    }).join('');
+    document.getElementById('gcKiem').disabled = ds.length !== c.xao.length || st.daTra;
+  }
+  function khop(ds, cach) { return ds.length === cach.length && ds.every(function (t, i) { return thuong(t) === thuong(cach[i]); }); }
+  function kiemTra() {
+    var c = st.c, ds = chuoiChon(), dung = c.cach.some(function (k) { return khop(ds, k); });
+    st.daTra = true; ve();
+    var cau = document.getElementById('gcCau'); cau.classList.add(dung ? 'dung' : 'sai');
+    /* Tô từng ô: xanh nếu đứng đúng vị trí so với cách sắp xếp gần nhất, đỏ nếu lệch */
+    var gan = c.cach.map(function (k) { return { k: k, n: k.filter(function (t, i) { return thuong(t) === thuong(ds[i]); }).length }; })
+      .sort(function (a, b) { return b.n - a.n; })[0].k;
+    cau.querySelectorAll('.gc-tu').forEach(function (b, i) { b.classList.add(thuong(ds[i]) === thuong(gan[i]) ? 'khop' : 'lech'); });
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); var r = cau.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 12); }
+    else { st.chuoi = 0; T.am('sai'); T.rung(cau); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    var khac = c.cach.filter(function (k) { return !khop(ds, k); });
+    document.getElementById('gcGt').innerHTML = '<div class="gc-gt">' + (dung ? '<b class="ok">✔ Câu đúng rồi!</b>' + (khac.length ? ' Cũng có thể viết: <q>' + khac.map(caoCau).join('</q> hoặc <q>') + '</q>' : '')
+      : '<b class="no">✘ Chưa đúng.</b> Câu đúng là: <q>' + caoCau(c.cach[0]) + '</q>' + (c.cach.length > 1 ? ' (hoặc <q>' + c.cach.slice(1).map(caoCau).join('</q>, <q>') + '</q>)' : '')) + '</div>';
+    ['gcXoa', 'gcGoiY', 'gcKiem'].forEach(function (id) { document.getElementById(id).hidden = true; });
+    var t = document.getElementById('gcTiep'); t.hidden = false; t.focus();
+  }
+  /* Gợi ý: đặt từ tiếp theo theo cách sắp xếp còn khớp với phần bé đã chọn; nếu phần đã chọn sai thì bỏ từ sai cuối cùng */
+  function goiY() {
+    if (st.daTra) return false;
+    var c = st.c, ds = chuoiChon();
+    var cach = c.cach.filter(function (k) { return ds.every(function (t, i) { return thuong(t) === thuong(k[i]); }); })[0];
+    if (!cach) { c.chon.pop(); ve(); T.bao('Từ vừa chọn chưa đúng chỗ, đã bỏ ra giúp bé'); return true; }
+    if (ds.length >= cach.length) { T.bao('Câu đã đủ từ, bấm Kiểm tra nhé!'); return false; }
+    var can = thuong(cach[ds.length]), k = -1;
+    c.xao.forEach(function (x, i) { if (k < 0 && c.chon.indexOf(i) < 0 && thuong(x.t) === can) k = i; });
+    c.chon.push(k); ve(true); T.bao('Từ tiếp theo là “' + c.xao[k].t + '”'); return true;
+  }
+  function ketThuc() {
+    T.tien(1);
+    var sao = st.dung >= 9 ? 3 : st.dung >= 7 ? 2 : st.dung >= 5 ? 1 : 0;
+    var kl = T.doc('kyLuc', {}), k = kl[st.cap], moi = '';
+    if (st.dung > (k || 0)) { if (k) moi = 'Kỷ lục mới!'; kl[st.cap] = st.dung; T.luu('kyLuc', kl); }
+    var cap = st.cap;
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Đặt câu thật giỏi!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố gắng thêm nhé!',
+      dong: ['Đúng <b>' + st.dung + '/' + SO_CAU + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>', sao < 3 ? 'Đúng từ 9 câu trở lên để được 3 sao.' : 'Câu nào cũng đúng ngữ pháp, rõ nghĩa!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

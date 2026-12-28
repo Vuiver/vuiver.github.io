@@ -1,0 +1,69 @@
+/* Góc Học Tập – nút ⓘ "Giới thiệu …" cho trang học tập (gioi-thieu-mon.js, 14/12/2026)
+   Nút và hộp cùng kiểu nút ⓘ "Giới thiệu trò chơi" (game-seo-guide.css, tiền tố .gsg-): đổi kiểu một bên thì đổi cả bên kia.
+   Trang dùng: Toán 1–5, Tiếng Việt 1–5 và /tieng-viet, Tiếng Anh 1–5, Luyện giao tiếp, IKMC, TIMO, Đề kiểm tra,
+   Phiếu bài tập, Tiện ích (trang danh mục và 38 công cụ). */
+.gtm-nut { display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; max-width: calc(100% - 24px);
+  margin: 18px auto 28px; padding: 7px 15px 7px 7px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, .38);
+  background: rgba(15, 23, 42, .42); color: rgba(241, 245, 249, .92); font: 600 13.5px/1.2 'Be Vietnam Pro', 'Nunito', system-ui, sans-serif;
+  text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, border-color .15s, transform .15s;
+  flex-shrink: 0; position: relative; z-index: 2; }
+.gtm-nut:hover { background: rgba(30, 58, 138, .55); border-color: rgba(147, 197, 253, .6); }
+.gtm-nut:active { transform: scale(.97); }
+.gtm-nut--sang { background: #fff; border-color: #cbd5e1; color: #1e3a8a; box-shadow: 0 2px 10px rgba(15, 23, 42, .08); }
+.gtm-nut--sang:hover { background: #eff6ff; border-color: #93c5fd; }
+.gtm-nut:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.gtm-nut__i, .gtm-dau__i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; flex: none;
+  background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff; font: italic 700 15px/1 Georgia, 'Times New Roman', serif;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset; }
+.gtm-phu { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(15, 23, 42, 0); transition: background .18s ease; }
+.gtm-phu[hidden] { display: none; }
+.gtm-phu.gtm-hien { background: rgba(15, 23, 42, .58); }
+.gtm-hop { display: flex; flex-direction: column; width: min(820px, 100%); max-height: min(86vh, 900px); border-radius: 20px; overflow: hidden;
+  outline: none; background: #fff; box-shadow: 0 24px 60px rgba(2, 6, 23, .45); opacity: 0; transform: translateY(14px) scale(.98);
+  transition: opacity .18s ease, transform .18s ease; }
+.gtm-hien .gtm-hop { opacity: 1; transform: none; }
+.gtm-dau { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px 18px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; flex: none; }
+.gtm-dau b { flex: 1; min-width: 0; font: 800 15.5px/1.3 'Be Vietnam Pro', 'Nunito', system-ui, sans-serif; color: #0f172a; }
+.gtm-dong { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: #e2e8f0; color: #334155;
+  font: 700 16px/1 system-ui, sans-serif; cursor: pointer; }
+.gtm-dong:hover { background: #cbd5e1; }
+.gtm-dong:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.gtm-than { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.gtm-than:focus { outline: none; }
+
+/* Khối mô tả trong hộp: bỏ khung thẻ, nền và màu riêng của từng trang (Tiếng Anh nền xanh đậm), dùng nền sáng chung */
+.gtm-than .seo-mon, .gtm-than .tv-seo-box, .gtm-than .gt-gioi-thieu, .gtm-than .ti-seo, .gtm-than .pbt-seo {
+  display: block !important; position: static; z-index: auto; width: auto; max-width: none; min-width: 0; margin: 0; padding: 18px 22px 24px;
+  background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.gtm-than .seo-mon { color: #24395f; }
+.gtm-than .seo-mon h2, .gtm-than .seo-mon b, .gtm-than .seo-mon i { color: #0f2a5c; }
+.gtm-than .seo-mon > p { max-width: none; }
+.gtm-than .seo-mon a { color: #1559c9; }
+.gtm-than .seo-mon .seo-cd { background: #f6faff; border-color: #dfeafb; }
+.gtm-than .seo-mon .seo-cd ol { color: #24395f; }
+.gtm-than .seo-mon .seo-cd li::marker { color: #1559c9; }
+.gtm-than .seo-mon .seo-lk { border-top-color: #d4e3fa; }
+.gtm-than .seo-mon .seo-lk a { background: #eef5ff; border-color: #d6e6fd; color: #1559c9; }
+.gtm-than .seo-mon .seo-lk a:hover { background: #e1eeff; }
+.gtm-than .gt-gioi-thieu > div + div { margin-top: 20px; }
+/* Tiện ích: trang có hai khối (bảng tra + bài hướng dẫn) thì kẻ vạch giữa hai khối; tiêu đề nhỏ lại cho vừa hộp */
+.gtm-than > section + section { border-top: 1px solid #e2e8f0 !important; }
+.gtm-than .ti-seo h2 { font-size: 22px; }
+
+/* Vị trí nút từng trang */
+body:has(#manChoi:not(.hidden)) .gtm-nut { display: none; }   /* Toán: đang làm bài thì ẩn, như khối cũ */
+.bo-cuc-ung-dung > .gtm-nut { grid-column: 2; }              /* Luyện giao tiếp: thẳng cột khung chính */
+.bo-cuc-ung-dung:has(.bo-cuc-luyen, .bo-cuc-kq-kiem) > .gtm-nut,
+.bo-cuc-ung-dung:not(:has(#man > .mo-dau)) > .gtm-nut { display: none; }   /* chỉ hiện ở màn mở đầu, như khối cũ */
+@media (max-width: 860px) {
+  .bo-cuc-ung-dung > .gtm-nut { grid-column: 1; margin-bottom: calc(96px + env(safe-area-inset-bottom)); }   /* chừa thanh dưới */
+}
+@media (max-width: 640px) {
+  .gtm-phu { align-items: flex-end; padding: 0; }
+  .gtm-hop { width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; transform: translateY(40px); padding-bottom: env(safe-area-inset-bottom); }
+  .gtm-than .seo-mon, .gtm-than .tv-seo-box, .gtm-than .gt-gioi-thieu, .gtm-than .ti-seo, .gtm-than .pbt-seo { padding: 14px 16px 22px; }
+  .gtm-than .ti-seo h2 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .gtm-phu, .gtm-hop { transition: none; } }
+@media print { .gtm-nut, .gtm-phu { display: none !important; } }

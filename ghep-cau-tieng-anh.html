@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ghép câu tiếng Anh – Sắp xếp từ thành câu lớp 1–5 | Góc Học Tập</title>
+<meta name="description" content="Chơi Ghép câu tiếng Anh miễn phí: sắp xếp các từ thành câu đúng theo bài học Global Success lớp 1–5, có nghĩa tiếng Việt, ôn cả năm, học kỳ hoặc Unit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Ghép câu tiếng Anh – Sắp xếp từ thành câu lớp 1–5 | Góc Học Tập">
+<meta property="og:description" content="Sắp xếp các từ thành câu tiếng Anh đúng theo từng Unit lớp 1–5, có nghĩa tiếng Việt và phát âm.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.ga { width: min(100%, 640px); margin: 0 auto; }
+.ga-tieu { margin: 2px 0 8px; text-align: center; font: 800 21px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.ga-tieu small { display: block; font: 600 13.5px/1.4 'Be Vietnam Pro', sans-serif; color: #94a3b8; }
+.ga-de { display: grid; gap: 8px; margin-bottom: 12px; }
+.ga-ta { justify-self: start; max-width: 100%; padding: 9px 14px; border-radius: 16px 16px 16px 4px; background: #e0f2fe; color: #0c4a6e; font: 700 17px/1.4 'Be Vietnam Pro', sans-serif; }
+.ga-ta small { display: block; font-size: 12px; font-weight: 700; color: #0369a1; }
+.ga-nghia { padding: 10px 14px; border-radius: 16px; background: rgba(15, 23, 42, .6); border: 1px solid rgba(148, 163, 184, .25); color: #e2e8f0; text-align: left; }
+.ga-nghia small { display: block; font-size: 12px; font-weight: 700; color: #94a3b8; }
+.ga-nghia b { font-size: 17px; line-height: 1.45; color: #fde68a; }
+.ga-cau { min-height: 116px; padding: 14px 12px; border-radius: 22px; background: #fffdf5; box-shadow: inset 0 0 0 3px #fde68a, 0 12px 26px rgba(0, 0, 0, .3);
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 8px; }
+.ga-cau.dung { box-shadow: inset 0 0 0 4px #22c55e, 0 0 26px rgba(34, 197, 94, .4); }
+.ga-cau.sai { box-shadow: inset 0 0 0 4px #ef4444, 0 12px 26px rgba(0, 0, 0, .3); }
+.ga-trong { width: 100%; margin: 0; text-align: center; color: #a8a29e; font-size: 14px; }
+.ga-cau .ga-cham { font: 800 26px/1 'Baloo 2', sans-serif; color: #0f172a; }
+.ga-tu { min-height: 48px; padding: 6px 15px; border-radius: 14px; font: 700 19px/1.25 'Be Vietnam Pro', sans-serif; transition: transform .1s, opacity .2s; }
+.ga-cau .ga-tu { color: #1e3a8a; background: #dbeafe; box-shadow: 0 3px 0 #93c5fd; }
+.ga-cau .ga-tu.moi { animation: gaVao .18s ease; }
+.ga-cau .ga-tu.khop { color: #166534; background: #dcfce7; box-shadow: 0 3px 0 #86efac; }
+.ga-cau .ga-tu.lech { color: #991b1b; background: #fee2e2; box-shadow: 0 3px 0 #fca5a5; }
+@keyframes gaVao { from { transform: scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.ga-kho { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; min-height: 60px; }
+.ga-kho .ga-tu { color: #0f172a; background: linear-gradient(180deg, #fff, #e2e8f0); box-shadow: 0 5px 0 #94a3b8, 0 8px 16px rgba(0, 0, 0, .28); }
+.ga-kho .ga-tu:active { transform: translateY(3px); }
+.ga-kho .ga-tu.dung-roi { opacity: .18; pointer-events: none; }
+.ga-gt { margin-top: 14px; padding: 12px 14px; border-radius: 16px; font-size: 15.5px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.ga-gt b.ok { color: #4ade80; } .ga-gt b.no { color: #fca5a5; } .ga-gt q { quotes: none; font-weight: 800; color: #fde68a; }
+.ga-loa { margin-left: 6px; min-width: 36px; min-height: 32px; padding: 2px 10px; border-radius: 999px; background: rgba(56, 189, 248, .18); border: 1px solid rgba(56, 189, 248, .45); color: #e0f2fe; font-size: 15px; vertical-align: middle; }
+.ga-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.ga-unit-ds { display: grid; gap: 6px; text-align: left; }
+.ga-unit-ds button { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 48px; padding: 6px 10px; border-radius: 14px;
+  background: rgba(148, 163, 184, .1); border: 1px solid rgba(148, 163, 184, .22); }
+.ga-unit-ds button:hover:not(:disabled) { background: var(--m1-14); border-color: var(--m1-45); }
+.ga-unit-ds button:disabled { opacity: .45; cursor: not-allowed; }
+.ga-unit-ds .so { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font: 800 17px/1 'Baloo 2', sans-serif;
+  background: linear-gradient(180deg, var(--m1), var(--m2)); color: #fff; }
+.ga-unit-ds .ten { flex: 1; min-width: 0; font-weight: 700; font-size: 14.5px; line-height: 1.3; color: #f1f5f9; }
+.ga-unit-ds .ten small { display: block; font-weight: 600; font-size: 12px; color: #94a3b8; }
+.ga-unit-ds .sao { flex: 0 0 auto; color: #facc15; font-size: 13px; letter-spacing: 1px; }
+.ga-unit-ds .sao span { opacity: .28; }
+@media (max-width: 520px) { .ga-tu { min-height: 44px; padding: 5px 12px; font-size: 17.5px; } .ga-cau { min-height: 104px; padding: 12px 10px; } .ga-tieu { font-size: 19px; } .ga-ta, .ga-nghia b { font-size: 16px; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/ghep-cau-tieng-anh">
+  <meta property="og:url" content="https://gochoctap.vn/ghep-cau-tieng-anh">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ghép câu tiếng Anh", "description": "Chơi Ghép câu tiếng Anh miễn phí: sắp xếp các từ thành câu đúng theo bài học Global Success lớp 1–5, có nghĩa tiếng Việt, ôn cả năm, học kỳ hoặc Unit.", "url": "https://gochoctap.vn/ghep-cau-tieng-anh", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Ghép câu tiếng Anh", "item": "https://gochoctap.vn/ghep-cau-tieng-anh"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Ghép câu tiếng Anh">
+  <span class="game-seo-guide__badge">Ngôn ngữ · Tiếng Anh lớp 1–5</span>
+  <h1>Ghép câu tiếng Anh – Sắp xếp từ thành câu theo bài học lớp 1–5</h1>
+  <p><strong>Ghép câu tiếng Anh</strong> cho bé luyện trật tự từ trong câu: các từ của một câu tiếng Anh bị xáo trộn, bé dựa vào nghĩa tiếng Việt để sắp xếp lại cho đúng. Kho câu được lấy từ phần mẫu câu theo từng Unit của sách Global Success, giống các bài <a href="/tieng-anh-lop-1">Tiếng Anh lớp 1</a>, <a href="/tieng-anh-lop-3">Tiếng Anh lớp 3</a> và <a href="/tieng-anh-lop-5">Tiếng Anh lớp 5</a> trên Góc Học Tập. Với câu trả lời, trò chơi hiện kèm câu hỏi để bé hiểu ngữ cảnh.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chọn lớp và phạm vi ôn: cả năm, từng học kỳ hoặc một Unit cụ thể. Mỗi lượt có tối đa 10 câu.</li>
+    <li>Chạm từ ở dưới để đưa lên khung câu, chạm từ trong khung để trả lại. Chữ hoa đầu câu và dấu câu cuối được thêm tự động.</li>
+    <li>Dùng hết các từ rồi bấm <strong>Kiểm tra</strong>. Sau mỗi câu, bé có thể bấm 🔊 để nghe đọc câu đúng.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>Câu kể thường theo thứ tự: ai (cái gì) – làm gì – ở đâu, khi nào, ví dụ <em>I play football in the park.</em></li>
+    <li>Câu hỏi bắt đầu bằng từ để hỏi như <em>What, Where, How</em> hoặc trợ động từ như <em>Do, Can, Is</em>.</li>
+    <li>Các ô có dấu phẩy như <em>Yes,</em> thường đứng đầu câu.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Sắp xếp từ thành câu giúp bé nắm cấu trúc câu tiếng Anh thay vì chỉ học từ rời. Đây cũng là dạng bài “Reorder the words” thường gặp trong đề kiểm tra Tiếng Anh tiểu học.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Vì sao nút 🔊 không có tiếng?</strong> Phát âm dùng giọng đọc có sẵn của trình duyệt. Nếu máy chưa có giọng tiếng Anh hoặc đang tắt âm thanh, hãy bật âm lượng hoặc thử trình duyệt Chrome, Safari bản mới.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/doan-tu-tieng-anh">Đoán từ tiếng Anh</a>
+    <a href="/ghep-tu-thanh-cau">Ghép từ thành câu</a>
+    <a href="/noi-tu">Nối từ</a>
+    <a href="/dong-nghia-trai-nghia">Từ đồng, trái nghĩa</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Mẫu câu theo lớp: cau[lớp] = [[số Unit (0 = Starter, -1 = Review), học kỳ, tên bài, [[câu tiếng Anh, nghĩa, câu hỏi đi kèm]]]];
+     hoa = các từ luôn viết hoa (tên riêng…) — lấy từ bài học Tiếng Anh lớp 1–5 của trang */
+  var DL = {"cau":{"1":[[1,1,"Unit 1: In the school playground",[["Hi, I'm Bill.","Xin chào, mình là Bill.",""]]],[2,1,"Unit 2: In the dining room",[["I have a car.","Mình có một chiếc ô tô.",""],["I have a cake.","Mình có một miếng bánh.",""]]],[3,1,"Unit 3: At the street market",[["This is my bag.","Đây là chiếc cặp của mình.",""],["This is my hat.","Đây là chiếc mũ của mình.",""]]],[4,1,"Unit 4: In the bedroom",[["This is a dog.","Đây là một chú cún.",""],["This is a duck.","Đây là một chú vịt.",""]]],[-1,1,"Review 1: Ôn tập Unit 1 – 4",[]],[5,1,"Unit 5: At the fish and chip shop",[["I like milk.","Mình thích sữa.",""],["I like fish.","Mình thích cá.",""]]],[6,1,"Unit 6: In the classroom",[["It's a red pen.","Đó là một cây bút mực màu đỏ.",""],["It's a red pencil.","Đó là một cây bút chì màu đỏ.",""]]],[7,1,"Unit 7: In the garden",[["There's a garden.","Có một khu vườn.",""],["There's a goat.","Có một con dê.",""]]],[8,1,"Unit 8: In the park",[["Touch your hair.","Hãy chạm vào mái tóc của bạn.",""],["Touch your head.","Hãy chạm vào đầu của bạn.",""]]],[-1,1,"Review 2: Ôn tập Unit 5 – 8",[]],[9,2,"Unit 9: In the shop",[["How many clocks?","Có bao nhiêu chiếc đồng hồ?",""],["How many locks?","Có bao nhiêu chiếc ổ khóa?",""],["How many pots?","Có bao nhiêu cái nồi?",""],["How many mops?","Có bao nhiêu cây lau nhà?",""]]],[10,2,"Unit 10: At the zoo",[["That's a monkey.","Kia là một chú khỉ.",""],["That's a mouse.","Kia là một chú chuột.",""],["That's a mango.","Kia là một quả xoài.",""]]],[11,2,"Unit 11: At the bus stop",[]],[12,2,"Unit 12: At the lake",[["Look at Lucy.","Hãy nhìn bạn Lucy kìa.",""],["Look at the lake.","Hãy nhìn hồ nước kìa.",""],["Look at the lemons.","Hãy nhìn những quả chanh kìa.",""]]],[-1,2,"Review 3: Ôn tập Unit 9 – 12",[["Look at Mary!","Nhìn bạn Mary kìa!",""],["And there's a mouse.","Và có một chú chuột.",""],["It's running, too.","Nó cũng đang chạy.",""]]],[13,2,"Unit 13: In the school canteen",[["He's having nuts.","Cậu ấy đang ăn hạt.",""],["She's having noodles.","Cô ấy đang ăn mì.",""]]],[14,2,"Unit 14: In the toy shop",[["I can see a tiger.","Mình nhìn thấy một chú hổ.",""],["I can see a top.","Mình nhìn thấy một con quay.",""],["I can see a teddy bear.","Mình nhìn thấy một chú gấu bông.",""],["I can see a turtle.","Mình nhìn thấy một chú rùa.",""]]],[15,2,"Unit 15: At the football match",[["Point to your hand.","Hãy chỉ vào bàn tay của bạn.",""],["Point to your face.","Hãy chỉ vào khuôn mặt của bạn.",""],["Point to your hair.","Hãy chỉ vào mái tóc của bạn.",""],["Point to your foot.","Hãy chỉ vào bàn chân của bạn.",""]]],[16,2,"Unit 16: At home",[["How many windows can you see?","Bạn nhìn thấy bao nhiêu ô cửa sổ?",""],["I can see six.","Mình nhìn thấy sáu ô.","How many windows can you see?"],["How many pens can you see?","Bạn nhìn thấy bao nhiêu cây bút mực?",""],["I can see seven.","Mình nhìn thấy bảy cây.","How many pens can you see?"],["How many books can you see?","Bạn nhìn thấy bao nhiêu quyển sách?",""],["I can see eight.","Mình nhìn thấy tám quyển.","How many books can you see?"]]],[-1,2,"Review 4: Ôn tập Unit 13 – 16",[["I can see a teddy bear.","Mình nhìn thấy một chú gấu bông.",""],["Your teddy bear!","Gấu bông của bạn kìa!",""]]]],"2":[[1,1,"Unit 1: At my birthday party",[["The popcorn is yummy.","Bỏng ngô ngon tuyệt cú mèo.",""],["The pizza is yummy.","Bánh pizza thật là ngon miệng.",""]]],[2,1,"Unit 2: In the backyard",[["Is she flying a kite?","Có phải bạn ấy đang thả diều không?",""],["Yes, she is.","Vâng, đúng rồi.","Is she flying a kite?"],["Is he flying a kite?","Có phải bạn ấy đang thả diều không?",""],["No, he isn't.","Không, không phải.","Is he flying a kite?"]]],[3,1,"Unit 3: At the seaside",[["Let's look at the sea!","Chúng mình cùng ngắm biển nào!",""],["Let's look at the sail!","Chúng mình cùng ngắm cánh buồm nào!",""]]],[4,1,"Unit 4: In the countryside",[["What can you see?","Bạn nhìn thấy gì thế?",""],["I can see a rainbow.","Mình nhìn thấy cầu vồng.","What can you see?"],["I can see a road.","Mình nhìn thấy một con đường.","What can you see?"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 4",[["Ba's flying a kite!","Ba đang thả diều!",""],["I can see a rainbow.","Mình nhìn thấy một chiếc cầu vồng.",""]]],[5,1,"Unit 5: In the classroom",[["What's he doing?","Cậu ấy đang làm gì thế?",""],["He's doing a quiz.","Cậu ấy đang giải câu đố.","What's he doing?"],["What's she doing?","Cô bé đang làm gì thế?",""],["She's colouring a square.","Cô bé đang tô màu hình vuông.","What's she doing?"]]],[6,1,"Unit 6: On the farm",[["Is there a fox?","Có con cáo nào ở đó không?",""],["Yes, there is.","Vâng, có đấy.","Is there a fox?"],["No, there isn't.","Không, không có.","Is there a fox?"]]],[7,1,"Unit 7: In the kitchen",[["Pass me the jam, please.","Làm ơn chuyển giúp con lọ mứt với.",""],["Here you are.","Của con đây nhé.","Pass me the jam, please."],["Pass me the juice, please.","Làm ơn lấy giúp con bình nước ép với ạ.",""]]],[8,1,"Unit 8: In the village",[["Can you draw a van?","Bạn có thể vẽ một chiếc xe van không?",""],["Yes, I can.","Có, mình vẽ được.","Can you draw a van?"],["No, I can't.","Không, mình không vẽ được.","Can you draw a van?"]]],[-1,1,"Review 2: Ôn tập Unit 5 – 8",[["Let's go to Ba's village!","Chúng mình cùng đến làng của bạn Ba nào!",""],["Pass me the juice, please.","Làm ơn chuyển giúp mình cốc nước ép với.",""]]],[9,2,"Unit 9: In the grocery store",[["What do you want?","Cháu muốn mua gì nào?",""],["I want some yams.","Cháu muốn mua một ít khoai mỡ ạ.","What do you want?"],["I want some yogurt.","Cháu muốn mua một ít sữa chua ạ.","What do you want?"]]],[10,2,"Unit 10: At the zoo",[["Do you like the zoo?","Bạn có thích sở thú không?",""],["Yes, I do.","Có, mình rất thích.","Do you like the zoo?"],["No, I don't.","Không, mình không thích.","Do you like the zoo?"]]],[11,2,"Unit 11: In the playground",[["They're driving cars.","Các bạn ấy đang lái xe ô tô đồ chơi.",""]]],[12,2,"Unit 12: At the café",[["The cake is on the table.","Chiếc bánh ngọt ở trên bàn.",""],["The grapes are on the table.","Những chùm nho ở trên bàn.",""]]],[-1,2,"Review 3: Ôn tập Unit 9 – 12",[["The cake is on the table.","Chiếc bánh ở trên bàn.",""],["They're riding bikes.","Các bạn ấy đang đạp xe đạp.",""]]],[13,2,"Unit 13: In the maths class",[["What number is it?","Đây là số mấy thế?",""]]],[14,2,"Unit 14: At home",[["How old is your brother?","Anh trai bạn bao nhiêu tuổi?",""],["How old is your sister?","Em gái bạn bao nhiêu tuổi?",""]]],[15,2,"Unit 15: In the clothes shop",[["Where are the shoes?","Những đôi giày ở đâu thế ạ?",""],["Where are the shirts?","Những chiếc áo sơ mi ở đâu ạ?",""]]],[16,2,"Unit 16: At the campsite",[["Is the blanket near the tent?","Cái chăn ở gần cái lều phải không?",""],["Is the teapot on the table?","Ấm trà ở trên bàn phải không?",""],["Yes, it is.","Vâng, đúng rồi.","Is the teapot on the table?"]]],[-1,2,"Review 4: Ôn tập Unit 13 – 16",[["I want some shirts.","Cháu muốn mua vài chiếc áo sơ mi.",""],["Where are they?","Chúng ở đâu ạ?",""],["How old is your brother?","Anh trai bạn bao nhiêu tuổi?",""]]]],"3":[[0,1,"Starter: Numbers & The alphabet",[["Now I know my ABCs.","Giờ mình đã thuộc bảng chữ cái.",""]]],[1,1,"Unit 1: Hello",[["How are you?","Bạn có khỏe không?",""],["Fine, thank you.","Mình khỏe, cảm ơn bạn.",""]]],[2,1,"Unit 2: Our names",[["What's your name?","Bạn tên là gì?",""],["My name's Mary.","Mình tên là Mary.",""],["How old are you?","Bạn bao nhiêu tuổi?",""],["I'm eight years old.","Mình tám tuổi.",""]]],[3,1,"Unit 3: Our friends",[["This is Mary.","Đây là Mary.",""],["That's Mr Long.","Kia là thầy Long.",""],["Is this Bill?","Đây có phải Bill không?",""],["Yes, it is.","Vâng, đúng rồi.","Is this Bill?"],["Is that Nam?","Kia có phải Nam không?",""],["No, it isn't.","Không phải.","Is that Nam?"]]],[4,1,"Unit 4: Our bodies",[["It's a nose.","Đó là cái mũi.","What's this?"],["It's an ear.","Đó là cái tai.","What's that?"],["Touch your nose!","Hãy chạm vào mũi của em!",""],["Open your mouth!","Hãy há miệng ra!",""]]],[5,1,"Unit 5: My hobbies",[["What's your hobby?","Sở thích của bạn là gì?",""],["I like cooking.","Mình thích nấu ăn.",""]]],[-1,1,"Review 1: Ôn tập Unit 1 – 5",[["How are you?","Bạn khỏe không?",""],["Fine, thank you.","Mình khỏe, cảm ơn.","How are you?"],["What's your name?","Bạn tên gì?",""],["My name's Mary.","Mình tên Mary.","What's your name?"],["How old are you?","Bạn mấy tuổi?",""],["I'm eight years old.","Mình tám tuổi.","How old are you?"],["Is that Mr Long?","Kia có phải thầy Long không?",""],["Yes, it is.","Đúng rồi.","Is that Mr Long?"],["What's your hobby?","Sở thích của bạn là gì?",""]]],[6,1,"Unit 6: Our school",[["Is this our school?","Đây có phải trường của chúng mình không?",""],["Yes, it is.","Đúng rồi.","Is this our school?"],["Is this our classroom?","Đây có phải lớp mình không?",""],["No, it isn't.","Không phải.","Is this our classroom?"],["Let's go to the art room.","Chúng mình cùng đến phòng mĩ thuật nhé.",""],["OK, let's go.","Được, đi thôi.",""]]],[7,1,"Unit 7: Classroom instructions",[["Open your books, please!","Mời các em mở sách ra!",""],["Sit down, please!","Mời các em ngồi xuống!",""],["May I go out?","Em có thể ra ngoài không ạ?",""],["Yes, you can.","Được, em có thể.","May I go out?"],["May I open the book?","Em mở sách được không ạ?",""],["No, you can't.","Không, em không được.","May I open the book?"]]],[8,1,"Unit 8: My school things",[["I have a pen.","Mình có một cái bút.",""],["Do you have a pen?","Bạn có bút không?",""],["Yes, I do.","Có, mình có.","Do you have a pen?"],["Do you have a ruler?","Bạn có thước không?",""],["No, I don't.","Không, mình không có.","Do you have a ruler?"]]],[9,1,"Unit 9: Colours",[["What colour is it?","Nó màu gì?",""],["What colour are they?","Chúng màu gì?",""]]],[10,1,"Unit 10: Break time activities",[["It's break time.","Đến giờ ra chơi rồi.",""],["Let's play chess.","Chơi cờ vua nhé.",""],["I play volleyball at break time.","Giờ ra chơi mình chơi bóng chuyền.",""],["What do you do at break time?","Giờ ra chơi bạn làm gì?",""],["I play football.","Mình chơi bóng đá.","What do you do at break time?"]]],[-1,1,"Review 2: Ôn tập Unit 6 – 10",[["May I come in?","Em vào được không ạ?",""],["Yes, you can.","Được, em vào đi.","May I come in?"],["Do you have a ruler?","Bạn có thước không?",""],["Yes, I do.","Có.","Do you have a ruler?"],["What colour are they?","Chúng màu gì?",""],["What do you do at break time?","Giờ ra chơi bạn làm gì?",""],["I play chess.","Mình chơi cờ vua.","What do you do at break time?"],["Let's go to our art room.","Cùng đến phòng mĩ thuật nhé.",""],["OK, let's go.","Được, đi thôi.","Let's go to our art room."]]],[11,2,"Unit 11: My family",[["It's my sister.","Đó là chị/em gái mình.","Who's this?"],["It's my brother.","Đó là anh/em trai mình.","Who's that?"],["How old is she?","Bạn ấy bao nhiêu tuổi?",""],["She's thirteen years old.","Bạn ấy mười ba tuổi.","How old is she?"]]],[12,2,"Unit 12: Jobs",[["What's her job?","Cô ấy làm nghề gì?",""],["She's a doctor.","Cô ấy là bác sĩ.","What's her job?"],["What's his job?","Ông ấy làm nghề gì?",""],["He's a teacher.","Ông ấy là giáo viên.","What's his job?"],["Is she a worker?","Cô ấy là công nhân phải không?",""],["Yes, she is.","Đúng vậy.","Is she a worker?"],["Is he a doctor?","Anh ấy là bác sĩ phải không?",""],["No, he isn't.","Không phải.","Is he a doctor?"],["He's a nurse.","Anh ấy là y tá.","Is he a doctor?"]]],[13,2,"Unit 13: My house",[["Where's your bedroom?","Phòng ngủ của bạn ở đâu?",""],["Where are the chairs?","Những cái ghế ở đâu?",""],["They're in the kitchen.","Chúng ở trong bếp.","Where are the chairs?"],["They're on the table.","Chúng ở trên bàn.",""]]],[14,2,"Unit 14: My bedroom",[["There's a desk in the room.","Có một cái bàn học trong phòng.",""],["There are two chairs in the room.","Có hai cái ghế trong phòng.",""],["The door is big.","Cánh cửa thì to.",""],["The windows are small.","Những cửa sổ thì nhỏ.",""]]],[15,2,"Unit 15: At the dining table",[["Would you like some rice?","Bạn có muốn ăn chút cơm không?",""],["Would you like some juice?","Bạn có muốn uống nước ép không?",""],["What would you like to eat?","Bạn muốn ăn gì?",""],["I'd like some bread, please.","Cho mình xin ít bánh mì.","What would you like to eat?"]]],[-1,2,"Review 3: Ôn tập Unit 11 – 15",[["How old is your sister?","Chị bạn bao nhiêu tuổi?",""],["She's sixteen years old.","Chị ấy 16 tuổi.","How old is your sister?"],["Is she a doctor?","Cô ấy là bác sĩ phải không?",""],["Yes, she is.","Đúng vậy.","Is she a doctor?"],["Where are the chairs?","Những cái ghế ở đâu?",""],["They're in the kitchen.","Ở trong bếp.","Where are the chairs?"],["What would you like to eat?","Bạn muốn ăn gì?",""],["I'd like some meat, please.","Cho mình ít thịt.","What would you like to eat?"]]],[16,2,"Unit 16: My pets",[["Do you have any dogs?","Bạn có con chó nào không?",""],["Yes, I do.","Có.","Do you have any dogs?"],["Do you have any cats?","Bạn có con mèo nào không?",""],["No, I don't.","Không.","Do you have any cats?"],["I have one dog.","Mình có một con chó.","Do you have any cats?"],["How many rabbits do you have?","Bạn có bao nhiêu con thỏ?",""],["I have many.","Mình có nhiều.","How many rabbits do you have?"]]],[17,2,"Unit 17: Our toys",[["My brother has a car.","Anh/em trai mình có một chiếc ô tô.",""],["She has two dolls.","Bạn ấy có hai con búp bê.",""],["They have three cars.","Họ có ba chiếc ô tô.",""]]],[18,2,"Unit 18: Playing and doing",[["Where are you, Linh?","Linh ơi, con ở đâu?",""],["I'm in my room.","Con ở trong phòng.","Where are you, Linh?"],["Mum, I'm dancing.","Mẹ ơi, con đang nhảy.",""],["What are you doing?","Bạn đang làm gì?",""],["I'm watching TV.","Mình đang xem ti vi.","What are you doing?"]]],[19,2,"Unit 19: Outdoor activities",[["Nam is running.","Nam đang chạy.",""],["Yes, he is.","Đúng vậy.",null],["He's in the park.","Bạn ấy ở công viên.","Where's Bill?"],["What's he doing?","Bạn ấy đang làm gì?",""]]],[20,2,"Unit 20: At the zoo",[["Where are you, Mai?","Mai ơi, bạn đang ở đâu?",""],["I'm at the zoo.","Mình đang ở sở thú.","Where are you, Mai?"],["What can you see?","Bạn nhìn thấy gì?",""],["I can see a tiger.","Mình thấy một con hổ.","What can you see?"],["What's the elephant doing?","Con voi đang làm gì?",""]]],[-1,2,"Review 4: Ôn tập Unit 16 – 20",[["Do you have any goldfish?","Bạn có cá vàng không?",""],["Yes, I do.","Có.","Do you have any goldfish?"],["What can you see?","Bạn thấy gì?",""],["I can see a peacock.","Mình thấy một con công.","What can you see?"],["What's she doing?","Bạn ấy đang làm gì?",""],["What's the elephant doing?","Con voi đang làm gì?",""]]]],"4":[[0,1,"Starter: Hello again!",[["How are you?","Bạn khỏe không?",""],["I'm fine, thank you.","Mình khỏe, cảm ơn.","How are you?"],["This is Mary.","Đây là Mary.",""],["Nice to see you.","Rất vui được gặp bạn.","This is Mary."],["What are they doing?","Họ đang làm gì?",""]]],[1,1,"Unit 1: My friends",[["Where are you from?","Bạn đến từ đâu?",""],["I'm from Viet Nam.","Mình đến từ Việt Nam.","Where are you from?"],["It's my new friend.","Đó là bạn mới của mình.","Who's that?"],["Where's she from?","Bạn ấy đến từ đâu?",""],["She's from Japan.","Bạn ấy đến từ Nhật Bản.","Where's she from?"]]],[2,1,"Unit 2: Time and daily routines",[["What time is it?","Mấy giờ rồi?",""],["It's eight thirty.","8 giờ 30.","What time is it?"],["What time do you get up?","Bạn thức dậy lúc mấy giờ?",""],["I get up at six o'clock.","Mình thức dậy lúc 6 giờ.","What time do you get up?"],["What time do you go to bed?","Bạn đi ngủ lúc mấy giờ?",""],["At nine forty-five.","Lúc 9 giờ 45.","What time do you go to bed?"]]],[3,1,"Unit 3: My week",[["What day is it today?","Hôm nay là thứ mấy?",""],["What do you do on Saturdays?","Bạn làm gì vào các ngày thứ Bảy?",""],["I do housework.","Mình làm việc nhà.","What do you do on Saturdays?"]]],[4,1,"Unit 4: My birthday party",[["When's your birthday?","Sinh nhật bạn vào khi nào?",""],["It's in May.","Vào tháng Năm.","When's your birthday?"],["What do you want to eat?","Bạn muốn ăn gì?",""],["I want some chips.","Mình muốn ăn khoai tây chiên.","What do you want to eat?"],["What do you want to drink?","Bạn muốn uống gì?",""],["I want some juice.","Mình muốn uống nước ép.","What do you want to drink?"]]],[5,1,"Unit 5: Things we can do",[["Can you ride a bike?","Bạn có biết đi xe đạp không?",""],["Yes, I can.","Có, mình biết.","Can you ride a bike?"],["Can she cook?","Bạn ấy có biết nấu ăn không?",""],["No, she can't, but she can swim.","Không, nhưng bạn ấy biết bơi.","Can she cook?"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 5",[["Where's she from?","Bạn ấy đến từ đâu?",""],["She's from Malaysia.","Bạn ấy đến từ Ma-lai-xi-a.","Where's she from?"],["What time is it?","Mấy giờ rồi?",""],["It's twelve o'clock.","12 giờ.","What time is it?"],["What day is it today?","Hôm nay thứ mấy?",""],["When's your birthday?","Sinh nhật bạn khi nào?",""],["It's in April.","Tháng Tư.","When's your birthday?"],["Can you cook?","Bạn biết nấu ăn không?",""],["Yes, I can.","Có, mình biết.","Can you cook?"]]],[6,1,"Unit 6: Our school facilities",[["Where's your school?","Trường bạn ở đâu?",""],["It's in the city.","Ở thành phố.","Where's your school?"],["How many buildings are there at your school?","Trường bạn có bao nhiêu tòa nhà?",""],["There are three.","Có ba tòa.","How many buildings are there at your school?"],["How many gardens are there?","Có bao nhiêu khu vườn?",""],["There is one.","Có một.","How many gardens are there?"]]],[7,1,"Unit 7: Our timetable",[["What subjects do you have today?","Hôm nay bạn có những môn gì?",""],["I have English and maths.","Mình có môn Tiếng Anh và Toán.","What subjects do you have today?"],["When do you have maths?","Khi nào bạn có môn Toán?",""],["I have it on Mondays and Fridays.","Mình có vào thứ Hai và thứ Sáu.","When do you have maths?"]]],[8,1,"Unit 8: My favourite subjects",[["What's your favourite subject?","Môn học yêu thích của bạn là gì?",""],["Why do you like English?","Vì sao bạn thích môn Tiếng Anh?",""],["Because I want to be an English teacher.","Vì mình muốn làm giáo viên Tiếng Anh.","Why do you like English?"]]],[9,1,"Unit 9: Our sports day",[["Is your sports day in May?","Ngày hội thể thao của bạn vào tháng Năm phải không?",""],["Yes, it is.","Đúng vậy.","Is your sports day in May?"],["It's in April.","Vào tháng Tư.","Is your sports day in May?"],["When's your sports day?","Ngày hội thể thao của bạn vào khi nào?",""],["It's in October.","Vào tháng Mười.","When's your sports day?"]]],[10,1,"Unit 10: Our summer holidays",[["Were you on the beach yesterday?","Hôm qua bạn ở bãi biển phải không?",""],["Yes, I was.","Đúng vậy.","Were you on the beach yesterday?"],["Where were you last summer?","Mùa hè năm ngoái bạn ở đâu?",""],["I was in Tokyo.","Mình ở Tô-ki-ô.","Where were you last summer?"]]],[-1,1,"Review 2: Ôn tập Unit 6 – 10",[["What subjects do you have today?","Hôm nay bạn có những môn gì?",""],["I have English, maths and Vietnamese.","Mình có Tiếng Anh, Toán và Tiếng Việt.","What subjects do you have today?"],["When do you have art?","Khi nào bạn có môn Mĩ thuật?",""],["I have it on Wednesdays.","Vào thứ Tư.","When do you have art?"],["Where were you last summer?","Mùa hè năm ngoái bạn ở đâu?",""],["I was in Sydney.","Mình ở Xít-ni.","Where were you last summer?"],["Is your sports day in April?","Ngày hội thể thao vào tháng Tư phải không?",""],["Yes, it is.","Đúng vậy.","Is your sports day in April?"]]],[11,2,"Unit 11: My home",[["Where do you live?","Bạn sống ở đâu?",""],["I live in Tran Hung Dao Street.","Mình sống ở phố Trần Hưng Đạo.","Where do you live?"],["I live at 81 Tran Hung Dao Street.","Mình sống ở số 81 phố Trần Hưng Đạo.","Where do you live?"],["What's the street like?","Con phố đó như thế nào?",""],["It's a busy street.","Đó là một con phố đông đúc.","What's the street like?"]]],[12,2,"Unit 12: Jobs",[["What does he do?","Ông ấy làm nghề gì?",""],["He's a policeman.","Ông ấy là cảnh sát.","What does he do?"],["Where does she work?","Bà ấy làm việc ở đâu?",""],["She works at a nursing home.","Bà ấy làm việc ở viện dưỡng lão.","Where does she work?"]]],[13,2,"Unit 13: Appearance",[["What does he look like?","Anh ấy trông như thế nào?",""],["What does she look like?","Cô ấy trông như thế nào?",""],["She has long hair.","Cô ấy có mái tóc dài.","What does she look like?"]]],[14,2,"Unit 14: Daily activities",[["When do you watch TV?","Bạn xem ti vi khi nào?",""],["I watch TV in the evening.","Mình xem ti vi vào buổi tối.","When do you watch TV?"],["What do you do in the morning?","Bạn làm gì vào buổi sáng?",""],["I clean the floor.","Mình lau nhà.","What do you do in the morning?"]]],[15,2,"Unit 15: My family's weekends",[["Where does he go on Saturdays?","Vào thứ Bảy anh ấy đi đâu?",""],["He goes to the sports centre.","Anh ấy đến trung tâm thể thao.","Where does he go on Saturdays?"],["What does she do on Sundays?","Vào Chủ nhật cô ấy làm gì?",""],["She does yoga.","Cô ấy tập yoga.","What does she do on Sundays?"]]],[-1,2,"Review 3: Ôn tập Unit 11 – 15",[["Where do you live?","Bạn sống ở đâu?",""],["I live at 25 Le Lai Street.","Mình sống ở số 25 phố Lê Lai.","Where do you live?"],["What does your sister look like?","Chị gái bạn trông thế nào?",""],["She has short hair.","Chị ấy có tóc ngắn.","What does your sister look like?"],["What do you do in the morning?","Bạn làm gì vào buổi sáng?",""],["I do the housework.","Mình làm việc nhà.","What do you do in the morning?"],["Where does your father work?","Bố bạn làm việc ở đâu?",""],["He works at a nursing home.","Bố làm ở viện dưỡng lão.","Where does your father work?"]]],[16,2,"Unit 16: Weather",[["What was the weather like last weekend?","Thời tiết cuối tuần trước thế nào?",""],["It was sunny.","Trời nắng.","What was the weather like last weekend?"],["Do you want to go to the bakery?","Bạn có muốn đi tiệm bánh không?",""]]],[17,2,"Unit 17: In the city",[["What does it say?","Biển báo nói gì?",""],["It says 'stop'.","Biển báo nói \"dừng lại\".","What does it say?"],["How can I get to the bookshop?","Mình đến hiệu sách bằng cách nào?",""],["Go straight and turn left.","Đi thẳng rồi rẽ trái.","How can I get to the bookshop?"]]],[18,2,"Unit 18: At the shopping centre",[["Where's the bakery?","Tiệm bánh ở đâu?",""],["It's near the gift shop.","Ở gần cửa hàng quà tặng.","Where's the bakery?"],["How much is the T-shirt?","Cái áo phông giá bao nhiêu?",""],["It's sixty thousand dong.","60 nghìn đồng.","How much is the T-shirt?"]]],[19,2,"Unit 19: The animal world",[["What are these animals?","Đây là những con vật gì?",""],["Why do you like peacocks?","Vì sao bạn thích con công?",""],["Because they dance beautifully.","Vì chúng múa rất đẹp.","Why do you like peacocks?"]]],[20,2,"Unit 20: At summer camp",[["What's he doing?","Bạn ấy đang làm gì?",""],["He's building a campfire.","Bạn ấy đang đốt lửa trại.","What's he doing?"],["What are they doing?","Các bạn ấy đang làm gì?",""],["They're playing card games.","Các bạn đang chơi bài.","What are they doing?"]]],[-1,2,"Review 4: Ôn tập Unit 16 – 20",[["What was the weather like yesterday?","Thời tiết hôm qua thế nào?",""],["It was windy.","Trời có gió.","What was the weather like yesterday?"],["How can I get to the library?","Mình đến thư viện bằng cách nào?",""],["Go straight and turn right.","Đi thẳng rồi rẽ phải.","How can I get to the library?"],["How much is this pencil case?","Hộp bút này giá bao nhiêu?",""],["It's 40,000 dong.","40.000 đồng.","How much is this pencil case?"],["What's he doing at the campsite?","Bạn ấy đang làm gì ở khu cắm trại?",""],["He's playing tug of war.","Bạn ấy đang chơi kéo co.","What's he doing at the campsite?"]]]],"5":[[0,1,"Starter: Back to school",[["Were you in Sa Pa last summer?","Mùa hè năm ngoái bạn ở Sa Pa phải không?",""],["Yes, I was.","Đúng vậy.","Were you in Sa Pa last summer?"],["Do you want to play a game?","Các em có muốn chơi một trò chơi không?",""],["Yes, we do.","Có ạ.","Do you want to play a game?"],["My birthday is in January.","Sinh nhật mình vào tháng Một.",""]]],[1,1,"Unit 1: All about me!",[["Can you tell me about yourself?","Bạn có thể kể cho mình nghe về bản thân không?",""],["I'm in Class 5C.","Mình học lớp 5C.","Can you tell me about yourself?"],["I live in the countryside.","Mình sống ở nông thôn.","Can you tell me about yourself?"],["What's your favourite sport?","Môn thể thao yêu thích của bạn là gì?",""],["It's table tennis.","Là bóng bàn.","What's your favourite sport?"]]],[2,1,"Unit 2: Our homes",[["Do you live in this building?","Bạn sống ở tòa nhà này phải không?",""],["Yes, I do.","Đúng vậy.","Do you live in this building?"],["What's your address?","Địa chỉ của bạn là gì?",""],["It's 45 Ba Trieu Street.","Số 45 phố Bà Triệu.","What's your address?"]]],[3,1,"Unit 3: My foreign friends",[["What nationality is he?","Bạn ấy quốc tịch gì?",""],["What's she like?","Bạn ấy tính cách thế nào?",""]]],[4,1,"Unit 4: Our free-time activities",[["What do you like doing in your free time?","Bạn thích làm gì lúc rảnh?",""],["I like playing the violin.","Mình thích chơi đàn vi-ô-lông.","What do you like doing in your free time?"],["What do you do at the weekend?","Cuối tuần bạn làm gì?",""],["I usually listen to music.","Mình thường nghe nhạc.","What do you do at the weekend?"]]],[5,1,"Unit 5: My future job",[["What would you like to be in the future?","Bạn muốn làm nghề gì trong tương lai?",""],["I'd like to be a doctor.","Mình muốn làm bác sĩ.","What would you like to be in the future?"],["Why would you like to be a doctor?","Vì sao bạn muốn làm bác sĩ?",""],["Because I'd like to help people.","Vì mình muốn giúp đỡ mọi người.","Why would you like to be a doctor?"]]],[-1,1,"Review 1: Ôn tập Unit 1 – 5",[["Can you tell me about yourself?","Bạn kể về bản thân được không?",""],["What nationality is he?","Bạn ấy quốc tịch gì?",""],["Why would you like to be a reporter?","Vì sao bạn muốn làm phóng viên?",""],["Because I'd like to report the news.","Vì mình muốn đưa tin.","Why would you like to be a reporter?"]]],[6,1,"Unit 6: Our school rooms",[["Where's the library?","Thư viện ở đâu?",""],["It's on the second floor.","Ở tầng hai.","Where's the library?"],["It's on the first floor.","Nó ở tầng một.","Could you tell me the way to the computer room, please?"]]],[7,1,"Unit 7: Our favourite school activities",[["What school activity does he like?","Bạn ấy thích hoạt động nào ở trường?",""],["He likes reading books.","Bạn ấy thích đọc sách.","What school activity does he like?"],["Why does he like solving maths problems?","Vì sao bạn ấy thích giải toán?",""],["Because he thinks it's useful.","Vì bạn ấy thấy nó có ích.","Why does he like solving maths problems?"]]],[8,1,"Unit 8: In our classroom",[["Where are the maps?","Những tấm bản đồ ở đâu?",""],["They're beside the board.","Ở bên cạnh bảng.","Where are the maps?"],["Whose crayon is this?","Bút sáp màu này của ai?",""]]],[9,1,"Unit 9: Our outdoor activities",[["Were you at the theatre yesterday?","Hôm qua các bạn ở nhà hát phải không?",""],["Yes, we were.","Đúng vậy.","Were you at the theatre yesterday?"],["What did you do yesterday?","Hôm qua các bạn làm gì?",""],["We watched the fish.","Chúng mình ngắm cá.","What did you do yesterday?"]]],[10,1,"Unit 10: Our school trip",[["Did they go to Ba Na Hills?","Họ có đến Bà Nà Hills không?",""],["Yes, they did.","Có.","Did they go to Ba Na Hills?"],["What did they do there?","Họ đã làm gì ở đó?",""],["They visited the old buildings.","Họ tham quan các tòa nhà cổ.","What did they do there?"]]],[-1,1,"Review 2: Ôn tập Unit 6 – 10",[["Whose set square is this?","Thước ê-ke này của ai?",""],["Were you at Hoan Kiem Lake last weekend?","Cuối tuần trước các bạn ở hồ Hoàn Kiếm à?",""],["Yes, we were.","Đúng vậy.","Were you at Hoan Kiem Lake last weekend?"]]],[11,2,"Unit 11: Family time",[["Did you swim?","Bạn có bơi không?",""],["Yes, I did.","Có.","Did you swim?"],["I swam with my mother.","Mình bơi cùng mẹ.","Did you swim?"],["What did your family do in Ha Long Bay?","Gia đình bạn đã làm gì ở vịnh Hạ Long?",""],["We took a boat trip around the bay.","Chúng mình đi thuyền quanh vịnh.","What did your family do in Ha Long Bay?"]]],[12,2,"Unit 12: Our Tet holiday",[["Yes, I will.","Có.","Will you buy a branch of peach blossoms for Tet?"],["Where will you go at Tet?","Tết bạn sẽ đi đâu?",""],["I'll go to my grandparents' house.","Mình sẽ về nhà ông bà.","Where will you go at Tet?"]]],[13,2,"Unit 13: Our special days",[["What will you do on Children's Day?","Các bạn sẽ làm gì vào ngày Quốc tế Thiếu nhi?",""],["We'll sing, dance and have a party.","Chúng mình sẽ hát, nhảy và liên hoan.","What will you do on Children's Day?"],["What food will you have at the party?","Các bạn sẽ ăn gì ở bữa tiệc?",""],["We'll have pizza.","Chúng mình sẽ ăn pizza.","What food will you have at the party?"]]],[14,2,"Unit 14: Staying healthy",[["How does he stay healthy?","Bạn ấy giữ sức khỏe thế nào?",""],["He does morning exercise every day.","Bạn ấy tập thể dục buổi sáng hằng ngày.","How does he stay healthy?"],["How often does she do yoga?","Bạn ấy tập yoga bao lâu một lần?",""],["Once a week.","Một lần một tuần.","How often does she do yoga?"]]],[15,2,"Unit 15: Our health",[["What's the matter?","Bạn bị sao vậy?",""],["I have a headache.","Mình bị đau đầu.","What's the matter?"],["You should go to the dentist.","Bạn nên đi nha sĩ.",""],["OK, I will.","Được, mình sẽ đi.","You should go to the dentist."],["Thanks for your advice.","Cảm ơn lời khuyên của bạn.","You should go to the dentist."]]],[-1,2,"Review 3: Ôn tập Unit 11 – 15",[["Did you take photos?","Bạn có chụp ảnh không?",""],["Yes, I did.","Có.","Did you take photos?"],["I took photos with my mother.","Mình chụp cùng mẹ.","Did you take photos?"],["How often does he eat vegetables?","Bạn ấy ăn rau bao lâu một lần?",""],["What's the matter with you?","Bạn bị sao vậy?",""],["I have a sore throat.","Mình đau họng.","What's the matter with you?"]]],[16,2,"Unit 16: Seasons and the weather",[["How's the weather in Ha Noi in summer?","Thời tiết Hà Nội mùa hè thế nào?",""],["What do you usually wear in winter?","Mùa đông bạn thường mặc gì?",""],["I wear a jumper.","Mình mặc áo len.","What do you usually wear in winter?"]]],[17,2,"Unit 17: Stories for children",[["Who are the main characters in the story?","Nhân vật chính trong truyện là ai?",""],["They're Snow White and seven dwarfs.","Là Bạch Tuyết và bảy chú lùn.","Who are the main characters in the story?"],["How did she cook?","Cô ấy nấu ăn thế nào?",""],["She cooked very well.","Cô ấy nấu rất ngon.","How did she cook?"]]],[18,2,"Unit 18: Means of transport",[["Where do you want to visit?","Bạn muốn tham quan nơi nào?",""],["I want to visit Hoan Kiem Lake.","Mình muốn tham quan hồ Hoàn Kiếm.","Where do you want to visit?"],["How can I get to Hoan Kiem Lake?","Làm sao mình đến được hồ Hoàn Kiếm?",""],["You can get there by bus.","Bạn có thể đi bằng xe buýt.","How can I get to Hoan Kiem Lake?"]]],[19,2,"Unit 19: Places of interest",[["What do you think of Ban Gioc Waterfall?","Bạn nghĩ gì về thác Bản Giốc?",""],["I think it's beautiful.","Mình nghĩ nó rất đẹp.","What do you think of Ban Gioc Waterfall?"],["It's about 40 kilometres.","Khoảng 40 ki-lô-mét.","How far is it from Can Tho to Vinh Long?"]]],[20,2,"Unit 20: Our summer holidays",[["Where are you going to visit this summer?","Hè này bạn định đi thăm đâu?",""],["I'm going to visit Huong River.","Mình định đi thăm sông Hương.","Where are you going to visit this summer?"],["What are you going to do this summer?","Hè này bạn định làm gì?",""],["I'm going to join a music club.","Mình định tham gia câu lạc bộ âm nhạc.","What are you going to do this summer?"]]],[-1,2,"Review 4: Ôn tập Unit 16 – 20",[["What do you usually wear in autumn?","Mùa thu bạn thường mặc gì?",""],["I wear jeans and a T-shirt.","Mình mặc quần bò và áo phông.","What do you usually wear in autumn?"],["What do you think of Ha Long Bay?","Bạn nghĩ gì về vịnh Hạ Long?",""],["I think it's fantastic.","Mình nghĩ nó tuyệt vời.","What do you think of Ha Long Bay?"],["What are you going to do this summer?","Hè này bạn định làm gì?",""],["I'm going to practise swimming.","Mình định tập bơi.","What are you going to do this summer?"]]]]},"hoa":["ABCs","Andy","April","Australian","B","Ba","Ba's","Ban","Bay","Ben","Bill","C","Children's","Class","D","Dao","Day","E","English","F","Fridays","G","Gioc","Grade","Ha","Hills","Hoan","Hung","Huong","I","I'd","I'm","January","Japan","Kiem","Lai","Lake","Le","Linh","Linh's","Long","Lucy","Lucy's","Mai","Malaysia","Malaysian","Mary","Minh","Miss","Monday","Mondays","Mr","Mrs","Ms","Mum","N","Na","Nam","Noi","OK","October","Pa","River","Sa","Saturdays","Snow","Street","Sundays","Sydney","T-shirt","TV","Tet","Tho","Tokyo","Tran","Trieu","Tuesday","Viet","Vietnamese","Vinh","Waterfall","Wednesdays","White"]};
+  var CAU = DL.cau, GIU = {};
+  DL.hoa.forEach(function (w) { GIU[w] = 1; });
+  var SO_CAU = 10, PV = { ca: 'Cả năm', hk1: 'Học kỳ 1', hk2: 'Học kỳ 2', unit: 'Chọn Unit' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hoaDau(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function thuong(s) { return s.toLowerCase(); }
+  function boTien(ten) { return ten.replace(/^(Unit\s+\d+|Starter|Review\s+\d+)\s*:\s*/i, ''); }
+  /* Tách câu thành các ô từ: dấu câu cuối tách riêng, dấu phẩy dính theo từ; từ đầu câu viết thường trừ "I…" và tên riêng */
+  function tachCau(en) {
+    var m = en.match(/^(.*?)\s*([.?!]+)$/), than = m ? m[1] : en, dau = m ? m[2] : '.';
+    var tu = than.trim().split(/\s+/), goc = tu[0].replace(/,$/, '');
+    if (!(goc === 'I' || /^I'/.test(goc) || GIU[goc])) tu[0] = tu[0].charAt(0).toLowerCase() + tu[0].slice(1);
+    return { tu: tu, dau: dau };
+  }
+  function kho(lop, pv, so) {
+    var thay = {}, ds = [];
+    CAU[lop].forEach(function (u) {
+      if (pv === 'unit' ? u[0] !== so : (pv === 'hk1' && u[1] !== 1) || (pv === 'hk2' && u[1] !== 2)) return;
+      u[3].forEach(function (c) { var k = thuong(c[0]); if (!thay[k]) { thay[k] = 1; ds.push(c); } });
+    });
+    return ds;
+  }
+  function xaoTu(tu) {
+    var xao, lan = 0;
+    do { xao = KTC.tron(tu.map(function (t, i) { return { t: t, i: i }; })); lan++; }
+    while (lan < 50 && xao.every(function (x, i) { return x.t === tu[i]; }));
+    return xao;
+  }
+  function saoTu(dung, tong) { var r = dung / tong; return r >= .9 ? 3 : r >= .7 ? 2 : r >= .5 ? 1 : 0; }
+
+  /* Đọc câu bằng giọng tiếng Anh của trình duyệt */
+  var coDoc = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined', giong = null;
+  function chonGiong() {
+    try { var v = speechSynthesis.getVoices(); giong = v.filter(function (x) { return /^en[-_]US/i.test(x.lang); })[0] || v.filter(function (x) { return /^en/i.test(x.lang); })[0] || null; } catch (e) { }
+  }
+  if (coDoc) { chonGiong(); try { speechSynthesis.addEventListener('voiceschanged', chonGiong); } catch (e) { } }
+  function amBat() { return !(window.GameFX && GameFX.sound && GameFX.sound.enabled === false); }
+  function doc(cau) {
+    if (!coDoc) return;
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(cau); u.lang = 'en-US'; if (giong) u.voice = giong; u.rate = .85; speechSynthesis.speak(u); } catch (e) { }
+  }
+  function imLang() { if (coDoc) try { speechSynthesis.cancel(); } catch (e) { } }
+
+  var T = KTC.tao({
+    ma: 'ghep-cau-tieng-anh', ten: 'Ghép câu tiếng Anh', bieu: '🔤', mau: ['#38bdf8', '#a855f7'],
+    huongDan: {
+      mucTieu: 'Sắp xếp các từ đã xáo trộn thành câu tiếng Anh đúng, dựa vào nghĩa tiếng Việt (và câu hỏi đi kèm nếu có).',
+      cachChoi: 'Chạm từ ở dưới để đưa lên khung câu, chạm từ trong khung để trả lại. Dùng hết các từ rồi bấm <b>Kiểm tra</b>. Chữ hoa đầu câu và dấu câu cuối được thêm tự động. Nút 🔊 đọc câu đúng.',
+      meo: 'Câu kể: ai (cái gì) – làm gì – ở đâu, khi nào. Câu hỏi bắt đầu bằng What, Where, How… hoặc Do, Can, Is…'
+    },
+    khiThoat: imLang
+  });
+  T.datSo([['cau', 'Câu', '–'], ['dung', 'Đúng', '0'], ['chuoi', 'Chuỗi', '0']]);
+  var st = null;
+  function moBatDau() {
+    imLang(); st = null;
+    T.dat('cau', '–'); T.dat('dung', '0'); T.dat('chuoi', '0'); T.tien(0);
+    T.san.innerHTML = '';
+    T.batDau({
+      moTa: 'Sắp xếp các từ thành câu tiếng Anh theo mẫu câu trong sách lớp 1–5. Mỗi lượt tối đa ' + SO_CAU + ' câu.',
+      mac: { lop: 3, pv: 'ca' },
+      luaChon: [
+        { ma: 'lop', nhan: 'Lớp', cac: [[1, 'Lớp 1'], [2, 'Lớp 2'], [3, 'Lớp 3'], [4, 'Lớp 4'], [5, 'Lớp 5']] },
+        { ma: 'pv', nhan: 'Ôn câu', cac: [['ca', 'Cả năm'], ['hk1', 'Học kỳ 1'], ['hk2', 'Học kỳ 2'], ['unit', 'Chọn Unit']] }
+      ],
+      kyLuc: function (c) {
+        if (c.pv === 'unit') return 'Lớp ' + c.lop + ' có ' + CAU[c.lop].filter(function (u) { return u[0] > 0; }).length + ' Unit, bấm Bắt đầu để chọn Unit';
+        var n = kho(c.lop, c.pv).length, k = T.doc('kyLuc', {})[c.lop + '-' + c.pv];
+        return n + ' câu · ' + (k != null ? '🏆 Tốt nhất: đúng ' + k + '/' + Math.min(SO_CAU, n) + ' câu' : 'chưa chơi phần này');
+      },
+      khiBatDau: function (c) { if (c.pv === 'unit') chonUnit(c.lop); else batDauLuot(c.lop, c.pv); }
+    });
+  }
+  /* Hộp chọn Unit theo học kỳ, có số câu và số sao đã đạt; Unit chưa có câu thì khóa */
+  function chonUnit(lop) {
+    var phu = document.getElementById('ktcPhu'), saoU = T.doc('unit', {}), html = '';
+    [1, 2].forEach(function (hk) {
+      var ds = CAU[lop].filter(function (u) { return u[0] > 0 && u[1] === hk; });
+      html += '<div class="ktc-man-nhom">Học kỳ ' + hk + '</div><div class="ga-unit-ds">' + ds.map(function (u) {
+        var s = saoU[lop + '-' + u[0]] || 0, n = kho(lop, 'unit', u[0]).length;
+        return '<button type="button" data-u="' + u[0] + '"' + (n ? '' : ' disabled') + '><span class="so">' + u[0] + '</span><span class="ten">' + esc(boTien(u[2])) + '<small>' + (n ? n + ' câu' : 'Chưa có mẫu câu') + '</small></span>'
+          + '<span class="sao" aria-label="' + s + ' sao">' + '★★★'.slice(0, s) + '<span>' + '★★★'.slice(0, 3 - s) + '</span></span></button>';
+      }).join('') + '</div>';
+    });
+    phu.innerHTML = '<div class="ktc-the" role="dialog" aria-modal="true" aria-labelledby="gaUnitTd"><span class="ktc-bieu">🔤</span>'
+      + '<h2 id="gaUnitTd">Lớp ' + lop + ' · Chọn Unit</h2><p>Chọn bài muốn ôn mẫu câu.</p>' + html
+      + '<div class="ktc-hang-nut" style="margin-top:14px"><button type="button" class="ktc-nut" id="gaUnitLui">← Đổi lớp, phạm vi</button></div></div>';
+    phu.hidden = false;
+    phu.querySelectorAll('[data-u]').forEach(function (b) {
+      b.onclick = function () { T.am('cham'); T.dong(); batDauLuot(lop, 'unit', Number(b.getAttribute('data-u'))); };
+    });
+    document.getElementById('gaUnitLui').onclick = function () { T.am('cham'); T.dong(); moBatDau(); };
+    var dau = phu.querySelector('[data-u]:not(:disabled)'); if (dau) dau.focus();
+  }
+  function batDauLuot(lop, pv, so) {
+    var ds = KTC.tron(kho(lop, pv, so).slice());
+    st = { lop: lop, pv: pv, so: so, ds: ds.slice(0, Math.min(SO_CAU, ds.length)), i: 0, dung: 0, chuoi: 0, chuoiMax: 0, truot: [] };
+    T.dat('dung', '0'); T.dat('chuoi', '0');
+    moCau();
+  }
+  function moCau() {
+    var muc = st.ds[st.i], tc = tachCau(muc[0]);
+    st.c = { en: muc[0], vi: muc[1], hoi: muc[2], tu: tc.tu, dau: tc.dau, xao: xaoTu(tc.tu), chon: [] }; st.daTra = false;
+    T.dat('cau', (st.i + 1) + '/' + st.ds.length); T.tien(st.i / st.ds.length);
+    var goc = document.getElementById('ktc'); if (goc && goc.getBoundingClientRect().top < -4) goc.scrollIntoView({ block: 'start' });
+    T.san.innerHTML = '<div class="ga"><div class="ga-tieu">' + (muc[2] ? 'Sắp xếp thành câu trả lời' : 'Sắp xếp thành câu tiếng Anh') + '<small>Câu gồm ' + tc.tu.length + ' ô từ</small></div>'
+      + '<div class="ga-de">' + (muc[2] ? '<div class="ga-ta"><small>Câu hỏi</small><span lang="en">' + esc(muc[2]) + '</span></div>' : '')
+      + '<div class="ga-nghia"><small>Nghĩa tiếng Việt</small><b>' + esc(muc[1]) + '</b></div></div>'
+      + '<div class="ga-cau" id="gaCau" aria-live="polite" lang="en"></div><div class="ga-kho" id="gaKho" lang="en"></div><div id="gaGt"></div>'
+      + '<div class="ga-dk"><button type="button" class="ktc-nut" id="gaXoa">↺ Làm lại</button><button type="button" class="ktc-nut cam" id="gaGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut xanh" id="gaKiem" disabled>✔ Kiểm tra</button>'
+      + '<button type="button" class="ktc-nut chinh" id="gaTiep" hidden>' + (st.i + 1 < st.ds.length ? 'Câu tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('gaKho').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]'); if (!b || st.daTra) return;
+      st.c.chon.push(Number(b.getAttribute('data-k'))); T.am('cham'); ve(true);
+    });
+    document.getElementById('gaCau').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-vt]'); if (!b || st.daTra) return;
+      st.c.chon.splice(Number(b.getAttribute('data-vt')), 1); T.am('cham'); ve();
+    });
+    document.getElementById('gaXoa').onclick = function () { if (!st.daTra) { st.c.chon = []; ve(); } };
+    document.getElementById('gaKiem').onclick = kiemTra;
+    document.getElementById('gaTiep').onclick = function () { imLang(); st.i++; if (st.i >= st.ds.length) ketThuc(); else moCau(); };
+    T.ganGoiY(document.getElementById('gaGoiY'), goiY);
+    ve();
+  }
+  function chuoiChon() { return st.c.chon.map(function (k) { return st.c.xao[k].t; }); }
+  function ve(them) {
+    var c = st.c, ds = chuoiChon();
+    document.getElementById('gaCau').innerHTML = ds.length
+      ? ds.map(function (t, i) { return '<button type="button" class="ga-tu' + (them && i === ds.length - 1 ? ' moi' : '') + '" data-vt="' + i + '" aria-label="Bỏ từ ' + esc(t) + '">' + esc(i === 0 ? hoaDau(t) : t) + '</button>'; }).join('') + (ds.length === c.xao.length ? '<span class="ga-cham">' + esc(c.dau) + '</span>' : '')
+      : '<p class="ga-trong">Chạm các từ bên dưới theo đúng thứ tự</p>';
+    document.getElementById('gaKho').innerHTML = c.xao.map(function (x, k) {
+      return '<button type="button" class="ga-tu' + (c.chon.indexOf(k) >= 0 ? ' dung-roi' : '') + '" data-k="' + k + '">' + esc(x.t) + '</button>';
+    }).join('');
+    document.getElementById('gaKiem').disabled = ds.length !== c.xao.length || st.daTra;
+  }
+  function kiemTra() {
+    var c = st.c, ds = chuoiChon();
+    if (st.daTra || ds.length !== c.tu.length) return;
+    var dung = ds.every(function (t, i) { return thuong(t) === thuong(c.tu[i]); });
+    st.daTra = true; ve();
+    var cau = document.getElementById('gaCau'); cau.classList.add(dung ? 'dung' : 'sai');
+    cau.querySelectorAll('.ga-tu').forEach(function (b, i) { b.classList.add(thuong(ds[i]) === thuong(c.tu[i]) ? 'khop' : 'lech'); });
+    if (dung) { st.dung++; st.chuoi++; st.chuoiMax = Math.max(st.chuoiMax, st.chuoi); T.am('dung'); var r = cau.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 12); }
+    else { st.chuoi = 0; st.truot.push(c); T.am('sai'); T.rung(cau); }
+    T.dat('dung', String(st.dung)); T.dat('chuoi', String(st.chuoi));
+    document.getElementById('gaGt').innerHTML = '<div class="ga-gt">' + (dung ? '<b class="ok">✔ Chính xác!</b> ' : '<b class="no">✘ Chưa đúng.</b> Câu đúng là: ')
+      + '<q lang="en">' + esc(c.en) + '</q>' + (coDoc ? '<button type="button" class="ga-loa" id="gaLoa" aria-label="Nghe đọc câu">🔊</button>' : '') + '</div>';
+    if (coDoc) { document.getElementById('gaLoa').onclick = function () { doc(c.en); }; if (amBat()) setTimeout(function () { if (st && st.c === c) doc(c.en); }, dung ? 350 : 650); }
+    ['gaXoa', 'gaGoiY', 'gaKiem'].forEach(function (id) { document.getElementById(id).hidden = true; });
+    var t = document.getElementById('gaTiep'); t.hidden = false; t.focus({ preventScroll: true });
+  }
+  /* Gợi ý: nếu phần đã chọn lệch thì bỏ từ cuối ra; nếu đúng thì đặt giúp từ tiếp theo */
+  function goiY() {
+    if (st.daTra) return false;
+    var c = st.c, ds = chuoiChon();
+    if (!ds.every(function (t, i) { return thuong(t) === thuong(c.tu[i]); })) { c.chon.pop(); ve(); T.bao('Từ vừa chọn chưa đúng chỗ, đã bỏ ra giúp bé'); return true; }
+    if (ds.length >= c.tu.length) { T.bao('Câu đã đủ từ, bấm Kiểm tra nhé!'); return false; }
+    var can = thuong(c.tu[ds.length]), k = -1;
+    c.xao.forEach(function (x, i) { if (k < 0 && c.chon.indexOf(i) < 0 && thuong(x.t) === can) k = i; });
+    c.chon.push(k); ve(true); T.bao('Từ tiếp theo là “' + c.xao[k].t + '”'); return true;
+  }
+  function ketThuc() {
+    imLang(); T.tien(1);
+    var n = st.ds.length, sao = saoTu(st.dung, n), moi = '', lop = st.lop, pv = st.pv, so = st.so;
+    if (pv === 'unit') {
+      var su = T.doc('unit', {}), ks = lop + '-' + so;
+      if (sao > (su[ks] || 0)) { if (su[ks]) moi = 'Thêm sao mới cho Unit ' + so + '!'; su[ks] = sao; T.luu('unit', su); }
+    } else {
+      var kl = T.doc('kyLuc', {}), kk = lop + '-' + pv;
+      if (kl[kk] == null || st.dung > kl[kk]) { if (kl[kk] != null) moi = 'Kỷ lục mới!'; kl[kk] = st.dung; T.luu('kyLuc', kl); }
+    }
+    var on = st.truot.slice(0, 4).map(function (c) { return '<q lang="en">' + esc(c.en) + '</q>'; });
+    T.ketQua({
+      sao: sao, thang: sao > 0, tieuDe: sao === 3 ? 'Ghép câu thật giỏi!' : sao ? 'Hoàn thành lượt chơi!' : 'Cố gắng thêm nhé!',
+      dong: ['Lớp ' + lop + ' · ' + (pv === 'unit' ? 'Unit ' + so : PV[pv]) + ' · đúng <b>' + st.dung + '/' + n + '</b> câu · chuỗi dài nhất <b>' + st.chuoiMax + '</b>',
+        on.length ? 'Đọc lại: ' + on.join(', ') + (st.truot.length > 4 ? '…' : '') : 'Câu nào cũng đúng trật tự, tuyệt vời!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi lựa chọn', ham: moBatDau }].concat(pv === 'unit' ? [{ chu: '📚 Chọn Unit khác', ham: function () { chonUnit(lop); } }] : [])
+        .concat([{ chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(lop, pv, so); } }])
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

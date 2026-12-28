@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chia nhóm ngẫu nhiên cho lớp học, cân bằng | Góc Học Tập</title>
+<meta name="description" content="Chia nhóm ngẫu nhiên cho lớp học: nhập danh sách từ Excel, chia theo số nhóm hoặc số người mỗi nhóm, cân bằng nam nữ, chọn nhóm trưởng, chiếu và in A4.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/chia-nhom-ngau-nhien">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chia nhóm ngẫu nhiên cho lớp học, cân bằng | Góc Học Tập">
+<meta property="og:description" content="Chia nhóm ngẫu nhiên cho lớp học: nhập danh sách từ Excel, chia theo số nhóm hoặc số người mỗi nhóm, cân bằng nam nữ, chọn nhóm trưởng, chiếu và in A4.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/chia-nhom-ngau-nhien">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/chia-nhom-ngau-nhien#app", "name": "Chia nhóm ngẫu nhiên cho lớp học, cân bằng nam nữ", "url": "https://gochoctap.vn/tien-ich/chia-nhom-ngau-nhien", "description": "Chia nhóm ngẫu nhiên cho lớp học: nhập danh sách từ Excel, chia theo số nhóm hoặc số người mỗi nhóm, cân bằng nam nữ, chọn nhóm trưởng, chiếu và in A4.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "chia nhóm ngẫu nhiên, chia nhóm học sinh, random nhóm", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Chia nhóm ngẫu nhiên", "item": "https://gochoctap.vn/tien-ich/chia-nhom-ngau-nhien"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Chia nhóm có thật sự ngẫu nhiên không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Mỗi lần bấm, thứ tự học sinh được xáo trộn bằng hàm ngẫu nhiên của trình duyệt; khi bật cân bằng nam nữ, trang chỉ điều chỉnh để số bạn mỗi giới trong các nhóm gần bằng nhau."}}, {"@type": "Question", "name": "Nếu số học sinh không chia hết cho số nhóm thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Các nhóm chênh nhau tối đa một bạn. Ví dụ 32 em chia 6 nhóm sẽ có 2 nhóm 6 bạn và 4 nhóm 5 bạn; dòng ghi chú dưới nút Chia nhóm cho biết trước cách chia."}}, {"@type": "Question", "name": "Danh sách có được lưu lại không?", "acceptedAnswer": {"@type": "Answer", "text": "Danh sách và kết quả lần chia gần nhất được lưu trong trình duyệt trên máy đang dùng, không gửi lên mạng, nên lần sau mở trang vẫn còn."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="ti-hero"><div class="ti-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/chia-nhom-ngau-nhien">Chia nhóm ngẫu nhiên</a></nav><span class="ti-hero-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M6 8h8M6 11.5h5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="12" r="3.2" fill="#1e40af"/><path d="M16.5 22c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5z" fill="#1e40af"/></svg>Giáo viên</span><h1>Chia nhóm ngẫu nhiên cho lớp học, cân bằng nam nữ</h1><p>Nhập danh sách lớp từ Excel hoặc dán tên, chọn số nhóm hoặc số người mỗi nhóm rồi bấm Chia nhóm. Trang chia ngẫu nhiên, cân bằng số bạn nam và nữ, chọn nhóm trưởng, chiếu toàn màn hình hoặc in danh sách nhóm khổ A4.</p></div><div class="ti-hero-hinh" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Minh họa Chia nhóm ngẫu nhiên" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ccgvMan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#e1edff"/></linearGradient><linearGradient id="ccgvVo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset="1" stop-color="#1d3fb8"/></linearGradient><linearGradient id="ccgvDe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cf7"/><stop offset="1" stop-color="#2346c2"/></linearGradient><linearGradient id="ccgvNhan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#ee6a12"/></linearGradient><linearGradient id="ccgvCoc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><filter id="ccgvBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1e3a8a" flood-opacity=".18"/></filter></defs><circle cx="300" cy="140" r="128" fill="#e6f1ff" opacity=".85"/><circle cx="120" cy="190" r="70" fill="#e9f3ff" opacity=".9"/><ellipse cx="270" cy="288" rx="236" ry="12" fill="#c6dcfb" opacity=".75"/><g transform="translate(108 238) rotate(-118)"><path d="M0 0C21.0 -23.520000000000003 63.0 -23.520000000000003 84 0C63.0 23.520000000000003 21.0 23.520000000000003 0 0Z" fill="#34d399"/><path d="M0 0C33.6 -3.36 58.8 -3.36 79.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(112 240) rotate(-92)"><path d="M0 0C24.0 -26.880000000000003 72.0 -26.880000000000003 96 0C72.0 26.880000000000003 24.0 26.880000000000003 0 0Z" fill="#34d399"/><path d="M0 0C38.400000000000006 -3.84 67.19999999999999 -3.84 91.19999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(116 240) rotate(-62)"><path d="M0 0C20.0 -22.400000000000002 60.0 -22.400000000000002 80 0C60.0 22.400000000000002 20.0 22.400000000000002 0 0Z" fill="#34d399"/><path d="M0 0C32.0 -3.2 56.0 -3.2 76.0 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 242) rotate(-150)"><path d="M0 0C16.0 -17.92 48.0 -17.92 64 0C48.0 17.92 16.0 17.92 0 0Z" fill="#34d399"/><path d="M0 0C25.6 -2.56 44.8 -2.56 60.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="34" y="250" width="160" height="28" rx="9" fill="#fbbf24"/><rect x="42" y="256" width="140" height="16" rx="5" fill="#fff7e0"/><rect x="48" y="220" width="150" height="30" rx="9" fill="#3b82f6"/><rect x="56" y="226" width="132" height="17" rx="5" fill="#eaf2ff"/><rect x="160" y="58" width="250" height="178" rx="18" fill="url(#ccgvVo)"/><rect x="172" y="70" width="226" height="154" rx="11" fill="url(#ccgvMan)"/><path d="M142 238h286l-14 22H156z" fill="url(#ccgvDe)"/><rect x="252" y="238" width="66" height="6" rx="3" fill="#1b3596"/><rect x="186" y="84" width="104" height="104" rx="22" fill="#fff" filter="url(#ccgvBong)"/><rect x="186" y="84" width="104" height="104" rx="22" fill="none" stroke="#fff1e2" stroke-width="3"/><text x="238" y="152" text-anchor="middle" font-size="60" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">👥</text><rect x="304" y="90" width="80" height="16" rx="8" fill="url(#ccgvNhan)"/><rect x="304" y="116" width="72" height="10" rx="5" fill="#c9d9f2"/><rect x="304" y="134" width="56" height="10" rx="5" fill="#dbe6f6"/><rect x="304" y="158" width="36" height="28" rx="8" fill="#fff1e2"/><rect x="346" y="158" width="38" height="28" rx="8" fill="#eef3fb"/><rect x="186" y="200" width="198" height="12" rx="6" fill="#e3ecf9"/><rect x="186" y="200" width="120" height="12" rx="6" fill="url(#ccgvNhan)"/><g transform="translate(466 246) rotate(-70)"><path d="M0 0C18.5 -20.720000000000002 55.5 -20.720000000000002 74 0C55.5 20.720000000000002 18.5 20.720000000000002 0 0Z" fill="#34d399"/><path d="M0 0C29.6 -2.96 51.8 -2.96 70.3 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(470 248) rotate(-40)"><path d="M0 0C20.5 -22.96 61.5 -22.96 82 0C61.5 22.96 20.5 22.96 0 0Z" fill="#34d399"/><path d="M0 0C32.800000000000004 -3.2800000000000002 57.4 -3.2800000000000002 77.89999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(462 250) rotate(-105)"><path d="M0 0C14.5 -16.240000000000002 43.5 -16.240000000000002 58 0C43.5 16.240000000000002 14.5 16.240000000000002 0 0Z" fill="#34d399"/><path d="M0 0C23.200000000000003 -2.32 40.599999999999994 -2.32 55.099999999999994 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="420" y="180" width="9" height="72" rx="3" fill="#ef4444" transform="rotate(-12 424 216)"/><path d="M412 176l9-17 8 19z" fill="#fde68a" transform="rotate(-12 424 216)"/><rect x="438" y="172" width="9" height="78" rx="3" fill="#f59e0b"/><path d="M438 172l4.5-17 4.5 17z" fill="#fde68a"/><rect x="454" y="180" width="9" height="72" rx="3" fill="#22c55e" transform="rotate(12 458 216)"/><path d="M454 180l4.5-17 4.5 17z" fill="#fde68a" transform="rotate(12 458 216)"/><path d="M410 216h68l-6 64h-56z" fill="url(#ccgvCoc)"/><rect x="408" y="210" width="72" height="12" rx="6" fill="#60a5fa"/><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M142 74l8 12M128 98l14 3M152 56l2 13"/></g><path d="M430 58C433.36 66.64 433.36 66.64 442 70C433.36 73.36 433.36 73.36 430 82C426.64 73.36 426.64 73.36 418 70C426.64 66.64 426.64 66.64 430 58Z" fill="#fbbf24"/><path d="M470 123C471.96 128.04 471.96 128.04 477 130C471.96 131.96 471.96 131.96 470 137C468.04 131.96 468.04 131.96 463 130C468.04 128.04 468.04 128.04 470 123Z" fill="#93c5fd"/><path d="M120 134C121.68 138.32 121.68 138.32 126 140C121.68 141.68 121.68 141.68 120 146C118.32 141.68 118.32 141.68 114 140C118.32 138.32 118.32 138.32 120 134Z" fill="#93c5fd"/><path d="M496 34C497.68 38.32 497.68 38.32 502 40C497.68 41.68 497.68 41.68 496 46C494.32 41.68 494.32 41.68 490 40C494.32 38.32 494.32 38.32 496 34Z" fill="#fbbf24"/></svg></div></div>
+<style>
+.cn-khung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.cn-khung{grid-template-columns:1fr}}
+.cn-the{padding:16px 18px;border-radius:22px;background:#fff;border:1.5px solid #dbe7f6}
+.cn-the h3{margin:0 0 10px;font:800 18px 'Baloo 2',sans-serif;color:#10326b}
+#cnDs{width:100%;min-height:220px;font-size:15px;line-height:1.55;resize:vertical}
+.cn-dem{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cn-dem span{padding:3px 12px;border-radius:99px;font-weight:700;font-size:13.5px;background:#eef5ff;color:#1b4fb8}
+.cn-dem .nam{background:#eff6ff;color:#1d4ed8}.cn-dem .nu{background:#fdf2f8;color:#be185d}
+.cn-dong{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.cn-dong>span{font-weight:700;color:#1e3a6e;font-size:14.5px}
+@media(max-width:560px){.cn-dong{grid-template-columns:1fr;gap:6px}}
+.cn-so{display:flex;gap:8px;align-items:center}
+.cn-so button{width:44px;height:44px;border-radius:12px;border:1.5px solid #cfdcee;background:#fff;font:800 20px 'Baloo 2',sans-serif;color:#10326b;cursor:pointer}
+.cn-so input{width:80px;text-align:center;font:800 20px 'Baloo 2',sans-serif}
+.cn-chk{display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:600;font-size:14.5px;color:#1e3a6e;cursor:pointer}
+.cn-chk input{width:20px;height:20px;accent-color:#1b62e8}
+.cn-du{margin:4px 0 12px;font-size:14px;color:#5a6b8a;min-height:20px}
+.cn-chia{width:100%;min-height:58px;font-size:19px}
+.cn-kq-dau{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.cn-kq-dau h3{margin:0;font:800 22px 'Baloo 2',sans-serif;color:#10326b}
+.cn-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cn-nhom{border-radius:22px;overflow:hidden;background:#fff;border:2px solid var(--m);box-shadow:0 8px 20px rgba(16,50,107,.08);animation:cnHien .45s both}
+@keyframes cnHien{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.cn-nhom header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--m);color:#fff}
+.cn-nhom header b{font:800 20px 'Baloo 2',sans-serif}
+.cn-nhom header small{font-weight:700;font-size:12.5px;opacity:.95;text-align:right}
+.cn-nhom ol{margin:0;padding:10px 14px 12px 34px;display:grid;gap:4px}
+.cn-nhom li{font-weight:600;font-size:15.5px;color:#0f172a}
+.cn-nhom li.truong{font-weight:800;color:var(--d)}
+.cn-nhom li .gt{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;vertical-align:middle}
+.cn-nhom li .gt.nam{background:#60a5fa}.cn-nhom li .gt.nu{background:#f472b6}
+.cn-trong{padding:30px;text-align:center;color:#7b8db0;border:2px dashed #dbe7f6;border-radius:18px}
+.ti-tool:fullscreen .cn-khung,.ti-tool.gia-toan-mh .cn-khung{display:none}
+.ti-tool:fullscreen .cn-luoi,.ti-tool.gia-toan-mh .cn-luoi{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.ti-tool:fullscreen .cn-nhom li,.ti-tool.gia-toan-mh .cn-nhom li{font-size:20px}
+.cn-vai{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:#eef5ff;color:#1d4ed8;font-size:12.5px;font-weight:700;white-space:nowrap}
+</style>
+<section class="ti-tool" id="cnTool" aria-labelledby="tdCn">
+  <div class="ti-tool-dau"><div class="ti-tool-trai"><span class="ti-tool-ic" aria-hidden="true">👥</span><h2 id="tdCn">Chia nhóm ngẫu nhiên</h2></div><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div>
+  <div class="cn-khung">
+    <div class="cn-the" id="cnBen">
+      <h3>1. Danh sách học sinh</h3>
+      <div class="tx-nhap" id="cnNhap" style="margin-top:0"><div class="ti-hang" style="justify-content:center"><button type="button" class="ti-btn luc" id="cnNhapBtn">📥 Nhập từ Excel</button><button type="button" class="ti-btn nho" id="cnLay">📋 Lấy từ công cụ khác</button><button type="button" class="ti-btn nho" id="cnMau">⬇ File mẫu</button></div>
+        <p>Kéo thả file <b>.xlsx</b>, <b>.csv</b> vào đây. Có cột Giới tính thì trang tự nhận để chia cân bằng nam nữ.</p></div>
+      <label class="ti-nhan" for="cnDs">Mỗi dòng một tên; thêm “, nam” hoặc “, nữ” nếu muốn cân bằng</label>
+      <textarea id="cnDs" class="ti-o" spellcheck="false"></textarea>
+      <div class="cn-dem" id="cnDem"></div>
+    </div>
+    <div class="cn-the">
+      <h3>2. Cách chia</h3>
+      <div class="cn-dong"><span>Chia theo</span><div class="tin-phan" id="cnTheo" role="group"><button type="button" data-v="nhom" aria-pressed="true">Số nhóm</button><button type="button" data-v="nguoi" aria-pressed="false">Số người mỗi nhóm</button></div></div>
+      <div class="cn-dong"><span id="cnNhanSo">Số nhóm</span><div class="cn-so"><button type="button" id="cnBot" aria-label="Bớt">−</button><input type="number" id="cnSo" class="ti-o" min="2" max="40" value="6" aria-label="Số"><button type="button" id="cnThem" aria-label="Thêm">＋</button></div></div>
+      <div class="cn-dong"><span>Tên nhóm</span><div class="tin-phan" id="cnTen" role="group"><button type="button" data-v="so" aria-pressed="true">Nhóm 1, 2, 3…</button><button type="button" data-v="vui" aria-pressed="false">Tên vui</button></div></div>
+      <label class="cn-chk"><input type="checkbox" id="cnCanBang" checked> Cân bằng số bạn nam, nữ giữa các nhóm</label>
+      <label class="cn-chk"><input type="checkbox" id="cnTruong" checked> Chọn ngẫu nhiên nhóm trưởng ⭐</label>
+      <label class="cn-chk"><input type="checkbox" id="cnVaiTro"> Giao thêm vai trò: thư kí, báo cáo, giữ giờ</label>
+      <p class="cn-du" id="cnDu" aria-live="polite"></p>
+      <button type="button" class="ti-btn cam cn-chia" id="cnChia">🎲 Chia nhóm</button>
+    </div>
+  </div>
+  <div class="cn-kq-dau"><h3 id="cnKqTieu">Kết quả chia nhóm</h3><div class="ti-hang"><button type="button" class="ti-btn nho" id="cnLai">🔁 Chia lại</button><button type="button" class="ti-btn nho" id="cnChep">📋 Chép kết quả</button><button type="button" class="ti-btn nho" id="cnTai">⬇ Tải Excel</button></div></div>
+  <div class="cn-luoi" id="cnKq" aria-live="polite"></div>
+</section>
+<script src="/tien-ich/assets/tien-ich-excel.js?v=1"></script>
+<section class="ti-tool tin" data-ten="Chia nhóm ngẫu nhiên" data-duong="gochoctap.vn/tien-ich/chia-nhom-ngau-nhien" id="cpIn" aria-labelledby="cpInTd">
+  <div class="tin-dau"><span class="ti-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg></span><div><h2 id="cpInTd">Tải và in danh sách nhóm</h2><p>In danh sách nhóm để phát cho học sinh hoặc dán lên bảng lớp.</p></div></div>
+  <div class="tin-khung">
+    <div>
+      <p class="tin-buoc"><i>1</i>Chọn mẫu</p>
+      <div class="tin-mau" role="radiogroup" aria-label="Mẫu in"><button type="button" role="radio" aria-checked="false" data-mau="ds"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Danh sách nhóm</b><small>A4 dọc</small></button><button type="button" role="radio" aria-checked="false" data-mau="bang"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Bảng dán lớp</b><small>A4 ngang, chữ to</small></button><button type="button" role="radio" aria-checked="false" data-mau="the-ban"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Bảng tên nhóm để bàn</b><small>Gấp đôi, 2 bảng/tờ</small></button><button type="button" role="radio" aria-checked="false" data-mau="cham"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Phiếu chấm điểm nhóm</b><small>5 tiêu chí + xếp hạng</small></button></div>
+      <p class="tin-buoc"><i>2</i>Tùy chỉnh</p>
+      <div class="tin-tc"><div class="tin-dong"><span>Tiêu đề</span><div><input type="text" id="cpTieu" maxlength="50" placeholder="Ví dụ: Hoạt động nhóm – Bài 5" autocomplete="off"></div></div><div class="tin-dong" data-cho="ds cham"><span>Lớp, ngày</span><div><div class="tin-hs tin-hs-2"><input type="text" id="cpHsLop" maxlength="12" placeholder="Lớp" autocomplete="off" aria-label="Lớp"><input type="date" id="cpHsNgay" aria-label="Ngày in trên phiếu"></div></div></div><div class="tin-dong"><span>Màu in</span><div><div class="tin-phan" id="cpMauIn" role="group"><button type="button" data-v="mau" aria-pressed="true">In màu</button><button type="button" data-v="den" aria-pressed="false">Đen trắng</button></div></div></div><p class="tin-ghi" id="cpGhiMau"></p></div>
+    </div>
+    <div class="tin-xem">
+      <div class="tin-xem-dau"><p class="tin-buoc" style="margin:0"><i>3</i>Xem trước và in</p>
+        <span class="tin-trang"><button type="button" id="cpTruoc" aria-label="Trang trước">‹</button><span id="cpSo">Trang 1/1</span><button type="button" id="cpSau" aria-label="Trang sau">›</button></span></div>
+      <div class="tin-giay"><canvas id="cpXem" width="840" height="1188" role="img" aria-label="Xem trước trang in"></canvas></div>
+      <div class="tin-nut"><button type="button" class="chinh" id="cpInNgay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg>In ngay</button><button type="button" class="phu" id="cpPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải PDF</button><button type="button" class="phu" id="cpPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải ảnh PNG</button></div>
+      <p class="tin-ghi" style="margin-top:10px">Khi in: chọn khổ A4, tỉ lệ 100% (kích thước thực), tắt mục “Đầu trang và chân trang” của trình duyệt. Ảnh PNG tải trang đang xem.</p>
+    </div>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-in.js?v=5"></script>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Cách chia nhóm học sinh công bằng và nhanh chóng</h2><p>Hoạt động nhóm giúp học sinh rèn kĩ năng hợp tác, nhưng chia nhóm thủ công thường mất thời gian và dễ khiến các em chỉ chơi với bạn thân. Công cụ này chia lớp thành các nhóm hoàn toàn ngẫu nhiên chỉ trong một lần bấm, số bạn giữa các nhóm chênh nhau không quá một.</p><p>Nếu danh sách có giới tính, trang xếp lần lượt để mỗi nhóm có số bạn nam, nữ gần bằng nhau, đồng thời có thể chọn ngẫu nhiên một nhóm trưởng. Kết quả hiện thành các thẻ màu, chiếu toàn màn hình cho cả lớp xem, chép gửi Zalo, tải Excel hoặc in A4.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Nhập danh sách:</b> bấm <i>Nhập từ Excel</i>, lấy từ Vòng quay hay Điểm danh, hoặc gõ mỗi dòng một tên; thêm “, nam” hoặc “, nữ” sau tên để chia cân bằng.</li><li><b>Chọn cách chia:</b> theo số nhóm hoặc số người mỗi nhóm, đặt tên nhóm kiểu số thứ tự hay tên vui, bật cân bằng nam nữ và chọn nhóm trưởng.</li><li><b>Chia và sử dụng:</b> bấm <i>Chia nhóm</i>; chưa ưng thì bấm <i>Chia lại</i>. Bật Toàn màn hình để chiếu, hoặc in danh sách ở khối Tải và in.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Lấy danh sách từ công cụ Điểm danh để tự bỏ qua các em vắng hôm nay.</li><li>Nhóm 4–6 bạn thường dễ làm việc nhất; nhóm đông hơn nên giao vai trò rõ ràng cho từng bạn.</li><li>Đổi nhóm sau mỗi chủ đề để các em được làm việc với nhiều bạn khác nhau trong lớp.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Chia nhóm có thật sự ngẫu nhiên không?</summary><p>Có. Mỗi lần bấm, thứ tự học sinh được xáo trộn bằng hàm ngẫu nhiên của trình duyệt; khi bật cân bằng nam nữ, trang chỉ điều chỉnh để số bạn mỗi giới trong các nhóm gần bằng nhau.</p></details><details><summary>Nếu số học sinh không chia hết cho số nhóm thì sao?</summary><p>Các nhóm chênh nhau tối đa một bạn. Ví dụ 32 em chia 6 nhóm sẽ có 2 nhóm 6 bạn và 4 nhóm 5 bạn; dòng ghi chú dưới nút Chia nhóm cho biết trước cách chia.</p></details><details><summary>Danh sách có được lưu lại không?</summary><p>Danh sách và kết quả lần chia gần nhất được lưu trong trình duyệt trên máy đang dùng, không gửi lên mạng, nên lần sau mở trang vẫn còn.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/diem-danh-lop-hoc"><span class="bieu" aria-hidden="true">📋</span><span><b>Điểm danh lớp học</b><small>Điểm danh nhanh theo danh sách lớp nhập từ Excel: có phép, không phép, đi muộn; thống kê tháng, xuất Excel, in sổ.</small></span></a><a class="ti-lq" href="/tien-ich/vong-quay-goi-ten"><span class="bieu" aria-hidden="true">🎡</span><span><b>Vòng quay gọi tên ngẫu nhiên</b><small>Nhập danh sách lớp từ Excel hoặc số thứ tự, quay chọn ngẫu nhiên, ẩn tên đã trúng, lưu nhiều lớp.</small></span></a><a class="ti-lq" href="/tien-ich/dong-ho-thao-luan-nhom"><span class="bieu" aria-hidden="true">⏱️</span><span><b>Đồng hồ thảo luận nhóm</b><small>Chữ số cực to cho máy chiếu, chọn nhanh 1/3/5/10/15 phút, chuông báo hết giờ, toàn màn hình.</small></span></a><a class="ti-lq" href="/tien-ich/cham-diem-thi-dua"><span class="bieu" aria-hidden="true">🏆</span><span><b>Bảng chấm điểm thi đua</b><small>Tạo tổ, nhóm; cộng trừ điểm nhanh trên lớp, biểu đồ cột so sánh và lịch sử chấm điểm.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var TEN_VUI = ["Mặt Trời", "Ngôi Sao", "Cầu Vồng", "Mây Trắng", "Hoa Sen", "Đại Bàng", "Cá Heo", "Sư Tử", "Chim Én", "Lá Xanh", "Sóng Biển", "Núi Cao", "Hoa Mai", "Trăng Rằm", "Tia Chớp", "Hải Âu"], $ = function (id) { return document.getElementById(id); };
+  var MAU = [['#3b82f6', '#1d4ed8'], ['#f97316', '#c2410c'], ['#10b981', '#047857'], ['#8b5cf6', '#6d28d9'], ['#ec4899', '#be185d'], ['#06b6d4', '#0e7490'], ['#eab308', '#a16207'], ['#ef4444', '#b91c1c'], ['#14b8a6', '#0f766e'], ['#6366f1', '#4338ca']];
+  var S = TI.doc('chia-nhom', null) || { ds: 'Nguyễn Văn An, nam\nTrần Thị Bình, nữ\nLê Hoàng Cường, nam\nPhạm Ngọc Diệp, nữ\nVõ Minh Đức, nam\nĐỗ Bảo Ngọc, nữ\nBùi Quốc Huy, nam\nHồ Ngọc Mai, nữ\nNgô Gia Nam, nam\nĐặng Thu Hà, nữ\nPhan Thành Sơn, nam\nVũ Hoài Thương, nữ', theo: 'nhom', so: 3, ten: 'so', canBang: true, truong: true, kq: null };
+  function luu() { TI.luu('chia-nhom', S); }
+  function docDs() {
+    return $('cnDs').value.split('\n').map(function (d) {
+      d = d.replace(/\s+/g, ' ').trim(); if (!d) return null;
+      var m = /^(.*?)\s*(?:[,;\t|]|\s-\s|\()\s*(nam|nữ|nu|trai|gái|gai)\)?\s*$/i.exec(d);
+      if (!m) return { ten: d, gt: '' };
+      var g = TIEX.boDau(m[2]); return { ten: m[1].trim(), gt: /^(nam|trai)$/.test(g) ? 'nam' : 'nu' };
+    }).filter(function (x) { return x && x.ten; });
+  }
+  function soNhom(n) { var k = Math.max(1, +$('cnSo').value || 1); return Math.max(1, Math.min(n, S.theo === 'nhom' ? k : Math.ceil(n / k))); }
+  function capNhatDem() {
+    var ds = docDs(), nam = ds.filter(function (x) { return x.gt === 'nam'; }).length, nu = ds.filter(function (x) { return x.gt === 'nu'; }).length;
+    $('cnDem').innerHTML = '<span>' + ds.length + ' học sinh</span>' + (nam || nu ? '<span class="nam">' + nam + ' nam</span><span class="nu">' + nu + ' nữ</span>' : '') + (ds.length - nam - nu && (nam || nu) ? '<span>' + (ds.length - nam - nu) + ' chưa rõ</span>' : '');
+    var g = soNhom(ds.length), co = Math.floor(ds.length / g), du = ds.length % g;
+    $('cnDu').textContent = ds.length < 2 ? 'Cần ít nhất 2 học sinh.' : g + ' nhóm: ' + (du ? du + ' nhóm ' + (co + 1) + ' bạn, ' + (g - du) + ' nhóm ' + co + ' bạn' : 'mỗi nhóm ' + co + ' bạn') + '.';
+    $('cnNhanSo').textContent = S.theo === 'nhom' ? 'Số nhóm' : 'Số người mỗi nhóm';
+  }
+  function tron(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function chia(ds, g, canBang) {
+    var nhom = [], co = Math.floor(ds.length / g), du = ds.length % g, cho = tron(Array.from({ length: g }, function (_, i) { return i < du ? co + 1 : co; }));
+    for (var i = 0; i < g; i++) nhom.push({ tv: [], suc: cho[i] });
+    var thuTu = canBang ? tron(ds.filter(function (x) { return x.gt === 'nu'; })).concat(tron(ds.filter(function (x) { return x.gt === 'nam'; })), tron(ds.filter(function (x) { return !x.gt; }))) : tron(ds);
+    thuTu.forEach(function (x) {
+      var ung = nhom.filter(function (n) { return n.tv.length < n.suc; });
+      var tot = ung.map(function (n) { return [n.tv.filter(function (y) { return x.gt && y.gt === x.gt; }).length / n.suc, n.tv.length / n.suc, Math.random(), n]; })
+        .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; })[0][3];
+      tot.tv.push(x);
+    });
+    return nhom.map(function (n) { return n.tv; });
+  }
+  function tenNhom(i) { return S.ten === 'vui' ? 'Nhóm ' + TEN_VUI[i % TEN_VUI.length] + (i >= TEN_VUI.length ? ' ' + (Math.floor(i / TEN_VUI.length) + 1) : '') : 'Nhóm ' + (i + 1); }
+  function lam() {
+    var ds = docDs(); if (ds.length < 2) { TI.bao('Cần ít nhất 2 học sinh'); return; }
+    var g = soNhom(ds.length), kq = chia(ds, g, S.canBang).map(function (tv) { var t = S.truong ? Math.floor(Math.random() * tv.length) : -1; return { tv: tv, truong: t, vai: S.vaiTro ? giaoVai(tv.length, t) : {} }; });
+    S.kq = { nhom: kq, luc: Date.now() }; luu(); veKq(true); TI.am.ok(); dk.ve();
+    $('cnKqTieu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function veKq(hieuUng) {
+    var kq = S.kq;
+    if (!kq) { $('cnKq').innerHTML = '<div class="cn-trong">Bấm <b>Chia nhóm</b> để xem kết quả ở đây.</div>'; $('cnKqTieu').textContent = 'Kết quả chia nhóm'; return; }
+    $('cnKqTieu').textContent = 'Kết quả: ' + kq.nhom.length + ' nhóm';
+    $('cnKq').innerHTML = kq.nhom.map(function (n, i) {
+      var m = MAU[i % MAU.length], nam = n.tv.filter(function (x) { return x.gt === 'nam'; }).length, nu = n.tv.filter(function (x) { return x.gt === 'nu'; }).length;
+      return '<article class="cn-nhom" style="--m:' + m[0] + ';--d:' + m[1] + (hieuUng ? ';animation-delay:' + i * 70 + 'ms' : ';animation:none') + '"><header><b>' + TI.e(tenNhom(i)) + '</b><small>' + n.tv.length + ' bạn' + (nam || nu ? '<br>' + nam + ' nam · ' + nu + ' nữ' : '') + '</small></header><ol>'
+        + n.tv.map(function (x, j) { return '<li' + (j === n.truong ? ' class="truong"' : '') + '>' + TI.e(x.ten) + (j === n.truong ? ' ⭐' : '') + (n.vai && n.vai[j] ? ' <span class="cn-vai">' + n.vai[j] + '</span>' : '') + (x.gt ? '<span class="gt ' + x.gt + '" title="' + (x.gt === 'nam' ? 'Nam' : 'Nữ') + '"></span>' : '') + '</li>'; }).join('') + '</ol></article>';
+    }).join('');
+  }
+  function vanBan() { return S.kq ? S.kq.nhom.map(function (n, i) { return tenNhom(i) + ':\n' + n.tv.map(function (x, j) { return '  ' + (j + 1) + '. ' + x.ten + (j === n.truong ? ' (nhóm trưởng)' : ''); }).join('\n'); }).join('\n\n') : ''; }
+  /* ---------- Sự kiện ---------- */
+  $('cnDs').value = S.ds; $('cnSo').value = S.so; $('cnCanBang').checked = S.canBang; $('cnTruong').checked = S.truong;
+  ['cnTheo', 'cnTen'].forEach(function (id) {
+    var k = id === 'cnTheo' ? 'theo' : 'ten';
+    $(id).querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === S[k]); });
+    $(id).addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); S[k] = b.dataset.v; if (k === 'theo') { $('cnSo').value = S.theo === 'nhom' ? 6 : 4; S.so = +$('cnSo').value; } luu(); capNhatDem(); if (k === 'ten') { veKq(false); dk.ve(); } });
+  });
+  $('cnDs').addEventListener('input', function () { S.ds = this.value; luu(); capNhatDem(); });
+  $('cnSo').addEventListener('input', function () { S.so = +this.value; luu(); capNhatDem(); });
+  $('cnBot').addEventListener('click', function () { $('cnSo').value = Math.max(1, (+$('cnSo').value || 2) - 1); $('cnSo').dispatchEvent(new Event('input')); });
+  $('cnThem').addEventListener('click', function () { $('cnSo').value = Math.min(40, (+$('cnSo').value || 1) + 1); $('cnSo').dispatchEvent(new Event('input')); });
+  $('cnCanBang').addEventListener('change', function () { S.canBang = this.checked; luu(); });
+  $('cnTruong').addEventListener('change', function () { S.truong = this.checked; luu(); });
+  /* vai trò trong nhóm (20/12/2026): mỗi vai một bạn khác nhau, không trùng nhóm trưởng */
+  function giaoVai(n, t) {
+    var VAI = ['📝 Thư kí', '🎤 Báo cáo', '⏱ Giữ giờ'], ds = TI.tron(Array.from({ length: n }, function (_, i) { return i; }).filter(function (i) { return i !== t; })), r = {};
+    VAI.forEach(function (v, k) { if (k < ds.length) r[ds[k]] = v; }); return r;
+  }
+  $('cnVaiTro').checked = !!S.vaiTro;
+  $('cnVaiTro').addEventListener('change', function () { S.vaiTro = this.checked; luu(); });
+  $('cnChia').addEventListener('click', lam); $('cnLai').addEventListener('click', lam);
+  $('cnChep').addEventListener('click', function () {
+    var t = vanBan(); if (!t) { TI.bao('Chưa có kết quả để chép'); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { TI.bao('Đã chép kết quả, có thể dán vào Zalo hoặc Word'); }, function () { TIEX.hop({ tieu: 'Chép kết quả', noi: '<textarea class="ti-o tx-rong" rows="12" readonly>' + TI.e(t) + '</textarea>', nut: [{ t: 'Đóng', lop: 'chinh', v: true }] }); });
+  });
+  $('cnTai').addEventListener('click', function () {
+    if (!S.kq) { TI.bao('Chưa có kết quả để tải'); return; }
+    var h = [['Nhóm', 'STT', 'Họ và tên', 'Giới tính', 'Nhóm trưởng']];
+    S.kq.nhom.forEach(function (n, i) { n.tv.forEach(function (x, j) { h.push([tenNhom(i), j + 1, x.ten, x.gt === 'nam' ? 'Nam' : x.gt === 'nu' ? 'Nữ' : '', j === n.truong ? 'x' : '']); }); });
+    TI.taiXuong(TIEX.taoXlsx('Chia nhóm', [18, 6, 30, 10, 13], h), 'chia-nhom.xlsx');
+  });
+  function datDs(ds) { $('cnDs').value = ds.map(function (x) { return x.ten + (x.gt ? ', ' + (x.gt === 'nam' ? 'nam' : 'nữ') : ''); }).join('\n'); $('cnDs').dispatchEvent(new Event('input')); TI.am.ok(); TI.bao('Đã lấy ' + ds.length + ' học sinh'); }
+  function moTep(f) { TIEX.nhapTep(f, { gioiTinh: true, dich: [] }).then(function (kq) { if (kq) datDs(kq.ds); }); }
+  $('cnNhapBtn').addEventListener('click', function () { TIEX.chonTep(moTep); });
+  TIEX.keoTha($('cnBen'), $('cnNhap'), moTep);
+  $('cnMau').addEventListener('click', TIEX.taiMauDs);
+  $('cnDs').addEventListener('paste', function (e) {
+    var t = e.clipboardData && e.clipboardData.getData('text/plain'); if (!t || t.indexOf('\t') < 0) return;
+    e.preventDefault(); TIEX.nhapDan(t, { gioiTinh: true, dich: [] }).then(function (kq) { if (kq) datDs(kq.ds); });
+  });
+  $('cnLay').addEventListener('click', function () {
+    var vq = TI.doc('vong-quay', null), dd = TI.doc('diem-danh', null), nguon = [];
+    (vq && vq.lop || []).forEach(function (l, i) { if ((l.ds || '').trim()) nguon.push({ t: '🎡 Vòng quay: ' + l.ten, lay: function () { return l.ds.split('\n').map(function (x) { return { ten: x.replace(/\s+/g, ' ').trim(), gt: '' }; }).filter(function (x) { return x.ten; }); } }); });
+    (dd && dd.lop || []).forEach(function (l) {
+      if (!l.hs || !l.hs.length) return; var d = new Date(), k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), vang = l.dd && l.dd[k] || {};
+      nguon.push({ t: '📋 Điểm danh: ' + l.ten + ' (bỏ em vắng hôm nay)', lay: function () { return l.hs.filter(function (h) { return vang[h.id] !== 'P' && vang[h.id] !== 'K'; }).map(function (h) { return { ten: h.ten, gt: '' }; }); } });
+    });
+    if (!nguon.length) { TIEX.bao('Chưa có danh sách', 'Trên máy này chưa có lớp nào trong <a href="/tien-ich/vong-quay-goi-ten">Vòng quay gọi tên</a> hay <a href="/tien-ich/diem-danh-lop-hoc">Điểm danh lớp học</a>.'); return; }
+    TIEX.hop({ tieu: '📋 Lấy danh sách từ công cụ khác', noi: '<label class="ti-nhan" for="cnNguon">Chọn danh sách</label><select id="cnNguon" class="ti-o tx-rong">' + nguon.map(function (n, i) { return '<option value="' + i + '">' + TI.e(n.t) + '</option>'; }).join('') + '</select>',
+      nut: [{ t: 'Hủy', v: null }, { t: 'Lấy danh sách', lop: 'chinh', gt: function () { return +$('cnNguon').value; } }] }).then(function (i) { if (i != null) datDs(nguon[i].lay()); });
+  });
+
+  /* ---------- In ---------- */
+  function inDs(K, t, o) {
+    var den = o.den, kq = S.kq; K.nen();
+    var y = K.dauTrang('DANH SÁCH NHÓM', o.tieu || (kq ? kq.nhom.length + ' nhóm · ' + kq.nhom.reduce(function (a, n) { return a + n.tv.length; }, 0) + ' học sinh' : 'Chưa chia nhóm'), { den: den, co: 13, m1: '#ff9b3d', m2: '#f2711c' });
+    if (!kq) { K.T('Bấm “Chia nhóm” ở công cụ phía trên trước khi in.', 105, y + 20, 5, { w: 600, f: 'v', c: '#94a3b8', a: 'center' }); K.chan(null, den); return; }
+    K.oTen(12, y + 2, o.hs, { den: den, boTen: true }); y += 9;
+    /* 10/12: các khung nhóm dàn kín trang (phóng tới 2 lần), chữ to theo chiều cao dòng */
+    var cot = kq.nhom.length > 4 ? 3 : 2, cw = (186 - (cot - 1) * 5) / cot, maxTv = Math.max.apply(null, kq.nhom.map(function (n) { return n.tv.length; })), rh = 5.6, ch = 10 + maxTv * rh + 4, hang = Math.ceil(kq.nhom.length / cot);
+    var k = Math.min(2.6, (282 - y) / (hang * (ch + 5))); rh *= k; var g = Math.min(1, k), dh = 9 * Math.min(1.4, k); ch = dh + g + maxTv * rh + 4 * g;   /* g: nhiều nhóm thì các khe thu theo, đủ chỗ trong một trang */
+    kq.nhom.forEach(function (n, i) {
+      var c = i % cot, r = Math.floor(i / cot), x = 12 + c * (cw + 5), yy = y + r * (ch + 5 * g), m = den ? ['#555', '#111'] : MAU[i % MAU.length];
+      K.hop(x, yy, cw, ch, 4, '#fff', m[0], .6); K.hop(x, yy, cw, dh, 4, den ? '#e5e7eb' : m[0]); K.hop(x, yy + dh - 4, cw, 4, 0, den ? '#e5e7eb' : m[0]);
+      K.T(tenNhom(i), x + 4, yy + dh * .71, 4.4 * Math.min(1.4, k), { c: den ? '#111' : '#fff', max: cw - 22 }); K.T(n.tv.length + ' bạn', x + cw - 4, yy + dh * .69, 3 * Math.min(1.3, k), { w: 700, f: 'v', c: den ? '#111' : '#fff', a: 'right' });
+      n.tv.forEach(function (tv, j) {
+        var ty = yy + dh + g + j * rh + rh * .72, tr = j === n.truong;
+        if (j % 2 === 1) K.hop(x + 1, yy + dh + g + j * rh, cw - 2, rh, 1, den ? '#f6f6f6' : '#f8fafc');
+        K.T((j + 1) + '.', x + 7 + (rh > 7 ? 1 : 0), ty, Math.min(5, rh * .6), { w: 600, f: 'v', c: '#64748b', a: 'right' });
+        K.T(tv.ten + (tr ? '  ★' : ''), x + 9 + (rh > 7 ? 2 : 0), ty, Math.min(5.4, rh * .64), { w: tr ? 800 : 600, f: 'v', c: tr ? (den ? '#111' : m[1]) : '#0f172a', max: cw - 14 });
+      });
+    });
+    K.chan(kq.nhom.some(function (n) { return n.truong >= 0; }) ? '★ Nhóm trưởng' : '', den);
+  }
+  function inBang(K, t, o) {
+    var den = o.den, kq = S.kq, ds = kq ? kq.nhom.slice(t.i * 8, t.i * 8 + 8) : []; K.nen();
+    var y = K.dauTrang(o.tieu ? o.tieu.toUpperCase() : 'CÁC NHÓM HOẠT ĐỘNG', kq ? kq.nhom.length + ' nhóm' : 'Chưa chia nhóm', { den: den, co: 12, m1: '#3b8cff', m2: '#1f5fd9' });
+    if (!kq) { K.chan(null, den); return; }
+    var cot = Math.min(4, ds.length), hang = Math.ceil(ds.length / 4), cw = (273 - (cot - 1) * 6) / cot, ch = (196 - y - (hang - 1) * 6) / hang;
+    ds.forEach(function (n, k) {
+      var i = t.i * 8 + k, c = k % 4, r = Math.floor(k / 4), x = 12 + c * (cw + 6), yy = y + r * (ch + 6), m = den ? ['#555', '#111'] : MAU[i % MAU.length];
+      K.hop(x, yy, cw, ch, 5, '#fff', m[0], .8); K.hop(x, yy, cw, 13, 5, den ? '#e5e7eb' : m[0]); K.hop(x, yy + 8, cw, 5, 0, den ? '#e5e7eb' : m[0]);
+      K.T(tenNhom(i), x + cw / 2, yy + 9.3, 6.4, { c: den ? '#111' : '#fff', a: 'center', max: cw - 6 });
+      var rh = Math.min(13, (ch - 18) / Math.max(n.tv.length, 1));
+      n.tv.forEach(function (tv, j) { var tr = j === n.truong; K.T(tv.ten + (tr ? ' ★' : ''), x + cw / 2, yy + 16 + j * rh + rh * .7, Math.min(6.4, rh * .55), { w: tr ? 800 : 700, f: 'v', c: tr ? (den ? '#111' : m[1]) : '#0f172a', a: 'center', max: cw - 6 }); });
+    });
+    K.chan(null, den);
+  }
+  /* ---------- Bảng tên nhóm để bàn (10/12): 2 bảng mỗi tờ A4 ngang, gấp đôi theo nét đứt ngang ---------- */
+  function trangTheBan() { var kq = S.kq, n = kq ? Math.max(1, Math.ceil(kq.nhom.length / 2)) : 1; return Array.from({ length: n }, function (_, i) { return { i: i, n: n }; }); }
+  function matThe(K, n, i, x, y, w, h, den) {   /* một mặt bảng tên trong vùng (x, y, w, h) */
+    var m = den ? ['#555', '#111'] : MAU[i % MAU.length], c = K.c;
+    K.hop(x + 4, y + 4, w - 8, h - 8, 5, '#fff', m[0], .9); K.hop(x + 4, y + 4, w - 8, 9, 5, den ? '#e5e7eb' : m[0]); K.hop(x + 4, y + 9, w - 8, 4, 0, den ? '#e5e7eb' : m[0]);
+    K.T(tenNhom(i), x + w / 2, y + h * .42, Math.min(22, w / 7), { c: den ? '#111' : m[1], a: 'center', max: w - 16 });
+    var tv = n.tv.map(function (t, j) { return t.ten + (j === n.truong ? ' ★' : ''); }).join('  ·  ');
+    K.vanBan(tv, x + w / 2, y + h * .42 + 12, w - 20, 3.6, 4.8, { w: 600, f: 'v', c: '#334155', a: 'center' });
+    K.T('gochoctap.vn', x + w - 8, y + h - 7, 2.4, { w: 600, f: 'v', c: '#b8c0cc', a: 'right' });
+  }
+  function inTheBan(K, t, o) {
+    var den = o.den, kq = S.kq, c = K.c; K.nen();
+    if (!kq) { K.T('Bấm “Chia nhóm” ở công cụ phía trên trước khi in.', 148.5, 100, 5, { w: 600, f: 'v', c: '#94a3b8', a: 'center' }); return; }
+    var ds = kq.nhom.slice(t.i * 2, t.i * 2 + 2);
+    K.duong(148.5, 4, 148.5, 206, '#9ca3af', .3, [2, 1.5]);
+    ds.forEach(function (n, k) {
+      var i = t.i * 2 + k, x = k * 148.5;
+      K.duong(x + 6, 105, x + 142.5, 105, '#9ca3af', .3, [1.5, 1.2]);
+      matThe(K, n, i, x, 105, 148.5, 105, den);
+      c.save(); c.translate(x + 148.5, 105); c.rotate(Math.PI); matThe(K, n, i, 0, 0, 148.5, 105, den); c.restore();
+      K.T('gấp theo nét đứt', x + 74, 103.2, 2.4, { w: 600, f: 'v', c: '#9ca3af', a: 'center' });
+    });
+  }
+  /* ---------- Phiếu chấm điểm nhóm (10/12) ---------- */
+  var TIEU_CHI = ['Nội dung', 'Trình bày', 'Hợp tác', 'Đúng giờ', 'Sáng tạo'];
+  function inCham(K, t, o) {
+    var den = o.den, kq = S.kq, c = K.c; K.nen();
+    var y = K.dauTrang('PHIẾU CHẤM ĐIỂM NHÓM', o.tieu || 'Hoạt động nhóm', { den: den, co: 12.5, m1: '#2fcf93', m2: '#0c9a6c' });
+    K.oTen(12, y + 2, o.hs, { den: den, boTen: true }); y += 9;
+    var nhom = kq ? kq.nhom : [], so = Math.max(nhom.length, 6), X = 12, W = 186, cT = 40, cN = 46, cTong = 16, cH = 14, cTc = (W - cT - cN - cTong - cH) / TIEU_CHI.length;
+    K.hop(X, y, W, 12, 2, den ? '#e5e7eb' : '#0c9a6c');
+    var xx = X; K.T('Nhóm', xx + cT / 2, y + 7.6, 3.4, { c: den ? '#111' : '#fff', a: 'center' }); xx += cT;
+    TIEU_CHI.forEach(function (tc) { K.T(tc, xx + cTc / 2, y + 5.4, 2.9, { c: den ? '#111' : '#fff', a: 'center', max: cTc - 1 }); K.T('(2 điểm)', xx + cTc / 2, y + 9.6, 2.3, { w: 600, f: 'v', c: den ? '#333' : '#d1fae5', a: 'center' }); xx += cTc; });
+    K.T('Tổng', xx + cTong / 2, y + 5.4, 3, { c: den ? '#111' : '#fff', a: 'center' }); K.T('(10)', xx + cTong / 2, y + 9.6, 2.3, { w: 600, f: 'v', c: den ? '#333' : '#d1fae5', a: 'center' }); xx += cTong;
+    K.T('Hạng', xx + cH / 2, y + 7.6, 3, { c: den ? '#111' : '#fff', a: 'center' }); xx += cH;
+    K.T('Nhận xét', xx + cN / 2, y + 7.6, 3.2, { c: den ? '#111' : '#fff', a: 'center' });
+    y += 12;
+    var rh = Math.min(22, (279 - y - 40) / so);
+    for (var i = 0; i < so; i++) {
+      var yy = y + i * rh, n = nhom[i], m = den ? ['#555', '#111'] : MAU[i % MAU.length];
+      if (i % 2) K.hop(X, yy, W, rh, 0, den ? '#f6f6f6' : '#f8fbff');
+      K.duong(X, yy + rh, X + W, yy + rh, den ? '#bbb' : '#cbd5e1', .25);
+      K.tron(X + 5, yy + rh / 2, 2.2, m[0]);
+      K.T(n ? tenNhom(i) : 'Nhóm ' + (i + 1), X + 9.5, yy + (n ? rh / 2 - .5 : rh / 2 + 1.4), 3.6, { c: den ? '#111' : m[1], max: cT - 10 });
+      if (n) K.T(n.tv.map(function (t2) { return t2.ten.split(' ').pop(); }).join(', '), X + 9.5, yy + rh / 2 + 3.8, 2.6, { w: 500, f: 'v', c: '#64748b', max: cT - 10 });
+      var x2 = X + cT; for (var k = 0; k < TIEU_CHI.length + 2; k++) { var w2 = k < TIEU_CHI.length ? cTc : k === TIEU_CHI.length ? cTong : cH; K.duong(x2, yy, x2, yy + rh, den ? '#bbb' : '#cbd5e1', .25); x2 += w2; }
+      K.duong(x2, yy, x2, yy + rh, den ? '#bbb' : '#cbd5e1', .25);
+    }
+    K.R(X, y - 12, W, 12 + so * rh, 2); c.lineWidth = .4; c.strokeStyle = den ? '#555' : '#0c9a6c'; c.stroke();
+    y += so * rh + 6;
+    K.T('Thang điểm gợi ý mỗi tiêu chí: 2 – tốt · 1,5 – khá · 1 – đạt · 0,5 – cần cố gắng.', X, y, 3, { w: 600, f: 'v', c: '#475569' }); y += 5;
+    K.ghiChu(X, y, W, Math.max(16, 279 - y), 'Nhận xét chung của giáo viên');
+    K.chan(null, den);
+  }
+  var dk = TIIN.tao({
+    ma: 'cp',
+    mau: [
+      { id: 'ds', trang: function () { return [{}]; }, ve: inDs, ghi: 'Một trang A4 gồm tất cả các nhóm vừa chia. Nhóm trưởng có dấu sao.' },
+      { id: 'bang', ngang: true, trang: function () { var n = S.kq ? Math.max(1, Math.ceil(S.kq.nhom.length / 8)) : 1; return Array.from({ length: n }, function (_, i) { return { i: i, n: n }; }); }, ve: inBang, ghi: 'Chữ to để dán bảng lớp, tối đa 8 nhóm mỗi trang.' },
+      { id: 'the-ban', ngang: true, dau: false, trang: trangTheBan, ve: inTheBan, ghi: 'Mỗi tờ A4 ngang có 2 bảng tên: cắt đôi theo nét đứt dọc, gấp theo nét đứt ngang thành bảng đứng trên bàn, hai mặt đều có tên nhóm.' },
+      { id: 'cham', trang: function () { return [{}]; }, ve: inCham, ghi: 'Bảng chấm 5 tiêu chí, mỗi tiêu chí 2 điểm; lấy tên nhóm từ kết quả chia, chưa chia thì để 6 dòng trống.' }
+    ],
+    doc: function () { return { tieu: (TIIN.gt('cpTieu') || '').trim(), den: TIIN.gt('cpMauIn') === 'den', hs: TIIN.hs('cp'), k: S.kq ? S.kq.luc + S.ten : '' }; },
+    tenTep: function (o, m) { return { ds: 'danh-sach-nhom', bang: 'bang-nhom', 'the-ban': 'bang-ten-nhom', cham: 'phieu-cham-diem-nhom' }[m] || 'nhom'; }
+  });
+  capNhatDem(); veKq(false);
+  window.CN_TEST = { chia: chia, docDs: docDs };
+})();
+
+</script>
+</body>
+</html>

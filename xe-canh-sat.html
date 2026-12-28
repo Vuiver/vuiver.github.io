@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giải Cứu Xe Cảnh Sát – 200 màn logic | Góc Học Tập</title>
+<meta name="description" content="Chơi Giải Cứu Xe Cảnh Sát miễn phí: 200 màn từ Dễ đến Huyền thoại trên bàn 6x6. Trượt xe dọn đường thoát cổng, có Hoàn tác, Gợi ý, Tự giải, chấm 3 sao.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Giải Cứu Xe Cảnh Sát Online – 200 màn logic trượt xe | Góc Học Tập">
+<meta property="og:description" content="200 màn giải đố trượt xe dọn đường qua 5 cấp độ rèn tư duy logic cho học sinh tiểu học.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+:root{
+  --sky1:#0b1f4d; --sky2:#14408f; --ink:#ffffff; --muted:#b9cdf3;
+  --blue1:#3d8bff; --blue2:#1a56d0; --blue3:#0c3285; --navy:#0a1d47;
+  --yel1:#ffe15a; --yel2:#f6b512; --yel3:#c27e00;
+  --asphalt:#2a2e35; --hazard:#f7c623; --stripe:#16181c;
+  --easy:#2fb45a; --mid:#1e9bf0; --hard:#f28a1b; --pro:#e8344e;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --sky1:#081639; --sky2:#103478; }
+}
+:root[data-theme="dark"]{ --sky1:#081639; --sky2:#103478; }
+html{scroll-padding-top:env(safe-area-inset-top,0px);min-height:100%;height:auto}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(90% 60% at 50% 35%,var(--sky2),var(--sky1) 75%) fixed;background-color:var(--sky1);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.scene{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.scene::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(115deg,transparent 40%,rgba(120,180,255,.07) 40% 52%,transparent 52%),
+  linear-gradient(115deg,transparent 60%,rgba(120,180,255,.05) 60% 66%,transparent 66%)}
+.scene svg{position:absolute;top:0;height:100%;width:90px}
+.scene .l{left:0}.scene .r{right:0}
+.wrap{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:16px 16px 28px}
+button{font:inherit;cursor:pointer;color:inherit;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--yel1);outline-offset:3px}
+.hidden{display:none!important}
+.disp{font-family:"Baloo 2","Arial Rounded MT Bold","Be Vietnam Pro",sans-serif;font-weight:800}
+
+/* glossy 3D button */
+.g3{border:2px solid rgba(255,255,255,.28);background:linear-gradient(180deg,var(--blue1),var(--blue2));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 0 var(--blue3),0 10px 18px -6px rgba(0,0,0,.6);
+  color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+.g3:not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18),0 1px 0 var(--blue3),0 4px 8px -4px rgba(0,0,0,.6)}
+.g3.yel{background:linear-gradient(180deg,var(--yel1),var(--yel2));color:#14244f;text-shadow:0 1px 0 rgba(255,255,255,.4);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.12),0 5px 0 var(--yel3),0 10px 18px -6px rgba(0,0,0,.6)}
+.g3.yel:not(:disabled):active{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 var(--yel3)}
+.g3:disabled{filter:saturate(.4) brightness(.75);cursor:default}
+.title-txt{color:#fff;-webkit-text-stroke:1.5px #0d2a6b;paint-order:stroke fill;text-shadow:0 3px 0 #0d2a6b,0 6px 14px rgba(0,0,0,.45)}
+
+/* ---------- menu ---------- */
+.hero{text-align:center;padding:10px 0 4px}
+.hero .car{width:74px;height:120px;margin:0 auto -4px;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.hero h1{font-size:clamp(34px,10vw,46px);line-height:1;margin:6px 0 8px;letter-spacing:.5px}
+.hero p{margin:0 auto;max-width:22em;color:var(--muted);font-size:14.5px;line-height:1.55}
+.progress{margin:16px auto 0;max-width:320px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.progress .track{flex:1;height:12px;border-radius:99px;background:rgba(0,0,0,.35);box-shadow:inset 0 2px 3px rgba(0,0,0,.4);overflow:hidden}
+.progress .fill{height:100%;border-radius:99px;background:linear-gradient(180deg,var(--yel1),var(--yel2));transition:width .5s}
+.progress b{color:var(--yel1)}
+.group{margin-top:24px}
+.ghead{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;padding:6px 2px;margin-bottom:8px}
+.ghead:focus-visible{outline:3px solid var(--yel1);border-radius:12px}
+.chev{width:20px;height:20px;transition:transform .2s;color:var(--muted)}
+.group.open .chev{transform:rotate(180deg)}
+.group:not(.open) .grid{display:none}
+.gbar{margin-left:auto;flex:1;height:6px;border-radius:9px;background:rgba(0,0,0,.3);overflow:hidden;max-width:90px}
+.gbar i{display:block;height:100%;background:var(--gc)}
+.cont{display:flex;margin:18px auto 0;border-radius:18px;padding:12px 22px;font-weight:800;font-size:16px;gap:8px;align-items:center}
+.cont svg{width:18px;height:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px 4px 10px;border-radius:99px;font-weight:800;font-size:15px;color:#fff;
+  background:var(--gc);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.3)}
+.badge svg{width:16px;height:16px}
+.ghead>span:nth-child(3){color:var(--muted);font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px 8px;padding-bottom:8px}
+.lv{position:relative;aspect-ratio:1;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.lv .n{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:22px;line-height:1}
+.lv .s{font-size:13px;letter-spacing:1px;color:rgba(0,0,0,.28);text-shadow:none}
+.lv .s .on{color:var(--yel1);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.lv .m{font-size:10px;font-weight:700;opacity:.85}
+.lv .s{font-size:11px!important}
+.lv{border-radius:15px!important}
+.lv.done{background:linear-gradient(180deg,#43c46b,#1f9a49);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 5px 0 #136b32,0 10px 18px -6px rgba(0,0,0,.6)}
+.foot{margin-top:26px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+
+/* ---------- game ---------- */
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.back{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;padding:0}
+.back svg{width:26px;height:26px}
+.ttl .lvl{font-size:clamp(32px,9vw,42px);line-height:.95}
+.tag{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 12px 3px 9px;border-radius:99px;font-weight:800;font-size:14px;color:#fff;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 80%,#fff),var(--gc));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 rgba(0,0,0,.3)}
+.tag svg{width:15px;height:15px}
+.pill{display:flex;border-radius:22px;overflow:hidden;padding:0}
+.pill button{all:unset;cursor:pointer;width:50px;height:44px;display:grid;place-items:center}
+.pill button+button{border-left:1.5px solid rgba(255,255,255,.25)}
+.pill svg{width:24px;height:24px}
+.pill button:focus-visible{outline:3px solid var(--yel1);outline-offset:-3px}
+.counter{text-align:right;margin-top:8px;font-weight:700;font-size:15px;color:#e6eeff}
+.counter b{font-family:"Baloo 2",sans-serif;font-size:24px;color:var(--yel1);margin-right:4px;vertical-align:-2px}
+
+.lotwrap{position:relative;margin-top:10px;border-radius:26px;padding:6px;background:linear-gradient(180deg,#1e4fae,#0f2e72);
+  box-shadow:0 0 0 2px rgba(110,170,255,.35),0 0 34px rgba(70,150,255,.45),0 18px 30px -10px rgba(0,0,0,.7)}
+.lot{position:relative;padding:12px;border-radius:21px;
+  background:repeating-linear-gradient(-45deg,var(--hazard) 0 13px,var(--stripe) 13px 26px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35)}
+.board{position:relative;width:100%;aspect-ratio:1;border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--asphalt);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+.board>svg.ground{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;display:block}
+.gate{position:absolute;bottom:0;height:12px;left:calc(12px + (100% - 24px) * 3 / 6);width:calc((100% - 24px) / 6);background:var(--asphalt)}
+.arm{position:absolute;left:-10%;right:-10%;top:1px;height:10px;border-radius:5px;transform-origin:5px 5px;transition:transform .55s cubic-bezier(.3,1.5,.6,1);
+  background:repeating-linear-gradient(90deg,#e8344e 0 9px,#fff 9px 18px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.6)}
+.lot.open .arm{transform:rotate(-82deg)}
+.veh{position:absolute;padding:0;cursor:grab;touch-action:none;z-index:1}
+.veh svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 3px rgba(0,0,0,.55));transition:transform .12s,filter .12s}
+.veh.dragging{z-index:3;cursor:grabbing}
+.veh.dragging svg{transform:scale(1.05);filter:drop-shadow(0 10px 8px rgba(0,0,0,.6)) brightness(1.08)}
+.veh.snap{transition:left .16s ease-out,top .16s ease-out}
+.veh.drive{transition:top .8s cubic-bezier(.55,0,.85,.35);z-index:4}
+.veh.hint svg{animation:pulse .5s ease-in-out 3}
+@keyframes pulse{50%{filter:drop-shadow(0 0 12px var(--yel1)) brightness(1.2)}}
+.flash .siren-r{animation:sr .4s steps(1) infinite}
+.flash .siren-b{animation:sb .4s steps(1) infinite}
+@keyframes sr{50%{opacity:.2}}
+@keyframes sb{0%{opacity:.2}50%{opacity:1}}
+
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.ctl{border-radius:18px;padding:11px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13.5px;font-weight:800}
+.ctl svg{width:26px;height:26px}
+
+/* ---------- dialogs ---------- */
+.overlay{position:fixed;inset:0;background:rgba(4,10,28,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+.overlay.show{display:flex}
+.card{position:relative;background:linear-gradient(180deg,#1f56c4,#0f2f78);border:2px solid rgba(255,255,255,.25);border-radius:26px;padding:26px 20px 22px;max-width:340px;width:100%;text-align:center;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 0 40px rgba(70,150,255,.4),0 30px 60px -20px rgba(0,0,0,.7);animation:pop .35s cubic-bezier(.3,1.4,.6,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.card h3{font-size:30px;margin:0;line-height:1.1}
+.stars{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:14px 0 10px}
+.stars svg{width:50px;height:50px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+.stars svg:nth-child(2){width:64px;height:64px}
+.stars .on{animation:star .45s cubic-bezier(.3,1.6,.6,1) both}
+.stars .on:nth-child(2){animation-delay:.12s}.stars .on:nth-child(3){animation-delay:.24s}
+@keyframes star{from{transform:scale(0) rotate(-40deg)}}
+.card p{margin:0 0 20px;color:#dbe6ff;line-height:1.55;font-size:14.5px}
+.card ul{text-align:left;margin:12px 0 20px;padding-left:20px;color:#dbe6ff;line-height:1.6;font-size:14.5px}
+.row{display:flex;gap:10px}
+.row button{flex:1;border-radius:16px;padding:12px;font-weight:800;font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:#0a1d47;border:1.5px solid rgba(255,255,255,.25);
+  padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* xe cảnh sát rời bãi: khói xe + vệt đèn còi */
+.veh.roi{z-index:6;pointer-events:none}
+.khoi{position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(230,236,245,.75),rgba(230,236,245,0) 70%);pointer-events:none;z-index:5;animation:khoi .9s ease-out forwards}
+@keyframes khoi{from{transform:scale(.4);opacity:.9}to{transform:scale(1.8) translateY(-30%);opacity:0}}
+.lot.open .gate{box-shadow:0 0 18px 4px rgba(255,80,80,.35)}
+.pill button.tat svg{opacity:.55}
+</style>
+<script src="/goi-y-qc.js?v=1"></script>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/xe-canh-sat">
+  <meta property="og:url" content="https://gochoctap.vn/xe-canh-sat">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Giải cứu xe cảnh sát", "description": "Chơi Giải Cứu Xe Cảnh Sát miễn phí: 200 màn từ Dễ đến Huyền thoại trên bàn 6x6. Trượt xe dọn đường thoát cổng, có Hoàn tác, Gợi ý, Tự giải, chấm 3 sao.", "url": "https://gochoctap.vn/xe-canh-sat", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Giải cứu xe cảnh sát", "item": "https://gochoctap.vn/xe-canh-sat"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <svg class="l" viewBox="0 0 90 1000" preserveAspectRatio="xMinYMid slice">
+    <rect x="-20" y="0" width="58" height="1000" fill="#24406f"/><rect x="38" y="0" width="5" height="1000" fill="#3d5f99"/>
+    <g id="L"></g>
+  </svg>
+  <svg class="r" viewBox="0 0 90 1000" preserveAspectRatio="xMaxYMid slice">
+    <rect x="52" y="0" width="58" height="1000" fill="#24406f"/><rect x="47" y="0" width="5" height="1000" fill="#3d5f99"/>
+    <g id="R"></g>
+  </svg>
+</div>
+<div class="wrap">
+  <section id="menu">
+    <div class="hero">
+      <svg class="car" id="heroCar" viewBox="-7 -7 114 214" aria-hidden="true"></svg>
+      <h1 class="disp title-txt">Giải cứu<br>xe cảnh sát</h1>
+      <p>Trượt các xe theo làn để mở đường cho xe cảnh sát ra cổng phía dưới.</p>
+      <button class="g3 yel cont" id="cont"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="contT">Chơi màn 1</span></button>
+      <div class="progress"><div class="track"><div class="fill" id="pfill"></div></div><span><b id="pstars">0</b>/<span id="pmax">96</span> ★</span></div>
+    </div>
+    <div id="levels"></div>
+    <p class="foot">Xe chỉ chạy tiến hoặc lùi, không xoay được.<br>Hoàn thành bằng số bước tối thiểu để đạt 3 sao.</p>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="top">
+      <button class="g3 back" id="back" aria-label="Về danh sách màn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ttl"><div class="lvl disp title-txt" id="lvNo">MÀN 1</div><span class="tag" id="lvTag"></span></div>
+      <div>
+        <div class="g3 pill">
+          <button id="help" aria-label="Cách chơi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 4H6a3 3 0 00-3 3v5a3 3 0 003 3h1v3l4-3h3a3 3 0 003-3V7a3 3 0 00-3-3z"/><path d="M17 8.5h1a3 3 0 013 3V15a3 3 0 01-3 3h-.5v2.5L14 18h-2"/></svg></button>
+          <button id="amBtn" aria-label="Tắt âm thanh" title="Bật/tắt âm thanh"></button>
+          <button id="share" aria-label="Chia sẻ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v5a3 3 0 003 3h8a3 3 0 003-3v-5"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="counter"><b id="mv">0</b>bước · tối thiểu <span id="best">0</span></div>
+    <div class="lotwrap">
+      <div class="lot" id="lot">
+        <div class="board" id="board"></div>
+        <div class="gate"><div class="arm"></div></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="g3 ctl" id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Hoàn tác</button>
+      <button class="g3 ctl" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.8L3 8"/><path d="M3 3v5h5"/></svg>Chơi lại</button>
+      <button class="g3 ctl" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0012 2z"/></svg>Gợi ý</button>
+      <button class="g3 yel ctl" id="solve"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg>Tự giải</button>
+    </div>
+  </section>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Giải cứu xe cảnh sát">
+  <span class="game-seo-guide__badge">Logic Trượt khối · Học sinh Tiểu học (6–12 tuổi)</span>
+  <h2>Giải Cứu Xe Cảnh Sát – 200 màn dọn bãi đỗ xe 6×6</h2>
+  <p>Giải Cứu Xe Cảnh Sát là trò chơi trượt khối logic trong bãi đỗ xe. Với kho 200 màn chơi chia thành 5 cấp độ thử thách trên bãi đỗ xe 6×6, trò chơi giúp học sinh lớp 1–5 luyện khả năng mở khóa nút thắt tuần tự.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Trong bãi đỗ chật kín xe con (dài 2 ô) và xe tải, xe buýt (dài 3 ô), các xe chỉ được trượt tiến hoặc lùi theo đúng chiều đầu xe (xe nằm ngang đi trái – phải, xe nằm dọc đi lên – xuống), không xoay ngang được. Nhiệm vụ của bé là mở đường cho xe cảnh sát thoát qua cổng thanh chắn đỏ trắng phía dưới.</p>
+  <ul>
+    <li><strong>200 màn 5 cấp độ:</strong> Gồm các nhóm <strong>Dễ</strong>, <strong>Vừa</strong>, <strong>Khó</strong>, <strong>Siêu khó</strong> và <strong>Huyền thoại</strong> với bộ đếm số bước thực tế so với số bước tối thiểu chuẩn để chấm tối đa 3 sao mỗi màn.</li>
+    <li><strong>Điều khiển &amp; trợ giúp đầy đủ:</strong> Kéo thả trực tiếp từng chiếc xe dọc theo làn của nó; có nút <strong>Hoàn tác</strong>, <strong>Chơi lại</strong>, <strong>Gợi ý</strong> nước đi chuẩn và chế độ <strong>Tự giải</strong> minh họa từng bước cho những màn Huyền thoại.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Hãy dùng tư duy lần ngược từ đích: xem chiếc xe nào đang chắn trực tiếp ngay trước đầu xe cảnh sát, rồi truy ngược tiếp chiếc nào đang cản đường chiếc đó. Ở các màn cấp Khó và Huyền thoại, đôi khi phải tạm đẩy xe cản lùi ngược lại nhường chỗ cho một xe tải 3 ô đi qua rồi mới kéo lại.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Phát triển tư duy nhân quả, kỹ năng gỡ rối từng lớp điều kiện ràng buộc và rèn tính kiên nhẫn qua 200 thử thách logic đa dạng.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Xe có thể xoay đầu ngang dọc giữa bãi đỗ không?</strong> Không; xe đặt theo chiều nào chỉ trượt tiến hoặc lùi thẳng hàng theo đúng chiều đó.</p>
+  <p><strong>Khi gặp màn kẹt không tìm ra lối mở thì làm sao?</strong> Bấm nút <strong>Gợi ý</strong> để xem bước tiếp theo hoặc nút <strong>Tự giải</strong> để quan sát lời giải chuẩn.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/sokoban">Đẩy thùng vào kho</a>
+    <a href="/phan-loai-nuoc-mau">Phân Loại Nước Màu</a>
+    <a href="/thap-ha-noi">Tháp Hà Nội</a>
+    <a href="/qua-song">Qua Sông Trí Tuệ</a>
+  </div>
+</section>
+
+<div class="overlay" id="win" role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="card">
+    <h3 id="winT" class="disp title-txt">Thoát thành công!</h3>
+    <div class="stars" id="stars"></div>
+    <p id="winP"></p>
+    <div class="row">
+      <button class="g3" id="again">Chơi lại</button>
+      <button class="g3 yel" id="next">Màn tiếp</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="helpDlg" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="card">
+    <h3 id="helpT" class="disp title-txt">Cách chơi</h3>
+    <ul>
+      <li>Kéo xe để trượt tiến hoặc lùi theo hướng đầu xe.</li>
+      <li>Xe con dài 2 ô, xe tải và xe buýt dài 3 ô.</li>
+      <li>Đưa xe cảnh sát xuống cổng có thanh chắn đỏ trắng.</li>
+      <li>Đúng số bước tối thiểu được 3 sao.</li>
+    </ul>
+    <div class="row"><button class="g3 yel" id="helpOk">Đã hiểu</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const LEVELS=[{"g":"Dễ","m":3,"v":[[3,2,"v",2],[1,2,"v",4],[4,3,"v",2],[5,2,"h",3],[0,2,"v",3],[2,3,"v",3],[5,2,"v",1],[0,2,"h",3],[1,3,"h",1],[5,2,"v",4],[1,2,"v",2],[0,2,"v",0],[0,2,"h",1]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[2,2,"v",2],[0,3,"h",1],[4,3,"h",1],[0,3,"v",0],[5,2,"v",0],[5,2,"v",3],[5,2,"h",2],[4,2,"v",2],[5,2,"h",4],[3,2,"h",0],[1,2,"v",1]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[0,2,"h",4],[0,2,"v",4],[5,3,"v",2],[1,3,"v",2],[5,2,"h",4],[2,2,"v",0],[2,2,"v",4],[4,2,"h",3],[1,2,"h",0],[2,2,"v",2],[4,2,"v",2]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[1,2,"v",3],[5,2,"h",4],[4,2,"h",4],[1,2,"v",0],[4,3,"v",0],[5,2,"h",1],[1,2,"h",2],[0,2,"v",4],[0,3,"v",0],[0,2,"h",2],[4,2,"h",2]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[4,2,"h",1],[0,2,"h",0],[5,2,"h",1],[3,2,"h",2],[4,2,"v",4],[5,2,"v",2],[4,2,"v",2],[0,2,"v",3],[5,2,"v",4],[1,2,"h",4],[1,2,"v",2],[2,2,"v",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[4,3,"v",3],[0,2,"h",4],[2,3,"v",1],[5,2,"v",1],[0,2,"h",0],[0,3,"v",3],[1,2,"v",4],[5,2,"v",4],[2,2,"h",0],[5,2,"h",2],[1,2,"h",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[4,2,"h",2],[0,2,"h",4],[1,2,"h",2],[5,3,"v",3],[4,2,"v",3],[5,2,"v",1],[0,2,"v",2],[0,2,"v",4],[0,2,"h",2],[5,2,"h",3],[1,2,"v",1],[4,2,"v",1]]},{"g":"Dễ","m":3,"v":[[3,2,"v",0],[4,2,"h",1],[4,2,"v",4],[2,2,"v",1],[0,2,"h",1],[5,3,"h",0],[3,2,"h",3],[0,2,"v",1],[1,2,"h",4],[0,2,"v",3],[5,2,"v",2],[3,2,"h",1]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[0,2,"h",3],[5,2,"v",2],[4,2,"v",3],[1,2,"h",0],[1,2,"v",4],[0,3,"v",2],[5,2,"h",2],[2,3,"v",2],[1,3,"h",3],[5,2,"h",4]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[4,2,"h",4],[0,2,"v",3],[0,3,"h",1],[5,2,"h",3],[2,2,"h",4],[4,2,"h",1],[5,2,"h",0],[2,2,"v",2],[1,2,"h",4],[3,2,"h",3],[2,2,"h",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[0,3,"v",1],[1,2,"v",2],[5,2,"v",1],[2,2,"v",2],[4,2,"h",2],[5,2,"v",4],[5,2,"h",3],[0,2,"h",0],[4,2,"v",3],[1,2,"h",1],[0,3,"h",2],[0,2,"v",4]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[5,2,"v",2],[0,2,"h",0],[5,3,"h",2],[2,2,"v",0],[4,2,"h",2],[2,2,"v",2],[1,2,"v",3],[4,3,"v",0],[5,2,"v",0],[0,2,"v",3],[2,2,"h",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",0],[2,2,"h",2],[1,2,"h",1],[4,2,"v",4],[5,3,"v",1],[4,2,"h",1],[3,2,"h",2],[0,3,"h",0],[4,2,"v",1],[0,2,"v",2],[0,2,"h",4],[5,2,"h",1],[5,2,"v",4]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[4,2,"v",1],[4,2,"v",3],[2,2,"v",3],[2,2,"h",1],[5,2,"v",2],[0,2,"v",0],[5,2,"h",4],[0,2,"h",4],[5,3,"h",1],[0,2,"v",4],[2,2,"v",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[3,2,"h",1],[5,2,"h",4],[0,2,"v",4],[2,3,"h",0],[4,2,"h",1],[5,3,"v",1],[2,2,"v",0],[4,3,"v",0],[3,2,"h",3],[4,2,"h",4],[0,2,"h",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[1,2,"v",3],[0,2,"h",3],[2,2,"v",2],[5,2,"h",4],[4,2,"h",4],[4,2,"v",2],[2,2,"v",0],[0,2,"v",1],[4,2,"h",2],[1,2,"v",0],[1,2,"h",4]]},{"g":"Dễ","m":3,"v":[[3,2,"v",0],[4,2,"h",4],[2,3,"h",0],[5,2,"v",0],[0,3,"v",3],[5,2,"h",3],[2,2,"v",4],[1,2,"v",4],[1,3,"h",0],[3,2,"h",1],[4,3,"v",0],[0,2,"h",0],[3,2,"h",3]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[4,2,"h",0],[4,2,"v",3],[1,2,"v",1],[5,2,"v",0],[4,2,"h",2],[5,2,"h",1],[0,2,"v",1],[3,2,"h",1],[5,2,"v",2],[2,3,"v",0],[5,2,"h",4],[0,2,"h",3]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[4,2,"h",3],[1,3,"v",2],[5,2,"h",1],[1,2,"h",3],[0,2,"h",4],[2,2,"v",3],[0,2,"h",2],[0,2,"v",1],[0,2,"v",4],[2,2,"h",4],[5,2,"h",3]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[0,2,"h",1],[1,2,"h",4],[4,2,"h",3],[5,2,"h",0],[2,2,"v",3],[2,2,"v",1],[0,2,"v",2],[0,2,"h",4],[0,2,"v",0],[3,2,"h",4],[5,2,"h",2]]},{"g":"Dễ","m":3,"v":[[3,2,"v",2],[4,2,"h",1],[0,2,"v",0],[4,2,"v",2],[5,2,"v",1],[1,2,"h",2],[0,2,"h",2],[0,2,"v",3],[5,2,"v",4],[1,3,"v",0],[4,2,"v",0],[5,2,"h",1],[5,2,"h",3]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[4,2,"v",0],[2,2,"h",0],[4,2,"h",1],[2,2,"h",4],[5,3,"h",3],[2,2,"v",0],[1,2,"h",0],[3,2,"h",1],[4,2,"v",3],[5,2,"v",0],[0,2,"v",4],[0,2,"h",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",0],[3,2,"h",4],[2,2,"v",2],[1,2,"v",3],[0,2,"v",0],[4,2,"h",4],[1,2,"v",0],[2,2,"h",3],[5,3,"v",0],[2,2,"v",4],[4,2,"v",0],[5,2,"h",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[4,2,"v",0],[0,2,"h",1],[3,3,"h",1],[5,2,"v",0],[5,2,"h",2],[5,2,"v",2],[4,2,"h",0],[1,2,"v",1],[5,2,"h",4],[4,2,"v",2],[0,2,"v",1]]},{"g":"Dễ","m":3,"v":[[3,2,"v",0],[3,2,"h",3],[2,3,"v",2],[3,2,"h",0],[5,2,"v",0],[1,2,"v",4],[2,2,"h",4],[0,2,"h",0],[5,2,"h",3],[2,2,"v",0],[1,2,"h",0],[0,2,"v",4],[2,2,"h",0]]},{"g":"Dễ","m":3,"v":[[3,2,"v",1],[5,2,"h",0],[0,2,"h",0],[3,3,"h",0],[5,2,"h",3],[4,2,"v",3],[0,2,"v",1],[0,2,"h",4],[0,2,"h",2],[4,2,"h",2],[1,2,"h",1],[2,2,"h",1]]},{"g":"Dễ","m":4,"v":[[3,2,"v",2],[1,2,"h",3],[5,2,"v",1],[3,3,"h",0],[2,2,"h",0],[1,2,"h",1],[4,2,"h",3],[0,2,"h",2],[4,2,"h",0],[5,2,"h",4],[5,3,"h",0],[5,2,"v",3]]},{"g":"Dễ","m":4,"v":[[3,2,"v",0],[0,2,"v",1],[5,2,"h",4],[2,2,"h",3],[2,2,"v",3],[5,3,"h",1],[1,2,"h",4],[1,2,"v",2],[4,2,"h",4],[1,2,"v",0],[5,2,"v",2],[2,2,"v",0]]},{"g":"Dễ","m":4,"v":[[3,2,"v",0],[2,2,"h",3],[2,2,"v",3],[1,2,"v",0],[0,2,"v",0],[5,2,"v",3],[5,2,"h",2],[5,2,"v",0],[0,3,"v",3],[2,2,"v",0],[4,2,"v",0],[4,2,"v",4],[1,2,"v",4]]},{"g":"Dễ","m":4,"v":[[3,2,"v",2],[0,2,"v",0],[4,3,"h",1],[4,2,"v",1],[5,2,"v",4],[5,3,"v",1],[0,2,"v",3],[4,2,"v",3],[3,2,"h",1],[0,2,"h",2],[1,2,"v",0],[5,2,"h",3]]},{"g":"Dễ","m":4,"v":[[3,2,"v",1],[0,2,"h",3],[4,2,"v",2],[5,2,"v",0],[5,2,"v",4],[3,3,"h",0],[0,2,"v",0],[5,3,"h",0],[4,3,"h",2],[2,2,"v",0],[5,2,"h",3],[2,2,"h",1]]},{"g":"Dễ","m":4,"v":[[3,2,"v",1],[0,2,"h",2],[4,3,"v",2],[1,2,"h",1],[4,2,"h",0],[2,3,"v",2],[5,3,"v",3],[5,2,"v",1],[1,2,"v",2],[0,2,"v",1],[5,2,"h",0],[5,2,"h",2],[0,2,"h",0]]},{"g":"Dễ","m":4,"v":[[3,2,"v",0],[5,2,"v",0],[1,2,"v",4],[5,2,"h",2],[4,2,"h",3],[3,2,"h",4],[2,2,"h",0],[2,2,"v",1],[0,2,"v",4],[1,2,"v",0],[2,2,"h",3],[4,2,"v",0]]},{"g":"Dễ","m":4,"v":[[3,2,"v",1],[4,2,"v",4],[4,2,"h",2],[0,2,"v",2],[2,3,"v",0],[0,2,"h",4],[0,2,"v",4],[3,2,"h",2],[1,2,"h",4],[1,2,"v",2],[1,2,"v",0],[5,2,"v",2]]},{"g":"Dễ","m":4,"v":[[3,2,"v",1],[2,2,"v",4],[0,2,"h",3],[1,3,"v",2],[5,2,"v",2],[1,2,"h",0],[4,2,"h",3],[0,2,"v",3],[5,2,"h",4],[2,2,"v",2],[3,2,"h",3],[5,2,"h",0],[0,2,"h",0]]},{"g":"Dễ","m":4,"v":[[3,2,"v",0],[2,2,"v",1],[5,3,"h",1],[5,2,"h",4],[4,2,"v",1],[5,2,"v",2],[0,2,"v",4],[1,3,"v",1],[4,2,"h",4],[4,2,"h",2],[0,2,"v",0],[0,2,"h",4]]},{"g":"Dễ","m":4,"v":[[3,2,"v",0],[4,2,"h",4],[0,2,"v",2],[2,2,"v",3],[3,2,"h",3],[1,3,"v",3],[2,2,"v",1],[0,2,"h",4],[5,3,"h",2],[1,2,"v",0],[0,2,"v",0],[2,2,"h",4]]},{"g":"Dễ","m":4,"v":[[3,2,"v",2],[4,2,"v",4],[5,2,"h",2],[5,2,"v",2],[2,3,"v",2],[0,2,"v",2],[0,2,"h",3],[1,3,"h",0],[0,3,"h",0],[4,2,"h",0],[4,2,"v",2],[1,2,"v",2],[5,2,"h",0]]},{"g":"Dễ","m":4,"v":[[3,2,"v",1],[1,2,"h",4],[0,2,"v",1],[0,2,"v",4],[2,3,"v",1],[0,3,"h",3],[3,2,"h",3],[2,2,"v",4],[5,2,"v",2],[0,2,"h",0],[5,2,"v",4],[4,2,"v",4],[1,2,"v",3]]},{"g":"Dễ","m":4,"v":[[3,2,"v",1],[1,2,"h",4],[4,2,"h",1],[5,2,"v",2],[0,2,"h",3],[3,2,"h",3],[5,2,"h",4],[0,2,"v",3],[1,2,"h",1],[2,3,"h",0],[3,2,"h",1],[0,3,"h",0]]},{"g":"Vừa","m":5,"v":[[3,2,"v",1],[3,2,"h",2],[1,2,"h",0],[2,2,"v",1],[4,3,"h",3],[4,2,"v",1],[2,2,"v",4],[5,2,"h",4],[1,2,"v",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[5,2,"h",3],[4,3,"h",2],[1,2,"v",0],[5,3,"v",1],[0,2,"v",4],[3,3,"h",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[2,2,"h",2],[4,3,"v",0],[5,2,"h",1],[1,2,"v",1],[0,2,"v",4],[4,2,"h",3],[2,2,"v",0],[3,3,"h",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",1],[5,3,"h",1],[5,2,"v",1],[3,2,"h",2],[0,2,"h",0],[4,2,"h",1],[0,3,"h",3],[4,2,"h",3],[0,2,"v",4],[4,2,"v",2],[5,2,"h",4]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[1,3,"h",0],[0,2,"h",4],[0,2,"h",1],[0,2,"v",3],[2,2,"h",2],[1,2,"v",2],[3,2,"h",3],[4,2,"v",1],[5,2,"h",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",2],[5,2,"h",4],[4,3,"h",1],[4,2,"v",0],[2,2,"h",4],[0,2,"v",2],[2,2,"v",1],[4,2,"h",4],[0,2,"v",4],[5,2,"h",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[3,2,"h",2],[5,2,"v",2],[4,2,"h",4],[5,2,"v",0],[5,2,"h",2],[4,2,"v",0],[2,3,"v",0],[3,2,"h",0],[1,2,"h",0]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[0,2,"h",4],[4,2,"h",3],[2,2,"h",4],[0,2,"v",2],[1,2,"h",0],[2,2,"v",4],[5,2,"v",4],[2,2,"v",1],[0,2,"v",4],[3,2,"h",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",2],[5,2,"h",3],[5,2,"v",1],[4,2,"v",2],[1,3,"h",1],[2,3,"v",2],[4,2,"v",0],[2,2,"h",0],[4,2,"h",3],[0,3,"v",3],[0,3,"h",0],[5,2,"v",4]]},{"g":"Vừa","m":5,"v":[[3,2,"v",1],[0,2,"h",4],[0,2,"v",2],[4,2,"v",2],[2,2,"v",0],[5,2,"v",1],[2,2,"v",4],[1,2,"v",3],[3,2,"h",2],[4,2,"h",4],[0,2,"v",0],[5,3,"h",3]]},{"g":"Vừa","m":5,"v":[[3,2,"v",2],[0,2,"h",4],[1,3,"h",0],[2,3,"v",3],[1,2,"v",3],[4,2,"h",3],[0,2,"h",1],[0,2,"v",4],[2,2,"h",4],[5,3,"v",3]]},{"g":"Vừa","m":5,"v":[[3,2,"v",1],[5,2,"h",0],[0,2,"h",0],[5,2,"h",3],[1,2,"v",2],[5,3,"v",3],[3,2,"h",2],[4,2,"h",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[4,2,"v",0],[2,2,"v",3],[3,2,"h",3],[5,2,"h",2],[1,2,"v",0],[2,2,"h",4],[2,2,"h",2],[1,2,"v",3],[0,2,"v",4],[4,2,"h",3],[0,3,"v",1]]},{"g":"Vừa","m":5,"v":[[3,2,"v",2],[1,3,"v",3],[4,2,"v",0],[1,2,"h",1],[0,2,"h",1],[5,2,"h",3],[5,2,"v",3],[4,2,"v",3],[4,2,"h",2],[0,3,"v",2],[2,2,"v",2]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[4,3,"v",0],[2,3,"v",3],[4,2,"h",0],[5,3,"h",3],[5,2,"v",2],[2,2,"h",1],[4,2,"h",3],[2,2,"v",0]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[0,2,"v",4],[5,2,"v",1],[4,2,"v",0],[1,2,"v",0],[5,2,"h",3],[4,3,"h",3],[2,3,"h",1]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[0,2,"h",4],[4,3,"h",1],[0,2,"v",4],[0,2,"v",1],[2,3,"v",0],[3,2,"h",2],[1,3,"v",1],[4,2,"h",4],[5,2,"h",1],[2,2,"h",4]]},{"g":"Vừa","m":5,"v":[[3,2,"v",1],[2,2,"v",2],[0,2,"h",4],[0,2,"v",3],[5,3,"v",3],[3,2,"h",3],[1,2,"v",4],[4,2,"h",3],[1,2,"v",0],[2,2,"v",4]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[0,2,"v",1],[0,2,"h",4],[1,3,"v",0],[2,2,"v",0],[5,2,"h",2],[4,3,"v",1],[5,2,"v",4],[0,2,"v",3],[2,2,"h",2],[5,2,"v",1]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[4,3,"h",2],[2,2,"h",3],[1,2,"h",1],[4,2,"v",0],[5,2,"h",2],[0,2,"v",4]]},{"g":"Vừa","m":5,"v":[[3,2,"v",0],[4,2,"v",0],[5,2,"v",3],[5,3,"h",0],[0,2,"h",0],[4,2,"v",3],[5,2,"v",1],[2,2,"v",1],[5,2,"h",3],[0,2,"v",2],[4,3,"h",1],[2,2,"h",3]]},{"g":"Vừa","m":6,"v":[[3,2,"v",1],[2,3,"v",2],[5,2,"h",3],[1,2,"v",2],[5,3,"v",3],[5,2,"v",0],[3,2,"h",3],[0,2,"h",2],[0,3,"v",1],[2,2,"h",4],[0,2,"v",4]]},{"g":"Vừa","m":6,"v":[[3,2,"v",1],[5,3,"h",3],[0,3,"h",1],[0,2,"h",4],[5,2,"v",1],[1,2,"v",4],[5,2,"v",3],[4,2,"h",2],[3,2,"h",0],[4,2,"v",1]]},{"g":"Vừa","m":6,"v":[[3,2,"v",0],[4,2,"v",1],[2,2,"h",0],[4,2,"v",4],[0,2,"h",4],[3,2,"h",2],[0,2,"v",4],[2,2,"v",1],[5,2,"h",1],[4,3,"h",1],[5,3,"v",3]]},{"g":"Vừa","m":6,"v":[[3,2,"v",1],[2,2,"h",4],[2,2,"h",0],[4,2,"v",3],[0,2,"v",0],[3,2,"h",1],[0,3,"h",1],[5,2,"v",0],[5,3,"h",2],[5,2,"v",4],[0,2,"v",3],[1,2,"v",4],[2,2,"v",1]]},{"g":"Vừa","m":6,"v":[[3,2,"v",0],[5,2,"h",0],[3,3,"h",0],[1,2,"v",0],[0,2,"v",1],[5,2,"v",4],[5,2,"h",3],[2,2,"h",2],[4,2,"v",1],[2,2,"v",4],[4,2,"h",0],[2,2,"v",0],[3,2,"h",4]]},{"g":"Vừa","m":6,"v":[[3,2,"v",1],[0,2,"v",4],[1,2,"h",1],[0,2,"h",2],[3,3,"h",0],[4,3,"h",3],[5,2,"h",3]]},{"g":"Vừa","m":6,"v":[[3,2,"v",0],[0,2,"v",4],[4,2,"v",4],[5,2,"h",2],[1,3,"v",3],[4,3,"v",1],[0,2,"h",0],[1,2,"h",0],[2,3,"v",0],[5,2,"v",3],[3,2,"h",2]]},{"g":"Vừa","m":6,"v":[[3,2,"v",0],[5,2,"h",3],[1,2,"v",4],[0,2,"h",4],[2,3,"v",1],[3,2,"h",3],[1,2,"v",2],[0,2,"v",1],[0,2,"h",1],[0,2,"v",4],[5,3,"v",2],[2,2,"v",4]]},{"g":"Vừa","m":6,"v":[[3,2,"v",1],[2,2,"v",3],[1,3,"v",0],[4,2,"h",0],[2,2,"v",1],[5,2,"h",2],[4,3,"v",1],[4,2,"v",4],[0,3,"h",3],[5,2,"h",0],[5,2,"v",1],[0,2,"v",0]]},{"g":"Vừa","m":6,"v":[[3,2,"v",0],[3,2,"h",3],[3,2,"h",1],[1,2,"v",1],[0,2,"h",4],[2,3,"v",0],[4,2,"h",4],[5,3,"h",3],[0,2,"v",4],[2,2,"h",4],[0,2,"v",2],[4,3,"h",1],[1,2,"h",4]]},{"g":"Vừa","m":7,"v":[[3,2,"v",0],[2,2,"h",3],[0,2,"v",4],[4,3,"h",2],[5,2,"v",0],[5,2,"h",3],[5,3,"v",2],[0,2,"v",2],[1,3,"v",0]]},{"g":"Vừa","m":7,"v":[[3,2,"v",1],[2,3,"h",0],[4,2,"v",2],[4,3,"h",2],[3,3,"h",1],[5,2,"v",0],[0,2,"v",4]]},{"g":"Vừa","m":7,"v":[[3,2,"v",0],[5,2,"h",3],[4,3,"h",1],[0,2,"v",3],[3,2,"h",3],[1,3,"v",1],[5,2,"v",3],[2,2,"h",2]]},{"g":"Vừa","m":7,"v":[[3,2,"v",1],[5,2,"h",1],[5,3,"v",3],[0,3,"v",0],[3,2,"h",2],[4,2,"v",2],[4,2,"h",0],[1,2,"v",0],[1,2,"h",4],[4,2,"h",3],[2,2,"v",0],[5,2,"h",3]]},{"g":"Vừa","m":7,"v":[[3,2,"v",1],[1,2,"v",1],[4,2,"v",1],[5,2,"v",2],[0,2,"h",0],[3,2,"h",2],[4,2,"h",2],[5,2,"v",4],[5,2,"h",3],[1,2,"v",3]]},{"g":"Vừa","m":7,"v":[[3,2,"v",1],[2,2,"h",4],[4,2,"h",3],[2,2,"v",0],[1,2,"h",0],[3,2,"h",1],[3,2,"h",3],[5,3,"h",2],[4,2,"v",0],[0,3,"v",3],[5,2,"v",3],[2,2,"h",0],[5,2,"v",0]]},{"g":"Vừa","m":7,"v":[[3,2,"v",2],[1,2,"h",3],[5,3,"h",2],[4,2,"h",2],[0,2,"h",3],[5,2,"v",4],[4,3,"v",2],[0,3,"v",1],[1,2,"v",4],[5,3,"v",1],[0,2,"v",4],[1,2,"v",1]]},{"g":"Vừa","m":7,"v":[[3,2,"v",2],[1,2,"h",3],[0,2,"v",1],[1,2,"v",3],[0,2,"v",4],[5,2,"h",2],[4,3,"h",3],[0,2,"h",2],[2,2,"v",1],[1,2,"v",1]]},{"g":"Vừa","m":7,"v":[[3,2,"v",0],[3,3,"h",2],[5,2,"h",0],[4,2,"v",0],[1,2,"h",0],[5,3,"v",3],[0,2,"v",2],[2,2,"v",4],[4,2,"h",3],[2,2,"h",3]]},{"g":"Khó","m":9,"v":[[3,2,"v",0],[1,3,"v",3],[4,2,"h",2],[5,3,"h",3],[2,3,"h",1],[5,3,"v",0],[4,2,"v",3],[0,2,"v",4]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[2,2,"h",3],[2,2,"v",0],[1,2,"v",0],[5,2,"v",4],[5,2,"h",0],[0,2,"v",2],[4,2,"v",3],[5,2,"v",2],[2,3,"v",2],[5,2,"v",0],[1,3,"v",2],[4,2,"v",0]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[3,2,"h",2],[5,2,"h",3],[5,2,"v",2],[1,2,"h",0],[2,2,"h",3],[1,2,"v",2],[1,2,"v",4],[4,2,"h",3],[5,2,"v",0]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[1,2,"h",4],[2,2,"h",3],[3,2,"h",3],[5,2,"h",2],[2,2,"v",3],[4,2,"h",3],[1,3,"v",0],[5,2,"v",2],[2,2,"v",1],[5,2,"h",0],[0,2,"v",3]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[4,3,"h",3],[1,2,"v",3],[0,2,"v",1],[0,2,"v",3],[2,2,"h",1],[2,2,"h",3],[5,2,"v",2],[1,2,"h",4]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[1,2,"v",1],[5,2,"v",1],[0,2,"h",0],[3,2,"h",2],[4,2,"h",2],[5,2,"v",4],[1,2,"v",3],[4,3,"v",2],[5,2,"h",2],[0,3,"v",1],[0,2,"h",4]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[4,2,"h",0],[3,2,"h",2],[0,2,"v",1],[2,2,"h",3],[5,2,"h",3],[5,2,"v",1],[0,2,"h",4],[5,3,"h",0],[2,2,"v",1],[5,2,"v",3],[4,2,"h",3]]},{"g":"Khó","m":10,"v":[[3,2,"v",1],[1,2,"h",1],[0,3,"v",2],[0,3,"h",1],[1,2,"v",2],[4,2,"v",0],[0,2,"v",0],[5,2,"v",1],[3,2,"h",3],[1,2,"v",4],[4,2,"h",2],[2,2,"v",2],[5,2,"h",2],[5,2,"v",4],[4,2,"v",4]]},{"g":"Khó","m":10,"v":[[3,2,"v",2],[5,3,"v",1],[5,3,"h",0],[5,2,"h",3],[5,2,"v",4],[0,2,"h",4],[0,2,"h",2],[2,2,"h",1],[1,2,"v",0],[0,2,"v",1],[3,2,"h",0],[4,2,"v",2],[4,2,"h",3]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[0,2,"v",4],[1,3,"v",2],[1,2,"h",0],[4,3,"h",2],[5,3,"h",3],[2,3,"v",0]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[2,3,"h",1],[3,2,"h",2],[5,2,"h",0],[4,3,"h",0],[4,3,"v",1],[5,2,"h",3],[5,2,"v",3],[1,2,"h",0],[0,2,"h",1],[0,2,"h",4],[3,2,"h",0],[4,2,"h",3]]},{"g":"Khó","m":10,"v":[[3,2,"v",0],[5,3,"h",3],[4,3,"v",0],[5,2,"v",2],[1,2,"v",4],[2,3,"v",1],[0,2,"v",1],[5,2,"v",0],[1,2,"v",1],[0,2,"v",3],[0,3,"h",0],[4,3,"h",3]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[5,2,"h",3],[5,2,"v",4],[4,2,"h",3],[3,2,"h",3],[0,2,"v",1],[1,2,"v",2],[2,3,"h",2],[5,2,"v",2],[2,2,"v",0],[5,2,"h",1],[4,2,"v",0],[0,2,"v",3],[2,2,"v",3]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[4,2,"h",2],[2,2,"v",0],[2,3,"h",3],[1,2,"v",2],[3,2,"h",3],[5,2,"h",4],[5,2,"v",3],[1,2,"v",4],[0,2,"v",1],[2,2,"v",2],[5,2,"h",2],[0,3,"v",3]]},{"g":"Khó","m":11,"v":[[3,2,"v",1],[1,2,"h",1],[0,3,"h",1],[1,2,"v",2],[4,2,"v",0],[5,2,"v",1],[3,2,"h",3],[1,2,"v",4],[4,2,"h",3],[5,2,"h",2],[5,2,"v",4],[0,2,"v",2],[0,2,"v",4],[2,2,"v",3]]},{"g":"Khó","m":11,"v":[[3,2,"v",2],[4,3,"h",3],[0,2,"v",4],[3,2,"h",1],[1,2,"h",2],[0,2,"h",1],[1,2,"v",1],[0,2,"h",3],[2,2,"v",4],[1,2,"v",4]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[4,2,"v",0],[2,3,"h",3],[5,3,"h",0],[0,3,"v",2],[1,3,"h",0],[4,2,"h",3],[5,2,"h",3],[3,2,"h",2],[0,2,"h",0],[1,2,"v",3],[5,2,"v",0]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[4,2,"h",1],[3,2,"h",2],[2,2,"h",3],[5,2,"h",3],[5,2,"v",1],[0,2,"h",4],[5,3,"h",0],[2,2,"v",1],[5,2,"v",4],[4,2,"h",3],[0,2,"h",1],[0,2,"v",1]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[5,3,"h",0],[0,2,"h",4],[4,2,"v",3],[1,2,"h",1],[1,3,"v",2],[2,2,"h",2],[0,3,"v",1],[5,2,"v",3],[3,2,"h",2],[4,2,"h",2],[5,2,"h",4]]},{"g":"Khó","m":11,"v":[[3,2,"v",1],[0,2,"v",3],[1,3,"v",3],[5,2,"v",4],[2,2,"v",1],[4,2,"h",2],[1,2,"h",4],[1,2,"v",0],[0,3,"h",3],[4,2,"v",4],[5,2,"v",2],[4,2,"v",2],[0,2,"v",0]]},{"g":"Khó","m":11,"v":[[3,2,"v",1],[5,2,"v",2],[2,3,"v",1],[0,2,"h",2],[5,2,"h",3],[5,2,"v",4],[4,2,"h",3],[0,2,"h",4],[1,2,"h",4],[1,3,"v",0],[0,2,"v",1],[1,2,"v",3],[4,2,"v",2],[2,2,"v",4],[0,2,"v",3]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[2,2,"v",1],[2,2,"h",0],[3,3,"h",2],[0,2,"h",0],[1,2,"v",3],[0,2,"v",4],[4,3,"h",2],[5,2,"v",3],[1,2,"h",4],[2,2,"h",4]]},{"g":"Khó","m":11,"v":[[3,2,"v",2],[5,2,"v",2],[1,2,"v",4],[5,3,"h",2],[3,2,"h",0],[0,2,"h",3],[2,2,"v",2],[2,2,"v",0],[5,2,"v",4]]},{"g":"Khó","m":11,"v":[[3,2,"v",2],[5,2,"v",0],[1,2,"v",3],[0,3,"h",1],[4,3,"h",3],[3,2,"h",4],[1,2,"h",0],[0,2,"v",3],[2,2,"h",0],[5,3,"h",3],[4,2,"v",1],[2,2,"v",2]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[1,2,"v",1],[2,2,"v",2],[4,2,"v",0],[5,3,"h",2],[0,2,"v",0],[0,2,"v",4],[0,2,"h",1],[4,2,"h",3],[5,3,"v",3],[2,3,"h",3],[3,2,"h",0]]},{"g":"Khó","m":11,"v":[[3,2,"v",0],[4,3,"h",2],[2,2,"h",3],[2,2,"h",0],[2,3,"v",1],[1,2,"v",4],[0,2,"v",4],[3,2,"h",4],[5,2,"h",3]]},{"g":"Khó","m":12,"v":[[3,2,"v",2],[0,2,"h",4],[4,2,"v",2],[0,2,"h",0],[5,2,"v",2],[0,2,"v",1],[5,2,"h",2],[0,2,"v",4],[2,2,"v",0],[4,3,"h",3],[2,2,"h",1]]},{"g":"Khó","m":12,"v":[[3,2,"v",0],[0,3,"v",3],[3,2,"h",4],[5,3,"h",3],[2,3,"h",1],[3,2,"h",1],[4,2,"v",0],[1,2,"v",4],[2,2,"v",4],[5,2,"v",0],[4,2,"h",4]]},{"g":"Khó","m":12,"v":[[3,2,"v",0],[5,2,"h",0],[5,2,"v",1],[3,3,"h",2],[0,2,"h",4],[4,2,"h",0],[5,2,"h",3],[0,2,"v",2],[1,2,"h",0],[2,2,"h",2],[2,2,"v",0],[4,2,"v",1],[5,2,"v",3],[0,2,"h",0],[4,2,"h",3]]},{"g":"Khó","m":12,"v":[[3,2,"v",0],[4,2,"h",1],[3,2,"h",2],[2,2,"h",3],[5,2,"h",3],[5,2,"v",1],[0,2,"h",4],[2,2,"v",1],[5,2,"v",3],[4,2,"h",3],[0,2,"h",1],[0,2,"v",0],[5,2,"h",0],[0,2,"v",3]]},{"g":"Khó","m":12,"v":[[3,2,"v",0],[1,2,"v",1],[5,2,"v",2],[0,2,"h",0],[3,2,"h",2],[4,2,"h",2],[5,2,"v",4],[1,2,"v",3],[4,3,"v",3],[5,2,"h",1],[0,2,"h",4],[0,2,"v",1],[0,3,"v",3],[1,2,"h",4]]},{"g":"Khó","m":12,"v":[[3,2,"v",2],[0,2,"h",3],[1,3,"v",2],[0,2,"v",4],[1,2,"h",2],[5,3,"h",1],[4,2,"v",3],[1,2,"h",0],[4,2,"h",2],[4,2,"v",1],[0,2,"h",0],[5,2,"v",0],[5,2,"v",2],[0,2,"v",2]]},{"g":"Khó","m":12,"v":[[3,2,"v",2],[1,2,"v",4],[0,2,"h",0],[2,2,"v",3],[1,3,"h",1],[4,2,"h",3],[5,3,"h",2],[0,2,"v",1],[3,2,"h",0],[4,2,"v",1]]},{"g":"Khó","m":12,"v":[[3,2,"v",1],[1,2,"v",2],[1,2,"v",4],[5,2,"h",2],[1,2,"h",1],[4,2,"h",3],[5,2,"h",4],[0,2,"h",1],[0,2,"v",1],[3,2,"h",3],[2,2,"h",4],[0,2,"v",3],[2,2,"v",3],[5,2,"v",3]]},{"g":"Khó","m":13,"v":[[3,2,"v",0],[1,2,"h",4],[0,2,"h",1],[4,3,"h",0],[2,3,"h",2],[1,2,"v",1],[5,2,"h",3],[5,2,"v",4],[3,2,"h",3]]},{"g":"Khó","m":13,"v":[[3,2,"v",0],[5,2,"h",3],[4,3,"h",1],[0,2,"v",3],[3,2,"h",3],[1,3,"v",1],[5,2,"v",2],[2,2,"h",2],[0,2,"h",0],[5,2,"h",1],[0,2,"v",1],[0,2,"h",4],[4,2,"v",1]]},{"g":"Khó","m":13,"v":[[3,2,"v",0],[5,2,"h",0],[5,2,"v",1],[3,3,"h",3],[0,2,"h",4],[4,2,"h",0],[5,2,"h",3],[0,2,"v",2],[1,2,"h",0],[2,2,"h",2],[2,2,"v",0],[5,2,"v",4],[4,2,"h",2],[0,2,"h",0],[4,2,"v",1]]},{"g":"Khó","m":13,"v":[[3,2,"v",2],[5,2,"v",4],[5,2,"h",2],[1,2,"v",3],[5,2,"h",0],[5,2,"v",2],[1,2,"h",4],[4,2,"h",2],[1,2,"h",2],[4,3,"v",2],[0,2,"h",4],[2,2,"h",1],[0,2,"v",2],[0,2,"v",0],[0,2,"h",1]]},{"g":"Khó","m":13,"v":[[3,2,"v",1],[1,2,"h",1],[0,3,"h",1],[1,2,"v",2],[4,2,"v",0],[5,2,"v",0],[3,2,"h",3],[1,2,"v",4],[4,2,"h",3],[5,2,"h",4],[5,2,"v",3],[2,2,"v",3],[0,2,"v",0],[0,2,"v",2],[0,2,"v",4]]},{"g":"Khó","m":13,"v":[[3,2,"v",2],[2,2,"v",4],[0,2,"v",3],[5,2,"h",3],[5,3,"v",1],[5,2,"h",0],[4,2,"v",0],[2,2,"v",2],[0,3,"h",0],[4,2,"h",3],[5,2,"v",4]]},{"g":"Siêu khó","m":13,"v":[[3,2,"v",0],[4,2,"h",1],[3,2,"h",3],[2,2,"h",3],[5,2,"h",3],[5,2,"v",1],[0,2,"h",4],[2,2,"v",2],[5,2,"v",3],[4,2,"h",3],[0,2,"h",1],[0,2,"v",0],[5,2,"h",1],[0,2,"v",3],[1,2,"h",1]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",1],[1,2,"v",2],[1,2,"v",4],[5,2,"h",2],[1,2,"h",0],[4,2,"h",3],[5,2,"h",4],[3,2,"h",3],[5,2,"v",3],[0,3,"h",1],[0,2,"v",2],[2,2,"v",1],[2,2,"h",4],[4,2,"v",0],[0,2,"v",4]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",2],[2,2,"v",4],[0,3,"h",3],[5,3,"h",3],[0,2,"v",4],[5,2,"v",3],[4,2,"h",3],[0,2,"v",2],[1,2,"h",0],[2,2,"h",1],[1,2,"v",4],[3,2,"h",1],[2,2,"h",4]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",0],[4,2,"h",2],[3,3,"h",3],[1,3,"v",1],[1,2,"v",4],[5,2,"v",4],[5,2,"v",1],[0,2,"h",0],[0,3,"v",1],[5,2,"h",2],[2,2,"v",0],[2,2,"v",2],[4,2,"v",0],[0,2,"v",4]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",2],[0,2,"h",2],[1,3,"v",3],[0,2,"v",4],[1,2,"h",2],[5,3,"h",3],[4,2,"v",3],[1,2,"h",0],[4,2,"h",2],[4,2,"v",1],[5,2,"v",0],[5,2,"v",2],[0,2,"v",2],[2,2,"v",2],[0,2,"h",0]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",0],[1,2,"v",1],[5,2,"v",2],[0,2,"h",1],[3,2,"h",2],[4,2,"h",2],[5,2,"v",4],[1,2,"v",3],[4,3,"v",3],[5,2,"h",1],[0,2,"h",4],[1,2,"h",4],[2,2,"v",1],[0,2,"v",3]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",0],[3,2,"h",3],[5,2,"h",2],[2,2,"v",2],[4,3,"h",1],[5,3,"v",0],[2,2,"h",3],[0,2,"h",1],[0,2,"v",4],[1,2,"h",1],[0,2,"v",2]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",0],[0,2,"v",4],[1,3,"v",2],[1,2,"h",0],[4,3,"h",2],[5,3,"h",1],[2,3,"v",0],[0,2,"h",0],[4,2,"v",0],[5,3,"v",2],[0,2,"v",2]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",1],[2,3,"v",3],[0,3,"v",3],[5,3,"h",3],[0,2,"h",4],[1,2,"v",4],[2,2,"h",0],[4,2,"h",3],[4,2,"v",1],[2,2,"v",0],[3,2,"h",3],[5,2,"v",3]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",0],[3,2,"h",0],[4,2,"h",2],[5,2,"v",2],[1,2,"v",4],[5,2,"h",4],[4,2,"v",1],[4,2,"v",3],[3,2,"h",2],[2,2,"h",2],[2,2,"h",0],[2,2,"v",0]]},{"g":"Siêu khó","m":14,"v":[[3,2,"v",1],[5,3,"v",1],[5,3,"h",0],[5,2,"h",3],[5,2,"v",4],[0,2,"h",4],[0,2,"h",2],[2,2,"h",1],[1,2,"v",0],[0,2,"v",1],[3,2,"h",0],[4,2,"v",2],[4,2,"h",3],[2,2,"v",3]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",2],[2,2,"v",3],[1,2,"h",1],[0,2,"h",0],[2,2,"h",1],[2,2,"h",4],[1,2,"h",4],[5,2,"v",4],[3,2,"h",0],[4,2,"h",3],[0,2,"v",4],[5,3,"h",2],[0,2,"v",1],[0,2,"h",4]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",0],[5,2,"v",1],[2,2,"h",3],[4,2,"h",3],[3,2,"h",4],[0,3,"v",2],[0,2,"h",1],[1,2,"h",0],[5,2,"h",0],[0,2,"h",4],[5,2,"v",4],[2,2,"v",1],[1,2,"v",3],[2,2,"v",4]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",1],[3,2,"h",3],[2,2,"h",4],[5,2,"h",3],[5,3,"v",3],[2,2,"v",1],[3,3,"h",0],[4,3,"h",1],[0,2,"h",2],[0,2,"v",4],[1,2,"v",1]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",0],[5,2,"v",2],[2,2,"h",3],[4,2,"h",3],[3,2,"h",3],[0,3,"v",0],[0,2,"h",1],[0,2,"h",4],[2,2,"v",2],[2,2,"v",4],[1,2,"h",4],[5,2,"h",3],[5,2,"v",4],[1,2,"h",1],[1,2,"v",3]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",1],[1,3,"v",3],[4,2,"h",3],[2,2,"v",4],[3,2,"h",3],[5,3,"h",3],[5,2,"v",3],[2,2,"v",1],[2,2,"h",0],[0,2,"h",1],[0,2,"v",4],[1,2,"h",0],[4,2,"v",0],[2,2,"h",4]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",0],[5,2,"v",2],[2,2,"h",3],[4,2,"h",3],[0,3,"v",2],[5,2,"h",0],[0,2,"h",4],[5,2,"v",4],[2,2,"v",0],[1,2,"v",1],[2,2,"v",4],[0,2,"v",0],[1,2,"h",4],[1,2,"v",3],[3,2,"h",3]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",1],[3,2,"h",4],[3,2,"h",0],[5,2,"v",4],[5,2,"h",3],[4,2,"h",3],[1,2,"v",4],[4,2,"v",1],[0,2,"h",2],[2,3,"v",1],[5,2,"v",1],[2,2,"h",0],[0,2,"v",0],[0,2,"v",4]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",0],[3,2,"h",0],[4,2,"h",2],[5,2,"v",1],[1,2,"v",4],[5,2,"h",4],[4,2,"v",1],[4,2,"v",3],[3,2,"h",2],[2,2,"h",2],[2,2,"h",0],[2,2,"v",0],[0,2,"v",4],[0,2,"v",0],[5,2,"v",3]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",1],[2,3,"v",2],[0,3,"v",3],[5,3,"h",3],[0,2,"h",3],[1,2,"v",4],[2,2,"h",0],[4,2,"h",3],[4,2,"v",1],[2,2,"v",0],[3,2,"h",3],[5,2,"v",3],[1,2,"h",0]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",0],[5,2,"h",3],[4,3,"h",2],[0,2,"v",4],[3,2,"h",3],[1,3,"v",1],[5,2,"v",1],[2,2,"h",2],[0,2,"h",0],[5,2,"h",1],[0,2,"v",2],[0,2,"h",4],[4,2,"v",1],[2,2,"v",0]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",1],[0,2,"v",4],[4,3,"h",2],[5,2,"h",2],[4,2,"v",0],[1,2,"h",0],[0,2,"v",2],[2,2,"v",1],[0,2,"h",0],[0,2,"h",2],[5,2,"v",3],[3,2,"h",2],[4,2,"v",2],[1,2,"v",3]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",2],[1,2,"v",4],[0,2,"h",0],[2,2,"v",2],[1,3,"h",1],[4,2,"h",3],[5,3,"h",2],[0,2,"v",1],[3,2,"h",0],[5,2,"v",0],[2,2,"h",4],[5,2,"v",4]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",1],[4,2,"h",2],[2,2,"h",1],[0,2,"v",0],[3,2,"h",4],[5,2,"h",1],[1,2,"h",1],[1,2,"v",3],[4,2,"h",4],[0,2,"h",2],[2,2,"h",4],[3,2,"h",2],[0,2,"v",2],[5,2,"h",4],[0,2,"v",4]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",2],[5,2,"v",4],[5,2,"h",2],[1,2,"v",3],[5,2,"h",0],[5,2,"v",2],[1,2,"h",4],[4,2,"h",2],[1,2,"h",2],[4,3,"v",3],[0,2,"h",4],[2,2,"h",1],[0,2,"v",3],[0,2,"v",0],[0,2,"h",2]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",2],[4,3,"h",3],[0,2,"v",4],[1,2,"v",3],[1,2,"h",3],[5,3,"h",3],[0,2,"v",2],[5,2,"v",0],[5,2,"v",2],[1,3,"h",0],[0,2,"h",2],[0,2,"h",0],[2,2,"v",3],[4,2,"v",2]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",2],[2,2,"h",1],[4,2,"v",0],[1,2,"v",3],[0,2,"h",1],[5,2,"h",0],[5,2,"h",3],[5,2,"v",0],[2,2,"v",3],[4,3,"h",3],[4,2,"v",2],[5,2,"v",2],[0,3,"v",2]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",0],[0,3,"v",3],[5,3,"v",1],[2,2,"h",3],[3,3,"h",1],[5,2,"h",4],[0,3,"h",0],[4,2,"v",0],[2,2,"h",1],[4,2,"h",4],[5,2,"h",2],[1,2,"h",0]]},{"g":"Siêu khó","m":15,"v":[[3,2,"v",1],[0,2,"v",4],[1,3,"v",2],[1,2,"h",0],[4,3,"h",2],[5,3,"h",1],[2,3,"v",1],[0,2,"h",0],[4,2,"v",1],[5,3,"v",2],[0,2,"v",2],[0,2,"h",2],[5,2,"h",4]]},{"g":"Siêu khó","m":16,"v":[[3,2,"v",2],[5,2,"h",2],[1,3,"h",3],[2,2,"h",4],[1,2,"v",1],[5,2,"v",4],[5,2,"h",0],[3,2,"h",4],[0,2,"v",2],[2,2,"v",0],[0,2,"h",3],[0,2,"v",0],[4,2,"h",1]]},{"g":"Siêu khó","m":16,"v":[[3,2,"v",2],[1,3,"v",3],[0,2,"v",4],[1,2,"h",2],[5,3,"h",2],[4,2,"v",2],[1,2,"h",0],[4,2,"h",3],[4,2,"v",0],[5,2,"v",0],[0,2,"v",2],[0,2,"h",0],[5,2,"v",2],[0,2,"h",2],[2,2,"v",3]]},{"g":"Siêu khó","m":16,"v":[[3,2,"v",1],[4,2,"h",2],[2,2,"h",1],[3,2,"h",4],[5,2,"h",1],[1,2,"h",1],[1,2,"v",3],[0,2,"h",0],[2,2,"h",4],[3,2,"h",2],[5,2,"h",3],[0,2,"v",2]]},{"g":"Siêu khó","m":16,"v":[[3,2,"v",0],[3,2,"h",0],[4,2,"h",2],[3,2,"h",3],[5,2,"v",2],[2,2,"h",0],[1,2,"v",4],[5,2,"v",0],[2,2,"v",2],[5,2,"h",2],[0,2,"v",0],[4,2,"v",0],[0,2,"h",1],[4,2,"v",4]]},{"g":"Siêu khó","m":16,"v":[[3,2,"v",2],[5,2,"h",2],[2,3,"h",0],[4,2,"v",4],[0,2,"h",4],[5,2,"v",3],[1,2,"v",3],[4,2,"h",2],[5,2,"v",1],[0,2,"v",0],[5,2,"h",0],[4,2,"v",2],[0,2,"h",2],[1,2,"h",3]]},{"g":"Siêu khó","m":16,"v":[[3,2,"v",1],[1,2,"v",0],[5,2,"v",2],[3,2,"h",2],[4,2,"h",2],[5,2,"v",4],[1,2,"v",3],[4,3,"v",2],[5,2,"h",0],[2,2,"v",1],[0,2,"v",3],[0,2,"h",2],[1,2,"h",4],[0,2,"h",4]]},{"g":"Siêu khó","m":16,"v":[[3,2,"v",0],[5,2,"h",3],[4,3,"h",2],[0,2,"v",3],[3,2,"h",4],[1,3,"v",2],[5,2,"v",4],[2,2,"h",2],[0,2,"h",0],[5,2,"h",1],[0,2,"v",1],[0,2,"h",4],[4,2,"v",1],[2,2,"v",0]]},{"g":"Siêu khó","m":17,"v":[[3,2,"v",2],[0,2,"v",4],[4,3,"h",2],[5,2,"h",2],[4,2,"v",0],[1,2,"h",0],[0,2,"v",2],[2,2,"v",1],[0,2,"h",0],[0,2,"h",2],[5,2,"v",3],[3,2,"h",1],[4,2,"v",2],[1,2,"v",4],[5,2,"v",1]]},{"g":"Siêu khó","m":17,"v":[[3,2,"v",0],[5,2,"v",4],[4,2,"h",3],[5,2,"h",3],[5,2,"v",1],[0,2,"h",1],[3,2,"h",4],[2,3,"h",2],[2,2,"v",4],[1,2,"v",1],[0,2,"v",2],[5,2,"h",0]]},{"g":"Siêu khó","m":17,"v":[[3,2,"v",0],[4,2,"v",1],[1,3,"v",0],[5,2,"h",4],[4,2,"h",3],[0,2,"h",4],[4,2,"h",0],[0,2,"v",1],[3,2,"h",3],[3,2,"h",1],[2,2,"h",2]]},{"g":"Siêu khó","m":17,"v":[[3,2,"v",2],[2,2,"v",3],[1,2,"h",1],[0,2,"h",0],[2,2,"h",1],[2,2,"h",4],[1,2,"h",3],[5,2,"v",4],[3,2,"h",0],[4,2,"h",3],[0,2,"v",4],[5,3,"h",1],[0,2,"v",1],[0,2,"h",2]]},{"g":"Huyền thoại","m":17,"v":[[3,2,"v",3],[1,3,"v",3],[0,2,"v",4],[1,2,"h",2],[5,3,"h",2],[4,2,"v",2],[1,2,"h",0],[4,2,"h",4],[4,2,"v",0],[5,2,"v",0],[0,2,"v",2],[5,2,"v",2],[2,2,"v",3],[0,3,"h",0]]},{"g":"Huyền thoại","m":17,"v":[[3,2,"v",2],[4,3,"h",2],[5,2,"v",4],[1,2,"h",4],[5,2,"h",1],[5,2,"h",3],[0,2,"v",4],[0,2,"v",1],[3,2,"h",4],[0,3,"h",0],[3,2,"h",0],[0,2,"h",3],[2,2,"v",1]]},{"g":"Huyền thoại","m":18,"v":[[3,2,"v",2],[2,2,"v",2],[4,2,"v",4],[1,2,"v",3],[1,2,"h",3],[0,2,"v",3],[5,2,"v",0],[5,2,"h",2],[2,2,"h",0],[4,2,"h",2],[3,2,"h",4],[5,2,"h",0],[0,2,"h",3],[0,2,"v",0]]},{"g":"Huyền thoại","m":18,"v":[[3,2,"v",0],[5,2,"v",1],[2,2,"h",3],[4,2,"h",3],[3,2,"h",4],[0,3,"v",2],[0,2,"h",1],[5,2,"h",0],[0,2,"h",4],[5,2,"v",4],[2,2,"v",2],[1,2,"v",1],[2,2,"v",4],[0,2,"v",0]]},{"g":"Huyền thoại","m":18,"v":[[3,2,"v",1],[3,2,"h",3],[3,2,"h",0],[5,2,"v",4],[5,2,"h",2],[4,2,"h",2],[1,2,"v",4],[4,2,"v",1],[0,2,"h",2],[2,3,"v",1],[5,2,"v",1],[2,2,"h",0],[0,2,"v",0],[0,2,"v",4]]},{"g":"Huyền thoại","m":18,"v":[[3,2,"v",0],[3,2,"h",0],[4,2,"h",2],[3,2,"h",2],[5,2,"v",3],[2,2,"h",0],[1,2,"v",4],[5,2,"v",0],[2,2,"v",1],[5,2,"h",3],[0,2,"v",0],[4,2,"v",0],[0,2,"h",1],[4,2,"v",3],[0,2,"v",4]]},{"g":"Huyền thoại","m":18,"v":[[3,2,"v",3],[5,2,"h",2],[1,3,"h",2],[2,2,"h",3],[1,2,"v",2],[5,2,"v",4],[5,2,"h",0],[3,2,"h",4],[0,2,"v",2],[0,2,"h",3],[0,2,"v",0],[4,2,"h",1],[0,2,"h",1],[2,2,"v",2]]},{"g":"Huyền thoại","m":18,"v":[[3,2,"v",0],[1,2,"v",1],[5,3,"h",3],[3,2,"h",1],[4,2,"h",3],[0,2,"v",4],[2,2,"h",2],[5,3,"v",2],[0,2,"h",4],[0,2,"v",2],[4,2,"v",2],[2,2,"v",4],[0,2,"h",1],[1,2,"h",4]]},{"g":"Huyền thoại","m":19,"v":[[3,2,"v",1],[3,2,"h",3],[3,2,"h",0],[5,2,"v",3],[5,2,"h",4],[4,2,"h",2],[1,2,"v",4],[4,2,"v",1],[0,2,"h",2],[2,3,"v",1],[5,2,"v",1],[2,2,"h",0],[0,2,"v",0]]},{"g":"Huyền thoại","m":19,"v":[[3,2,"v",0],[5,2,"v",2],[2,2,"h",3],[4,2,"h",3],[3,2,"h",3],[0,3,"v",2],[0,2,"h",1],[5,2,"h",0],[0,2,"h",4],[5,2,"v",4],[2,2,"v",2],[1,2,"v",3],[2,2,"v",4],[0,2,"v",0],[1,2,"h",4]]},{"g":"Huyền thoại","m":19,"v":[[3,2,"v",3],[5,2,"h",2],[1,3,"h",3],[2,2,"h",3],[1,2,"v",1],[5,2,"v",4],[5,2,"h",0],[3,2,"h",4],[0,2,"v",3],[2,2,"v",1],[0,2,"h",3],[0,2,"v",0],[4,2,"h",1],[0,2,"h",1]]},{"g":"Huyền thoại","m":19,"v":[[3,2,"v",0],[1,2,"h",4],[2,2,"h",3],[3,2,"h",3],[5,2,"h",2],[2,2,"v",3],[4,2,"h",3],[1,3,"v",0],[5,2,"v",2],[2,2,"v",1],[5,2,"h",0],[0,2,"v",3],[0,2,"h",4],[0,3,"v",0]]},{"g":"Huyền thoại","m":20,"v":[[3,2,"v",3],[5,2,"h",2],[1,3,"h",2],[2,2,"h",3],[1,2,"v",1],[5,2,"v",4],[5,2,"h",0],[3,2,"h",4],[0,2,"v",2],[0,2,"h",3],[0,2,"v",0],[4,2,"h",0],[0,2,"h",1],[2,2,"v",3]]},{"g":"Huyền thoại","m":20,"v":[[3,2,"v",0],[5,2,"h",3],[5,2,"v",4],[4,2,"h",3],[3,2,"h",3],[0,2,"v",1],[1,2,"v",3],[2,3,"h",2],[5,2,"v",2],[5,2,"h",1],[2,2,"v",3],[0,2,"v",3],[0,2,"h",0],[1,2,"h",4]]},{"g":"Huyền thoại","m":20,"v":[[3,2,"v",2],[5,2,"h",2],[2,3,"h",0],[4,2,"v",4],[0,2,"h",4],[5,2,"v",3],[1,2,"v",3],[4,2,"h",2],[5,2,"v",1],[0,2,"v",0],[5,2,"h",0],[4,2,"v",2],[0,2,"h",2],[1,2,"h",3],[1,2,"h",1]]},{"g":"Huyền thoại","m":20,"v":[[3,2,"v",2],[1,2,"v",4],[0,2,"h",0],[2,2,"v",2],[1,3,"h",1],[4,2,"h",3],[5,3,"h",2],[0,2,"v",1],[3,2,"h",0],[5,2,"v",0],[2,2,"h",4],[5,2,"v",4],[0,2,"v",4]]},{"g":"Huyền thoại","m":20,"v":[[3,2,"v",2],[2,2,"v",0],[0,3,"h",3],[5,3,"h",2],[0,2,"v",0],[5,2,"v",3],[4,2,"h",3],[0,2,"v",2],[1,2,"h",4],[2,2,"h",1],[1,2,"v",4],[3,2,"h",1],[2,2,"h",4]]},{"g":"Huyền thoại","m":21,"v":[[3,2,"v",2],[1,2,"v",4],[2,2,"v",3],[1,3,"h",2],[4,2,"h",3],[5,3,"h",2],[0,2,"v",1],[3,2,"h",0],[2,2,"h",4],[5,2,"v",4],[0,2,"v",4],[0,2,"h",2],[2,2,"h",1]]},{"g":"Huyền thoại","m":21,"v":[[3,2,"v",0],[1,2,"h",4],[2,2,"h",3],[3,2,"h",3],[5,2,"h",2],[2,2,"v",3],[4,2,"h",3],[1,3,"v",1],[5,2,"v",2],[2,2,"v",1],[5,2,"h",4],[0,2,"v",4],[0,2,"h",4],[0,3,"v",0]]},{"g":"Huyền thoại","m":21,"v":[[3,2,"v",1],[3,3,"h",2],[5,2,"v",4],[4,3,"h",2],[0,2,"v",0],[1,2,"v",3],[5,2,"h",1],[5,2,"h",3],[2,2,"v",1],[0,2,"h",1],[2,2,"h",0],[0,2,"h",3],[4,2,"v",1]]},{"g":"Huyền thoại","m":22,"v":[[3,2,"v",2],[2,2,"v",0],[0,3,"h",3],[5,3,"h",2],[0,2,"v",4],[5,2,"v",4],[4,2,"h",2],[0,2,"v",2],[1,2,"h",4],[2,2,"h",1],[1,2,"v",4],[3,2,"h",1],[2,2,"h",4]]},{"g":"Huyền thoại","m":22,"v":[[3,2,"v",0],[2,2,"h",3],[5,2,"h",3],[5,3,"v",1],[3,2,"h",3],[2,2,"v",1],[4,2,"h",3],[4,2,"v",0],[3,2,"h",1],[0,2,"h",0],[5,2,"h",1],[0,2,"v",4],[0,2,"v",1],[1,2,"v",1]]},{"g":"Huyền thoại","m":22,"v":[[3,2,"v",2],[2,2,"v",2],[4,2,"v",4],[1,2,"v",3],[1,2,"h",3],[0,2,"v",3],[5,2,"v",0],[5,2,"h",2],[2,2,"h",0],[4,2,"h",2],[3,2,"h",4],[5,2,"h",0],[0,2,"h",3],[0,2,"v",0],[2,2,"h",4]]},{"g":"Huyền thoại","m":23,"v":[[3,2,"v",0],[1,2,"h",4],[2,2,"h",3],[3,2,"h",3],[5,2,"h",2],[2,2,"v",2],[4,2,"h",2],[1,3,"v",0],[5,2,"v",2],[2,2,"v",0],[5,2,"h",4],[0,2,"v",4],[0,2,"h",4],[0,3,"v",1]]},{"g":"Huyền thoại","m":23,"v":[[3,2,"v",1],[3,2,"h",3],[3,2,"h",0],[5,2,"v",3],[5,2,"h",2],[4,2,"h",2],[1,2,"v",4],[4,2,"v",4],[0,2,"h",2],[2,3,"v",1],[5,2,"v",1],[2,2,"h",0],[0,2,"v",0],[0,2,"v",4]]},{"g":"Huyền thoại","m":23,"v":[[3,2,"v",1],[4,2,"h",2],[2,3,"v",1],[5,3,"h",2],[0,3,"h",2],[1,2,"v",3],[3,2,"h",3],[5,2,"v",2],[0,3,"v",1],[0,2,"h",0],[0,2,"v",4],[1,2,"v",1],[1,2,"h",4]]},{"g":"Huyền thoại","m":23,"v":[[3,2,"v",2],[2,2,"h",1],[4,3,"h",2],[0,2,"h",2],[1,2,"v",3],[5,2,"v",4],[4,2,"v",1],[1,2,"h",2],[5,2,"h",1],[5,2,"h",3],[0,2,"v",3],[0,2,"v",1],[0,2,"h",4],[3,2,"h",4]]},{"g":"Huyền thoại","m":23,"v":[[3,2,"v",2],[2,2,"v",3],[1,2,"h",1],[0,2,"h",0],[2,2,"h",1],[2,2,"h",4],[1,2,"h",3],[5,2,"v",0],[3,2,"h",0],[4,2,"h",3],[0,2,"v",4],[5,3,"h",1],[0,2,"v",1],[0,2,"h",2]]},{"g":"Huyền thoại","m":24,"v":[[3,2,"v",0],[5,2,"v",4],[4,2,"h",0],[5,2,"h",3],[5,2,"v",1],[0,2,"h",1],[3,2,"h",2],[2,3,"h",2],[2,2,"v",4],[1,2,"v",1],[0,2,"v",2],[5,2,"h",0]]},{"g":"Huyền thoại","m":25,"v":[[3,2,"v",2],[2,2,"h",1],[4,3,"h",2],[0,2,"h",2],[1,2,"v",3],[5,2,"v",4],[4,2,"v",0],[1,2,"h",2],[5,2,"h",1],[5,2,"h",3],[0,2,"v",4],[0,2,"v",1],[0,2,"h",0],[3,2,"h",4]]},{"g":"Huyền thoại","m":25,"v":[[3,2,"v",0],[2,2,"h",3],[5,2,"h",4],[5,3,"v",2],[3,2,"h",3],[2,2,"v",1],[4,2,"h",2],[4,2,"v",0],[3,2,"h",1],[0,2,"h",0],[5,2,"h",0],[0,2,"v",3],[0,2,"v",1],[1,2,"v",1]]},{"g":"Huyền thoại","m":25,"v":[[3,2,"v",2],[2,2,"v",0],[4,2,"v",4],[1,2,"v",3],[1,2,"h",3],[0,2,"v",2],[5,2,"v",0],[5,2,"h",2],[2,2,"h",1],[4,2,"h",2],[3,2,"h",4],[5,2,"h",0],[0,2,"h",3],[0,2,"v",0],[2,2,"h",4]]},{"g":"Huyền thoại","m":25,"v":[[3,2,"v",0],[2,2,"h",3],[5,2,"h",2],[5,3,"v",1],[3,2,"h",3],[2,2,"v",1],[4,2,"h",3],[4,2,"v",0],[3,2,"h",1],[0,2,"h",0],[5,2,"h",0],[0,2,"v",3],[0,2,"v",1],[1,2,"v",1]]},{"g":"Huyền thoại","m":25,"v":[[3,2,"v",0],[1,2,"h",4],[2,2,"h",3],[3,2,"h",3],[5,2,"h",2],[2,2,"v",2],[4,2,"h",4],[1,3,"v",1],[5,2,"v",2],[2,2,"v",0],[5,2,"h",4],[0,2,"v",4],[0,2,"h",0],[0,3,"v",1]]},{"g":"Huyền thoại","m":26,"v":[[3,2,"v",0],[2,2,"h",3],[5,2,"h",4],[5,3,"v",1],[3,2,"h",3],[2,2,"v",1],[4,2,"h",2],[4,2,"v",0],[3,2,"h",1],[0,2,"h",1],[5,2,"h",2],[0,2,"v",3],[0,2,"v",1],[1,2,"v",1]]},{"g":"Huyền thoại","m":27,"v":[[3,2,"v",0],[3,2,"h",3],[5,2,"h",2],[2,2,"v",2],[4,3,"h",1],[5,3,"v",0],[2,2,"h",3],[0,2,"h",1],[0,2,"v",4],[1,2,"h",1],[0,2,"v",1],[4,2,"v",4]]},{"g":"Huyền thoại","m":34,"v":[[3,2,"v",0],[0,3,"v",3],[5,3,"v",0],[3,3,"h",3],[5,2,"h",3],[0,3,"h",0],[2,2,"h",3],[4,2,"h",1],[1,2,"h",0],[5,2,"h",1],[1,2,"v",2]]},{"g":"Huyền thoại","m":35,"v":[[3,2,"v",0],[3,2,"h",3],[5,2,"h",2],[2,2,"v",2],[4,3,"h",1],[5,3,"v",0],[2,2,"h",3],[0,2,"h",1],[0,2,"v",4],[1,2,"h",1],[0,2,"v",0],[4,2,"v",4],[1,2,"v",2]]},{"g":"Huyền thoại","m":36,"v":[[3,2,"v",0],[3,2,"h",3],[5,2,"h",1],[2,2,"v",2],[4,3,"h",1],[5,3,"v",0],[2,2,"h",3],[0,2,"v",3],[1,2,"h",1],[0,2,"v",1],[4,2,"v",4],[1,2,"v",2],[0,2,"h",1]]},{"g":"Huyền thoại","m":38,"v":[[3,2,"v",0],[3,2,"h",3],[5,2,"h",1],[2,2,"v",2],[4,3,"h",0],[5,3,"v",3],[2,2,"h",3],[0,2,"v",2],[1,2,"h",1],[0,2,"v",0],[4,2,"v",4],[1,2,"v",2],[0,2,"h",1]]}];
+const N=6, EXITC=3;
+const COLORS=['#e8833a','#2f5bd3','#d64545','#f2b632','#2a9d8f','#7b61c9','#5fae4e','#e06c9f','#3a8fd8','#c9783a'];
+const GC={'Dễ':'#2fb45a','Vừa':'#1e9bf0','Khó':'#f28a1b','Siêu khó':'#e8344e','Huyền thoại':'#9b4dff'};
+const groups=[...new Set(LEVELS.map(l=>l.g))];
+let prog={}; try{prog=JSON.parse(localStorage.getItem('rescue-prog-v2')||'{}')}catch(e){}
+function saveProg(){try{localStorage.setItem('rescue-prog-v2',JSON.stringify(prog))}catch(e){}}
+const $=id=>document.getElementById(id);
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return `rgb(${f(r)},${f(g)},${f(b)})`};
+
+/* ---- vehicle art: drawn vertical (front at bottom), rotated for horizontal ---- */
+let UID=0;
+function carArt(c,L,kind,police){
+  const u='v'+(UID++), H=100*L;
+  const base=police?'#1b1e24':c, dk=shade(base,-.42), md=shade(base,-.18), lt=shade(base,.32), hi=shade(base,.6);
+  const G=`<linearGradient id="${u}b" x1="0" x2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".12" stop-color="${md}"/><stop offset=".38" stop-color="${lt}"/><stop offset=".62" stop-color="${base}"/><stop offset=".88" stop-color="${md}"/><stop offset="1" stop-color="${dk}"/></linearGradient>
+  <linearGradient id="${u}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${lt}"/><stop offset="1" stop-color="${base}"/></linearGradient>
+  <linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3e57"/><stop offset=".5" stop-color="#111a28"/><stop offset="1" stop-color="#0a0f18"/></linearGradient>
+  <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="${u}h"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#fff2a8" stop-opacity=".6"/><stop offset="1" stop-color="#fff2a8" stop-opacity="0"/></radialGradient>`;
+  const front=y=>`<ellipse cx="24" cy="${y+2}" rx="13" ry="6" fill="url(#${u}h)"/><ellipse cx="76" cy="${y+2}" rx="13" ry="6" fill="url(#${u}h)"/>
+    <path d="M14 ${y-6} Q20 ${y+2} 32 ${y+2} L33 ${y-3} Q22 ${y-3} 15 ${y-10}Z" fill="#fffef2"/>
+    <path d="M86 ${y-6} Q80 ${y+2} 68 ${y+2} L67 ${y-3} Q78 ${y-3} 85 ${y-10}Z" fill="#fffef2"/>`;
+  const rear=y=>`<path d="M14 ${y+6} Q20 ${y-2} 32 ${y-2} L32 ${y+3} Q21 ${y+3} 15 ${y+10}Z" fill="#ff3347"/>
+    <path d="M86 ${y+6} Q80 ${y-2} 68 ${y-2} L68 ${y+3} Q79 ${y+3} 85 ${y+10}Z" fill="#ff3347"/>`;
+  let s='';
+  if(L===2){
+    const body='M50 3 C80 3 92 10 92 34 L93 100 L92 166 C92 190 80 197 50 197 C20 197 8 190 8 166 L7 100 L8 34 C8 10 20 3 50 3Z';
+    s+=`<defs>${G}<clipPath id="${u}c"><path d="${body}"/></clipPath></defs>
+    <ellipse cx="4" cy="128" rx="5" ry="7" fill="${dk}"/><ellipse cx="96" cy="128" rx="5" ry="7" fill="${dk}"/>
+    <path d="${body}" fill="url(#${u}b)"/>`;
+    if(police) s+=`<g clip-path="url(#${u}c)"><rect x="0" y="66" width="100" height="70" fill="#f3f5f8"/><rect x="0" y="66" width="100" height="70" fill="url(#${u}s)" opacity=".4"/></g>`;
+    s+=`<path d="M30 16 Q50 11 70 16" stroke="${hi}" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M18 52 Q50 40 82 52 L84 150 Q50 160 16 150Z" fill="url(#${u}g)"/>
+    <path d="M24 70 Q50 64 76 70 L77 128 Q50 134 23 128Z" fill="${police?'#fff':`url(#${u}r)`}"/>
+    <path d="M26 72 Q50 66 74 72 L74 80 Q50 75 26 80Z" fill="#fff" opacity=".3"/>
+    <path d="M22 138 Q30 134 44 133 L36 152 Q26 151 19 148Z" fill="#fff" opacity=".22"/>
+    <path d="M30 160 Q50 156 70 160 L68 180 Q50 183 32 180Z" fill="#fff" opacity=".12"/>
+    <path d="${body}" fill="none" stroke="${police?'#000':dk}" stroke-width="2.5"/>`+front(188)+rear(9);
+    if(police) s+=`<text x="50" y="88" text-anchor="middle" font-family="Baloo 2,Arial Black,sans-serif" font-weight="800" font-size="16" fill="#111">113</text>
+      <rect x="25" y="93" width="50" height="14" rx="6" fill="#222"/>
+      <rect class="siren-r" x="27" y="95" width="22" height="10" rx="4" fill="#ff2d3d"/><rect class="siren-b" x="51" y="95" width="22" height="10" rx="4" fill="#2a6bff"/>
+      <circle class="siren-r" cx="38" cy="100" r="13" fill="#ff2d3d" opacity=".25"/><circle class="siren-b" cx="62" cy="100" r="13" fill="#2a6bff" opacity=".25"/>
+      <text x="50" y="123" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="800" font-size="10.5" fill="#111">CSGT</text>`;
+  } else if(kind==='bus'){
+    s+=`<defs>${G}</defs>
+    <ellipse cx="4" cy="236" rx="5" ry="8" fill="${dk}"/><ellipse cx="96" cy="236" rx="5" ry="8" fill="${dk}"/>
+    <rect x="7" y="3" width="86" height="294" rx="22" fill="url(#${u}b)"/>
+    <rect x="11" y="24" width="7" height="216" rx="3" fill="url(#${u}g)"/><rect x="82" y="24" width="7" height="216" rx="3" fill="url(#${u}g)"/>
+    <rect x="22" y="14" width="56" height="232" rx="10" fill="url(#${u}r)"/>
+    <g>${[0,1,2,3,4,5].map(i=>`<rect x="31" y="${26+i*36}" width="38" height="24" rx="5" fill="#fbecc4" stroke="${md}" stroke-opacity=".5" stroke-width="1.5"/><rect x="33" y="${28+i*36}" width="34" height="6" rx="3" fill="#fff" opacity=".7"/>`).join('')}</g>
+    <path d="M14 252 Q50 243 86 252 L88 278 Q50 288 12 278Z" fill="url(#${u}g)"/>
+    <path d="M18 256 Q30 251 46 250 L38 280 Q26 279 15 276Z" fill="#fff" opacity=".2"/>
+    <rect x="7" y="3" width="86" height="294" rx="22" fill="none" stroke="${dk}" stroke-width="2.5"/>`+front(290)+rear(8);
+  } else {
+    s+=`<defs>${G}<linearGradient id="${u}w" x1="0" x2="1"><stop offset="0" stop-color="#b8c3d2"/><stop offset=".15" stop-color="#e6ebf2"/><stop offset=".4" stop-color="#ffffff"/><stop offset=".85" stop-color="#dfe5ee"/><stop offset="1" stop-color="#b8c3d2"/></linearGradient></defs>
+    <rect x="5" y="3" width="90" height="206" rx="10" fill="url(#${u}w)" stroke="#8d9aab" stroke-width="2.5"/>
+    <g stroke="#c4cdd9" stroke-width="2.5">${[0,1,2,3,4,5,6].map(i=>`<line x1="14" y1="${20+i*28}" x2="86" y2="${20+i*28}"/>`).join('')}</g>
+    <rect x="26" y="74" width="48" height="60" rx="8" fill="${base}"/><rect x="26" y="74" width="48" height="60" rx="8" fill="url(#${u}s)" opacity=".6"/>
+    <path d="M38 104 l8 8 l16 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="208" width="60" height="12" fill="#363d48"/>
+    <ellipse cx="5" cy="246" rx="5" ry="7" fill="${dk}"/><ellipse cx="95" cy="246" rx="5" ry="7" fill="${dk}"/>
+    <path d="M12 218 H88 Q92 218 92 226 L92 270 C92 290 80 297 50 297 C20 297 8 290 8 270 L8 226 Q8 218 12 218Z" fill="url(#${u}b)" stroke="${dk}" stroke-width="2.5"/>
+    <rect x="20" y="224" width="60" height="18" rx="6" fill="url(#${u}r)"/>
+    <path d="M14 248 Q50 240 86 248 L87 270 Q50 279 13 270Z" fill="url(#${u}g)"/>
+    <path d="M18 251 Q30 246 44 245 L37 272 Q25 271 16 268Z" fill="#fff" opacity=".2"/>`+front(290);
+  }
+  return {s,H};
+}
+function vehSVG(c,L,o,kind,police){
+  const {s,H}=carArt(c,L,kind,police);
+  return o==='v'?`<svg viewBox="-7 -7 114 ${H+14}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`
+    :`<svg viewBox="-7 -7 ${H+14} 114" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0,100) rotate(-90)">${s}</g></svg>`;
+}
+const GROUND=`<svg class="ground" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+<defs><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/></filter>
+<radialGradient id="vg" cx=".5" cy=".5" r=".7"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+<rect width="600" height="600" filter="url(#nz)" opacity=".14"/>
+<g stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round">${[1,2,3,4,5].map(i=>`<line x1="${i*100}" y1="14" x2="${i*100}" y2="586"/>`).join('')}</g>
+<g stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="12 10">${[1,2,3,4,5].map(i=>`<line x1="10" y1="${i*100}" x2="590" y2="${i*100}"/>`).join('')}</g>
+<rect width="600" height="600" fill="url(#vg)"/>
+</svg>`;
+const STAR=on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset="1" stop-color="#f6b512"/></linearGradient></defs><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'url(#sg)':'#0b2460'}" stroke="${on?'#b97800':'#2c58b8'}" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+const ICON={
+ 'Dễ':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M20 4C9 4 4 9 4 17c0 1 .2 2 .5 3 1-4 4-8 9-10-4 3-6 6-7 10 9 1 14-5 13.5-16z"/></svg>',
+ 'Vừa':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ 'Khó':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2s6 5 6 11a6 6 0 01-12 0c0-3 2-5 2-5s0 3 2 4c0-4 2-7 2-10z"/></svg>',
+ 'Siêu khó':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 1s7 5.5 7 12.5a7 7 0 01-14 0c0-3.5 2.5-6 2.5-6s0 3.5 2.3 4.6C9.5 8 12 4.5 12 1z"/><path d="M12 13s3 2 3 4.5a3 3 0 01-6 0c0-2 3-4.5 3-4.5z" fill="#ffd25a"/></svg>',
+ 'Huyền thoại':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/><rect x="5" y="20" width="14" height="2.2" rx="1" fill="#ffd25a"/></svg>'};
+function sceneDecor(){
+  const tree=(x,y,r)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="${r*.9}" rx="${r*1.1}" ry="${r*.35}" fill="#000" opacity=".25"/>
+    <circle cx="${-r*.5}" cy="0" r="${r*.7}" fill="#2f8f3a"/><circle cx="${r*.5}" cy="${r*.1}" r="${r*.7}" fill="#2a8034"/><circle cx="0" cy="${-r*.45}" r="${r*.75}" fill="#3fae49"/><circle cx="${-r*.2}" cy="${-r*.6}" r="${r*.35}" fill="#6bd06a"/></g>`;
+  const lamp=(x,y,dir)=>`<g transform="translate(${x},${y})"><rect x="-2.5" y="0" width="5" height="70" fill="#2b3446"/><path d="M0 2 q0 -10 ${dir*16} -10" stroke="#2b3446" stroke-width="5" fill="none"/>
+    <circle cx="${dir*16}" cy="-4" r="22" fill="#ffd977" opacity=".22"/><rect x="${dir*16-9}" y="-12" width="18" height="10" rx="4" fill="#1f2635"/><ellipse cx="${dir*16}" cy="-2" rx="7" ry="4" fill="#fff3b0"/></g>`;
+  const cross=(x,y)=>`<g fill="#e9eef7" opacity=".8">${[0,1,2,3,4,5].map(i=>`<rect x="${x}" y="${y+i*16}" width="34" height="8" rx="1"/>`).join('')}</g>`;
+  document.getElementById('L').innerHTML=tree(20,130,24)+lamp(28,330,1)+tree(14,470,26)+cross(-6,600)+tree(22,880,24);
+  document.getElementById('R').innerHTML=lamp(62,150,-1)+tree(72,330,26)+tree(76,560,22)+`<g transform="translate(66,760)"><rect x="-2" y="20" width="4" height="60" fill="#3d5f99"/><rect x="-16" y="-10" width="32" height="34" rx="5" fill="#2a6bff" stroke="#fff" stroke-width="3"/><text x="0" y="16" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="22" fill="#fff">P</text></g>`+tree(70,930,26);
+}
+function stars(m,min){return m<=min?3:m<=min*1.5+2?2:1}
+let openG=null;
+function renderMenu(){
+  $('heroCar').innerHTML=carArt('#16181b',2,'',true).s;
+  const box=$('levels'); box.innerHTML='';
+  let tot=0;
+  const firstTodo=LEVELS.findIndex((l,i)=>prog[i]==null);
+  const nextI=firstTodo<0?LEVELS.length-1:firstTodo;
+  $('contT').textContent=firstTodo<0?'Đã hoàn thành tất cả':`Chơi tiếp màn ${nextI+1}`;
+  $('cont').onclick=()=>start(nextI);
+  if(openG==null) openG=LEVELS[nextI].g;
+  groups.forEach(g=>{
+    const items=LEVELS.map((l,i)=>({l,i})).filter(x=>x.l.g===g);
+    const done=items.filter(x=>prog[x.i]!=null).length;
+    const sec=document.createElement('div'); sec.className='group'+(openG===g?' open':''); sec.style.setProperty('--gc',GC[g]);
+    const h=document.createElement('button'); h.className='ghead'; h.setAttribute('aria-expanded',openG===g);
+    h.innerHTML=`<span class="badge">${ICON[g]}${g}</span><span class="gbar"><i style="width:${done/items.length*100}%"></i></span><span>${done}/${items.length} màn</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>`;
+    h.onclick=()=>{openG=openG===g?'':g;renderMenu();if(openG===g)sec.scrollIntoView&&document.querySelector('.group.open')?.scrollIntoView({block:'start',behavior:'smooth'})};
+    sec.appendChild(h);
+    const grid=document.createElement('div'); grid.className='grid';
+    items.forEach(({l,i})=>{
+      const st=prog[i]!=null?stars(prog[i],l.m):0; tot+=st;
+      const b=document.createElement('button'); b.className='g3 lv'+(st?' done':'');
+      b.innerHTML=`<span class="n">${i+1}</span><span class="s">${[0,1,2].map(k=>`<span class="${k<st?'on':''}">★</span>`).join('')}</span><span class="m">${l.m} bước</span>`;
+      b.setAttribute('aria-label',`Màn ${i+1}, ${st} sao`); b.onclick=()=>start(i); grid.appendChild(b);
+    });
+    sec.appendChild(grid); box.appendChild(sec);
+  });
+  $('pstars').textContent=tot; $('pmax').textContent=LEVELS.length*3;
+  $('pfill').style.width=(tot/(LEVELS.length*3)*100)+'%';
+}
+
+/* =================== ÂM THANH (tự tổng hợp bằng Web Audio, không cần tệp) =================== */
+const AM={ctx:null,bat:true,dc:null};
+try{AM.bat=localStorage.getItem('rescue-am')!=='0'}catch(e){}
+function amCtx(){
+  if(!AM.bat)return null;
+  if(!AM.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AM.ctx=new C()}
+  if(AM.ctx.state==='suspended')AM.ctx.resume();
+  return AM.ctx;
+}
+function tieng(f,dai,{kieu='sine',to=.15,f2=null,tre=0}={}){
+  const c=amCtx();if(!c)return;const t=c.currentTime+tre;
+  const o=c.createOscillator(),g=c.createGain();o.type=kieu;o.frequency.setValueAtTime(f,t);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dai);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(to,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dai);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+dai+.05);
+}
+function on(dai,{to=.2,tan=1200,loc='bandpass',tre=0,q=1}={}){
+  const c=amCtx();if(!c)return;const t=c.currentTime+tre;
+  const n=Math.floor(c.sampleRate*dai),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=b;f.type=loc;f.frequency.value=tan;f.Q.value=q;g.gain.setValueAtTime(to,t);g.gain.exponentialRampToValueAtTime(.0001,t+dai);
+  s.connect(f).connect(g).connect(c.destination);s.start(t);
+}
+/* Tiếng động cơ khi đang kéo xe: to/nhỏ, trầm/bổng theo tốc độ kéo */
+function dongCoBat(lon){
+  const c=amCtx();if(!c||AM.dc)return;
+  const o1=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+  const goc=lon?42:58;o1.type='sawtooth';o2.type='square';o1.frequency.value=goc;o2.frequency.value=goc*1.5;
+  f.type='lowpass';f.frequency.value=420;g.gain.value=.0001;
+  o1.connect(f);o2.connect(f);f.connect(g).connect(c.destination);o1.start();o2.start();
+  g.gain.exponentialRampToValueAtTime(.05,c.currentTime+.08);
+  AM.dc={o1,o2,f,g,goc};
+}
+function dongCoTocDo(v){ // v: 0..1
+  const c=AM.ctx,d=AM.dc;if(!c||!d)return;const t=c.currentTime;
+  d.o1.frequency.setTargetAtTime(d.goc*(1+v*1.6),t,.05);d.o2.frequency.setTargetAtTime(d.goc*1.5*(1+v*1.6),t,.05);
+  d.f.frequency.setTargetAtTime(420+v*900,t,.05);d.g.gain.setTargetAtTime(.04+v*.05,t,.05);
+}
+function dongCoTat(){
+  const c=AM.ctx,d=AM.dc;if(!c||!d)return;AM.dc=null;const t=c.currentTime;
+  d.g.gain.setTargetAtTime(.0001,t,.06);d.o1.stop(t+.35);d.o2.stop(t+.35);
+}
+const AMT={
+  cach(){on(.07,{to:.25,tan:900,q:2});tieng(140,.09,{kieu:'triangle',to:.08,f2:90});if(AM.bat&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}},          // xe vào ô
+  hoan(){on(.18,{to:.12,tan:2500,loc:'highpass'})},                                             // hoàn tác
+  goiY(){tieng(988,.18,{to:.12});tieng(1319,.28,{to:.1,tre:.1})},                                // gợi ý
+  barie(){on(.05,{to:.3,tan:1800,q:3});tieng(520,.25,{kieu:'square',to:.05,f2:780,tre:.03})},     // thanh chắn mở
+  coi(dai){const c=amCtx();if(!c)return;for(let k=0;k*.36<dai;k++){tieng(k%2?740:960,.34,{kieu:'triangle',to:.07,tre:k*.36})}},
+  phongXe(){const c=amCtx();if(!c)return;const t=c.currentTime;               // xe tăng ga rời bãi
+    const o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+    o.type='sawtooth';o2.type='square';o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(190,t+1.1);
+    o2.frequency.setValueAtTime(82,t);o2.frequency.exponentialRampToValueAtTime(280,t+1.1);
+    f.type='lowpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1600,t+1);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.15);g.gain.setValueAtTime(.09,t+.8);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+    o.connect(f);o2.connect(f);f.connect(g).connect(c.destination);o.start(t);o2.start(t);o.stop(t+1.6);o2.stop(t+1.6);
+    on(.35,{to:.15,tan:3000,loc:'highpass'})},                                                   // tiếng bánh rít
+  thang(sao){[523,659,784,1047].forEach((f,k)=>tieng(f,.32,{kieu:'triangle',to:.11,tre:k*.11}));
+    for(let k=0;k<sao;k++)tieng(1568,.25,{to:.08,tre:.55+k*.18})}
+};
+function veNutAm(){
+  const b=$('amBtn');if(!b)return;
+  b.innerHTML=AM.bat
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  b.classList.toggle('tat',!AM.bat);b.setAttribute('aria-label',AM.bat?'Tắt âm thanh':'Bật âm thanh');
+}
+
+let cur=0, specs=[], pos=[], hist=[], moves=0, busy=false, els=[];
+function start(i){
+  cur=i; const L=LEVELS[i];
+  specs=L.v.map(v=>({f:v[0],L:v[1],o:v[2]})); pos=L.v.map(v=>v[3]);
+  hist=[]; moves=0; busy=false;
+  $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
+  $('game').style.setProperty('--gc',GC[L.g]);
+  $('lvNo').textContent='MÀN '+(i+1); $('lvTag').innerHTML=ICON[L.g]+L.g; $('best').textContent=L.m;
+  $('lot').classList.remove('open');
+  build(); update(); window.scrollTo(0,0);
+}
+function build(){
+  const b=$('board'); b.innerHTML=GROUND; els=[];
+  specs.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='veh'+(i===0?' target':'');
+    const c=i===0?'#16181b':COLORS[(i*3+cur)%COLORS.length];
+    const kind=s.L===3?((i+cur)%2?'bus':'truck'):'';
+    d.innerHTML=vehSVG(c,s.L,s.o,kind,i===0);
+    d.style.width=((s.o==='h'?s.L:1)*100/N)+'%'; d.style.height=((s.o==='v'?s.L:1)*100/N)+'%';
+    d.addEventListener('pointerdown',e=>down(e,i));
+    b.appendChild(d); els.push(d); place(i);
+  });
+}
+function place(i,px){
+  const s=specs[i], d=els[i], p=pos[i];
+  const r=s.o==='v'?p:s.f, c=s.o==='v'?s.f:p;
+  d.style.left=`calc(${c*100/N}% + ${s.o==='h'&&px?px:0}px)`;
+  d.style.top=`calc(${r*100/N}% + ${s.o==='v'&&px?px:0}px)`;
+}
+function grid(st){
+  const g=Array.from({length:N},()=>Array(N).fill(-1));
+  specs.forEach((s,i)=>{for(let k=0;k<s.L;k++){const r=s.o==='v'?st[i]+k:s.f,c=s.o==='v'?s.f:st[i]+k;g[r][c]=i}});
+  return g;
+}
+function range(i,st){
+  const g=grid(st), s=specs[i]; let lo=st[i], hi=st[i];
+  const free=p=>{const r=s.o==='v'?p:s.f,c=s.o==='v'?s.f:p;return g[r][c]===-1};
+  while(lo-1>=0&&free(lo-1))lo--;
+  while(hi+s.L<N&&free(hi+s.L))hi++;
+  return [lo,hi];
+}
+let drag=null;
+/* Kéo xe. Sửa lỗi "xe kẹt": trước đây chạm ngón thứ hai (hoặc trình duyệt bỏ lỡ sự kiện nhả tay)
+   thì biến drag bị ghi đè, xe đầu đứng giữa chừng ở trạng thái đang kéo, xe sau tính khoảng đi
+   theo vị trí cũ -> trống mà không đi được. Giờ mỗi lần kéo gắn với đúng một ngón (pointerId);
+   ngón mới chạm vào thì chốt xong lượt kéo cũ trước. */
+function down(e,i){
+  if(busy)return; e.preventDefault();
+  if(drag){ if(drag.pid===e.pointerId&&drag.i===i)return; up(); }
+  const cell=$('board').getBoundingClientRect().width/N;
+  const [lo,hi]=range(i,pos);
+  drag={i,pid:e.pointerId,start:specs[i].o==='v'?e.clientY:e.clientX,cell,lo,hi,el:els[i],d:0};
+  els[i].classList.remove('snap'); els[i].classList.add('dragging');
+  try{els[i].setPointerCapture(e.pointerId)}catch(_){}
+  els[i].onpointermove=mv; els[i].onpointerup=els[i].onpointercancel=els[i].onlostpointercapture=up;
+  drag.tLuc=performance.now(); drag.tD=0; dongCoBat(specs[i].L===3);
+}
+function mv(e){
+  if(!drag||e.pointerId!==drag.pid)return; const s=specs[drag.i];
+  let dpx=(s.o==='v'?e.clientY:e.clientX)-drag.start;
+  dpx=Math.max((drag.lo-pos[drag.i])*drag.cell,Math.min((drag.hi-pos[drag.i])*drag.cell,dpx));
+  const bay=performance.now(), v=Math.min(1,Math.abs(dpx-drag.tD)/Math.max(8,bay-drag.tLuc)/1.2);
+  drag.tLuc=bay; drag.tD=dpx; dongCoTocDo(v);
+  drag.d=dpx; place(drag.i,dpx);
+}
+function up(e){
+  if(!drag||(e&&e.pointerId!==undefined&&e.pointerId!==drag.pid))return; const {i,cell,el,d}=drag;
+  el.onpointermove=el.onpointerup=el.onpointercancel=el.onlostpointercapture=null; el.classList.remove('dragging'); dongCoTat();
+  const np=pos[i]+Math.round(d/cell); drag=null;
+  el.classList.add('snap'); commit(i,np);
+}
+function commit(i,np){
+  /* Chốt lại theo khoảng đi được tính từ vị trí hiện tại: không bao giờ để 2 xe chồng lên nhau */
+  const [lo,hi]=range(i,pos); np=Math.max(lo,Math.min(hi,np));
+  if(np!==pos[i]){hist.push(pos.slice()); pos[i]=np; moves++; AMT.cach()}
+  place(i); update(); checkWin();
+}
+function update(){$('mv').textContent=moves; $('undo').disabled=!hist.length||busy; $('hint').disabled=$('solve').disabled=$('reset').disabled=busy}
+function checkWin(){
+  if(pos[0]+specs[0].L!==N||busy&&!autoRun)return;
+  busy=true; update(); const t=els[0]; t.classList.add('flash');
+  $('lot').classList.add('open'); AMT.barie(); AMT.coi(2.6);
+  /* Xe cảnh sát tăng ga, chạy qua cổng ra khỏi bãi rồi khuất hẳn (trước đây chỉ nhích ra 1 ô và đứng lại đè lên nút) */
+  setTimeout(()=>{
+    t.classList.remove('snap'); t.classList.add('roi'); AMT.phongXe();
+    const b=$('board'), h=b.getBoundingClientRect().height, quang=h*(specs[0].L/N+1.15)+innerHeight*.15;
+    const k=document.createElement('i'); k.className='khoi';
+    k.style.left=`calc(${specs[0].f*100/N}% + ${100/N/2}% - 7%)`; k.style.top=`calc(${(N-specs[0].L)*100/N}% - 4%)`; b.appendChild(k);
+    setTimeout(()=>k.remove(),1000);
+    if(t.animate) t.animate([
+      {transform:'translateY(0)',opacity:1},
+      {transform:`translateY(${h*.08}px)`,opacity:1,offset:.18},
+      {transform:`translateY(${quang*.6}px)`,opacity:1,offset:.7},
+      {transform:`translateY(${quang}px) scale(.9)`,opacity:0}
+    ],{duration:1400,easing:'cubic-bezier(.45,0,.8,.4)',fill:'forwards'});
+    else { t.classList.add('drive'); t.style.top=`${(N+1)*100/N}%`; t.style.opacity='0'; }
+  },500);
+  const L=LEVELS[cur];
+  if(prog[cur]==null||moves<prog[cur]){prog[cur]=moves;saveProg()}
+  setTimeout(()=>{
+    const st=stars(moves,L.m);
+    $('stars').innerHTML=[0,1,2].map(k=>STAR(k<st)).join('');
+    $('winP').textContent=moves<=L.m?`Hoàn hảo! ${moves} bước, đúng bằng lời giải ngắn nhất.`:`Bạn dùng ${moves} bước. Lời giải ngắn nhất là ${L.m} bước, thử lại để lấy đủ 3 sao.`;
+    $('next').classList.toggle('hidden',cur>=LEVELS.length-1);
+    $('win').classList.add('show'); $('next').focus(); AMT.thang(st);
+  },2050);
+}
+function solve(){
+  const key=s=>s.join(','); const s0=pos.slice();
+  const prev=new Map([[key(s0),null]]); const q=[s0]; let h=0;
+  while(h<q.length){
+    const st=q[h++];
+    if(st[0]+specs[0].L===N){
+      const path=[]; let k=key(st);
+      while(prev.get(k)){const [pk,m]=prev.get(k);path.push(m);k=pk}
+      return path.reverse();
+    }
+    for(let i=0;i<specs.length;i++){
+      const [lo,hi]=range(i,st);
+      for(let p=lo;p<=hi;p++){ if(p===st[i])continue;
+        const ns=st.slice(); ns[i]=p; const k=key(ns);
+        if(!prev.has(k)){prev.set(k,[key(st),[i,p]]);q.push(ns)}
+      }
+    }
+  }
+  return null;
+}
+let autoRun=false;
+const GY = window.GoiYQC ? window.GoiYQC.khoiTao({ ma: 'xe-canh-sat', nut: '#hint' }) : null;
+function hint(){
+  if(busy)return; const p=solve(); if(!p||!p.length)return;
+  if(GY&&!GY.kiemTra())return; if(GY)GY.tru();
+  const [i,np]=p[0]; const el=els[i];
+  el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint');
+  el.classList.add('snap'); AMT.goiY(); commit(i,np);
+}
+function autoSolve(){
+  if(busy)return; const p=solve(); if(!p||!p.length)return;
+  busy=true; autoRun=true; update(); let k=0;
+  const step=()=>{
+    const [i,np]=p[k++]; els[i].classList.add('snap');
+    hist.push(pos.slice()); pos[i]=np; moves++; place(i); $('mv').textContent=moves; AMT.cach();
+    if(k<p.length) setTimeout(step,420); else setTimeout(()=>{checkWin();autoRun=false},220);
+  }; step();
+}
+$('undo').onclick=()=>{if(busy||!hist.length)return;AMT.hoan();pos=hist.pop();moves--;els.forEach((e,i)=>{e.classList.add('snap');place(i)});update()};
+$('reset').onclick=()=>{if(!busy)start(cur)};
+$('hint').onclick=hint; $('solve').onclick=autoSolve;
+$('back').onclick=()=>{$('game').classList.add('hidden');$('menu').classList.remove('hidden');renderMenu();window.scrollTo(0,0)};
+$('again').onclick=()=>{$('win').classList.remove('show');start(cur)};
+$('next').onclick=()=>{$('win').classList.remove('show');start(cur+1)};
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+$('help').onclick=()=>{$('helpDlg').classList.add('show');$('helpOk').focus()};
+$('helpOk').onclick=()=>$('helpDlg').classList.remove('show');
+$('share').onclick=async()=>{
+  const text=`Mình đã thử màn ${cur+1} (${LEVELS[cur].g}) của Giải cứu xe cảnh sát. Lời giải ngắn nhất là ${LEVELS[cur].m} bước, bạn làm được không?`;
+  try{ if(navigator.share){await navigator.share({title:'Giải cứu xe cảnh sát',text,url:location.href});return} }catch(e){return}
+  try{await navigator.clipboard.writeText(text+' '+location.href);toast('Đã sao chép liên kết')}catch(e){toast('Không sao chép được liên kết')}
+};
+$('amBtn').onclick=()=>{AM.bat=!AM.bat;try{localStorage.setItem('rescue-am',AM.bat?'1':'0')}catch(e){}
+  if(!AM.bat){dongCoTat();if(AM.ctx)AM.ctx.suspend()}else{amCtx();AMT.goiY()} veNutAm(); toast(AM.bat?'Đã bật âm thanh':'Đã tắt âm thanh')};
+veNutAm();
+sceneDecor(); renderMenu();
+</script></body></html>

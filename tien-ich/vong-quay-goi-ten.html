@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vòng quay gọi tên học sinh ngẫu nhiên | Góc Học Tập</title>
+<meta name="description" content="Vòng quay gọi tên học sinh ngẫu nhiên: nhập danh sách lớp từ file Excel hoặc dán trực tiếp, quay có âm thanh, ẩn tên đã gọi, đánh dấu vắng, lưu nhiều lớp.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gochoctap.vn/tien-ich/vong-quay-goi-ten">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Vòng quay gọi tên học sinh ngẫu nhiên | Góc Học Tập">
+<meta property="og:description" content="Vòng quay gọi tên học sinh ngẫu nhiên: nhập danh sách lớp từ file Excel hoặc dán trực tiếp, quay có âm thanh, ẩn tên đã gọi, đánh dấu vắng, lưu nhiều lớp.">
+<meta property="og:url" content="https://gochoctap.vn/tien-ich/vong-quay-goi-ten">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="/tien-ich/assets/tien-ich.css?v=5">
+<link rel="stylesheet" href="/menu-dt.css?v=2">
+<link rel="stylesheet" href="/gioi-thieu-mon.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://gochoctap.vn/tien-ich/vong-quay-goi-ten#app", "name": "Vòng quay gọi tên học sinh ngẫu nhiên", "url": "https://gochoctap.vn/tien-ich/vong-quay-goi-ten", "description": "Vòng quay gọi tên học sinh ngẫu nhiên: nhập danh sách lớp từ file Excel hoặc dán trực tiếp, quay có âm thanh, ẩn tên đã gọi, đánh dấu vắng, lưu nhiều lớp.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt (Windows, macOS, Android, iOS)", "inLanguage": "vi-VN", "isAccessibleForFree": true, "keywords": "vòng quay gọi tên học sinh, vòng quay may mắn random", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "isPartOf": {"@type": "WebSite", "name": "Góc Học Tập", "url": "https://gochoctap.vn/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Tiện ích", "item": "https://gochoctap.vn/tien-ich"}, {"@type": "ListItem", "position": 3, "name": "Vòng quay gọi tên ngẫu nhiên", "item": "https://gochoctap.vn/tien-ich/vong-quay-goi-ten"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vòng quay có thật sự ngẫu nhiên không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Tên được chọn bằng hàm ngẫu nhiên của trình duyệt trước khi bánh xe bắt đầu quay, mỗi tên còn lại trên vòng quay có xác suất như nhau; hiệu ứng quay chỉ để hiển thị kết quả đó."}}, {"@type": "Question", "name": "Danh sách lớp có bị mất khi tắt máy không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Danh sách và lịch sử gọi tên được lưu trong bộ nhớ trình duyệt trên máy đang dùng. Nếu dùng máy khác hoặc xóa dữ liệu duyệt web, thầy cô cần nhập lại."}}, {"@type": "Question", "name": "Nhập danh sách từ file Excel như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Bấm Nhập từ Excel và chọn file .xlsx hoặc .csv. Trang tự tìm dòng tiêu đề và cột “Họ và tên”, tự ghép khi file tách riêng cột Họ đệm và Tên; thầy cô xem trước rồi bấm Nhập. File .xls đời cũ cần lưu lại thành .xlsx."}}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+
+<header class="pbt-top ti-khong-in mdt-dau">
+  <div class="pbt-top-in mdt-trong">
+    <a class="mdt-logo" href="/" aria-label="Góc Học Tập – về trang chủ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#12b886"/><rect x="5.5" y="5.5" width="37" height="37" rx="8" fill="#1a3f9e"/><path d="M24 16c-3-2.4-7-3-11-2.4v17c4-.6 8 0 11 2.4 3-2.4 7-3 11-2.4v-17c-4-.6-8 0-11 2.4z" fill="#fff"/><path d="M24 16v17" stroke="#1a3f9e" stroke-width="1.6"/><path d="M16 19.5h5M16 23h5M16 26.5h5M27 19.5h5M27 23h5M27 26.5h5" stroke="#6aa8ff" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Góc học tập<i>.</i></b><small>VỪA CHƠI VỪA HỌC</small></span></a>
+    <nav class="mdt-ds" aria-label="Điều hướng chính">
+      <a href="/"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 13.5V27h17V13.5L16 6z" fill="#ffc83d"/><rect x="13" y="18" width="6" height="9" rx="1.5" fill="#f97316"/><rect x="21" y="5" width="3.4" height="6" rx="1" fill="#f97316"/></svg></i><span>Trang chủ</span></a>
+      <a href="/hoc-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3.5-2.6-8-3.2-12.5-2.4v18c4.5-.8 9-.2 12.5 2.4 3.5-2.6 8-3.2 12.5-2.4v-18C24 5.8 19.5 6.4 16 9z" fill="#2f7cf6"/><path d="M16 9c-3-2-6.6-2.5-10-2v15.6c3.4-.5 7 0 10 2zM16 9c3-2 6.6-2.5 10-2v15.6c-3.4-.5-7 0-10 2z" fill="#fff"/><path d="M16 9v15.6" stroke="#2f7cf6" stroke-width="1.6"/></svg></i><span>Học tập</span></a>
+      <a href="/tieng-viet"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="5" fill="#e11d48"/><rect x="8.5" y="8" width="15" height="16" rx="2.5" fill="#fff"/><text x="16" y="20" text-anchor="middle" fill="#e11d48" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11">TV</text></svg></i><span>Tiếng Việt</span></a>
+      <a href="/de-thi"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="4" fill="#10b981"/><rect x="8.5" y="8" width="15" height="16" rx="2" fill="#fff"/><path d="M11 12.5h10M11 16.5h7" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M11.5 20.5l2 2 4.5-4.5" fill="none" stroke="#1668e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Đề kiểm tra</span></a>
+      <a href="/phieu-bai-tap"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="8" rx="2" fill="#64748b"/><rect x="4" y="10" width="24" height="13" rx="4" fill="#2563eb"/><rect x="8" y="16" width="16" height="12" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M11 20h10M11 23.5h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/></svg></i><span>Phiếu bài tập</span></a>
+      <a class="active" aria-current="page" href="/tien-ich"><i class="pbt-nav-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 11V8.2A2.2 2.2 0 0 1 13.7 6h4.6a2.2 2.2 0 0 1 2.2 2.2V11" fill="none" stroke="#b45309" stroke-width="2.6"/><rect x="3" y="10.5" width="26" height="17" rx="4.5" fill="#f59e0b"/><path d="M3 16.5h26" stroke="#d97706" stroke-width="2.4"/><rect x="12.8" y="13.8" width="6.4" height="6" rx="1.6" fill="#fff" stroke="#b45309" stroke-width="1.6"/></svg></i><span>Tiện ích</span></a>
+    </nav>
+  </div>
+</header>
+<main class="ti-wrap">
+<div class="ti-hero"><div class="ti-hero-chu"><nav class="pbt-crumb ti-khong-in" aria-label="Đường dẫn"><a href="/">Trang chủ</a> <span aria-hidden="true">›</span> <a href="/tien-ich">Tiện ích</a> <span aria-hidden="true">›</span> <a href="/tien-ich/vong-quay-goi-ten">Vòng quay gọi tên ngẫu nhiên</a></nav><span class="ti-hero-nhom"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><path d="M6 8h8M6 11.5h5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="12" r="3.2" fill="#1e40af"/><path d="M16.5 22c.6-3.4 2.7-5 5.5-5s4.9 1.6 5.5 5z" fill="#1e40af"/></svg>Giáo viên</span><h1>Vòng quay gọi tên học sinh ngẫu nhiên</h1><p>Nhập danh sách lớp từ file Excel, dán trực tiếp hoặc tạo số thứ tự 1 đến N rồi bấm Quay. Vòng quay chọn ngẫu nhiên công bằng, có âm thanh và đọc tên, tự ẩn tên đã trúng, đánh dấu học sinh vắng và lưu nhiều lớp trên máy.</p></div><div class="ti-hero-hinh" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Minh họa Vòng quay gọi tên ngẫu nhiên" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ccgvMan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#e1edff"/></linearGradient><linearGradient id="ccgvVo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset="1" stop-color="#1d3fb8"/></linearGradient><linearGradient id="ccgvDe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f7cf7"/><stop offset="1" stop-color="#2346c2"/></linearGradient><linearGradient id="ccgvNhan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#ee6a12"/></linearGradient><linearGradient id="ccgvCoc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><filter id="ccgvBong" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1e3a8a" flood-opacity=".18"/></filter></defs><circle cx="300" cy="140" r="128" fill="#e6f1ff" opacity=".85"/><circle cx="120" cy="190" r="70" fill="#e9f3ff" opacity=".9"/><ellipse cx="270" cy="288" rx="236" ry="12" fill="#c6dcfb" opacity=".75"/><g transform="translate(108 238) rotate(-118)"><path d="M0 0C21.0 -23.520000000000003 63.0 -23.520000000000003 84 0C63.0 23.520000000000003 21.0 23.520000000000003 0 0Z" fill="#34d399"/><path d="M0 0C33.6 -3.36 58.8 -3.36 79.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(112 240) rotate(-92)"><path d="M0 0C24.0 -26.880000000000003 72.0 -26.880000000000003 96 0C72.0 26.880000000000003 24.0 26.880000000000003 0 0Z" fill="#34d399"/><path d="M0 0C38.400000000000006 -3.84 67.19999999999999 -3.84 91.19999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(116 240) rotate(-62)"><path d="M0 0C20.0 -22.400000000000002 60.0 -22.400000000000002 80 0C60.0 22.400000000000002 20.0 22.400000000000002 0 0Z" fill="#34d399"/><path d="M0 0C32.0 -3.2 56.0 -3.2 76.0 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(104 242) rotate(-150)"><path d="M0 0C16.0 -17.92 48.0 -17.92 64 0C48.0 17.92 16.0 17.92 0 0Z" fill="#34d399"/><path d="M0 0C25.6 -2.56 44.8 -2.56 60.8 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="34" y="250" width="160" height="28" rx="9" fill="#fbbf24"/><rect x="42" y="256" width="140" height="16" rx="5" fill="#fff7e0"/><rect x="48" y="220" width="150" height="30" rx="9" fill="#3b82f6"/><rect x="56" y="226" width="132" height="17" rx="5" fill="#eaf2ff"/><rect x="160" y="58" width="250" height="178" rx="18" fill="url(#ccgvVo)"/><rect x="172" y="70" width="226" height="154" rx="11" fill="url(#ccgvMan)"/><path d="M142 238h286l-14 22H156z" fill="url(#ccgvDe)"/><rect x="252" y="238" width="66" height="6" rx="3" fill="#1b3596"/><rect x="186" y="84" width="104" height="104" rx="22" fill="#fff" filter="url(#ccgvBong)"/><rect x="186" y="84" width="104" height="104" rx="22" fill="none" stroke="#fff1e2" stroke-width="3"/><text x="238" y="152" text-anchor="middle" font-size="60" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">🎡</text><rect x="304" y="90" width="80" height="16" rx="8" fill="url(#ccgvNhan)"/><rect x="304" y="116" width="72" height="10" rx="5" fill="#c9d9f2"/><rect x="304" y="134" width="56" height="10" rx="5" fill="#dbe6f6"/><rect x="304" y="158" width="36" height="28" rx="8" fill="#fff1e2"/><rect x="346" y="158" width="38" height="28" rx="8" fill="#eef3fb"/><rect x="186" y="200" width="198" height="12" rx="6" fill="#e3ecf9"/><rect x="186" y="200" width="120" height="12" rx="6" fill="url(#ccgvNhan)"/><g transform="translate(466 246) rotate(-70)"><path d="M0 0C18.5 -20.720000000000002 55.5 -20.720000000000002 74 0C55.5 20.720000000000002 18.5 20.720000000000002 0 0Z" fill="#34d399"/><path d="M0 0C29.6 -2.96 51.8 -2.96 70.3 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(470 248) rotate(-40)"><path d="M0 0C20.5 -22.96 61.5 -22.96 82 0C61.5 22.96 20.5 22.96 0 0Z" fill="#34d399"/><path d="M0 0C32.800000000000004 -3.2800000000000002 57.4 -3.2800000000000002 77.89999999999999 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><g transform="translate(462 250) rotate(-105)"><path d="M0 0C14.5 -16.240000000000002 43.5 -16.240000000000002 58 0C43.5 16.240000000000002 14.5 16.240000000000002 0 0Z" fill="#34d399"/><path d="M0 0C23.200000000000003 -2.32 40.599999999999994 -2.32 55.099999999999994 0" stroke="#059669" stroke-width="2" fill="none" stroke-linecap="round"/></g><rect x="420" y="180" width="9" height="72" rx="3" fill="#ef4444" transform="rotate(-12 424 216)"/><path d="M412 176l9-17 8 19z" fill="#fde68a" transform="rotate(-12 424 216)"/><rect x="438" y="172" width="9" height="78" rx="3" fill="#f59e0b"/><path d="M438 172l4.5-17 4.5 17z" fill="#fde68a"/><rect x="454" y="180" width="9" height="72" rx="3" fill="#22c55e" transform="rotate(12 458 216)"/><path d="M454 180l4.5-17 4.5 17z" fill="#fde68a" transform="rotate(12 458 216)"/><path d="M410 216h68l-6 64h-56z" fill="url(#ccgvCoc)"/><rect x="408" y="210" width="72" height="12" rx="6" fill="#60a5fa"/><g stroke="#f5b400" stroke-width="5" stroke-linecap="round"><path d="M142 74l8 12M128 98l14 3M152 56l2 13"/></g><path d="M430 58C433.36 66.64 433.36 66.64 442 70C433.36 73.36 433.36 73.36 430 82C426.64 73.36 426.64 73.36 418 70C426.64 66.64 426.64 66.64 430 58Z" fill="#fbbf24"/><path d="M470 123C471.96 128.04 471.96 128.04 477 130C471.96 131.96 471.96 131.96 470 137C468.04 131.96 468.04 131.96 463 130C468.04 128.04 468.04 128.04 470 123Z" fill="#93c5fd"/><path d="M120 134C121.68 138.32 121.68 138.32 126 140C121.68 141.68 121.68 141.68 120 146C118.32 141.68 118.32 141.68 114 140C118.32 138.32 118.32 138.32 120 134Z" fill="#93c5fd"/><path d="M496 34C497.68 38.32 497.68 38.32 502 40C497.68 41.68 497.68 41.68 496 46C494.32 41.68 494.32 41.68 490 40C494.32 38.32 494.32 38.32 496 34Z" fill="#fbbf24"/></svg></div></div>
+<style>
+.vq-khung{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+@media(max-width:980px){.vq-khung{grid-template-columns:1fr}}
+.vq-san{position:relative;border-radius:26px;padding:22px 18px 18px;background:radial-gradient(110% 80% at 50% 0%,#fff 0%,#edf5ff 46%,#d9e9ff 100%);border:1.5px solid #dbe7f6;overflow:hidden}
+.vq-san:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#c7dcfb 1.4px,transparent 1.6px);background-size:22px 22px;opacity:.45;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.vq-lop-ten{position:relative;text-align:center;margin:0 0 18px;font:800 clamp(18px,2.4vw,24px)/1.2 'Baloo 2',sans-serif;color:#10326b}
+.vq-lop-ten span{display:inline-block;padding:4px 16px;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(22,70,160,.1)}
+.vq-banh{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto}
+.vq-banh canvas{width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 18px 28px rgba(16,50,107,.3))}
+.vq-kim{position:absolute;left:50%;top:-3.2%;width:11%;margin-left:-5.5%;z-index:2;transform-origin:50% 33%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.32))}
+.vq-kim.nay{animation:vqKim .13s ease-out}
+@keyframes vqKim{40%{transform:rotate(-18deg)}100%{transform:rotate(0)}}
+.vq-giua{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 35% 30%,#ffc078,#f2711c 58%,#d9480f);color:#fff;font:800 clamp(16px,2.6vw,27px) 'Baloo 2',sans-serif;letter-spacing:.04em;text-shadow:0 2px 3px rgba(0,0,0,.25);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:vqTho 2.2s ease-in-out infinite}
+.vq-giua:hover{filter:brightness(1.06)}.vq-giua:active{transform:translate(-50%,-50%) scale(.95)}
+.vq-giua:disabled{cursor:default;animation:none;filter:saturate(.6) brightness(.95)}
+@keyframes vqTho{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 0 0 rgba(255,146,43,.55)}50%{box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 0 16px rgba(255,146,43,0)}}
+.vq-trang{position:relative;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin:14px auto 0;font:700 14.5px 'Be Vietnam Pro',sans-serif;color:#1e3a6e;white-space:nowrap}
+.vq-thanh{flex:1;height:10px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #d3e2f6;overflow:hidden}
+.vq-thanh i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#2fcf93,#1b62e8);transition:width .45s}
+.vq-gan{position:relative;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;min-height:30px}
+.vq-gan span{padding:4px 12px;border-radius:999px;background:#fff;border:1.5px solid #dbe7f6;font:700 14px 'Be Vietnam Pro',sans-serif;color:#10326b}
+.vq-gan span:first-child{background:#fff4e6;border-color:#fdba74;color:#c2410c}
+.vq-gan em{font-style:normal;color:#7b8db0;font-size:13.5px;align-self:center}
+.vq-meo{position:relative;text-align:center;margin:10px 0 0;font-size:13.5px;color:#5a6b8a}
+.vq-meo kbd{padding:1px 7px;border-radius:6px;background:#fff;border:1px solid #cfdcee;font:700 12.5px 'Be Vietnam Pro',sans-serif;color:#10326b}
+.vq-ben{background:#fff;border:1.5px solid #dbe7f6;border-radius:22px;overflow:hidden}
+.vq-tab{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;background:#eef5ff}
+.vq-tab button{min-height:42px;border:0;border-radius:15px;background:transparent;font:700 14.5px 'Be Vietnam Pro',sans-serif;color:#41557a;cursor:pointer;white-space:nowrap}
+.vq-tab button[aria-selected=true]{background:#fff;color:#1b62e8;box-shadow:0 2px 8px rgba(22,70,160,.13)}
+.vq-tab i{font-style:normal}
+@media(max-width:480px){.vq-tab i{display:none}.vq-tab button{font-size:14px}.vq-meo{display:none}}
+.vq-tab b{display:inline-block;min-width:22px;margin-left:4px;padding:0 6px;border-radius:99px;background:#dce9ff;font-size:12.5px;color:#1b4fb8}
+.vq-noi{padding:12px 14px 14px}
+.vq-noi[hidden]{display:none}
+.vq-lop{display:flex;gap:6px;align-items:center}
+.vq-lop select{flex:1;min-width:0;font-weight:700}
+.vq-ic{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid #cfdcee;background:#fff;font-size:17px;cursor:pointer;color:#10326b}
+.vq-ic:hover{background:#f3f8ff;border-color:#9cc2f7}.vq-ic.do:hover{background:#fff1f2;border-color:#fecdd3}
+.vq-ds-dau{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vq-ds-dau small{color:#7b8db0;font-weight:700;white-space:nowrap}
+#vqDs{width:100%;min-height:160px;font-size:15px;line-height:1.5;resize:vertical}
+.vq-cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13.5px;font-weight:600;color:#334155}
+.vq-cc input{width:70px;min-height:36px}
+.vq-chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;color:#1e3a6e;cursor:pointer}
+.vq-chk input{width:20px;height:20px;accent-color:#1b62e8}
+.vq-lich{list-style:none;margin:10px 0 0;padding:0;max-height:440px;overflow:auto;display:grid;gap:6px}
+.vq-lich li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#f7fbff;border:1px solid #e3edf9;font-size:15px}
+.vq-lich li.trong{justify-content:center;color:#7b8db0;background:none;border-style:dashed}
+.vq-lich .so{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1b62e8;color:#fff;font:800 13px 'Baloo 2',sans-serif}
+.vq-lich .gio{margin-left:auto;color:#7b8db0;font-size:13px;font-variant-numeric:tabular-nums}
+.vq-lich button{margin-left:auto}
+.vq-kq{position:fixed;inset:0;z-index:150;display:grid;place-items:center;background:rgba(15,23,42,.55);backdrop-filter:blur(3px)}
+.vq-kq[hidden]{display:none}
+.vq-kq-o{position:relative;min-width:min(540px,92vw);max-width:92vw;padding:30px 24px 24px;border-radius:30px;background:linear-gradient(180deg,#fff7ed,#fff 45%);text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.3);animation:vqHien .4s cubic-bezier(.2,1.4,.4,1)}
+.vq-kq-chu{width:84px;height:84px;margin:-72px auto 8px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffa94d,#f2711c);border:5px solid #fff;box-shadow:0 10px 22px rgba(242,113,28,.35);font:800 40px 'Baloo 2',sans-serif;color:#fff}
+.vq-kq-o small{font-weight:800;color:#f2711c;letter-spacing:.08em}
+.vq-kq-o b{display:block;margin:6px 0 4px;font:800 clamp(34px,7vw,66px)/1.1 'Baloo 2',sans-serif;color:#10326b;word-break:break-word}
+.vq-kq-o p{margin:0 0 18px;color:#5a6b8a;font-weight:600}
+@keyframes vqHien{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.ti-tool:fullscreen .vq-khung,.ti-tool.gia-toan-mh .vq-khung{grid-template-columns:minmax(0,1fr) 360px}
+
+/* 10/12: vòng quay và khung nhập danh sách nằm gọn trong một màn hình */
+.vq-o-banh{position:relative;width:100%}
+.vq-banh{width:min(560px,100%);container-type:inline-size}
+.vq-giua{font-size:clamp(14px,5cqw,28px)}
+.vq-nhap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;align-items:center;margin:10px 0;padding:7px;border:2px dashed #c7dcfb;border-radius:16px;background:#f7fbff;transition:background .15s,border-color .15s}
+.vq-nhap.keo{background:#e3f0ff;border-color:#1b62e8}
+.vq-nhap .ti-btn.nho{min-height:36px;padding:0 6px;font-size:13px;white-space:nowrap}
+.vq-chks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.vq-toc{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:14px;color:#1e3a6e}
+.vq-toc select{min-height:36px;width:auto;padding:0 34px 0 12px;font-size:14.5px}
+@media(min-width:981px){
+  .vq-khung{height:clamp(540px,calc(100vh - 168px),860px);align-items:stretch}
+  .vq-san{display:flex;flex-direction:column;align-items:center;min-height:0;padding:16px 18px 14px}
+  .vq-o-banh{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+  .vq-banh{width:min(100cqw,calc(100cqh - 4px));max-width:none}
+  .vq-ben{display:flex;flex-direction:column;min-height:0}
+  .vq-noi:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
+  .vq-noi #vqDs{flex:1;min-height:110px;resize:none}
+  .vq-noi .vq-lich{flex:1;max-height:none}
+  .vq-gan{min-height:28px;margin-top:8px}
+  .vq-meo{margin-top:6px}
+}
+.ti-tool:fullscreen .vq-khung,.ti-tool.gia-toan-mh .vq-khung{height:calc(100vh - 110px)}
+@media(min-width:981px) and (max-height:800px){.vq-meo{display:none}.vq-lop-ten{margin-bottom:12px}.vq-san{padding-top:12px}}
+@media(min-width:981px) and (max-width:1300px){.vq-khung{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:480px){.vq-ic{width:40px;height:40px}}
+
+/* 10/12: chế độ Trình chiếu – ẩn khung thiết lập, thay bằng bảng lượt gọi */
+.vq-che{display:inline-flex;padding:4px;border-radius:999px;background:#eef5ff;gap:2px}
+.vq-che button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:700 14px 'Be Vietnam Pro',sans-serif;color:#41557a;cursor:pointer;white-space:nowrap}
+.vq-che button[aria-pressed=true]{background:#fff;color:#1b62e8;box-shadow:0 2px 8px rgba(22,70,160,.14)}
+.vq-bang{display:none;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:linear-gradient(180deg,#fff,#f7fbff);border:1.5px solid #dbe7f6;min-height:0}
+.vq-khung.tc .vq-ben{display:none}
+.vq-khung.tc .vq-bang{display:flex}
+.vq-khung.tc .vq-gan{display:none}
+.vq-bang-moi{padding:18px 14px 16px;border-radius:20px;text-align:center;background:linear-gradient(160deg,#fff7ed,#ffedd5);border:1.5px solid #fed7aa}
+.vq-bang-moi small{font-weight:800;letter-spacing:.1em;color:#ea580c;font-size:12.5px}
+.vq-bang-moi b{display:block;margin:6px 0 2px;font:800 clamp(26px,2.6vw,40px)/1.15 'Baloo 2',sans-serif;color:#10326b;word-break:break-word}
+.vq-bang-moi span{font-size:13.5px;font-weight:600;color:#7c5a3a}
+.vq-bang-dem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vq-bang-dem div{padding:8px 4px;border-radius:14px;background:#fff;border:1.5px solid #e2ebf7;text-align:center}
+.vq-bang-dem b{display:block;font:800 24px/1.1 'Baloo 2',sans-serif;color:#1b62e8}
+.vq-bang-dem div:nth-child(2) b{color:#0c9a6c}.vq-bang-dem div:nth-child(3) b{color:#94a3b8}
+.vq-bang-dem span{font-size:12.5px;font-weight:700;color:#64748b}
+.vq-bang-td{margin:2px 0 -4px;font:800 14px 'Be Vietnam Pro',sans-serif;color:#10326b}
+.vq-bang-ds{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start;overflow:auto;flex:1;min-height:60px;max-height:320px}
+.vq-bang-ds li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:#fff;border:1px solid #e3edf9;font:700 15px 'Be Vietnam Pro',sans-serif;color:#1e293b}
+.vq-bang-ds li:first-child{border-color:#fdba74;background:#fffaf3}
+.vq-bang-ds li .so{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1b62e8;color:#fff;font:800 12.5px 'Baloo 2',sans-serif}
+.vq-bang-ds li .gio{margin-left:auto;font-weight:600;font-size:12.5px;color:#94a3b8}
+.vq-bang-ds li.trong{justify-content:center;color:#94a3b8;border-style:dashed;background:none}
+.vq-bang-nut{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vq-bang-nut .ti-btn{min-height:46px}
+@media(min-width:981px){.vq-khung.tc{grid-template-columns:minmax(0,1fr) 330px}.vq-bang-ds{max-height:none}}
+@media(max-width:640px){.vq-che button{padding:0 10px;font-size:13px}}
+
+/* 10/12: nút ? hướng dẫn */
+.vq-hoi{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #1b62e8;background:#fff;color:#1b62e8;font:800 20px/1 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(27,98,232,.18)}
+.vq-hoi:hover{background:#1b62e8;color:#fff}
+.vq-hd{display:grid;gap:10px}
+.vq-hd section{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:#f7fbff;border:1px solid #e3edf9}
+.vq-hd .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;font-size:21px;box-shadow:0 2px 6px rgba(22,70,160,.1)}
+.vq-hd h4{margin:0 0 3px;font:800 15.5px 'Be Vietnam Pro',sans-serif;color:#10326b}
+.vq-hd p{margin:0;font-size:14px;line-height:1.55;color:#334155}
+.vq-hd kbd{padding:1px 7px;border-radius:6px;background:#fff;border:1px solid #cfdcee;font:700 12.5px 'Be Vietnam Pro',sans-serif;color:#10326b}
+</style>
+<section class="ti-tool" id="vqTool" aria-labelledby="tdVq">
+  <div class="ti-tool-dau"><div class="ti-tool-trai"><span class="ti-tool-ic" aria-hidden="true">🎡</span><h2 id="tdVq">Vòng quay gọi tên</h2></div><div class="ti-hang"><div class="vq-che" role="group" aria-label="Chế độ hiển thị"><button type="button" data-che="tc" aria-pressed="false">🎬 Trình chiếu</button><button type="button" data-che="tl" aria-pressed="true">⚙️ Thiết lập</button></div><button type="button" class="vq-hoi" id="vqHoi" title="Hướng dẫn sử dụng" aria-label="Hướng dẫn sử dụng">?</button><button type="button" class="ti-btn nho" id="vqAm" aria-pressed="true">🔊 Âm thanh</button><button type="button" class="ti-btn ti-nut-tmh" data-ti-tmh aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Toàn màn hình</span></button></div></div>
+  <div class="vq-khung">
+    <div class="vq-san">
+      <p class="vq-lop-ten"><span id="vqLopTen"></span></p>
+      <div class="vq-o-banh"><div class="vq-banh">
+        <canvas id="vqCanvas" width="1000" height="1000" aria-label="Vòng quay tên học sinh"></canvas>
+        <svg class="vq-kim" id="vqKim" viewBox="0 0 56 76" aria-hidden="true"><path d="M28 72 L7.5 30 A23 23 0 1 1 48.5 30 Z" fill="#ef4444" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="25" r="8.5" fill="#fff"/><circle cx="28" cy="25" r="4" fill="#ef4444"/></svg>
+        <button type="button" class="vq-giua" id="vqQuay">QUAY</button>
+      </div></div>
+      <div class="vq-trang"><span id="vqCon"></span><div class="vq-thanh"><i id="vqThanh"></i></div></div>
+      <div class="vq-gan" id="vqGan" aria-live="polite"></div>
+      <p class="vq-meo">Nhấn <kbd>Space</kbd> để quay, <kbd>Esc</kbd> để đóng thông báo</p>
+    </div>
+    <div class="vq-ben" id="vqBen">
+      <div class="vq-tab" role="tablist" aria-label="Bảng điều khiển">
+        <button type="button" role="tab" data-tab="ds" aria-selected="true"><i>📋</i> Danh sách<b id="vqSoDs">0</b></button>
+        <button type="button" role="tab" data-tab="da" aria-selected="false"><i>✅</i> Đã gọi<b id="vqSoDa">0</b></button>
+        <button type="button" role="tab" data-tab="vang" aria-selected="false"><i>🚫</i> Vắng<b id="vqSoVang">0</b></button>
+      </div>
+      <div class="vq-noi" data-pane="ds">
+        <div class="vq-lop"><select id="vqLop" class="ti-o" aria-label="Chọn lớp"></select><button type="button" class="vq-ic" id="vqLopMoi" title="Thêm lớp mới" aria-label="Thêm lớp mới">＋</button><button type="button" class="vq-ic" id="vqDoiTen" title="Đổi tên lớp" aria-label="Đổi tên lớp">✏️</button><button type="button" class="vq-ic do" id="vqXoaLop" title="Xóa lớp" aria-label="Xóa lớp">🗑</button></div>
+        <div class="vq-nhap" id="vqNhap" title="Có thể kéo thả file .xlsx, .csv vào khung này">
+          <button type="button" class="ti-btn nho luc" id="vqNhapBtn">📥 Nhập Excel</button>
+          <button type="button" class="ti-btn nho" id="vqMau" title="Tải file danh sách mẫu">⬇ Mẫu</button>
+          <button type="button" class="ti-btn nho" id="vqTron" title="Trộn ngẫu nhiên thứ tự danh sách">🔀 Trộn</button>
+          <button type="button" class="ti-btn nho" id="vqXep" title="Sắp xếp A → Z theo tên">A→Z</button>
+        </div>
+        <div class="vq-ds-dau"><label class="ti-nhan" for="vqDs">Danh sách · mỗi dòng một tên</label><small id="vqDemDs"></small></div>
+        <textarea id="vqDs" class="ti-o" spellcheck="false" placeholder="Gõ, dán từ Excel hoặc kéo thả file .xlsx, .csv vào đây…"></textarea>
+        <div class="vq-cc"><span>Hoặc dùng số thứ tự 1 đến</span><input id="vqN" class="ti-o" type="number" min="2" max="99" value="40" aria-label="Số học sinh"><button type="button" class="ti-btn nho" id="vqTaoSo">Tạo</button></div>
+        <div class="vq-chks"><label class="vq-chk"><input type="checkbox" id="vqAn"> Ẩn tên đã trúng</label><label class="vq-chk"><input type="checkbox" id="vqDoc"> Đọc to tên</label></div>
+        <label class="vq-toc" for="vqToc">Tốc độ quay <select id="vqToc" class="ti-o"><option value="nhanh">Nhanh (2 giây)</option><option value="vua">Vừa (4 giây)</option><option value="cham">Chậm, hồi hộp (6 giây)</option></select></label>
+      </div>
+      <div class="vq-noi" data-pane="da" hidden>
+        <div class="ti-hang" style="justify-content:space-between"><b style="color:#10326b">Thứ tự đã gọi</b><span class="ti-hang"><button type="button" class="ti-btn nho" id="vqTaiLs">⬇ Tải Excel</button><button type="button" class="ti-btn nho" id="vqLamLai">↺ Gọi lại từ đầu</button></span></div>
+        <ol class="vq-lich" id="vqDa"></ol>
+      </div>
+      <div class="vq-noi" data-pane="vang" hidden>
+        <p class="ti-ghi-chu" style="margin:0">Học sinh vắng không xuất hiện trên vòng quay. Khi tên trúng là em vắng, bấm <b>Vắng mặt</b> ở bảng kết quả.</p>
+        <ul class="vq-lich" id="vqVang"></ul>
+        <div class="ti-hang" style="margin-top:10px"><button type="button" class="ti-btn nho" id="vqTraHet">↩ Trả lại tất cả</button></div>
+      </div>
+    </div>
+    <aside class="vq-bang" id="vqBang" aria-label="Bảng lượt gọi">
+      <div class="vq-bang-moi"><small>VỪA GỌI</small><b id="vqBTen">—</b><span id="vqBLuot">Bấm QUAY để bắt đầu</span></div>
+      <div class="vq-bang-dem"><div><b id="vqBDa">0</b><span>đã gọi</span></div><div><b id="vqBCon">0</b><span>còn lại</span></div><div><b id="vqBVang">0</b><span>vắng</span></div></div>
+      <p class="vq-bang-td">Thứ tự đã gọi</p>
+      <ol class="vq-bang-ds" id="vqBDs"></ol>
+      <div class="vq-bang-nut"><button type="button" class="ti-btn cam" id="vqBQuay">🎡 Quay</button><button type="button" class="ti-btn" id="vqBThietLap">⚙️ Thiết lập</button></div>
+    </aside>
+  </div>
+  <div class="vq-kq" id="vqKq" hidden>
+    <div class="vq-kq-o" role="dialog" aria-modal="true" aria-labelledby="vqTen"><div class="vq-kq-chu" id="vqChu" aria-hidden="true"></div><small>🎉 XIN MỜI</small><b id="vqTen"></b><p id="vqLuot"></p>
+      <div class="ti-hang" style="justify-content:center"><button type="button" class="ti-btn cam" id="vqTiep">🎡 Quay tiếp</button><button type="button" class="ti-btn" id="vqVangBtn">🚫 Vắng mặt</button><button type="button" class="ti-btn" id="vqDong">Đóng</button></div></div></div>
+</section>
+<script src="/tien-ich/assets/tien-ich-excel.js?v=1"></script>
+<section class="ti-tool tin" data-ten="Vòng quay gọi tên" data-duong="gochoctap.vn/tien-ich/vong-quay-goi-ten" id="vqpIn" aria-labelledby="vqpInTd">
+  <div class="tin-dau"><span class="ti-tool-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg></span><div><h2 id="vqpInTd">In sổ gọi bài và thẻ tên</h2><p>Sổ đánh dấu số lần mỗi em được gọi, phát biểu; bộ thẻ tên cắt rời để bốc thăm khi không có máy chiếu.</p></div></div>
+  <div class="tin-khung">
+    <div>
+      <p class="tin-buoc"><i>1</i>Chọn mẫu</p>
+      <div class="tin-mau" role="radiogroup" aria-label="Mẫu in"><button type="button" role="radio" aria-checked="false" data-mau="so"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Sổ theo dõi gọi bài</b><small>A4 dọc, 12 lượt mỗi em</small></button><button type="button" role="radio" aria-checked="false" data-mau="the"><span class="tin-anh"><canvas width="420" height="594" aria-hidden="true"></canvas></span><b>Thẻ tên bốc thăm</b><small>Cắt rời, 24 thẻ/tờ</small></button></div>
+      <p class="tin-buoc"><i>2</i>Tùy chỉnh</p>
+      <div class="tin-tc"><div class="tin-dong" data-cho="so"><span>Dòng phụ đề</span><div><input type="text" id="vqpPhu" maxlength="50" placeholder="Ví dụ: Lớp 4A · Tháng 12 · Môn Toán" autocomplete="off"></div></div><div class="tin-dong"><span>Kiểu in</span><div><div class="tin-phan" id="vqpMau" role="group"><button type="button" data-v="mau" aria-pressed="true">In màu</button><button type="button" data-v="den" aria-pressed="false">Đen trắng</button></div></div></div><p class="tin-ghi" id="vqpGhiMau"></p></div>
+    </div>
+    <div class="tin-xem">
+      <div class="tin-xem-dau"><p class="tin-buoc" style="margin:0"><i>3</i>Xem trước và in</p>
+        <span class="tin-trang"><button type="button" id="vqpTruoc" aria-label="Trang trước">‹</button><span id="vqpSo">Trang 1/1</span><button type="button" id="vqpSau" aria-label="Trang sau">›</button></span></div>
+      <div class="tin-giay"><canvas id="vqpXem" width="840" height="1188" role="img" aria-label="Xem trước trang in"></canvas></div>
+      <div class="tin-nut"><button type="button" class="chinh" id="vqpInNgay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="13.5" width="10" height="7" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="11.2" r="1.1" fill="currentColor"/></svg>In ngay</button><button type="button" class="phu" id="vqpPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải PDF</button><button type="button" class="phu" id="vqpPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 17.5v2h15v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tải ảnh PNG</button></div>
+      <p class="tin-ghi" style="margin-top:10px">Khi in: chọn khổ A4, tỉ lệ 100% (kích thước thực), tắt mục “Đầu trang và chân trang” của trình duyệt. Ảnh PNG tải trang đang xem.</p>
+    </div>
+  </div>
+</section>
+<script src="/tien-ich/assets/tien-ich-in.js?v=5"></script>
+<section class="ti-seo" aria-labelledby="tdHuongDan" data-gtm-nhan="Hướng dẫn sử dụng"><h2 id="tdHuongDan">Gọi tên học sinh ngẫu nhiên để tiết học công bằng và sôi nổi</h2><p>Gọi học sinh lên bảng bằng vòng quay giúp tiết học sôi nổi hơn và công bằng hơn: em nào cũng có cơ hội như nhau, không ai cảm thấy bị “điểm mặt”. Khi bật chế độ ẩn tên đã trúng, mỗi em chỉ được gọi một lần cho đến khi cả lớp đã lượt qua.</p><p>Công cụ vẽ vòng quay nhiều màu trên nền canvas, kết quả được chọn hoàn toàn ngẫu nhiên trước khi bánh xe dừng. Thầy cô có thể lưu nhiều lớp khác nhau; danh sách chỉ nằm trong trình duyệt trên máy, không gửi đi đâu.</p><h3>Hướng dẫn sử dụng trong 3 bước</h3><ol><li><b>Chuẩn bị danh sách:</b> bấm <i>Nhập từ Excel</i> và chọn file danh sách lớp, trang tự tìm cột họ tên; hoặc dán tên vào ô bên phải, mỗi dòng một tên, hay bấm <i>Tạo</i> để có số thứ tự từ 1 đến N.</li><li><b>Bấm QUAY</b> ở giữa vòng quay hoặc nhấn phím cách; bánh xe quay khoảng 6 giây kèm tiếng tạch tạch rồi hiện tên được chọn.</li><li><b>Tiếp tục buổi học:</b> bấm <i>Quay tiếp</i>; nếu em được gọi vắng mặt, bấm <i>Vắng mặt</i> để bỏ qua. Thẻ <i>Đã gọi</i> ghi lại thứ tự và tải được ra Excel.</li></ol><h3>Mẹo áp dụng hiệu quả</h3><ul><li>Bật <i>Toàn màn hình</i> khi chiếu lên tivi để cả lớp cùng theo dõi; nhấn phím cách để quay mà không cần chuột.</li><li>Tạo riêng một lớp cho từng nhóm hoạt động, ví dụ danh sách tên nhóm hoặc danh sách câu hỏi, để dùng vòng quay cho nhiều mục đích.</li><li>Với lớp đông trên 40 em, nên dùng số thứ tự để chữ trên vòng quay đủ to, dễ đọc từ cuối lớp.</li></ul><h3>Câu hỏi thường gặp</h3><div class="ti-faq"><details><summary>Vòng quay có thật sự ngẫu nhiên không?</summary><p>Có. Tên được chọn bằng hàm ngẫu nhiên của trình duyệt trước khi bánh xe bắt đầu quay, mỗi tên còn lại trên vòng quay có xác suất như nhau; hiệu ứng quay chỉ để hiển thị kết quả đó.</p></details><details><summary>Danh sách lớp có bị mất khi tắt máy không?</summary><p>Không. Danh sách và lịch sử gọi tên được lưu trong bộ nhớ trình duyệt trên máy đang dùng. Nếu dùng máy khác hoặc xóa dữ liệu duyệt web, thầy cô cần nhập lại.</p></details><details><summary>Nhập danh sách từ file Excel như thế nào?</summary><p>Bấm Nhập từ Excel và chọn file .xlsx hoặc .csv. Trang tự tìm dòng tiêu đề và cột “Họ và tên”, tự ghép khi file tách riêng cột Họ đệm và Tên; thầy cô xem trước rồi bấm Nhập. File .xls đời cũ cần lưu lại thành .xlsx.</p></details></div></section>
+<section class="ti-lien-quan ti-khong-in" aria-labelledby="tdLienQuan"><h2 id="tdLienQuan">Tiện ích &amp; tài liệu liên quan</h2><div class="ti-lq-luoi"><a class="ti-lq" href="/tien-ich/dong-ho-thao-luan-nhom"><span class="bieu" aria-hidden="true">⏱️</span><span><b>Đồng hồ thảo luận nhóm</b><small>Chữ số cực to cho máy chiếu, chọn nhanh 1/3/5/10/15 phút, chuông báo hết giờ, toàn màn hình.</small></span></a><a class="ti-lq" href="/tien-ich/cham-diem-thi-dua"><span class="bieu" aria-hidden="true">🏆</span><span><b>Bảng chấm điểm thi đua</b><small>Tạo tổ, nhóm; cộng trừ điểm nhanh trên lớp, biểu đồ cột so sánh và lịch sử chấm điểm.</small></span></a><a class="ti-lq" href="/tien-ich/xep-so-do-cho-ngoi"><span class="bieu" aria-hidden="true">🪑</span><span><b>Xếp sơ đồ chỗ ngồi</b><small>Chọn số dãy bàn, kéo thả tên vào chỗ, xếp ngẫu nhiên hoặc xen kẽ nam nữ, in A4.</small></span></a><a class="ti-lq" href="/phieu-bai-tap"><span class="bieu" aria-hidden="true">🖨️</span><span><b>Phiếu bài tập in A4</b><small>Tạo và in phiếu tính nhẩm, Tiếng Việt, bảng cửu chương, từ vựng Tiếng Anh lớp 1–5 có đáp án.</small></span></a></div></section>
+</main>
+<footer class="pbt-foot ti-khong-in">
+  <nav class="pbt-foot-nav" aria-label="Liên kết nhanh">
+    <a href="/">Trang chủ</a>
+    <a href="/tien-ich">Tiện ích học tập</a>
+    <a href="/phieu-bai-tap">Phiếu bài tập A4</a>
+    <a href="/de-thi">Đề kiểm tra</a>
+    <a href="/huong-dan">Hướng dẫn ôn tập</a>
+    <a href="/gioi-thieu">Giới thiệu</a>
+    <a href="/lien-he">Liên hệ</a>
+  </nav>
+  <div>© 2026 Góc Học Tập (gochoctap.vn)</div>
+</footer>
+<script src="/tien-ich/assets/tien-ich-common.js?v=5"></script>
+<script defer src="/menu-dt.js?v=19"></script>
+<script defer src="/gioi-thieu-mon.js?v=2"></script>
+<script>
+'use strict';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, cv = $('vqCanvas'), ctx = cv.getContext('2d'), TAU = 2 * Math.PI;
+  /* [màu sáng, màu đậm, màu chữ] – ô vàng dùng chữ nâu cho đủ tương phản */
+  var MAU = [['#ff6b6b', '#e03131', '#fff'], ['#ffa94d', '#f76707', '#fff'], ['#ffe066', '#f2b705', '#5b3a00'], ['#69db7c', '#2f9e44', '#fff'], ['#38d9a9', '#0ca678', '#fff'],
+             ['#4dabf7', '#1c7ed6', '#fff'], ['#748ffc', '#4263eb', '#fff'], ['#b197fc', '#7048e8', '#fff'], ['#f783ac', '#d6336c', '#fff'], ['#66d9e8', '#1098ad', '#fff']];
+  var kho = TI.doc('vong-quay', null);
+  if (!kho || !kho.lop || !kho.lop.length) kho = { chon: 0, lop: [{ ten: 'Lớp của tôi', ds: Array.from({ length: 30 }, function (_, i) { return 'Học sinh ' + (i + 1); }).join('\n'), da: [] }] };
+  if (kho.an === undefined) kho.an = true;
+  if (kho.doc === undefined) kho.doc = false;
+  kho.lop.forEach(function (l) { l.da = l.da || []; l.vang = l.vang || []; l.gio = l.gio || []; l.ds = l.ds || ''; });
+  if (!(kho.chon >= 0 && kho.chon < kho.lop.length)) kho.chon = 0;
+  var goc = 0, dangQuay = false, pha = 0;
+  function lop() { return kho.lop[kho.chon]; }
+  function luu() { TI.luu('vong-quay', kho); if (window.vqpVe) vqpVe(); }
+  function gon(s) { s = String(s == null ? '' : s); return (s.normalize ? s.normalize('NFC') : s).replace(/\s+/g, ' ').trim(); }
+  function tatCa() { return lop().ds.split('\n').map(gon).filter(Boolean); }
+  function tru(ds, bo) { bo = bo.slice(); return ds.filter(function (t) { var i = bo.indexOf(t); if (i >= 0) { bo.splice(i, 1); return false; } return true; }); }
+  function conLai() { var ds = tru(tatCa(), lop().vang); return kho.an ? tru(ds, lop().da) : ds; }
+  function boDau(s) { return gon(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
+  function tenRieng(t) { var w = gon(t).split(' '); return w[w.length - 1] || ''; }
+
+  /* ---------- Vẽ vòng quay ---------- */
+  function vuaChu(t, mx) {   /* tên dài: viết tắt họ, đệm trước khi phải cắt */
+    if (ctx.measureText(t).width <= mx) return t;
+    var w = t.split(' ');
+    for (var k = 1; k <= w.length - 2; k++) {
+      var thu = w.slice(0, k).map(function (x) { return x.charAt(0) + '.'; }).concat(w.slice(k)).join(' ');
+      if (ctx.measureText(thu).width <= mx) return thu;
+    }
+    var hai = w.slice(-2).join(' '); if (ctx.measureText(hai).width <= mx) return hai;
+    while (t.length > 2 && ctx.measureText(t + '…').width > mx) t = t.slice(0, -1);
+    return t + '…';
+  }
+  function ve() {
+    var W = cv.width, c = W / 2, R0 = c - 6, R = R0 - 46, ds = conLai(), n = ds.length, i;
+    ctx.clearRect(0, 0, W, W);
+    var g = ctx.createLinearGradient(0, 0, 0, W); g.addColorStop(0, '#2a63d4'); g.addColorStop(1, '#0c275f');
+    ctx.beginPath(); ctx.arc(c, c, R0, 0, TAU); ctx.fillStyle = g; ctx.fill();
+    ctx.beginPath(); ctx.arc(c, c, R0 - 5, 0, TAU); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 3; ctx.stroke();
+    for (i = 0; i < 24; i++) {   /* đèn viền, nhấp nháy khi quay */
+      var a = i * TAU / 24, sang = (i + pha) % 2 === 0, bx = c + Math.cos(a) * (R + 23), by = c + Math.sin(a) * (R + 23);
+      ctx.save(); if (sang) { ctx.shadowColor = '#ffe066'; ctx.shadowBlur = 20; }
+      ctx.beginPath(); ctx.arc(bx, by, 9, 0, TAU); ctx.fillStyle = sang ? '#fffbe0' : '#ffc94d'; ctx.fill(); ctx.restore();
+    }
+    if (!n) {
+      ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.fillStyle = '#eef3fa'; ctx.fill();
+      ctx.fillStyle = '#7b8db0'; ctx.font = '700 42px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(tatCa().length ? 'Đã gọi hết danh sách' : 'Chưa có tên nào', c, c + R * 0.52);
+    } else {
+      ctx.save(); ctx.translate(c, c); ctx.rotate(goc);
+      var buoc = TAU / n, co = Math.max(15, Math.min(46, 1050 / n)), mx = R - 26 - 126;
+      for (i = 0; i < n; i++) {
+        var k = i % MAU.length; if (n > 1 && n % MAU.length === 1 && i === n - 1) k = (k + 4) % MAU.length;
+        var m = MAU[k], gr = ctx.createRadialGradient(0, 0, R * 0.12, 0, 0, R); gr.addColorStop(0, m[0]); gr.addColorStop(1, m[1]);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, i * buoc, (i + 1) * buoc); ctx.closePath(); ctx.fillStyle = gr; ctx.fill();
+        if (n > 1) { ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = n > 50 ? 1.5 : 3; ctx.stroke(); }
+        /* nửa trái vòng quay: lật chữ để luôn đọc xuôi */
+        var giua = (i + 0.5) * buoc, lat = Math.cos(goc + giua) < 0;
+        ctx.save(); ctx.rotate(giua + (lat ? Math.PI : 0)); ctx.textAlign = lat ? 'left' : 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = m[2];
+        var sz = co; ctx.font = '800 ' + sz + 'px "Be Vietnam Pro", sans-serif';
+        while (sz > co * 0.72 && ctx.measureText(ds[i]).width > mx) { sz -= 2; ctx.font = '800 ' + sz + 'px "Be Vietnam Pro", sans-serif'; }
+        if (m[2] === '#fff') { ctx.shadowColor = 'rgba(0,0,0,.32)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1; }
+        ctx.fillText(vuaChu(ds[i], mx), lat ? -(R - 26) : R - 26, 0); ctx.restore();
+      }
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.lineWidth = 8; ctx.strokeStyle = '#fff'; ctx.stroke();
+  }
+
+  /* ---------- Cập nhật giao diện ---------- */
+  function gio(ms) { if (!ms) return ''; var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function capNhat() {
+    var l = lop(), tong = tru(tatCa(), l.vang).length, con = conLai().length;
+    $('vqLopTen').textContent = l.ten;
+    $('vqSoDs').textContent = tatCa().length; $('vqSoDa').textContent = l.da.length; $('vqSoVang').textContent = l.vang.length;
+    $('vqDemDs').textContent = tatCa().length + ' tên';
+    $('vqCon').textContent = kho.an ? 'Còn ' + con + ' / ' + tong + ' tên' : con + ' tên trên vòng quay';
+    $('vqThanh').style.width = (kho.an && tong ? (tong - con) / tong * 100 : 0) + '%';
+    var gan = l.da.slice(-6).reverse();
+    $('vqGan').innerHTML = gan.length ? gan.map(function (t) { return '<span>' + TI.e(t) + '</span>'; }).join('') : '<em>Chưa gọi ai trong buổi này</em>';
+    $('vqDa').innerHTML = l.da.length ? l.da.map(function (t, i) { return '<li><span class="so">' + (i + 1) + '</span><b>' + TI.e(t) + '</b><span class="gio">' + gio(l.gio[i]) + '</span></li>'; }).reverse().join('')
+      : '<li class="trong">Chưa gọi ai.</li>';
+    $('vqVang').innerHTML = l.vang.length ? l.vang.map(function (t, i) { return '<li><b>' + TI.e(t) + '</b><button type="button" class="ti-btn nho" data-tra="' + i + '">↩ Trả lại</button></li>'; }).join('')
+      : '<li class="trong">Không có học sinh vắng.</li>';
+    $('vqQuay').disabled = dangQuay || con === 0; $('vqBQuay').disabled = $('vqQuay').disabled;
+    var cuoi = l.da[l.da.length - 1];
+    $('vqBTen').textContent = cuoi || '—'; $('vqBLuot').textContent = cuoi ? 'Lượt ' + l.da.length + ' · ' + gio(l.gio[l.gio.length - 1]) : (con ? 'Bấm QUAY hoặc phím Cách để bắt đầu' : 'Chưa có tên trên vòng quay');
+    $('vqBDa').textContent = l.da.length; $('vqBCon').textContent = con; $('vqBVang').textContent = l.vang.length;
+    $('vqBDs').innerHTML = l.da.length ? l.da.map(function (t, i) { return '<li><span class="so">' + (i + 1) + '</span>' + TI.e(t) + '<span class="gio">' + gio(l.gio[i]) + '</span></li>'; }).reverse().join('') : '<li class="trong">Chưa gọi ai</li>';
+    ve();
+  }
+  function veLop() {
+    $('vqLop').innerHTML = kho.lop.map(function (l, i) { return '<option value="' + i + '">' + TI.e(l.ten) + ' (' + l.ds.split('\n').map(gon).filter(Boolean).length + ')</option>'; }).join('');
+    $('vqLop').value = kho.chon; $('vqDs').value = lop().ds; $('vqAn').checked = kho.an; $('vqDoc').checked = kho.doc;
+    capNhat();
+  }
+
+  /* ---------- Quay ---------- */
+  function nayKim() { var k = $('vqKim'); k.classList.remove('nay'); void k.getBoundingClientRect(); k.classList.add('nay'); }
+  function quay() {
+    var ds = conLai(); if (dangQuay || !ds.length) return;
+    if (!$('vqKq').hidden) dongKq();
+    dangQuay = true; $('vqQuay').disabled = true; TI.layAudio();
+    var n = ds.length, buoc = TAU / n, chon = Math.floor(Math.random() * n);
+    /* kim ở đỉnh (góc −π/2): cần goc + (chon + 0,5)·buoc ≡ −π/2 (mod 2π), cộng thêm 6–8 vòng */
+    var lech = (Math.random() - 0.5) * buoc * 0.7, dich = -Math.PI / 2 - (chon + 0.5) * buoc + lech;
+    var tong = ((dich - goc) % TAU + TAU) % TAU + (6 + Math.floor(Math.random() * 3)) * TAU;
+    var TOC = { nhanh: [1800, 400, 3], vua: [3400, 700, 5], cham: [5200, 1200, 6] }[kho.toc] || [5200, 1200, 6];
+    tong = ((dich - goc) % TAU + TAU) % TAU + (TOC[2] + Math.floor(Math.random() * 3)) * TAU;
+    var bd = goc, t0 = performance.now(), dai = TOC[0] + Math.random() * TOC[1], oCu = null, tDen = 0;
+    (function buocVe(t) {
+      var k = Math.min(1, (t - t0) / dai), e = 1 - Math.pow(1 - k, 4);
+      goc = bd + tong * e;
+      if (t - tDen > 130) { pha++; tDen = t; }
+      ve();
+      var o = Math.floor(((((-Math.PI / 2 - goc) % TAU) + TAU) % TAU) / buoc);
+      if (o !== oCu) { if (oCu !== null) { TI.am.tach(); nayKim(); } oCu = o; }
+      if (k < 1) requestAnimationFrame(buocVe);
+      else { goc = ((goc % TAU) + TAU) % TAU; dangQuay = false; window.VQ_KQ = { ten: ds[chon], o: o, chon: chon }; ketQua(ds[chon]); }
+    })(t0);
+  }
+  function chuCai(t) { var r = tenRieng(t); return (r.charAt(0) || '?').toUpperCase(); }
+  function ketQua(ten) {
+    var l = lop(); l.da.push(ten); l.gio.push(Date.now()); luu(); capNhat();
+    $('vqTen').textContent = ten; $('vqChu').textContent = chuCai(ten);
+    $('vqLuot').textContent = 'Lượt gọi thứ ' + l.da.length + ' · ' + l.ten;
+    $('vqKq').hidden = false; $('vqTiep').focus(); TI.am.thang();
+    if (kho.doc) setTimeout(function () { TI.noi('Xin mời ' + ten, 'vi-VN'); }, 500);
+  }
+  function dongKq() { $('vqKq').hidden = true; }
+  function bao(tieu, noi) { return TIEX.bao(tieu, noi); }
+  function hoiTen(tieu, macDinh) { return TIEX.hoiTen(tieu, 'Tên lớp', macDinh); }
+  function hop(o) { return TIEX.hop(o); }
+
+  /* ---------- Nhập danh sách (dùng chung tien-ich-excel.js) ---------- */
+  function dichNhap() {
+    var mau = /^học sinh \d+$/i, ds = tatCa(), thay = !ds.length || ds.every(function (t) { return mau.test(t) || /^\d+$/.test(t); });
+    return { dich: [{ v: 'moi', t: 'Tạo lớp mới', ten: true }, { v: 'thay', t: 'Thay danh sách của lớp “' + lop().ten + '”' }, { v: 'them', t: 'Thêm vào cuối lớp “' + lop().ten + '”' }], dichMacDinh: thay ? 'thay' : 'moi' };
+  }
+  function apDung(kq, laDan) {
+    if (!kq) return;
+    var chuoi = kq.ds.map(function (x) { return x.ten; }).join('\n');
+    if (kq.kieu === 'moi') { kho.lop.push({ ten: kq.ten, ds: chuoi, da: [], vang: [], gio: [] }); kho.chon = kho.lop.length - 1; }
+    else if (kq.kieu === 'thay') { var l = lop(); l.ds = chuoi; l.da = []; l.vang = []; l.gio = []; if (l.ten === 'Lớp của tôi' && kq.ten && !laDan) l.ten = kq.ten; }
+    else { lop().ds = (tatCa().join('\n') + '\n' + chuoi).replace(/^\n/, ''); }
+    luu(); veLop(); TI.am.ok(); TI.bao('Đã nhập ' + kq.ds.length + ' tên vào lớp “' + lop().ten + '”');
+  }
+  function moTep(f) { TIEX.nhapTep(f, dichNhap()).then(function (kq) { apDung(kq, false); }); }
+
+  /* ---------- Sự kiện ---------- */
+  $('vqQuay').addEventListener('click', quay);
+  $('vqTiep').addEventListener('click', function () { dongKq(); quay(); });
+  $('vqDong').addEventListener('click', dongKq);
+  $('vqVangBtn').addEventListener('click', function () {
+    var l = lop(), ten = l.da.pop(); l.gio.pop(); if (ten) l.vang.push(ten); luu(); dongKq(); capNhat();
+    if (ten) TI.bao(ten + ' đã chuyển sang danh sách vắng');
+  });
+  $('vqKq').addEventListener('click', function (e) { if (e.target === $('vqKq')) dongKq(); });
+
+  /* ---------- Nút ? hướng dẫn ---------- */
+  var HD = [
+    ['📋', 'Nhập danh sách lớp', 'Ở chế độ <b>⚙️ Thiết lập</b>: bấm <b>📥 Nhập Excel</b> (hoặc kéo thả file .xlsx, .csv vào cột bên phải), dán từ Excel, gõ mỗi dòng một tên, hoặc dùng <b>số thứ tự 1 đến …</b>. Nút <b>＋</b> tạo thêm lớp, ✏️ đổi tên, 🗑 xóa lớp.'],
+    ['🎡', 'Quay gọi tên', 'Bấm nút <b>QUAY</b> giữa bánh xe hoặc phím <kbd>Cách</kbd>. Bảng kết quả hiện tên học sinh: <b>Quay tiếp</b>, <b>Vắng mặt</b> (bỏ em khỏi vòng quay) hoặc <b>Đóng</b> (<kbd>Esc</kbd>).'],
+    ['🎬', 'Trình chiếu trước lớp', 'Bấm <b>🎬 Trình chiếu</b> để ẩn khung thiết lập, chỉ còn bánh xe và bảng lượt gọi. Bấm <b>Toàn màn hình</b> để chiếu lên tivi, trang tự chuyển sang Trình chiếu.'],
+    ['✅', 'Ẩn tên đã trúng', 'Khi bật, mỗi em chỉ được gọi một lần cho đến khi hết lượt, giúp gọi đều cả lớp. Tắt đi nếu muốn một em có thể được gọi nhiều lần.'],
+    ['🧹', 'Xóa lịch sử, gọi lại từ đầu', 'Sang <b>⚙️ Thiết lập</b> → thẻ <b>✅ Đã gọi</b> → <b>↺ Gọi lại từ đầu</b>. Muốn lưu lại trước khi xóa, bấm <b>⬇ Tải Excel</b>. Em vắng trả lại ở thẻ <b>🚫 Vắng</b>.'],
+    ['🔀', 'Sắp xếp danh sách', '<b>Trộn</b> đảo ngẫu nhiên thứ tự tên; <b>A→Z</b> xếp theo tên (chữ cuối của họ tên). Thứ tự chỉ ảnh hưởng vị trí trên bánh xe, kết quả quay luôn ngẫu nhiên.'],
+    ['💾', 'Dữ liệu lưu ở đâu', 'Danh sách và lịch sử lưu ngay trong trình duyệt của máy này, không gửi lên mạng. Mở bằng máy khác hoặc trình duyệt khác sẽ không thấy; hãy nhập lại file Excel.']
+  ];
+  $('vqHoi').addEventListener('click', function () {
+    TIEX.hop({ tieu: '❓ Hướng dẫn sử dụng Vòng quay', noi: '<div class="vq-hd">' + HD.map(function (h) { return '<section><span class="ic" aria-hidden="true">' + h[0] + '</span><div><h4>' + h[1] + '</h4><p>' + h[2] + '</p></div></section>'; }).join('') + '</div>',
+      nut: [{ t: 'Đã hiểu', lop: 'chinh', v: true }] });
+  });
+  /* ---------- Chế độ Trình chiếu / Thiết lập ---------- */
+  var tmhTruoc = null;
+  function datChe(che, khongLuu) {
+    document.querySelector('.vq-khung').classList.toggle('tc', che === 'tc');
+    document.querySelectorAll('.vq-che [data-che]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.che === che)); });
+    if (!khongLuu) { kho.che = che; luu(); }
+  }
+  document.querySelectorAll('.vq-che [data-che]').forEach(function (b) { b.addEventListener('click', function () { datChe(b.dataset.che); TI.am.click(); }); });
+  $('vqBQuay').addEventListener('click', quay);
+  $('vqBThietLap').addEventListener('click', function () { datChe('tl'); $('vqDs').focus(); });
+  /* bật toàn màn hình thì tự chuyển sang Trình chiếu, thoát ra thì trả lại chế độ cũ */
+  function kiemTmh() {
+    var dang = TI.dangToanManHinh() && (document.fullscreenElement === $('vqTool') || document.webkitFullscreenElement === $('vqTool') || $('vqTool').classList.contains('gia-toan-mh'));
+    if (dang && tmhTruoc === null) { tmhTruoc = kho.che || 'tl'; datChe('tc', true); }
+    else if (!dang && tmhTruoc !== null) { datChe(tmhTruoc, true); tmhTruoc = null; }
+  }
+  document.addEventListener('fullscreenchange', kiemTmh); document.addEventListener('webkitfullscreenchange', kiemTmh);
+  if (window.MutationObserver) new MutationObserver(kiemTmh).observe($('vqTool'), { attributes: true, attributeFilter: ['class'] });
+  datChe(kho.che === 'tc' ? 'tc' : 'tl', true);
+  document.addEventListener('keydown', function (e) {
+    if (document.documentElement.classList.contains('tx-mo')) return;
+    if (e.key === 'Escape' && !$('vqKq').hidden) { dongKq(); return; }
+    var a = document.activeElement;
+    if (e.code === 'Space' && !(a && /TEXTAREA|INPUT|SELECT/.test(a.tagName))) {
+      var r = $('vqTool').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   /* chỉ khi vòng quay đang hiện trên màn hình */
+      e.preventDefault(); if (!$('vqKq').hidden) dongKq(); else quay();
+    }
+  });
+  document.querySelectorAll('#vqBen [data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#vqBen [data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      document.querySelectorAll('#vqBen [data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== b.dataset.tab; });
+    });
+  });
+  $('vqDs').addEventListener('input', function () { lop().ds = this.value; luu(); capNhat(); clearTimeout(window.__vqL); window.__vqL = setTimeout(function () { var v = $('vqLop').value; veLopTen(); $('vqLop').value = v; }, 600); });
+  function veLopTen() { $('vqLop').innerHTML = kho.lop.map(function (l, i) { return '<option value="' + i + '">' + TI.e(l.ten) + ' (' + l.ds.split('\n').map(gon).filter(Boolean).length + ')</option>'; }).join(''); $('vqLop').value = kho.chon; }
+  $('vqDs').addEventListener('paste', function (e) {   /* dán nhiều cột từ Excel: mở hộp chọn cột */
+    var t = e.clipboardData && e.clipboardData.getData('text/plain'); if (!t || t.indexOf('\t') < 0) return;
+    e.preventDefault(); var o = dichNhap(); o.goc = 'Lớp ' + (kho.lop.length + 1); TIEX.nhapDan(t, o).then(function (kq) { apDung(kq, true); });
+  });
+  $('vqAn').addEventListener('change', function () { kho.an = this.checked; luu(); capNhat(); });
+  $('vqToc').value = kho.toc || 'cham';
+  $('vqToc').addEventListener('change', function () { kho.toc = this.value; luu(); });
+  $('vqDoc').addEventListener('change', function () { kho.doc = this.checked; luu(); if (this.checked) TI.noi('Xin mời ' + (conLai()[0] || 'cả lớp'), 'vi-VN'); });
+  $('vqTaoSo').addEventListener('click', function () { var n = Math.min(99, Math.max(2, +$('vqN').value || 40)); $('vqN').value = n; var l = lop(); l.ds = Array.from({ length: n }, function (_, i) { return String(i + 1); }).join('\n'); l.da = []; l.vang = []; l.gio = []; luu(); veLop(); });
+  $('vqTron').addEventListener('click', function () { lop().ds = TI.tron(tatCa()).join('\n'); luu(); veLop(); TI.am.click(); });
+  $('vqXep').addEventListener('click', function () {
+    lop().ds = tatCa().sort(function (a, b) { return tenRieng(a).localeCompare(tenRieng(b), 'vi', { numeric: true }) || a.localeCompare(b, 'vi', { numeric: true }); }).join('\n'); luu(); veLop(); TI.am.click();
+  });
+  $('vqLamLai').addEventListener('click', function () { var l = lop(); l.da = []; l.gio = []; luu(); capNhat(); });
+  $('vqTraHet').addEventListener('click', function () { lop().vang = []; luu(); capNhat(); });
+  $('vqVang').addEventListener('click', function (e) { var b = e.target.closest('[data-tra]'); if (!b) return; lop().vang.splice(+b.dataset.tra, 1); luu(); capNhat(); });
+  $('vqLop').addEventListener('change', function () { kho.chon = +this.value; goc = 0; luu(); veLop(); });
+  $('vqLopMoi').addEventListener('click', function () {
+    hoiTen('Thêm lớp mới', 'Lớp ' + (kho.lop.length + 1)).then(function (ten) { if (!ten) return; kho.lop.push({ ten: ten, ds: '', da: [], vang: [], gio: [] }); kho.chon = kho.lop.length - 1; luu(); veLop(); $('vqDs').focus(); });
+  });
+  $('vqDoiTen').addEventListener('click', function () { hoiTen('Đổi tên lớp', lop().ten).then(function (ten) { if (!ten) return; lop().ten = ten; luu(); veLop(); }); });
+  $('vqXoaLop').addEventListener('click', function () {
+    if (kho.lop.length < 2) { bao('Không thể xóa', 'Cần giữ lại ít nhất một lớp. Muốn làm trống, hãy xóa nội dung trong ô danh sách.'); return; }
+    hop({ tieu: 'Xóa lớp “' + lop().ten + '”?', noi: '<p style="margin:0">Danh sách ' + tatCa().length + ' tên và lịch sử gọi của lớp này sẽ bị xóa khỏi máy, không khôi phục được.</p>', nut: [{ t: 'Hủy', v: null }, { t: '🗑 Xóa lớp', lop: 'do', v: true }] })
+      .then(function (ok) { if (!ok) return; kho.lop.splice(kho.chon, 1); kho.chon = 0; luu(); veLop(); });
+  });
+  $('vqNhapBtn').addEventListener('click', function () { TIEX.chonTep(moTep); });
+  TIEX.keoTha($('vqBen'), $('vqNhap'), moTep);
+  $('vqMau').addEventListener('click', TIEX.taiMauDs);
+  $('vqTaiLs').addEventListener('click', function () {
+    var l = lop(); if (!l.da.length) { TI.bao('Chưa gọi ai để tải'); return; }
+    var hang = [['Lượt', 'Họ và tên', 'Giờ gọi']].concat(l.da.map(function (t, i) { return [i + 1, t, l.gio[i] ? new Date(l.gio[i]).toLocaleString('vi-VN') : '']; }));
+    l.vang.forEach(function (t) { hang.push(['Vắng', t, '']); });
+    TI.taiXuong(TIEX.taoXlsx(l.ten, [8, 34, 24], hang), 'goi-ten-' + boDau(l.ten).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.xlsx');
+  });
+  $('vqAm').addEventListener('click', function () { var b = TI.am.doi(); this.setAttribute('aria-pressed', b); this.textContent = b ? '🔊 Âm thanh' : '🔇 Tắt tiếng'; });
+  if (!TI.am.bat) { $('vqAm').setAttribute('aria-pressed', 'false'); $('vqAm').textContent = '🔇 Tắt tiếng'; }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ve);
+  veLop();
+  /* ---------- In sổ gọi bài, thẻ tên (20/12/2026) ---------- */
+  var SO_O = 12, DONG = 28;
+  function trangSo() { var ds = tatCa(), n = Math.max(1, Math.ceil(ds.length / DONG)); return Array.from({ length: n }, function (_, i) { return { i: i, n: n, ds: ds.slice(i * DONG, i * DONG + DONG), bd: i * DONG }; }); }
+  function veSo(K, t, o) {
+    var den = o.den, x = 12, w = 186, cS = 10, cT = 62, wO = (w - cS - cT) / SO_O, hH = 10, xanh = den ? '#111827' : '#1d4ed8';
+    K.nen();
+    var y = K.dauTrang('SỔ THEO DÕI GỌI BÀI', (o.phu || lop().ten), { co: 12, den: den, m1: '#3b8cff', m2: '#1f5fd9' });
+    K.hop(x, y, w, hH, 2, den ? '#f3f4f6' : '#eef5ff');
+    K.T('STT', x + cS / 2, y + 6.6, 3.2, { a: 'center', c: xanh });
+    K.T('Họ và tên', x + cS + 3, y + 6.6, 3.6, { c: xanh });
+    for (var j = 0; j < SO_O; j++) K.T(String(j + 1), x + cS + cT + wO * (j + .5), y + 6.6, 3.2, { a: 'center', c: xanh });
+    y += hH;
+    var hR = Math.min(8.6, (268 - y) / DONG);
+    if (!t.ds.length) K.T('Danh sách lớp đang trống. Nhập tên ở khung Danh sách rồi in.', 105, y + 12, 4, { w: 600, f: 'v', c: '#94a3b8', a: 'center' });
+    for (var r = 0; r < DONG; r++) {
+      var yy = y + r * hR, ten = t.ds[r];
+      if (r % 2) K.hop(x, yy, w, hR, 0, den ? '#fafafa' : '#f8fbff');
+      if (ten) { K.T(String(t.bd + r + 1), x + cS / 2, yy + hR * .68, 3.2, { a: 'center', w: 700, f: 'v', c: '#475569' }); K.T(ten, x + cS + 3, yy + hR * .68, 3.6, { w: 600, f: 'v', c: '#0f172a', max: cT - 5 }); }
+      K.duong(x, yy + hR, x + w, yy + hR, den ? '#d1d5db' : '#dbe7f6', .25);
+    }
+    var yd = y + DONG * hR;
+    [x, x + cS, x + cS + cT].concat(Array.from({ length: SO_O + 1 }, function (_, k) { return x + cS + cT + wO * k; })).forEach(function (xx) { K.duong(xx, y - hH, xx, yd, den ? '#9ca3af' : '#c7dcfb', .25); });
+    K.T('Kí hiệu gợi ý:  ✓ trả lời đúng   ○ chưa đúng   ★ phát biểu tốt   V vắng', x, yd + 7, 3.4, { w: 600, f: 'v', c: '#475569' });
+    K.chan(null, den);
+  }
+  function trangThe() { var ds = tatCa(), n = Math.max(1, Math.ceil(ds.length / 24)); return Array.from({ length: n }, function (_, i) { return { i: i, n: n, ds: ds.slice(i * 24, i * 24 + 24) }; }); }
+  function veThe(K, t, o) {
+    var den = o.den, cw = 62, ch = 33, x0 = (210 - 3 * cw) / 2, y0 = 16;
+    K.nen();
+    K.T('THẺ TÊN BỐC THĂM · ' + lop().ten, 105, 10, 4, { a: 'center', c: den ? '#111827' : '#10326b' });
+    if (!t.ds.length) K.T('Danh sách lớp đang trống.', 105, 60, 4, { w: 600, f: 'v', c: '#94a3b8', a: 'center' });
+    t.ds.forEach(function (ten, k) {
+      var c = k % 3, r = Math.floor(k / 3), x = x0 + c * cw, y = y0 + r * ch, p = den ? ['#9ca3af', '#111827', '#fff'] : K.P[(t.i * 24 + k) % 6];
+      K.hop(x + 2.5, y + 2.5, cw - 5, ch - 5, 4, p[2], p[0], .5);
+      K.T(String(t.i * 24 + k + 1), x + 7, y + 9, 3.4, { c: p[1] });
+      K.T(ten, x + cw / 2, y + ch / 2 + 3, 7.2, { a: 'center', c: den ? '#111827' : p[1], max: cw - 12 });
+    });
+    for (var c = 0; c <= 3; c++) K.duong(x0 + c * cw, y0, x0 + c * cw, y0 + 8 * ch, '#cbd5e1', .2, [1.5, 1.5]);
+    for (var r = 0; r <= 8; r++) K.duong(x0, y0 + r * ch, x0 + 3 * cw, y0 + r * ch, '#cbd5e1', .2, [1.5, 1.5]);
+    K.chan('Cắt theo đường nét đứt, gấp đôi bỏ vào hộp để bốc thăm');
+  }
+  var dkIn = TIIN.tao({
+    ma: 'vqp',
+    mau: [
+      { id: 'so', trang: trangSo, ve: veSo, ghi: 'Lấy danh sách lớp đang chọn, 28 em mỗi trang; mỗi em 12 ô để đánh dấu những lần được gọi trong tháng.' },
+      { id: 'the', khung: [6, 280.5], trang: trangThe, ve: veThe, ghi: 'Mỗi tên một thẻ màu, 24 thẻ một trang A4; cắt rời để bốc thăm khi lớp không có máy chiếu.' }
+    ],
+    doc: function () { return { phu: (TIIN.gt('vqpPhu') || '').trim(), den: TIIN.gt('vqpMau') === 'den' }; },
+    tenTep: function (o, m) { return (m === 'so' ? 'so-theo-doi-goi-bai-' : 'the-ten-boc-tham-') + boDau(lop().ten).replace(/[^a-z0-9]+/g, '-'); }
+  });
+  var henVqp = 0;
+  window.vqpVe = function () { clearTimeout(henVqp); henVqp = setTimeout(function () { dkIn.ve(); }, 400); };
+})();
+
+</script>
+</body>
+</html>

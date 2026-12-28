@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tìm cặp giống hệt – Trò chơi luyện quan sát cho bé | Góc Học Tập</title>
+<meta name="description" content="Chơi Tìm cặp giống hệt miễn phí: giữa nhiều chú rô-bốt na ná nhau, tìm đúng hai chú giống nhau từ ăng-ten đến huy hiệu. 3 cấp độ, 8 bàn mỗi lượt.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tìm cặp giống hệt – Trò chơi luyện quan sát cho bé | Góc Học Tập">
+<meta property="og:description" content="Giữa nhiều chú rô-bốt na ná nhau, chỉ có đúng hai chú giống hệt. Bé có tìm ra không?">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/khung-tro-choi.css?v=1">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+.tc { width: min(100%, 780px); margin: 0 auto; text-align: center; }
+.tc-hoi { margin: 0 0 12px; font: 800 20px/1.3 'Baloo 2', 'Be Vietnam Pro', sans-serif; color: #fff; }
+.tc-hoi small { display: block; font: 600 13.5px/1.4 'Be Vietnam Pro', sans-serif; color: #94a3b8; }
+.tc-ban { display: grid; grid-template-columns: repeat(var(--cot, 4), minmax(0, 1fr)); gap: 10px; padding: 12px; border-radius: 22px;
+  background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .22); }
+.tc-rb { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+  box-shadow: 0 4px 0 #94a3b8, 0 8px 14px rgba(0, 0, 0, .25); transition: transform .12s, box-shadow .15s, opacity .25s; padding: 4px; }
+.tc-rb svg { width: 100%; height: 100%; display: block; }
+.tc-rb:hover { transform: translateY(-2px); }
+.tc-rb[aria-pressed="true"] { box-shadow: 0 0 0 4px #facc15, 0 4px 0 #ca8a04, 0 10px 22px rgba(250, 204, 21, .4); transform: translateY(-3px); }
+.tc-rb.sai { box-shadow: 0 0 0 4px #ef4444, 0 4px 0 #b91c1c; animation: ktcRung .38s; }
+.tc-rb.dung { box-shadow: 0 0 0 4px #22c55e, 0 0 26px rgba(34, 197, 94, .55); background: linear-gradient(180deg, #dcfce7, #bbf7d0); }
+.tc-rb.loai { opacity: .22; pointer-events: none; filter: grayscale(.7); }
+.tc-gt { margin-top: 12px; padding: 11px 14px; border-radius: 16px; font-size: 15px; line-height: 1.6; color: #e2e8f0;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(148, 163, 184, .25); animation: ktcHien .25s ease; }
+.tc-gt b.ok { color: #4ade80; } .tc-gt b.no { color: #fca5a5; }
+.tc-dk { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) { .tc-ban { gap: 7px; padding: 8px; } .tc-rb { border-radius: 12px; padding: 2px; } .tc-hoi { font-size: 18px; } }
+
+@media (min-width: 700px) { .tc-ban { grid-template-columns: repeat(var(--cot-rong, 4), minmax(0, 1fr)); } .tc-de { width: min(100%, 560px); margin: 0 auto; } }
+</style>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/tim-cap-giong-het">
+  <meta property="og:url" content="https://gochoctap.vn/tim-cap-giong-het">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tìm cặp giống hệt", "description": "Chơi Tìm cặp giống hệt miễn phí: giữa nhiều chú rô-bốt na ná nhau, tìm đúng hai chú giống nhau từ ăng-ten đến huy hiệu. 3 cấp độ, 8 bàn mỗi lượt.", "url": "https://gochoctap.vn/tim-cap-giong-het", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Tìm cặp giống hệt", "item": "https://gochoctap.vn/tim-cap-giong-het"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<div id="ktc"><noscript>Trò chơi cần bật JavaScript để chơi.</noscript></div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Tìm cặp giống hệt">
+  <span class="game-seo-guide__badge">Quan sát · 5–11 tuổi</span>
+  <h1>Tìm cặp giống hệt – Trò chơi rèn mắt tinh, so sánh chi tiết</h1>
+  <p><strong>Tìm cặp giống hệt</strong> bày ra nhiều chú rô-bốt trông na ná nhau. Mỗi chú có 6 đặc điểm: ăng-ten, dáng đầu, màu sắc, đôi mắt, cái miệng và huy hiệu trên ngực. Trong cả bàn chỉ có đúng hai chú giống nhau ở tất cả các đặc điểm, bé phải so sánh thật kỹ để tìm ra. Cấp Khó có nhiều chú chỉ khác cặp sinh đôi đúng một chi tiết.</p>
+  <h3>Luật chơi &amp; cách điều khiển</h3>
+  <ul>
+    <li>Chạm vào một chú rô-bốt, rồi chạm vào chú mà bé cho là giống hệt.</li>
+    <li>Chọn đúng thì sang bàn mới; chọn sai trò chơi nói rõ hai chú khác nhau ở đặc điểm nào.</li>
+    <li>Mỗi lượt có 8 bàn: Dễ 8 chú, Vừa 12 chú, Khó 16 chú. Nút Gợi ý loại bớt một nửa số chú không phải đáp án.</li>
+  </ul>
+  <h3>Mẹo chơi</h3>
+  <ul>
+    <li>So sánh theo từng đặc điểm: trước hết lọc theo màu, rồi đến dáng đầu, sau cùng mới xem mắt và miệng.</li>
+    <li>Nhìn lần lượt theo hàng từ trái sang phải để không bỏ sót chú nào.</li>
+  </ul>
+  <h3>Lợi ích cho bé</h3>
+  <p>Trò chơi rèn khả năng quan sát có hệ thống, chú ý đến chi tiết nhỏ và so sánh nhiều thuộc tính cùng lúc, những kỹ năng cần khi đọc kỹ đề bài, dò lỗi chính tả hay tìm điểm khác nhau giữa các hình trong môn Toán.</p>
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Trò này khác gì Tìm hình khác biệt?</strong> Tìm hình khác biệt yêu cầu tìm một ô khác giữa nhiều ô giống nhau. Ở đây thì ngược lại: các chú đều khác nhau, bé phải tìm ra hai chú giống hệt.</p>
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/tim-hinh-khac">Tìm hình khác biệt</a>
+    <a href="/tim-diem-khac">Tìm điểm khác biệt</a>
+    <a href="/ghep-bong">Ghép bóng tương ứng</a>
+    <a href="/bang-schulte">Bảng Schulte</a>
+  </div>
+</section>
+
+<script src="/hieu-ung-game.js?v=113"></script>
+<script src="/goi-y-qc.js?v=1"></script>
+<script src="/khung-tro-choi.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Mỗi rô-bốt có 6 đặc điểm; trong bàn chỉ có đúng một cặp trùng cả 6 */
+  var DAC = [
+    { ma: 'anten', ten: 'ăng-ten', gt: ['khong', 'mot', 'hai'] },
+    { ma: 'dau', ten: 'dáng đầu', gt: ['vuong', 'tron', 'thang'] },
+    { ma: 'mau', ten: 'màu sắc', gt: ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'] },
+    { ma: 'mat', ten: 'đôi mắt', gt: ['tron', 'vuong', 'mot'] },
+    { ma: 'mieng', ten: 'cái miệng', gt: ['cuoi', 'thang', 'luoi'] },
+    { ma: 'nguc', ten: 'huy hiệu', gt: ['tim', 'sao', 'tron'] }
+  ];
+  var CAP = { de: { ten: 'Dễ', n: 8, cot: 4, rong: 4, khac: 2, p1: 0 }, vua: { ten: 'Vừa', n: 12, cot: 4, rong: 6, khac: 1, p1: .35 }, kho: { ten: 'Khó', n: 16, cot: 4, rong: 8, khac: 1, p1: .8 } };
+  var SO_BAN = 8;
+  function chon(ds) { return ds[Math.floor(Math.random() * ds.length)]; }
+  function khoa(rb) { return DAC.map(function (d) { return rb[d.ma]; }).join('|'); }
+  function ngauNhienRb() { var rb = {}; DAC.forEach(function (d) { rb[d.ma] = chon(d.gt); }); return rb; }
+  function bienDoi(rb, so) {
+    var m = {}; DAC.forEach(function (d) { m[d.ma] = rb[d.ma]; });
+    KTC.tron(DAC.slice()).slice(0, so).forEach(function (d) { m[d.ma] = chon(d.gt.filter(function (g) { return g !== rb[d.ma]; })); });
+    return m;
+  }
+  function khacNhau(a, b) { return DAC.filter(function (d) { return a[d.ma] !== b[d.ma]; }); }
+  /* Bàn: cặp sinh đôi + các chú khác (mỗi chú khác cặp sinh đôi ít nhất `khac` đặc điểm, không chú nào trùng chú nào) */
+  function taoBan(cap) {
+    var sd = ngauNhienRb(), ds = [sd, sd], co = {}; co[khoa(sd)] = 1;
+    var lan = 0;
+    while (ds.length < cap.n && lan++ < 5000) {
+      var goc = Math.random() < (cap.khac === 1 ? .7 : .5) ? sd : ds[2 + Math.floor(Math.random() * Math.max(1, ds.length - 2))] || sd;
+      var m = bienDoi(goc, cap.khac === 1 ? (Math.random() < cap.p1 ? 1 : 2) : 2 + (Math.random() < .3 ? 1 : 0));
+      if (co[khoa(m)] || khacNhau(m, sd).length < cap.khac) continue;
+      co[khoa(m)] = 1; ds.push(m);
+    }
+    return KTC.tron(ds.map(function (rb, i) { return { rb: rb, sinhDoi: i < 2 }; }));
+  }
+  function veRb(rb) {
+    var c = rb.mau, s = '<svg viewBox="0 0 80 100" aria-hidden="true">';
+    if (rb.anten === 'mot') s += '<path d="M40 16V6" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="5" r="4.5" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>';
+    else if (rb.anten === 'hai') s += '<path d="M30 17 25 6M50 17 55 6" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="5.5" r="4" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><circle cx="55" cy="5.5" r="4" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>';
+    /* thân, tay */
+    s += '<path d="M18 70 8 82M62 70 72 82" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>'
+      + '<rect x="20" y="60" width="40" height="32" rx="9" fill="' + c + '" stroke="#1e293b" stroke-width="2.5"/>'
+      + '<rect x="27" y="92" width="8" height="6" rx="2" fill="#475569"/><rect x="45" y="92" width="8" height="6" rx="2" fill="#475569"/>';
+    if (rb.nguc === 'tim') s += '<path d="M40 85c-7-5-11-8-11-12a5 5 0 0 1 11-2 5 5 0 0 1 11 2c0 4-4 7-11 12z" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>';
+    else if (rb.nguc === 'sao') s += '<path d="m40 66 3.2 6.6 7.2.9-5.3 5 1.3 7.1-6.4-3.5-6.4 3.5 1.3-7.1-5.3-5 7.2-.9z" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>';
+    else s += '<circle cx="40" cy="76" r="8" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><circle cx="40" cy="76" r="3.5" fill="' + c + '"/>';
+    /* đầu */
+    if (rb.dau === 'vuong') s += '<rect x="12" y="16" width="56" height="42" rx="11" fill="' + c + '" stroke="#1e293b" stroke-width="2.5"/>';
+    else if (rb.dau === 'tron') s += '<ellipse cx="40" cy="37" rx="29" ry="22" fill="' + c + '" stroke="#1e293b" stroke-width="2.5"/>';
+    else s += '<path d="M10 58h60l-8-42H18z" fill="' + c + '" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>';
+    /* mắt */
+    if (rb.mat === 'tron') s += '<circle cx="29" cy="33" r="7" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="51" cy="33" r="7" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="30" cy="34" r="3" fill="#0f172a"/><circle cx="52" cy="34" r="3" fill="#0f172a"/>';
+    else if (rb.mat === 'vuong') s += '<rect x="21" y="26" width="15" height="13" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/><rect x="44" y="26" width="15" height="13" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/><rect x="26" y="30" width="5" height="5" fill="#0f172a"/><rect x="49" y="30" width="5" height="5" fill="#0f172a"/>';
+    else s += '<ellipse cx="40" cy="33" rx="14" ry="9" fill="#fff" stroke="#1e293b" stroke-width="2"/><circle cx="40" cy="34" r="4.5" fill="#0f172a"/>';
+    /* miệng */
+    if (rb.mieng === 'cuoi') s += '<path d="M31 47q9 7 18 0" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>';
+    else if (rb.mieng === 'thang') s += '<path d="M31 49h18" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>';
+    else s += '<rect x="29" y="44" width="22" height="9" rx="2" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/><path d="M34.5 44v9M40 44v9M45.5 44v9" stroke="#1e293b" stroke-width="1.6"/>';
+    return s + '</svg>';
+  }
+
+  var T = KTC.tao({
+    ma: 'tim-cap-giong-het', ten: 'Tìm cặp giống hệt', bieu: '🤖', mau: ['#22d3ee', '#6366f1'],
+    huongDan: {
+      mucTieu: 'Trong bàn chỉ có đúng hai chú rô-bốt giống nhau ở cả 6 đặc điểm: ăng-ten, dáng đầu, màu, mắt, miệng và huy hiệu. Hãy tìm ra cặp đó.',
+      cachChoi: 'Chạm một chú, rồi chạm chú giống hệt. Chọn sai sẽ được cho biết hai chú khác nhau ở đâu.',
+      meo: 'Lọc dần theo từng đặc điểm: màu trước, rồi dáng đầu, sau cùng là mắt, miệng và huy hiệu.'
+    }
+  });
+  T.datSo([['ban', 'Bàn', '–'], ['loi', 'Lỗi', '0'], ['gio', 'Thời gian', '0:00']]);
+  var st = null, hen = 0;
+  function dongHo() {
+    clearInterval(hen);
+    hen = setInterval(function () {
+      if (!st || st.dung || T.dangXemHd() || document.hidden || !document.getElementById('ktcPhu').hidden) return;
+      st.giay += .25; var g = Math.floor(st.giay); T.dat('gio', Math.floor(g / 60) + ':' + ('0' + g % 60).slice(-2));
+    }, 250);
+  }
+  function moBatDau() {
+    clearInterval(hen); st = null;
+    T.dat('ban', '–'); T.dat('loi', '0'); T.dat('gio', '0:00'); T.tien(0); T.san.innerHTML = '';
+    T.batDau({
+      moTa: 'Mỗi lượt có ' + SO_BAN + ' bàn. Trong mỗi bàn chỉ có đúng hai chú rô-bốt giống hệt nhau, hãy tìm ra.',
+      mac: { cap: 'de' },
+      luaChon: [{ ma: 'cap', nhan: 'Cấp độ', cac: [['de', 'Dễ · 8 chú'], ['vua', 'Vừa · 12 chú'], ['kho', 'Khó · 16 chú']] }],
+      kyLuc: function (c) {
+        var k = T.doc('kyLuc', {})[c.cap];
+        return k ? '🏆 Tốt nhất cấp ' + CAP[c.cap].ten + ': ' + k.loi + ' lỗi, ' + Math.floor(k.giay / 60) + ':' + ('0' + Math.floor(k.giay % 60)).slice(-2) : 'Chưa chơi cấp này';
+      },
+      khiBatDau: function (c) { batDauLuot(c.cap); }
+    });
+  }
+  function batDauLuot(cap) {
+    st = { cap: cap, i: 0, loi: 0, giay: 0 };
+    T.dat('loi', '0'); T.dat('gio', '0:00');
+    moBan(); dongHo();
+  }
+  function moBan() {
+    var cap = CAP[st.cap];
+    st.ban = taoBan(cap); st.chon = -1; st.dung = false;
+    T.dat('ban', (st.i + 1) + '/' + SO_BAN); T.tien(st.i / SO_BAN);
+    T.san.innerHTML = '<div class="tc"><div class="tc-hoi">Tìm hai chú rô-bốt giống hệt nhau<small>So sánh ăng-ten, dáng đầu, màu, mắt, miệng và huy hiệu</small></div>'
+      + '<div class="tc-ban' + (cap.rong === 4 ? ' tc-de' : '') + '" id="tcBan" style="--cot:' + cap.cot + ';--cot-rong:' + cap.rong + '">' + st.ban.map(function (x, i) {
+        return '<button type="button" class="tc-rb" data-i="' + i + '" aria-pressed="false" aria-label="Rô-bốt số ' + (i + 1) + '">' + veRb(x.rb) + '</button>';
+      }).join('') + '</div><div id="tcGt"></div>'
+      + '<div class="tc-dk"><button type="button" class="ktc-nut cam" id="tcGoiY">💡 Gợi ý</button>'
+      + '<button type="button" class="ktc-nut chinh" id="tcTiep" hidden>' + (st.i + 1 < SO_BAN ? 'Bàn tiếp ▶' : 'Xem kết quả ▶') + '</button></div></div>';
+    document.getElementById('tcBan').addEventListener('click', function (e) { var b = e.target.closest('.tc-rb'); if (b) cham(Number(b.getAttribute('data-i'))); });
+    document.getElementById('tcTiep').onclick = function () { st.i++; if (st.i >= SO_BAN) ketThuc(); else moBan(); };
+    T.ganGoiY(document.getElementById('tcGoiY'), goiY);
+  }
+  function nut(i) { return document.querySelector('.tc-rb[data-i="' + i + '"]'); }
+  function cham(i) {
+    if (st.dung) return;
+    var b = nut(i);
+    if (st.chon === i) { b.setAttribute('aria-pressed', 'false'); st.chon = -1; return; }
+    if (st.chon < 0) { st.chon = i; b.setAttribute('aria-pressed', 'true'); T.am('cham'); return; }
+    var j = st.chon, a = st.ban[j], c = st.ban[i];
+    nut(j).setAttribute('aria-pressed', 'false'); st.chon = -1;
+    if (khoa(a.rb) === khoa(c.rb)) {
+      st.dung = true; [j, i].forEach(function (k) { nut(k).classList.add('dung'); });
+      T.am('dung'); var r = b.getBoundingClientRect(); T.lap(r.left + r.width / 2, r.top + r.height / 2, 14);
+      document.getElementById('tcGt').innerHTML = '<div class="tc-gt"><b class="ok">✔ Chính xác!</b> Hai chú giống nhau ở cả 6 đặc điểm.</div>';
+      document.getElementById('tcGoiY').hidden = true;
+      var t = document.getElementById('tcTiep'); t.hidden = false; t.focus();
+    } else {
+      st.loi++; T.dat('loi', String(st.loi)); T.am('sai');
+      [j, i].forEach(function (k) { var x = nut(k); x.classList.remove('sai'); void x.offsetWidth; x.classList.add('sai'); setTimeout(function () { x.classList.remove('sai'); }, 700); });
+      var kh = khacNhau(a.rb, c.rb).map(function (d) { return d.ten; });
+      document.getElementById('tcGt').innerHTML = '<div class="tc-gt"><b class="no">✘ Chưa giống.</b> Hai chú khác nhau ở: ' + kh.join(', ') + '.</div>';
+    }
+  }
+  /* Gợi ý: loại bớt một nửa số chú không phải cặp sinh đôi */
+  function goiY() {
+    if (st.dung) return false;
+    var con = [];
+    st.ban.forEach(function (x, i) { if (!x.sinhDoi && !nut(i).classList.contains('loai')) con.push(i); });
+    if (con.length < 2) { T.bao('Chỉ còn ít chú, bé tự tìm nhé!'); return false; }
+    KTC.tron(con).slice(0, Math.ceil(con.length / 2)).forEach(function (i) { var b = nut(i); b.classList.add('loai'); b.setAttribute('aria-pressed', 'false'); if (st.chon === i) st.chon = -1; });
+    T.bao('Đã loại bớt ' + Math.ceil(con.length / 2) + ' chú không phải đáp án');
+    return true;
+  }
+  function ketThuc() {
+    clearInterval(hen); T.tien(1);
+    var sao = st.loi <= 1 ? 3 : st.loi <= 3 ? 2 : 1, kl = T.doc('kyLuc', {}), k = kl[st.cap], moi = '', cap = st.cap;
+    if (!k || st.loi < k.loi || (st.loi === k.loi && st.giay < k.giay)) { if (k) moi = 'Kỷ lục mới!'; kl[cap] = { loi: st.loi, giay: Math.round(st.giay) }; T.luu('kyLuc', kl); }
+    var g = Math.round(st.giay);
+    T.ketQua({
+      sao: sao, thang: true, tieuDe: sao === 3 ? 'Đôi mắt tinh tường!' : 'Hoàn thành ' + SO_BAN + ' bàn!',
+      dong: ['Cấp ' + CAP[cap].ten + ' · <b>' + st.loi + '</b> lần chọn nhầm · thời gian <b>' + Math.floor(g / 60) + ':' + ('0' + g % 60).slice(-2) + '</b>', sao < 3 ? 'Chọn nhầm không quá 1 lần để được 3 sao.' : 'Gần như không nhầm lần nào!'],
+      moi: moi,
+      nut: [{ chu: '⚙ Đổi cấp độ', ham: moBatDau }, { chu: '↻ Lượt mới', chinh: true, ham: function () { batDauLuot(cap); } }]
+    });
+  }
+  moBatDau();
+})();
+</script>
+</body>
+</html>

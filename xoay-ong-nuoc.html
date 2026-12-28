@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Thợ Sửa Ống Nước – 40 màn xoay ống | Góc Học Tập</title>
+<meta name="description" content="Chơi Thợ Sửa Ống Nước miễn phí: 40 màn 5x5 đến 8x8. Chạm xoay ống 90 độ dẫn nước từ van nguồn tới bể tua-bin không rò rỉ, có gợi ý và chấm 3 sao.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc Học Tập">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Thợ Sửa Ống Nước (Pipe Plumber) – Xoay ống dẫn nước 40 màn | Góc Học Tập">
+<meta property="og:description" content="Game xoay khớp ống dẫn nước 40 thử thách từ Tập sự 5x5 tới Kỹ sư 8x8, rèn tư duy mạch nối không gian cho trẻ.">
+<meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hieu-ung-game.css?v=113">
+<link rel="stylesheet" href="/game-seo-guide.css?v=2">
+<script src="/game-seo-guide.js?v=1" defer></script>
+<style>
+/* ====== Industrial Dark: nền Slate, khung kim loại có rãnh chìm, ống thép + mặt bích đồng, nước cyan → xanh ====== */
+:root{
+  --nen:#0f172a; --khung:#1e293b; --ranh:#0b1220; --chu:#e2e8f0; --mo:#94a3b8; --vien:rgba(148,163,184,.16);
+  --nuoc1:#06b6d4; --nuoc2:#3b82f6; --dong:#c2773b; --vang:#fbbf24; --ngoc:#10b981;
+  --c:64px; --g:4px; --so:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;height:auto}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);overflow-x:hidden;overflow-y:auto;user-select:none;-webkit-user-select:none;overscroll-behavior:none;
+  background:radial-gradient(120% 70% at 50% 0%,#1e293b 0%,var(--nen) 55%,#070b16 100%);background-color:var(--nen)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.trang{height:100vh;height:100dvh;min-height:540px;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- Đầu trang & HUD ---------- */
+.dau{display:flex;align-items:center;gap:6px}
+.nut-tron{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#334155,#1e293b);border:1px solid var(--vien);
+  box-shadow:0 3px 0 #070b16;transition:transform .1s,box-shadow .1s,opacity .2s}
+.nut-tron:active{transform:translateY(2px);box-shadow:0 1px 0 #070b16}
+.nut-tron svg{width:20px;height:20px}
+.nut-tron.tat{opacity:.45}
+.the-man{flex:1;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:12px;
+  background:linear-gradient(180deg,#0891b2,#1d4ed8);box-shadow:0 3px 0 #1e3a8a,0 6px 14px rgba(6,182,212,.25);transition:transform .1s}
+.the-man:active{transform:translateY(2px)}
+.the-man b{font-family:"Baloo 2";font-size:18px;white-space:nowrap}
+.the-man small{font-size:11.5px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hud div{padding:5px 4px;border-radius:12px;text-align:center;background:rgba(11,18,32,.7);border:1px solid var(--vien);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.hud small{display:block;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--mo);text-transform:uppercase}
+.hud b{font:800 17px/1.2 var(--so)}
+.hud .xanh{color:#67e8f9}.hud .vang{color:var(--vang)}.hud .mo{color:#cbd5e1}.hud .ngoc{color:#6ee7b7}
+.hud b.nay{animation:nay .3s ease}
+@keyframes nay{40%{transform:scale(1.3)}}
+.tien-do{height:6px;border-radius:9px;background:var(--ranh);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.tien-do i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--nuoc1),var(--nuoc2));box-shadow:0 0 8px var(--nuoc1);transition:width .3s ease}
+
+/* ---------- Bàn: khung kim loại tối, rãnh chìm ---------- */
+.vung{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+.ban{position:relative;display:grid;grid-template-columns:repeat(var(--n),var(--c));grid-auto-rows:var(--c);gap:var(--g);padding:10px;border-radius:20px;
+  background:linear-gradient(180deg,#273449,#1e293b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.4),0 0 0 1px #0b1220,0 22px 44px rgba(0,0,0,.55);touch-action:manipulation}
+.ban::before{content:"";position:absolute;inset:6px;border-radius:15px;background:var(--ranh);box-shadow:inset 0 3px 8px rgba(0,0,0,.8);pointer-events:none}
+/* Ô: tấm thép chìm, 4 đinh tán góc */
+.o{position:relative;border-radius:12%;padding:0;touch-action:manipulation;
+  background:
+    radial-gradient(circle at 9% 9%,#475569 0 3%,transparent 4%),radial-gradient(circle at 91% 9%,#475569 0 3%,transparent 4%),
+    radial-gradient(circle at 9% 91%,#475569 0 3%,transparent 4%),radial-gradient(circle at 91% 91%,#475569 0 3%,transparent 4%),
+    linear-gradient(145deg,#1e293b,#162032);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.05);transition:box-shadow .3s ease}
+.o.co{cursor:pointer}
+@media (hover:hover) and (pointer:fine){.o.co:hover{box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 0 0 2px rgba(103,232,249,.35)}}
+.o.co:active .ong{scale:.94}
+.o.goi-y{animation:goiY 1.2s ease}
+@keyframes goiY{0%,70%{box-shadow:0 0 0 3px var(--vang),0 0 18px var(--vang)}}
+.o.chon{box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 0 0 3px var(--vang)}
+.ong{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .2s cubic-bezier(.34,1.56,.64,1),scale .1s ease;will-change:transform}
+.o.uot .ong{filter:drop-shadow(0 0 calc(var(--c) * .07) rgba(34,211,238,.55))}
+
+/* lớp ống: viền tối – thân thép – gờ sáng – lõi */
+.ong .v1{stroke:#05080f;stroke-width:34;fill:none}
+.ong .v2{stroke:url(#gThep);stroke-width:28;fill:none}
+.ong .v3{stroke:#cbd5e1;stroke-opacity:.35;stroke-width:22;fill:none}
+.ong .loi{stroke:#0b1220;stroke-width:13;fill:none;transition:stroke .25s ease}
+.ong .chay{stroke:#e0f2fe;stroke-width:4.5;stroke-linecap:round;fill:none;stroke-dasharray:7 17;opacity:0;transition:opacity .25s ease}
+.ong .mat{fill:url(#gDong);stroke:#5b2f12;stroke-width:1.5}
+.ong .bu{fill:#3f1d0a}
+.ong .hub{fill:url(#gThep);stroke:#05080f;stroke-width:3}
+.ong .hub2{fill:#0b1220;transition:fill .25s ease}
+.o.uot .loi{stroke:url(#gNuoc)}
+.o.uot .hub2{fill:#22d3ee}
+.o.uot .chay{opacity:.85;animation:chay .9s linear infinite}
+.o.uot .chay.nguoc{animation-direction:reverse}
+@keyframes chay{to{stroke-dashoffset:-48}}
+/* Van nguồn & bể đích */
+.banh,.tuabin{transform-box:fill-box;transform-origin:center}
+.o.nguon .banh{animation:quay 6s linear infinite}
+.o.dich.uot .tuabin{animation:quay 2.4s linear infinite}
+.o.dich .muc{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(.12);transition:transform .8s ease}
+.o.dich.uot .muc{transform:scaleY(.45)}
+@keyframes quay{to{transform:rotate(360deg)}}
+.o.nguon,.o.dich{background:
+    radial-gradient(circle at 9% 9%,#64748b 0 3%,transparent 4%),radial-gradient(circle at 91% 9%,#64748b 0 3%,transparent 4%),
+    radial-gradient(circle at 9% 91%,#64748b 0 3%,transparent 4%),radial-gradient(circle at 91% 91%,#64748b 0 3%,transparent 4%),
+    linear-gradient(145deg,#273449,#1e293b)}
+.nhan-o{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,50%);z-index:3;font-size:max(9px,calc(var(--c) * .15));font-weight:800;padding:1px 6px;border-radius:7px;
+  white-space:nowrap;pointer-events:none;background:#0b1220;border:1px solid var(--vien)}
+.o.nguon .nhan-o{color:#fca5a5}.o.dich .nhan-o{color:#67e8f9}
+
+/* Rò rỉ: nước phun ra ở cổng hở */
+.ro{position:absolute;width:0;height:0;pointer-events:none;z-index:4}
+.ro i{position:absolute;left:-3px;top:-3px;width:6px;height:8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#67e8f9;box-shadow:0 0 6px #22d3ee;opacity:0;
+  animation:phun .7s ease-out infinite}
+.ro i:nth-child(2){animation-delay:.23s;margin-left:-5px}.ro i:nth-child(3){animation-delay:.46s;margin-left:5px}
+@keyframes phun{0%{transform:translate(0,0) scale(.6);opacity:.95}100%{transform:translate(var(--px),var(--py)) scale(1.1);opacity:0}}
+
+/* Thắng: van quay tít, tua-bin quay nhanh, bể đầy, sóng năng lượng chạy từ nguồn tới đích */
+.ban.thang .o.nguon .banh{animation-duration:.45s}
+.ban.thang .o.dich .tuabin{animation-duration:.35s}
+.ban.thang .o.dich .muc{transform:scaleY(1)}
+.ban.thang .o.uot{animation:xung .7s ease var(--tre) 2}
+@keyframes xung{0%,100%{box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}40%{box-shadow:inset 0 0 0 2px #a5f3fc,0 0 22px rgba(34,211,238,.9);filter:brightness(1.45)}}
+.ban.thang .o.uot .chay{animation-duration:.3s}
+
+/* ---------- Công cụ ---------- */
+.cong-cu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nut{height:46px;padding:0 10px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:14px;white-space:nowrap;
+  background:linear-gradient(180deg,#334155,#1e293b);border:1px solid var(--vien);box-shadow:0 4px 0 #070b16;transition:transform .08s,box-shadow .08s,opacity .2s}
+.nut:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #070b16}
+.nut:disabled{opacity:.4}
+.nut svg{width:19px;height:19px;flex:none}
+.nut.vang{background:linear-gradient(180deg,#f59e0b,#d97706);color:#3b1d02;box-shadow:0 4px 0 #92400e}
+.nut.xanh{background:linear-gradient(180deg,#0891b2,#1d4ed8);box-shadow:0 4px 0 #1e3a8a}
+.meo{font-size:11px;color:#64748b;text-align:center;font-weight:600}
+@media (hover:hover) and (pointer:fine){.meo::after{content:" · Phím mũi tên chọn ô, Enter/Space xoay · H gợi ý · R xáo trộn"}}
+
+/* ---------- Thông báo & hộp thoại ---------- */
+.bao{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));z-index:60;max-width:min(92vw,420px);padding:10px 16px;border-radius:14px;font-size:13.5px;font-weight:700;text-align:center;
+  background:rgba(11,18,32,.96);border:1.5px solid var(--nuoc1);box-shadow:0 12px 30px rgba(0,0,0,.45);transform:translate(-50%,-150%);opacity:0;
+  transition:transform .3s cubic-bezier(.3,1.4,.6,1),opacity .25s;pointer-events:none}
+.bao.hien{transform:translate(-50%,0);opacity:1}
+.hop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.74);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.hop.hien{opacity:1;visibility:visible}
+.hop-khung{width:100%;max-width:420px;max-height:88vh;overflow:auto;border-radius:22px;padding:18px 14px 14px;background:linear-gradient(180deg,#273449,#1e293b);border:1px solid var(--vien);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);transform:scale(.94) translateY(10px);transition:transform .3s cubic-bezier(.3,1.4,.6,1)}
+.hop.hien .hop-khung{transform:none}
+#hopThang .hop-khung{transform:translate3d(0,-70vh,0);transition:transform .55s cubic-bezier(.2,1.15,.35,1);text-align:center}
+#hopThang.hien .hop-khung{transform:translate3d(0,0,0)}
+.hop h3{font-family:"Baloo 2";font-size:22px;text-align:center;margin-bottom:6px}
+.ds-man{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.mua{margin:12px 0 6px;font-size:12.5px;font-weight:800;color:var(--mo)}
+.o-man{aspect-ratio:1;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--ranh);border:1px solid var(--vien);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.5);transition:transform .1s}
+.o-man:active{transform:scale(.95)}
+.o-man b{font:800 18px var(--so)}
+.o-man small{font-size:10px;color:var(--vang);letter-spacing:1px}
+.o-man.dang{border-color:var(--nuoc1);box-shadow:0 0 0 2px var(--nuoc1)}
+.o-man.khoa{opacity:.4}
+.o-man.xong{border-color:rgba(16,185,129,.5)}
+.hang{display:flex;gap:8px}.hang .nut{flex:1}
+.thang .bieu{width:110px;height:110px;margin:0 auto}
+.thang .sao{font-size:36px;letter-spacing:6px;margin:4px 0}
+.thang .sao span{display:inline-block;animation:sao .5s cubic-bezier(.3,1.6,.6,1) both}
+.thang .sao span:nth-child(2){animation-delay:.15s}.thang .sao span:nth-child(3){animation-delay:.3s}
+@keyframes sao{from{transform:scale(0) rotate(-60deg);opacity:0}}
+.tk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}
+.tk div{padding:7px 4px;border-radius:12px;background:var(--ranh)}
+.tk small{display:block;font-size:10.5px;color:var(--mo);font-weight:700}
+.tk b{font:800 18px var(--so)}
+.thang p{font-size:13.5px;color:#cbd5e1;margin-bottom:12px}
+
+@media (max-height:680px){.hud b{font-size:15px}.nut{height:42px}}
+@media (orientation:landscape) and (max-height:540px){
+  .trang{max-width:none;display:grid;gap:6px 12px;grid-template-columns:1fr minmax(220px,290px);grid-template-rows:auto auto auto 1fr auto;
+    grid-template-areas:"vung dau" "vung hud" "vung td" "vung . " "vung cc"}
+  .dau{grid-area:dau}.hud{grid-area:hud;grid-template-columns:repeat(2,1fr)}.tien-do{grid-area:td}.vung{grid-area:vung}.cong-cu{grid-area:cc}.meo{display:none}
+  .nut-tron{width:36px;height:36px}.the-man{height:36px}.the-man small{display:none}.nut{height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+<script src="/goi-y-qc.js?v=1"></script>
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://gochoctap.vn/xoay-ong-nuoc">
+  <meta property="og:url" content="https://gochoctap.vn/xoay-ong-nuoc">
+  <style>.game-seo-guide h1{margin:0 0 10px;color:#0f172a;font-size:20px;font-weight:800;line-height:1.35}@media(max-width:640px){.game-seo-guide h1{font-size:18px}}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Xoay ống dẫn nước", "description": "Chơi Thợ Sửa Ống Nước miễn phí: 40 màn 5x5 đến 8x8. Chạm xoay ống 90 độ dẫn nước từ van nguồn tới bể tua-bin không rò rỉ, có gợi ý và chấm 3 sao.", "url": "https://gochoctap.vn/xoay-ong-nuoc", "inLanguage": "vi-VN", "applicationCategory": "GameApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "isPartOf": {"@type": "WebSite", "url": "https://gochoctap.vn/", "name": "Góc Học Tập"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://gochoctap.vn/"}, {"@type": "ListItem", "position": 2, "name": "Trò chơi tư duy", "item": "https://gochoctap.vn/tu-duy"}, {"@type": "ListItem", "position": 3, "name": "Xoay ống dẫn nước", "item": "https://gochoctap.vn/xoay-ong-nuoc"}]}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="/thong-ke.js?v=2" data-site="gocontap" defer></script>
+</head>
+<body>
+<!-- Gradient dùng chung cho mọi ống -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gThep" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="80" y2="80"><stop offset="0" stop-color="#94a3b8"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+  <linearGradient id="gDong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b27a"/><stop offset=".5" stop-color="#c2773b"/><stop offset="1" stop-color="#7c3f14"/></linearGradient>
+  <linearGradient id="gNuoc" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="90" y2="90"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#06b6d4"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+  <radialGradient id="gBe" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0b1220"/></radialGradient>
+  <radialGradient id="gVan" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fca5a5"/><stop offset=".55" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/></radialGradient>
+  <clipPath id="kBe"><circle cx="50" cy="52" r="28"/></clipPath>
+</defs></svg>
+
+<div class="trang">
+  <div class="dau">
+    <button class="nut-tron" id="btnLui" aria-label="Quay lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="the-man" id="btnMan" aria-label="Chọn màn"><b id="txtMan">Màn 1</b><small id="txtMuc">5×5</small> ▾</button>
+    <button class="nut-tron" id="btnAm" aria-label="Tắt âm thanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+    <button class="nut-tron" id="btnMoHuongDan" aria-label="Hướng dẫn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+  </div>
+  <div class="hud">
+    <div><small>Lượt xoay</small><b id="hudLuot" class="xanh">0</b></div>
+    <div><small>Tối thiểu</small><b id="hudPar" class="mo">0</b></div>
+    <div><small>Thời gian</small><b id="hudGio" class="vang">00:00</b></div>
+    <div><small>Có nước</small><b id="hudNuoc" class="ngoc">0%</b></div>
+  </div>
+  <div class="tien-do"><i id="tienDo"></i></div>
+  <div class="vung" id="vung"><div class="ban" id="ban" role="grid" aria-label="Bàn ống nước"></div></div>
+  <div class="cong-cu">
+    <button class="nut vang" id="btnGoiY" title="Xoay đúng 1 ống (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>Gợi ý</button>
+    <button class="nut" id="btnXao" title="Xáo trộn lại màn (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>Xáo trộn lại</button>
+  </div>
+  <div class="meo">Chạm ống để xoay 90° · nước phải tới bể và không rò rỉ</div>
+</div>
+
+<section class="game-seo-guide" aria-label="Hướng dẫn chơi Thợ Sửa Ống Nước">
+  <span class="game-seo-guide__badge">Mạch nối Không gian · Học sinh Tiểu học (7–12 tuổi)</span>
+  <h1>Thợ Sửa Ống Nước (Pipe Plumber) – Xoay ống dẫn nước 40 màn chơi</h1>
+  <p>Thợ Sửa Ống Nước (Pipe Plumber) là trò chơi xoay các đoạn ống lắp sẵn trên lưới để dẫn dòng nước từ van nguồn tới bể tua-bin. Trò chơi này khác hoàn toàn với trò <a href="/noi-ong-nuoc">Nối Ống Nước (Flow)</a> — nơi người chơi kéo đường nối nhiều cặp màu riêng biệt thay vì chạm xoay từng khớp ống.</p>
+
+  <h3>Luật chơi &amp; cách điều khiển chi tiết</h3>
+  <p>Van cấp nước và bể đích cố định vị trí; các khớp ống thẳng, co cong và ngã ba được xoay lệch ngẫu nhiên. Bé cần xoay chúng thành đường dẫn kín từ nguồn tới đích mà không để bất kỳ đầu ống nào hở ra gây rò rỉ nước.</p>
+  <ul>
+    <li><strong>40 màn chơi chia 4 bậc thợ:</strong> Bảng chọn màn gồm <strong>Tập sự (5×5)</strong>, <strong>Thợ phụ (6×6)</strong>, <strong>Thợ cả (7×7)</strong> và <strong>Kỹ sư (8×8)</strong>.</li>
+    <li><strong>Điều khiển xoay ống:</strong> Chạm trực tiếp vào ô ống để xoay 90 độ theo chiều kim đồng hồ; trên máy tính hỗ trợ di chuyển ô bằng phím mũi tên rồi bấm <code>Enter</code> hoặc <code>Space</code> để xoay.</li>
+    <li><strong>Công cụ &amp; chấm sao:</strong> Nút <strong>Gợi ý</strong> (<code>H</code>) tự động xoay đúng một đoạn ống chuẩn; nút <strong>Xáo trộn lại</strong> (<code>R</code>) đặt lại màn hiện tại. Hệ thống tính số lượt xoay tối thiểu (par): hoàn thành đạt chuẩn không dùng gợi ý nhận 3 sao.</li>
+  </ul>
+
+  <h3>Mẹo chơi và chiến thuật vượt màn khó</h3>
+  <p>Hãy khóa hướng các đoạn ống sát van nguồn, sát bể đích và ven 4 cạnh bàn trước — ống sát viền tuyệt đối không thể chĩa đầu hở ra ngoài mép bảng. Khi gặp ống thẳng kề ống cong ở góc, chỉ có duy nhất một cách ghép không rò rỉ.</p>
+
+  <h3>Lợi ích phát triển trí não cho trẻ</h3>
+  <p>Giúp học sinh tiểu học rèn tư duy suy luận liên hoàn, tưởng tượng phép xoay 90 độ và phát hiện lỗi hở mạch trước khi dòng nước chảy qua.</p>
+
+  <h3>Câu hỏi thường gặp</h3>
+  <p><strong>Pipe Plumber khác gì Nối Ống Nước (Flow)?</strong> Pipe Plumber xoay các đoạn ống có sẵn để thông 1 nguồn tới 1 bể đích; còn Flow yêu cầu kéo đường nối nhiều cặp chấm màu không cắt nhau.</p>
+  <p><strong>Vì sao nước chạm tới bể vẫn chưa qua màn?</strong> Vì trên mạch chính vẫn còn nhánh rẽ đang hở đầu hoặc hở ra mép bảng làm rò nước.</p>
+
+  <h3>Trò chơi cùng nhóm tư duy</h3>
+  <div class="game-seo-guide__links">
+    <a href="/noi-ong-nuoc">Nối Ống Nước (Flow)</a>
+    <a href="/me-cung">Tìm Đường Mê Cung</a>
+    <a href="/ve-mot-net">Vẽ Một Nét</a>
+    <a href="/ghep-luc-giac">Xếp Lục Giác Hexa</a>
+  </div>
+</section>
+
+<div class="bao" id="bao" role="status"></div>
+<div class="hop" id="hopMan"><div class="hop-khung"><h3>🗺️ Chọn màn</h3><div id="dsMan"></div><div class="hang" style="margin-top:14px"><button class="nut" id="btnDongMan">Đóng</button></div></div></div>
+<div class="hop" id="hopThang"><div class="hop-khung thang">
+  <svg class="bieu" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="url(#gBe)" stroke="#334155" stroke-width="4"/><path d="M14 58 Q32 48 50 58 T86 58 V80 A40 40 0 0 1 14 80Z" fill="url(#gNuoc)"/><g class="tuabin" style="animation:quay 1s linear infinite"><path d="M50 50 L50 18 A12 12 0 0 1 60 40Z M50 50 L82 50 A12 12 0 0 1 60 60Z M50 50 L50 82 A12 12 0 0 1 40 60Z M50 50 L18 50 A12 12 0 0 1 40 40Z" fill="#e2e8f0" opacity=".9"/><circle cx="50" cy="50" r="7" fill="url(#gDong)"/></g></svg>
+  <h3 id="thangTD">Nước đã thông!</h3><div class="sao" id="thangSao"></div>
+  <div class="tk"><div><small>Lượt xoay</small><b id="tLuot">0</b></div><div><small>Tối thiểu</small><b id="tPar">0</b></div><div><small>Thời gian</small><b id="tGio">0</b></div></div>
+  <p id="thangChu"></p>
+  <div class="hang"><button class="nut" id="btnChoiLai">🔄 Chơi lại</button><button class="nut xanh" id="btnTiep">Màn tiếp ➜</button></div>
+</div></div>
+
+<script>
+'use strict';
+/* ============ MÔ HÌNH DỮ LIỆU: đầu nối 4 hướng [Trên, Phải, Dưới, Trái] ============ */
+const HUONG=[[-1,0],[0,1],[1,0],[0,-1]];          // dy,dx cho Trên/Phải/Dưới/Trái
+const NGUOC=[2,3,0,1];
+const LOAI={                                       // cổng gốc khi góc = 0
+  thang:[1,0,1,0],   // ống thẳng
+  cong: [1,1,0,0],   // ống cong 90°
+  ba:   [1,1,0,1],   // ngã ba (chữ T)
+  tu:   [1,1,1,1],   // ngã tư
+  nguon:[1,0,0,0],   // van nguồn
+  dich: [1,0,0,0]    // bể đích (tua-bin)
+};
+/* Xoay theo chiều kim đồng hồ g lần: cổng i chuyển sang cổng (i+g)%4 */
+function congCua(loai,g){const b=LOAI[loai],r=[0,0,0,0];for(let i=0;i<4;i++)if(b[i])r[(i+g)%4]=1;return r}
+function cungCong(a,b){return a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3]}
+
+/* ============ SINH MÀN CÓ LỜI GIẢI (Procedural Level Generator) ============
+   1. Đường Hamilton ngẫu nhiên đi qua MỌI ô (thuật toán "backbite"), hai đầu nằm trên mép bàn → van nguồn & bể đích.
+   2. Thêm vài cạnh nối phụ giữa các ô kề nhau → xuất hiện ngã ba, ngã tư (tạo vòng, nhiều hướng rẽ).
+   3. Từ tập cạnh suy ra loại ống + góc đúng của từng ô (lời giải), rồi xoay ngẫu nhiên để xáo trộn.
+   Lời giải luôn tồn tại: mọi ống đều có nước, không ống nào hở. */
+function prng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function sinhMan(N,soPhu,seed,tiLe){
+  tiLe=tiLe||.75;
+  const R=prng(seed),rd=k=>Math.floor(R()*k);
+  /* đường rắn ban đầu */
+  let p=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)p.push([y,y%2?N-1-x:x]);
+  const ke=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1;
+  const mep=a=>a[0]===0||a[1]===0||a[0]===N-1||a[1]===N-1;
+  function backbite(){
+    if(R()<.5)p.reverse();
+    const e=p[p.length-1],ds=[];
+    for(const [dy,dx] of HUONG){const q=[e[0]+dy,e[1]+dx];if(q[0]<0||q[1]<0||q[0]>=N||q[1]>=N)continue;ds.push(q)}
+    const q=ds[rd(ds.length)],k=p.findIndex(t=>t[0]===q[0]&&t[1]===q[1]);
+    if(k===p.length-2)return;                    // ô ngay trước đầu mút: bỏ qua
+    p=p.slice(0,k+1).concat(p.slice(k+1).reverse());
+  }
+  for(let i=0;i<N*N*30;i++)backbite();
+  for(let lan=0;lan<20000;lan++){
+    const a=p[0],b=p[p.length-1];
+    if(mep(a)&&mep(b)&&Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])>=N-1)break;
+    backbite();
+  }
+  const id=(y,x)=>y*N+x,cong=Array.from({length:N*N},()=>[0,0,0,0]);
+  const noi=(a,b)=>{const dy=b[0]-a[0],dx=b[1]-a[1],h=HUONG.findIndex(([y,x])=>y===dy&&x===dx);cong[id(...a)][h]=1;cong[id(...b)][NGUOC[h]]=1};
+  for(let i=1;i<p.length;i++)noi(p[i-1],p[i]);
+  const nguon=id(...p[0]),dich=id(...p[p.length-1]);
+  /* cạnh phụ */
+  const ung=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)for(const h of [1,2]){const [dy,dx]=HUONG[h],yy=y+dy,xx=x+dx;
+    if(yy>=N||xx>=N)continue;const a=id(y,x),b=id(yy,xx);if(a===nguon||b===nguon||a===dich||b===dich)continue;if(cong[a][h])continue;ung.push([[y,x],[yy,xx]])}
+  for(let i=ung.length-1;i>0;i--){const j=rd(i+1);[ung[i],ung[j]]=[ung[j],ung[i]]}
+  let them=0;for(const [a,b] of ung){if(them>=soPhu)break;noi(a,b);them++}
+  /* loại ống + góc lời giải */
+  const o=cong.map((c,i)=>{const deg=c.reduce((s,v)=>s+v,0);
+    const loai=i===nguon?'nguon':i===dich?'dich':deg===4?'tu':deg===3?'ba':(c[0]===c[2]?'thang':'cong');
+    let giai=0;while(!cungCong(congCua(loai,giai),c))giai++;
+    return {loai,giai,goc:giai,co:i===nguon||i===dich?0:1}});  // co: có xoay được
+  /* xáo trộn: ít nhất tiLe (mặc định 75%) số ống bị lệch */
+  const xoay=o.filter(t=>t.co&&t.loai!=='tu');
+  for(const t of o){if(!t.co)continue;t.goc=rd(4)}
+  const lech=()=>xoay.filter(t=>!cungCong(congCua(t.loai,t.goc),congCua(t.loai,t.giai))).length;
+  let tho=0;while(lech()<Math.ceil(xoay.length*tiLe)&&tho++<500){const t=xoay[rd(xoay.length)];if(cungCong(congCua(t.loai,t.goc),congCua(t.loai,t.giai)))t.goc=(t.goc+1+rd(3))%4}
+  return {N,o,nguon,dich};
+}
+/* số lượt xoay ít nhất để về đúng (tính cả ống đối xứng: thẳng chu kỳ 2, ngã tư không cần xoay) */
+function luotToiThieu(t){if(!t.co)return 0;const dung=congCua(t.loai,t.giai);for(let k=0;k<4;k++)if(cungCong(congCua(t.loai,(t.goc+k)%4),dung))return k;return 0}
+
+/* ============ DÒNG CHẢY: BFS từ van nguồn ============
+   Hai ô thông nhau khi cả hai cùng mở cổng về phía nhau. Trả về: ô có nước, khoảng cách,
+   cổng nước đi vào từng ô, các chỗ rò rỉ (cổng của ô có nước mà không khớp), đã tới đích chưa. */
+function dongChay(M){
+  const N=M.N,n=N*N,uot=new Uint8Array(n),kc=new Int16Array(n).fill(-1),vao=new Int8Array(n).fill(-1),ro=[],thuTu=[];
+  const q=[M.nguon];uot[M.nguon]=1;kc[M.nguon]=0;
+  while(q.length){const i=q.shift();thuTu.push(i);const y=Math.floor(i/N),x=i%N,c=congCua(M.o[i].loai,M.o[i].goc);
+    for(let h=0;h<4;h++){if(!c[h])continue;const yy=y+HUONG[h][0],xx=x+HUONG[h][1];
+      if(yy<0||xx<0||yy>=N||xx>=N){ro.push([i,h]);continue}
+      const j=yy*N+xx,cj=congCua(M.o[j].loai,M.o[j].goc);
+      if(!cj[NGUOC[h]]){ro.push([i,h]);continue}
+      if(!uot[j]){uot[j]=1;kc[j]=kc[i]+1;vao[j]=NGUOC[h];q.push(j)}}}
+  return {uot,kc,vao,ro,thuTu,toiDich:!!uot[M.dich],thang:!!uot[M.dich]&&ro.length===0};
+}
+
+/* =====================================================================
+   XOAY ỐNG DẪN NƯỚC – phần hiển thị & điều khiển
+   (Mô hình dữ liệu, sinh màn, BFS dòng chảy ở khối phía trên)
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+
+/* ============ ÂM THANH (Web Audio tự tổng hợp) ============ */
+const AM=(function(){let c=null,bat=true;try{bat=localStorage.getItem('ong-am')!=='0'}catch(e){}
+  const ctx=()=>{if(!bat)return null;if(!c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;c=new C()}if(c.state==='suspended')c.resume();return c};
+  const ton=(f,d,{k='sine',to=.1,f2=null,tre=0}={})=>{const a=ctx();if(!a)return;const t=a.currentTime+tre,o=a.createOscillator(),g=a.createGain();o.type=k;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(to,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)};
+  const on=(d,{to=.1,tan=900,q=2,tre=0}={})=>{const a=ctx();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=tan;f.Q.value=q;g.gain.value=to;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+tre)};
+  return {get bat(){return bat},doi(){bat=!bat;try{localStorage.setItem('ong-am',bat?'1':'0')}catch(e){}return bat},
+    xoay(){on(.06,{to:.18,tan:2400,q:3});ton(180,.07,{k:'square',to:.03,f2:120})},
+    nuoc(){for(let i=0;i<3;i++)ton(500+Math.random()*500,.07,{k:'sine',to:.05,f2:900+Math.random()*400,tre:i*.05})},
+    ro(){on(.25,{to:.05,tan:3200,q:.8})},
+    goiY(){[660,880,1100].forEach((f,i)=>ton(f,.12,{k:'sine',to:.07,tre:i*.06}))},
+    xao(){for(let i=0;i<6;i++)on(.05,{to:.12,tan:1800+i*200,q:3,tre:i*.05})},
+    thang(){on(1.2,{to:.08,tan:600,q:.6});[523,659,784,1047,1319].forEach((f,i)=>ton(f,.4,{k:'triangle',to:.09,tre:.2+i*.09}))}};
+})();
+
+/* ============ DANH SÁCH MÀN: 40 màn sinh từ hạt giống cố định (mỗi lần mở cùng một bàn) ============ */
+const MAN=[];for(let i=0;i<40;i++){const N=i<8?5:i<18?6:i<30?7:8;const phu=i<8?1+(i%2):i<18?2+(i%2):i<30?3+(i%3):4+(i%3);MAN.push({N,phu,seed:1000+i*7919,tiLe:i<3?.5:.75})}
+const MUC=[{ten:'Tập sự',N:5},{ten:'Thợ phụ',N:6},{ten:'Thợ cả',N:7},{ten:'Kỹ sư',N:8}];
+const KHOA='ong-nuoc-v2';
+let LUU={mo:1,sao:{}};try{LUU=Object.assign(LUU,JSON.parse(localStorage.getItem(KHOA)||'{}'))}catch(e){}
+const ghiLuu=()=>{try{localStorage.setItem(KHOA,JSON.stringify(LUU))}catch(e){}};
+
+const G={cur:0,M:null,F:null,luot:0,goiY:0,par:0,giay:0,dongHo:null,thang:false,el:[],chon:-1,uotCu:0};
+
+/* ============ ĐỒ HOẠ ỐNG (SVG 100×100, vẽ ở góc 0 rồi xoay cả khối) ============ */
+const lop=(d,cls)=>`<path class="v1" d="${d}"/><path class="v2" d="${d}"/><path class="v3" d="${d}"/><path class="loi" d="${d}"/><path class="chay ${cls||''}" d="${d}"/>`;
+const MAT=k=>`<g transform="rotate(${90*k} 50 50)"><rect class="mat" x="25" y="0" width="50" height="10" rx="2.5"/><circle class="bu" cx="31.5" cy="5" r="1.9"/><circle class="bu" cx="68.5" cy="5" r="1.9"/></g>`;
+const TAY=k=>`<g transform="rotate(${90*k} 50 50)" data-k="${k}">${lop('M50 50 V0','tay')}</g>`;
+function svgOng(loai){
+  let s='';
+  if(loai==='thang')s=lop('M50 0 V100','lien')+MAT(0)+MAT(2);
+  else if(loai==='cong')s=lop('M50 0 V24 Q50 50 76 50 H100','lien')+MAT(0)+MAT(1);
+  else if(loai==='ba'||loai==='tu'){const ks=loai==='ba'?[0,1,3]:[0,1,2,3];s=ks.map(TAY).join('')+'<circle class="hub" cx="50" cy="50" r="18"/><circle class="hub2" cx="50" cy="50" r="7"/>'+ks.map(MAT).join('')}
+  else if(loai==='nguon')s=TAY(0)+MAT(0)+'<circle cx="50" cy="52" r="31" fill="url(#gBe)" stroke="#64748b" stroke-width="4"/>'
+    +'<g class="banh"><circle cx="50" cy="52" r="20" fill="none" stroke="url(#gVan)" stroke-width="6"/><path d="M50 32 V72 M30 52 H70 M36 38 L64 66 M64 38 L36 66" stroke="url(#gVan)" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="52" r="7" fill="url(#gDong)" stroke="#5b2f12" stroke-width="1.5"/></g>';
+  else if(loai==='dich')s=TAY(0)+MAT(0)+'<circle cx="50" cy="52" r="32" fill="url(#gBe)" stroke="#0891b2" stroke-width="4"/>'
+    +'<rect class="muc" x="20" y="22" width="60" height="62" fill="url(#gNuoc)" clip-path="url(#kBe)" opacity=".85"/>'
+    +'<g class="tuabin"><path d="M50 52 L50 30 A9 9 0 0 1 58 46Z M50 52 L72 52 A9 9 0 0 1 56 60Z M50 52 L50 74 A9 9 0 0 1 42 58Z M50 52 L28 52 A9 9 0 0 1 44 44Z" fill="#e2e8f0" opacity=".92"/><circle cx="50" cy="52" r="6" fill="url(#gDong)" stroke="#5b2f12" stroke-width="1.5"/></g>';
+  return `<svg class="ong" viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
+}
+
+/* ============ DỰNG BÀN ============ */
+function napMan(i,xaoMoi){
+  G.cur=i;const m=MAN[i];G.M=sinhMan(m.N,m.phu,m.seed,m.tiLe);
+  if(xaoMoi)xaoTron(G.M);
+  G.M.o.forEach(t=>t.deg=t.goc*90);
+  G.luot=0;G.goiY=0;G.giay=0;G.thang=false;G.chon=-1;clearInterval(G.dongHo);G.dongHo=null;
+  G.par=G.M.o.reduce((s,t)=>s+luotToiThieu(t),0);
+  dungBan();capNuoc(true);capHud();
+  $('txtMan').textContent='Màn '+(i+1);$('txtMuc').textContent=MUC.find(u=>u.N===m.N).ten+' · '+m.N+'×'+m.N;
+  $('hopThang').classList.remove('hien');$('bao').classList.remove('hien');
+}
+/* Xáo trộn lại (cùng bàn, góc xoay ngẫu nhiên mới) */
+function xaoTron(M){
+  const xoay=M.o.filter(t=>t.co&&t.loai!=='tu'),dung=t=>cungCong(congCua(t.loai,t.goc),congCua(t.loai,t.giai));
+  for(let lan=0;lan<50;lan++){
+    M.o.forEach(t=>{if(t.co)t.goc=Math.floor(Math.random()*4)});
+    let tho=0;while(xoay.filter(t=>!dung(t)).length<Math.ceil(xoay.length*.75)&&tho++<500){const t=xoay[Math.floor(Math.random()*xoay.length)];if(dung(t))t.goc=(t.goc+1+Math.floor(Math.random()*3))%4}
+    if(!dongChay(M).thang)break;
+  }
+}
+function dungBan(){
+  const M=G.M,N=M.N,b=$('ban');b.className='ban';b.style.setProperty('--n',N);
+  b.innerHTML=M.o.map((t,i)=>`<button class="o ${t.loai}${t.co?' co':''}" role="gridcell" data-i="${i}" aria-label="${tenO(t,i)}">${svgOng(t.loai)}${t.loai==='nguon'?'<span class="nhan-o">Nguồn</span>':t.loai==='dich'?'<span class="nhan-o">Bể</span>':''}</button>`).join('');
+  G.el=[...b.children];
+  G.el.forEach((e,i)=>{const s=e.firstElementChild;s.style.transition='none';s.style.transform=`rotate(${M.o[i].deg}deg)`});
+  void b.offsetWidth;G.el.forEach(e=>e.firstElementChild.style.transition='');
+  coO();
+}
+function tenO(t,i){const N=G.M.N;return {thang:'Ống thẳng',cong:'Ống cong',ba:'Ngã ba',tu:'Ngã tư',nguon:'Van nguồn',dich:'Bể đích'}[t.loai]+' hàng '+(Math.floor(i/N)+1)+' cột '+(i%N+1)}
+/* Tự co ô vừa màn hình */
+function coO(){
+  if(!G.M)return;const N=G.M.N,v=$('vung'),b=$('ban');
+  const w=v.clientWidth-20,h=v.clientHeight-20;let g=4;
+  let c=Math.floor(Math.min((w-(N-1)*g)/N,(h-(N-1)*g)/N));if(c<44)g=3;c=Math.floor(Math.min((w-(N-1)*g)/N,(h-(N-1)*g)/N));
+  c=Math.max(28,Math.min(96,c));b.style.setProperty('--c',c+'px');b.style.setProperty('--g',g+'px');G.c=c;veRo();
+}
+
+/* ============ DÒNG CHẢY → HIỂN THỊ ============ */
+function capNuoc(imLang){
+  const M=G.M,F=dongChay(M);G.F=F;let so=0;
+  M.o.forEach((t,i)=>{const e=G.el[i],u=!!F.uot[i];e.classList.toggle('uot',u);if(u)so++;
+    if(!u)return;const vao=F.vao[i];
+    e.querySelectorAll('.chay.lien').forEach(p=>p.classList.toggle('nguoc',vao>=0&&vao!==(t.goc)%4));   // ống thẳng/cong: đường vẽ bắt đầu ở cổng gốc 0
+    e.querySelectorAll('[data-k]').forEach(g=>{const a=(+g.dataset.k+t.goc)%4;g.querySelector('.chay').classList.toggle('nguoc',t.loai==='dich'||a===vao)});
+  });
+  if(!imLang&&so>G.uotCu)AM.nuoc();G.uotCu=so;
+  const pt=Math.round(so/(M.N*M.N)*100);$('hudNuoc').textContent=pt+'%';$('tienDo').style.width=pt+'%';
+  veRo();
+  if(F.thang&&!G.thang)thangMan();
+}
+/* Nước phun ra ở mỗi cổng hở của ống đang có nước */
+function veRo(){
+  const b=$('ban');b.querySelectorAll('.ro').forEach(e=>e.remove());if(!G.F||G.thang)return;
+  const c=G.c;G.F.ro.forEach(([i,h])=>{const e=G.el[i],r=document.createElement('div');r.className='ro';
+    const [dy,dx]=HUONG[h];r.style.left=(e.offsetLeft+c/2+dx*c/2)+'px';r.style.top=(e.offsetTop+c/2+dy*c/2)+'px';
+    r.style.setProperty('--px',(dx*c*.32+(dy?(Math.random()-.5)*c*.25:0))+'px');r.style.setProperty('--py',(dy*c*.32+(dx?(Math.random()-.5)*c*.25:0))+'px');
+    r.innerHTML='<i></i><i></i><i></i>';b.appendChild(r)});
+}
+function capGio(){const m=Math.floor(G.giay/60),s=G.giay%60;$('hudGio').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function capHud(){$('hudLuot').textContent=G.luot;$('hudPar').textContent=G.par;capGio();$('btnGoiY').disabled=G.thang}
+function nay(id){const e=$(id);e.classList.remove('nay');void e.offsetWidth;e.classList.add('nay')}
+function baoNhanh(t){const b=$('bao');b.textContent=t;b.classList.add('hien');clearTimeout(baoNhanh.h);baoNhanh.h=setTimeout(()=>b.classList.remove('hien'),2400)}
+
+/* ============ XOAY ỐNG: cộng dồn góc (90, 180, 270, 360, 450…) để không bao giờ quay ngược ============ */
+function xoay(i,lan,laGoiY){
+  if(G.thang)return;const t=G.M.o[i];if(!t||!t.co)return;lan=lan||1;
+  t.goc=(t.goc+lan)%4;t.deg+=90*lan;
+  G.el[i].firstElementChild.style.transform=`rotate(${t.deg}deg)`;
+  if(!laGoiY){G.luot++;nay('hudLuot');AM.xoay()}
+  if(!G.dongHo)G.dongHo=setInterval(()=>{if(document.visibilityState==='visible'&&!G.thang){G.giay++;capGio()}},1000);
+  capNuoc();capHud();
+}
+/* Gợi ý: đi theo lời giải từ van nguồn, xoay đúng ống đầu tiên còn lệch */
+const GY=window.GoiYQC?window.GoiYQC.khoiTao({ma:'pipe-plumber',nut:'#btnGoiY'}):null;
+function goiY(){
+  if(G.thang)return;const M=G.M,N=M.N,seen=new Uint8Array(N*N),q=[M.nguon];seen[M.nguon]=1;
+  while(q.length){const i=q.shift(),t=M.o[i];
+    if(t.co&&!cungCong(congCua(t.loai,t.goc),congCua(t.loai,t.giai))){
+      if(GY&&!GY.kiemTra())return;if(GY)GY.tru();
+      const k=luotToiThieu(t);xoay(i,k,true);G.goiY++;AM.goiY();const e=G.el[i];e.classList.remove('goi-y');void e.offsetWidth;e.classList.add('goi-y');
+      baoNhanh('💡 Đã xoay đúng 1 ống (gợi ý không tính lượt nhưng giảm sao)');return}
+    const c=congCua(t.loai,t.giai),y=Math.floor(i/N),x=i%N;
+    for(let h=0;h<4;h++)if(c[h]){const j=(y+HUONG[h][0])*N+x+HUONG[h][1];if(!seen[j]){seen[j]=1;q.push(j)}}}
+}
+function thangMan(){
+  G.thang=true;clearInterval(G.dongHo);G.dongHo=null;
+  const F=G.F,b=$('ban'),i=G.cur;let maxK=0;
+  G.el.forEach((e,k)=>{if(F.uot[k]){e.style.setProperty('--tre',(F.kc[k]*55)+'ms');maxK=Math.max(maxK,F.kc[k])}});
+  b.classList.add('thang');veRo();
+  const diem=G.luot+G.goiY*3,sao=G.goiY===0&&G.luot<=G.par?3:diem<=Math.ceil(G.par*1.6)?2:1;
+  if(sao>(LUU.sao[i]||0))LUU.sao[i]=sao;LUU.mo=Math.max(LUU.mo,i+2);ghiLuu();
+  const tre=maxK*55;
+  setTimeout(()=>{if(G.cur===i&&G.thang)AM.thang()},120);
+  setTimeout(()=>{if(G.cur===i&&G.thang&&window.GameFX&&GameFX.confetti)GameFX.confetti(2400)},tre+300);
+  $('thangSao').innerHTML=[0,1,2].map(k=>'<span>'+(k<sao?'⭐':'☆')+'</span>').join('');
+  $('thangTD').textContent=sao===3?'Hoàn hảo!':sao===2?'Nước đã thông!':'Hoàn thành!';
+  $('tLuot').textContent=G.luot;$('tPar').textContent=G.par;$('tGio').textContent=$('hudGio').textContent;
+  $('thangChu').textContent=(G.goiY?'Dùng '+G.goiY+' gợi ý. ':'')+(sao===3?'Xoay đúng bằng số lượt tối thiểu. Tuyệt vời!':'Ít nhất chỉ cần '+G.par+' lượt xoay – thử lại để được 3 sao nhé!');
+  $('btnTiep').style.display=i<MAN.length-1?'':'none';
+  setTimeout(()=>{if(G.cur===i&&G.thang)$('hopThang').classList.add('hien')},tre+1300);
+  capHud();
+}
+
+/* ============ CHỌN MÀN ============ */
+function veDsMan(){
+  $('dsMan').innerHTML=MUC.map(u=>'<div class="mua">'+u.ten+' · '+u.N+'×'+u.N+'</div><div class="ds-man">'+MAN.map((m,i)=>{if(m.N!==u.N)return'';const khoa=i+1>LUU.mo,s=LUU.sao[i]||0;
+    return '<button class="o-man'+(i===G.cur?' dang':'')+(khoa?' khoa':'')+(s?' xong':'')+'" data-i="'+i+'"'+(khoa?' disabled':'')+'><b>'+(i+1)+'</b><small>'+(khoa?'🔒':'★'.repeat(s)+'☆'.repeat(3-s))+'</small></button>'}).join('')+'</div>').join('');
+}
+
+/* ============ SỰ KIỆN ============ */
+const ban=$('ban');
+/* pointerdown: xoay ngay khi chạm, không chờ nhả tay (không trễ trên điện thoại) */
+ban.addEventListener('pointerdown',e=>{const o=e.target.closest('.o');if(!o||e.button>0)return;e.preventDefault();G.chon=-1;danhDauChon();xoay(+o.dataset.i)});
+ban.addEventListener('click',e=>{const o=e.target.closest('.o');if(o&&e.detail===0)xoay(+o.dataset.i)});   // Enter/Space trên bàn phím
+ban.addEventListener('contextmenu',e=>e.preventDefault());
+function danhDauChon(){G.el.forEach((e,k)=>e.classList.toggle('chon',k===G.chon));if(G.chon>=0)G.el[G.chon].focus({preventScroll:true})}
+addEventListener('keydown',e=>{
+  if(!G.M||document.querySelector('.hop.hien'))return;const md=$('modalHuongDan');if(md&&md.classList.contains('show'))return;
+  const N=G.M.N,k=e.key,mui={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+  if(mui){e.preventDefault();if(G.chon<0)G.chon=G.M.nguon;else{const y=Math.max(0,Math.min(N-1,Math.floor(G.chon/N)+mui[0])),x=Math.max(0,Math.min(N-1,G.chon%N+mui[1]));G.chon=y*N+x}danhDauChon()}
+  else if(k==='h'||k==='H')goiY();else if(k==='r'||k==='R')$('btnXao').click();
+});
+$('btnGoiY').onclick=goiY;
+$('btnXao').onclick=()=>{if(!G.M)return;const M=G.M;const cu=M.o.map(t=>t.goc);xaoTron(M);
+  M.o.forEach((t,i)=>{if(!t.co)return;t.deg+=360+((t.goc-cu[i]+4)%4)*90;G.el[i].firstElementChild.style.transform=`rotate(${t.deg}deg)`});
+  G.luot=0;G.goiY=0;G.giay=0;G.thang=false;clearInterval(G.dongHo);G.dongHo=null;$('ban').classList.remove('thang');
+  G.par=M.o.reduce((s,t)=>s+luotToiThieu(t),0);AM.xao();capNuoc(true);capHud();$('hopThang').classList.remove('hien');baoNhanh('🔀 Đã xáo trộn lại các ống')};
+$('btnAm').onclick=()=>{const on=AM.doi();$('btnAm').classList.toggle('tat',!on)};$('btnAm').classList.toggle('tat',!AM.bat);
+$('btnMan').onclick=()=>{veDsMan();$('hopMan').classList.add('hien')};
+$('btnDongMan').onclick=()=>$('hopMan').classList.remove('hien');
+$('hopMan').onclick=e=>{if(e.target.id==='hopMan')$('hopMan').classList.remove('hien')};
+$('dsMan').onclick=e=>{const b=e.target.closest('.o-man');if(!b||b.disabled)return;$('hopMan').classList.remove('hien');napMan(+b.dataset.i)};
+$('btnChoiLai').onclick=()=>napMan(G.cur,true);
+$('btnTiep').onclick=()=>{if(G.cur<MAN.length-1)napMan(G.cur+1)};
+$('btnLui').onclick=()=>{try{if(window.parent&&window.parent!==window){window.parent.postMessage({ hanhDong: 'veLai' }, '*');return}}catch(e){}if(history.length>1)history.back();else location.href='/'};
+let hRs=0;addEventListener('resize',()=>{clearTimeout(hRs);hRs=setTimeout(coO,80)});
+napMan(Math.min(MAN.length-1,Math.max(0,(LUU.mo||1)-1)));
+
+</script>
+<!-- MODAL HƯỚNG DẪN CÁCH CHƠI CHUẨN 5SU -->
+<div id="modalHuongDan" class="modal-hd-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHdTitle">
+  <div class="modal-hd-box">
+    <button id="btnDongHuongDan" class="modal-hd-close" aria-label="Đóng hướng dẫn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-hd-header">
+      <div class="modal-hd-icon-wrap">🚰</div>
+      <div class="modal-hd-title-wrap">
+        <span class="modal-hd-badge">Mạch nối liên tục</span>
+        <h2 id="modalHdTitle" class="modal-hd-title">Xoay Ống Dẫn Nước</h2>
+      </div>
+    </div>
+    
+    <div class="modal-hd-body">
+      <div class="modal-hd-section sec-target">
+        <div class="sec-label">
+          <span class="sec-icon">🎯</span>
+          <span class="sec-title">Mục tiêu trò chơi</span>
+        </div>
+        <p class="sec-desc">Xoay các đoạn ống để nước từ <b>van nguồn</b> chảy tới <b>bể tua-bin</b>. Mọi ống đang có nước phải khớp kín với ống bên cạnh – <b>không được rò rỉ</b> (ống hở ra mép bàn hoặc hở vào ống không khớp sẽ phun nước).</p>
+      </div>
+
+      <div class="modal-hd-section sec-controls">
+        <div class="sec-label">
+          <span class="sec-icon">🎮</span>
+          <span class="sec-title">Cách chơi & Điều khiển</span>
+        </div>
+        <p class="sec-desc">Chạm vào một ống để xoay 90° theo chiều kim đồng hồ. Van nguồn và bể đích cố định. Bàn phím: phím mũi tên chọn ô, Enter/Space để xoay. <b>Gợi ý</b> xoay đúng 1 ống; <b>Xáo trộn lại</b> để chơi lại màn.</p>
+      </div>
+
+      <div class="modal-hd-section sec-tips">
+        <div class="sec-label">
+          <span class="sec-icon">💡</span>
+          <span class="sec-title">Mẹo & Chiến lược tư duy</span>
+        </div>
+        <p class="sec-desc">Bắt đầu từ mép bàn và các góc: ống ở góc chỉ có một cách xoay để không hở ra ngoài. Ống ngã tư không cần xoay. Xoay càng ít lượt (gần số "Tối thiểu") càng được nhiều sao.</p>
+      </div>
+    </div>
+
+    <div class="modal-hd-footer">
+      <button id="btnBatDauChoi" class="btn-bat-dau-choi">
+        <span>🚀 Đã hiểu & Bắt đầu chơi</span>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- STYLE & SCRIPT HƯỚNG DẪN CHUẨN -->
+<style id="styleHuongDanChung">
+.btn-huong-dan-chung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+.btn-huong-dan-chung:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.btn-huong-dan-chung:active {
+  transform: scale(0.95);
+}
+.btn-huong-dan-chung .icon-help {
+  stroke: #60a5fa;
+  animation: pulseHelpIcon 2.4s infinite ease-in-out;
+}
+@keyframes pulseHelpIcon {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(96,165,250,0)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 5px rgba(96,165,250,0.8)); }
+}
+
+.modal-hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-hd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-hd-box {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #162447 0%, #0d162e 100%);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.2);
+  padding: 22px 20px;
+  transform: scale(0.92) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+.modal-hd-overlay.show .modal-hd-box {
+  transform: scale(1) translateY(0);
+}
+.modal-hd-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.modal-hd-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+.modal-hd-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-right: 36px;
+}
+.modal-hd-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.25));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.modal-hd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-hd-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.modal-hd-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.modal-hd-body {
+  overflow-y: auto;
+  padding: 14px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 10px;
+  overscroll-behavior: contain;
+}
+.modal-hd-section {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-hd-section.sec-target {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.modal-hd-section.sec-controls {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.modal-hd-section.sec-tips {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.modal-hd-section .sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.modal-hd-section .sec-icon {
+  font-size: 17px;
+}
+.modal-hd-section .sec-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.sec-target .sec-title { color: #93c5fd; }
+.sec-controls .sec-title { color: #6ee7b7; }
+.sec-tips .sec-title { color: #fcd34d; }
+
+.modal-hd-section .sec-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.modal-hd-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-bat-dau-choi {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-bat-dau-choi:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+.btn-bat-dau-choi:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .btn-huong-dan-chung .btn-text-hd {
+    display: none;
+  }
+  .btn-huong-dan-chung {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+  .modal-hd-box {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .modal-hd-title {
+    font-size: 17px;
+  }
+}
+
+</style>
+<script id="scriptHuongDanChung">
+(function() {
+  function initModalHuongDan() {
+    var modal = document.getElementById('modalHuongDan');
+    var btnMo = document.getElementById('btnMoHuongDan');
+    var btnDong = document.getElementById('btnDongHuongDan');
+    var btnBatDau = document.getElementById('btnBatDauChoi');
+    if (!modal) return;
+
+    function openModal() {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMo) btnMo.addEventListener('click', openModal);
+    if (btnDong) btnDong.addEventListener('click', closeModal);
+    if (btnBatDau) btnBatDau.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModalHuongDan);
+  } else {
+    initModalHuongDan();
+  }
+})();
+</script>
+<script src="/hieu-ung-game.js?v=113"></script>
+</body>
+</html>
