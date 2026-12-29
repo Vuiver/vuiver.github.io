@@ -1,0 +1,80 @@
+/* Tiếng Anh 1 – Global Success: từ, mẫu câu, chữ cái, bài đọc ngắn theo từng Unit (27/12/2026). Phạm vi ghi ở tools/tieng-anh/sgk-tieng-anh-1.md.
+   Câu, bài đọc do Góc Học Tập viết. Cách khai báo: xem đầu tệp tieng-anh-dang-chung.js */
+(function (w) {
+  const T = w.TiengAnhDang;
+  const co = (s) => s.split(',').map((x) => { const [en, vi, anh] = x.trim().split('/'); return `${/^[aeiou]/.test(en) ? 'an' : 'a'} ${en}|một ${vi}|${anh || en}`; }).join(';');
+  const dem = (en, anh, tu, den, vi, so) => { const o = []; for (let n = tu; n <= den; n++) o.push(`${en}~${so ? T.SO_CHU[n] : T.hoa(T.SO_CHU[n])}|${vi}~${['', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'][n]}|${anh}-${n}`); return o.join(';'); };
+  T.khai(1, {
+    unit: [
+      { so: 1, ten: 'In the school playground', ky: 'gk1', am: { chu: 'b' },
+        tu: 'ball|quả bóng|ball;bike|xe đạp|bike;book|quyển sách|book',
+        mau: [
+          { d: '{1}!', v: ['', '{1}!'], ds: 'Hi|Chào bạn|hello;Bye|Tạm biệt|goodbye', kn: 1 },
+          { d: '{1}.', v: ['', '{1}.'], ds: co('ball/quả bóng,bike/chiếc xe đạp,book/quyển sách') }],
+        doc: [(x) => { const a = x.he(), b = x.she(); return { t: 'Hello', a: 'hello', v: [`Hi, I'm ${a}.`, `Hi, I'm ${b}.`, 'A ball!', `Bye, ${a}.`], q: [['tf', `Hi, I'm ${a}.`, 1, 0], ['mc', 'Trong bài có đồ vật nào?', ['a ball', 'a bike', 'a book'], 2], ['mc', `____, ${a}. (Tạm biệt)`, ['Bye', 'Hi', 'Ball'], 3]] }; }] },
+      { so: 2, ten: 'In the dining room', ky: 'gk1', am: { chu: 'c' },
+        tu: 'cake|bánh ngọt|cake;car|ô tô|car;cat|con mèo|cat;cup|cái cốc|cup',
+        mau: [{ d: 'I have {1}.', v: ['', 'Mình có {1}.'], ds: co('cake/cái bánh ngọt,car/chiếc ô tô,cat/con mèo,cup/cái cốc,ball/quả bóng,bike/chiếc xe đạp,book/quyển sách'), k: ['d:have:is,am'], l: 'Nói mình có gì: I have a …' }],
+        doc: [(x) => { const [p, q, r] = x.mau(['cake', 'car', 'cat', 'cup'], 3), n = x.co() ? x.he() : x.she(); return { t: 'I have …', a: p, v: [`Hi, I'm ${n}.`, `I have a ${p}.`, `I have a ${q}.`], q: [['tf', `${n} has a ${p}.`, 1, 1], ['tf', `${n} has a ${r}.`, 0, 2], ['mc', 'Bạn nhỏ có gì?', [`a ${q}`, `a ${r}`, 'a book'], 2]] }; }] },
+      { so: 3, ten: 'At the street market', ky: 'gk1', am: { chu: 'a', giua: 1 },
+        tu: 'apple|quả táo|apple;bag|cái cặp|bag;can|cái lon|can;hat|cái mũ|hat',
+        mau: [{ d: 'This is my {1}.', v: ['', 'Đây là {1} của mình.'], ds: 'apple|quả táo|apple;bag|cái cặp|bag;can|cái lon|can;hat|cái mũ|hat;cup|cái cốc|cup;cat|con mèo|cat;book|quyển sách|book', k: ['d:my:is,have', 'd:is:am,have'], l: 'Giới thiệu đồ vật của mình: This is my …' }],
+        doc: [(x) => { const [p, q, r] = x.mau(['apple', 'bag', 'can', 'hat'], 3); return { t: 'My things', a: p, v: [`This is my ${p}.`, `This is my ${q}.`, 'I have a cat.'], q: [['tf', `This is my ${p}.`, 1, 0], ['tf', `This is my ${r}.`, 0, 1], ['mc', 'I have a ____.', ['cat', 'car', 'cake'], 2]] }; }] },
+      { so: 4, ten: 'In the bedroom', ky: 'gk1', am: { chu: 'd' },
+        tu: 'desk|cái bàn học|desk;dog|con chó|dog;door|cái cửa|door;duck|con vịt|duck',
+        mau: [{ d: 'This is {1}.', v: ['', 'Đây là {1}.'], ds: co('desk/cái bàn học,dog/con chó,door/cái cửa,duck/con vịt,cat/con mèo,car/chiếc ô tô,hat/cái mũ'), k: ['d:is:am,have', 'd:This:I,Hi'], l: 'Giới thiệu đồ vật, con vật ở gần: This is a …' }],
+        doc: [(x) => { const [p, q] = x.mau(['dog', 'duck'], 2), r = x.lay(['desk', 'door']); return { t: 'Look!', a: p, v: [`This is a ${p}.`, `This is a ${r}.`, `I have a ${p}.`], q: [['tf', `This is a ${p}.`, 1, 0], ['tf', `I have a ${q}.`, 0, 2], ['mc', 'This is a ____.', [r, r === 'desk' ? 'door' : 'desk', 'bag'], 1]] }; }] },
+      { so: 5, ten: 'At the fish and chip shop', ky: 'ck1', am: { chu: 'i', giua: 1 },
+        tu: 'chicken|thịt gà|chicken;chips|khoai tây chiên|chips;fish|cá|fish;milk|sữa|milk',
+        mau: [{ d: 'I like {1}.', v: ['', 'Mình thích {1}.'], ds: 'chicken|thịt gà|chicken;chips|khoai tây chiên|chips;fish|cá|fish;milk|sữa|milk;cake|bánh ngọt|cake', k: ['d:like:is,am'], l: 'Nói mình thích ăn, uống gì: I like …' }],
+        doc: [(x) => { const [p, q, r] = x.mau(['chicken', 'chips', 'fish', 'milk'], 3), n = x.co() ? x.he() : x.she(); return { t: 'I like …', a: p, v: [`Hi, I'm ${n}.`, `I like ${p}.`, `I like ${q}.`], q: [['tf', `${n} likes ${p}.`, 1, 1], ['tf', `${n} likes ${r}.`, 0, 2], ['mc', 'Bạn nhỏ thích gì?', [q, r, 'cake'], 2]] }; }] },
+      { so: 6, ten: 'In the classroom', ky: 'ck1', am: { chu: 'e', giua: 1 },
+        tu: 'bell|cái chuông|bell;pen|cái bút|pen;pencil|cái bút chì|pencil;red|màu đỏ|mau-red',
+        mau: [{ d: "It's {1}.", v: ['', 'Đó là {1}.'], ds: 'a red pen|cái bút màu đỏ|pen-red;a red pencil|cái bút chì màu đỏ|pencil-red;a red book|quyển sách màu đỏ|book-red;a red bag|cái cặp màu đỏ|school-bag-red;a red ball|quả bóng màu đỏ|ball-red', k: ["d:It's:I,My", 'd:red:my,is'], l: "Nói về đồ vật và màu của nó: It's a red …" }],
+        doc: [(x) => { const [p, q, r] = x.mau(['pen', 'pencil', 'bag', 'book'], 3); return { t: 'My bag', a: 'school-bag', v: ['This is my bag.', `I have a ${p}.`, `It's a red ${p}.`].concat(q === 'bag' || p === 'bag' ? [] : [`I have a ${q}.`]), q: [['tf', `It's a red ${p}.`, 1, 2], ['tf', `It's a red ${r}.`, 0, 2], ['mc', `The ${p} is ____.`, ['red', 'milk', 'fish'], 2]] }; }] },
+      { so: 7, ten: 'In the garden', ky: 'ck1', am: { chu: 'g' },
+        tu: 'garden|khu vườn|garden;gate|cái cổng|gate;girl|bạn gái|girl;goat|con dê|goat',
+        mau: [{ d: "There's {1}.", v: ['', 'Có {1}.'], ds: co('garden/khu vườn,gate/cái cổng,girl/bạn gái,goat/con dê,dog/con chó,duck/con vịt'), k: ["d:There's:I,Hi"], l: "Nói có người, vật gì ở đó: There's a …" }],
+        doc: [(x) => { const [p, q, r] = x.mau(['goat', 'girl', 'duck', 'dog', 'cat'], 3); return { t: 'The garden', a: 'garden', v: ["There's a garden.", `There's a ${p}.`, `There's a ${q}.`], q: [['tf', `There's a ${p}.`, 1, 1], ['tf', `There's a ${r}.`, 0, 2], ['mc', "There's a ____.", ['garden', 'bell', 'cup'], 0]] }; }] },
+      { so: 8, ten: 'In the park', ky: 'ck1', am: { chu: 'h' },
+        tu: 'hair|tóc|hair;hand|bàn tay|hand;head|cái đầu|head;horse|con ngựa|horse',
+        mau: [{ d: 'Touch your {1}.', v: ['', 'Hãy chạm vào {1} của bạn.'], ds: 'hair|tóc|touch-hair-*;hand|bàn tay|touch-hand-*;head|đầu|touch-head-*', k: ['d:Touch:I,This', 'd:your:is,have'], l: 'Yêu cầu bạn chạm vào bộ phận cơ thể: Touch your …' }],
+        doc: [(x) => { const [p, q, r] = x.mau(['hair', 'hand', 'head'], 3); return { t: 'Simon says', a: 'touch-' + p + '-nam', v: [`Touch your ${p}.`, `Touch your ${q}.`, "There's a horse."], q: [['tf', `Touch your ${p}.`, 1, 0], ['mc', "There's a ____.", ['horse', 'goat', r], 2], ['mc', 'Touch your ____.', [q, 'milk', 'desk'], 1]] }; }] },
+      { so: 9, ten: 'In the shop', ky: 'gk2', am: { chu: 'o', giua: 1 },
+        tu: 'clock|cái đồng hồ|clock;lock|cái ổ khoá|lock;mop|cây lau nhà|mop;pot|cái nồi|pot',
+        mau: [{ h: 'How many {1}?', d: '{2}.', v: ['Có bao nhiêu {1}?', '{2}.'], ds: [dem('clocks', 'clock', 2, 5, 'cái đồng hồ'), dem('locks', 'lock', 2, 5, 'cái ổ khoá'), dem('mops', 'mop', 2, 5, 'cây lau nhà'), dem('pots', 'pot', 2, 5, 'cái nồi')].join(';'), oKhuyet: 1, khacO: 1, k: ['h:many:is,have', 'h:How:I,This'], l: 'Hỏi số lượng: How many …? Trả lời bằng số.' }],
+        doc: [(x) => { const [p, q] = x.mau(['clocks', 'locks', 'mops', 'pots'], 2), [a, b, c] = x.mau([2, 3, 4, 5], 3); return { t: 'In the shop', a: p.slice(0, -1) + '-' + a, v: [`How many ${p}?`, `${T.hoa(x.SO[a])}.`, `How many ${q}?`, `${T.hoa(x.SO[b])}.`], q: [['mc', `How many ${p}?`, [x.SO[a], x.SO[b], x.SO[c]], 1], ['mc', `How many ${q}?`, [x.SO[b], x.SO[a], x.SO[c]], 3], ['tf', `${T.hoa(x.SO[c])} ${p}.`, 0, 1]] }; }] },
+      { so: 10, ten: 'At the zoo', ky: 'gk2', am: { chu: 'm' },
+        tu: 'mango|quả xoài|mango;monkey|con khỉ|monkey;mother|mẹ|mother;mouse|con chuột|mouse',
+        mau: [{ d: "That's {1}.", v: ['', 'Kia là {1}.'], ds: co('mango/quả xoài,monkey/con khỉ,mouse/con chuột,horse/con ngựa,goat/con dê'), k: ["d:That's:I,Look"], l: "Giới thiệu vật ở xa: That's a …" }],
+        doc: [(x) => { const [p, q, r] = x.mau(['monkey', 'mouse', 'horse'], 3); return { t: 'At the zoo', a: 'zoo', v: ['This is my mother.', `That's a ${p}.`, `That's a ${q}.`, 'I like the ' + p + '.'], q: [['tf', `That's a ${p}.`, 1, 1], ['tf', `That's a ${r}.`, 0, 2], ['mc', 'I like the ____.', [p, q, 'mango'], 3], ['mc', 'This is my ____.', ['mother', 'mouse', 'monkey'], 0]] }; }] },
+      { so: 11, ten: 'At the bus stop', ky: 'gk2', am: { chu: 'u', giua: 1 },
+        tu: 'bus|xe buýt|bus;run|chạy|run-*;sun|mặt trời|sun;truck|xe tải|truck',
+        mau: [
+          { d: '{1}.', v: ['', '{1}.'], ds: "He's running|Bạn ấy (nam) đang chạy|run-nam;She's running|Bạn ấy (nữ) đang chạy|run-nu", kn: 1, l: "Nói bạn khác đang chạy: bạn nam dùng He's, bạn nữ dùng She's." },
+          { d: "There's {1}.", v: ['', 'Có {1}.'], ds: co('bus/chiếc xe buýt,truck/chiếc xe tải,car/chiếc ô tô,bike/chiếc xe đạp'), k: ["d:There's:I,Hi"] }],
+        doc: [(x) => { const [p, q] = x.mau(['bus', 'truck', 'car'], 2), g = x.co(), n = g ? x.he() : x.she(), S = g ? 'He' : 'She'; return { t: 'At the bus stop', a: g ? 'run-nam' : 'run-nu', v: [`There's a ${p}.`, `Look at ${n}!`, `${S}'s running.`], q: [['tf', `${n} is running.`, 1, 2], ['tf', `There's a ${q}.`, 0, 0], ['mc', `____ running.`, [S + "'s", (g ? 'She' : 'He') + "'s", "It's"], 2]] }; }] },
+      { so: 12, ten: 'At the lake', ky: 'gk2', am: { chu: 'l' },
+        tu: 'lake|cái hồ|lake;leaf|chiếc lá|leaf;lemon|quả chanh|lemon',
+        mau: [{ d: 'Look at the {1}.', v: ['', 'Hãy nhìn {1}.'], ds: 'lake|cái hồ|lake;leaf|chiếc lá|leaf;lemons|những quả chanh|lemon-3;monkey|con khỉ|monkey;sun|mặt trời|sun;bus|chiếc xe buýt|bus', k: ['d:Look:I,This', 'd:at:is,my'], l: 'Rủ bạn nhìn vật gì: Look at the …' }],
+        doc: [(x) => { const [p, q, r] = x.mau(['leaf', 'lemons', 'duck', 'sun'], 3); return { t: 'The lake', a: 'lake', v: ['Look at the lake.', `Look at the ${p}.`, `Look at the ${q}.`], q: [['tf', `Look at the ${p}.`, 1, 1], ['mc', 'Look at the ____.', [q, r, 'milk'], 2], ['mc', 'Look at the ____.', ['lake', 'bell', 'cake'], 0]] }; }] },
+      { so: 13, ten: 'In the school canteen', ky: 'ck2', am: { chu: 'n' },
+        tu: 'bananas|những quả chuối|banana-3;noodles|mì|noodles;nuts|các loại hạt|nuts',
+        mau: [{ d: "{He}'s having {1}.", v: ['', '{B} đang ăn {1}.'], ds: 'bananas|chuối|have-bananas-*;noodles|mì|have-noodles-*;nuts|hạt|have-nuts-*;fish|cá|have-fish-*;chicken|thịt gà|have-chicken-*', k: ["d:{He}'s:I,Look", 'd:having:have,is'], l: "Nói bạn khác đang ăn gì: He's having … / She's having …" }],
+        doc: [(x) => { const b = x.he(), g = x.she(), [p, q, r] = x.mau(['bananas', 'noodles', 'nuts', 'fish'], 3); return { t: 'In the canteen', a: 'have-' + p + '-nam', v: [`Look at ${b}.`, `He's having ${p}.`, `Look at ${g}.`, `She's having ${q}.`], q: [['tf', `${b} is having ${p}.`, 1, 1], ['tf', `${g} is having ${r}.`, 0, 3], ['mc', `${g} is having ____.`, [q, p, r], 3]] }; }] },
+      { so: 14, ten: 'In the toy shop', ky: 'ck2', am: { chu: 't' },
+        tu: 'teddy bear|gấu bông|teddy-bear;tiger|con hổ|tiger;top|con quay|top;turtle|con rùa|turtle',
+        mau: [{ d: 'I can see {1}.', v: ['', 'Mình nhìn thấy {1}.'], ds: co('teddy bear/con gấu bông/teddy-bear,tiger/con hổ,top/con quay,turtle/con rùa,monkey/con khỉ,ball/quả bóng'), k: ['d:can:am,is', 'd:see:look,have'], l: 'Nói mình nhìn thấy gì: I can see a …' }],
+        doc: [(x) => { const [p, q, r] = x.mau(['tiger', 'top', 'turtle', 'teddy bear'], 3); return { t: 'In the toy shop', a: p.replace(' ', '-'), v: [`I can see a ${p}.`, `I can see a ${q}.`, `I like the ${q}.`], q: [['tf', `I can see a ${p}.`, 1, 0], ['tf', `I can see a ${r}.`, 0, 1], ['mc', 'I like the ____.', [q, p, r], 2]] }; }] },
+      { so: 15, ten: 'At the football match', ky: 'ck2', am: { chu: 'f' },
+        tu: 'face|khuôn mặt|face;father|bố|father;foot|bàn chân|foot;football|quả bóng đá|football',
+        mau: [{ d: 'Point to your {1}.', v: ['', 'Hãy chỉ vào {1} của bạn.'], ds: 'face|khuôn mặt|touch-face-*;foot|bàn chân|touch-foot-*;hand|bàn tay|touch-hand-*;hair|tóc|touch-hair-*', k: ['d:to:is,my', 'd:Point:I,This'], l: 'Yêu cầu bạn chỉ vào bộ phận cơ thể: Point to your …' }],
+        doc: [(x) => { const [p, q, r] = x.mau(['face', 'foot', 'hand', 'hair'], 3); return { t: 'My father', a: 'father', v: ['This is my father.', 'I have a football.', `Point to your ${p}.`, `Point to your ${q}.`], q: [['mc', 'This is my ____.', ['father', 'mother', 'face'], 0], ['mc', 'I have a ____.', ['football', 'father', 'top'], 1], ['tf', `Point to your ${r}.`, 0, 3]] }; }] },
+      { so: 16, ten: 'At home', ky: 'ck2', am: { chu: 'w' },
+        tu: 'wash|rửa, giặt|wash-clothes-*;water|nước|water;window|cửa sổ|window',
+        mau: [{ h: 'How many {1} can you see?', d: 'I can see {2}.', v: ['Bạn nhìn thấy bao nhiêu {1}?', 'Mình nhìn thấy {2}.'], ds: [dem('windows', 'window', 6, 10, 'cửa sổ', 1), dem('pens', 'pen', 6, 9, 'cái bút', 1), dem('books', 'book', 6, 9, 'quyển sách', 1), dem('balls', 'ball', 6, 10, 'quả bóng', 1)].join(';'), oKhuyet: 1, khacO: 1, k: ['h:many:is,have', 'd:see:look,have'], l: 'Hỏi nhìn thấy bao nhiêu: How many … can you see? – I can see six.' }],
+        doc: [(x) => { const [a, b, c] = x.mau([6, 7, 8, 9], 3), [p, q] = x.mau(['windows', 'pens', 'books'], 2); return { t: 'At home', a: p.slice(0, -1) + '-' + a, v: ['This is my desk.', `I can see ${x.SO[a]} ${p}.`, `I can see ${x.SO[b]} ${q}.`], q: [['tf', `I can see ${x.SO[a]} ${p}.`, 1, 1], ['tf', `I can see ${x.SO[c]} ${q}.`, 0, 2], ['mc', `How many ${q}?`, [x.SO[b], x.SO[a], x.SO[c]], 2]] }; }] }
+    ]
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.TiengAnhDang;

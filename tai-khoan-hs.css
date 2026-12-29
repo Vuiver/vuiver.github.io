@@ -1,0 +1,645 @@
+/* =====================================================================
+   TÀI KHOẢN HỌC SINH DÙNG CHUNG (SỬA THÔNG TIN, ĐỔI PASSCODE, GOOGLE LOGIN)
+   Áp dụng cho Góc Học Tập và toàn bộ các trang Toán 1–5, Tiếng Anh, Luyện nghe,
+   Pre A1 và Luyện giao tiếp. Mọi lớp CSS dùng tiền tố .tkhs- để không xung đột.
+   ===================================================================== */
+
+.tkhs-hoac {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 10px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: .02em;
+}
+.tkhs-hoac::before,
+.tkhs-hoac::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: .24;
+}
+
+.hop-thoai .ht .tkhs-hoac {
+  color: #cfe2ff;
+}
+
+.tkhs-nut-gg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  box-sizing: border-box;
+}
+.tkhs-nut-gg:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .12);
+  transform: translateY(-1px);
+}
+.tkhs-nut-gg:active:not(:disabled) {
+  transform: translateY(0);
+}
+.tkhs-nut-gg:disabled {
+  opacity: .68;
+  cursor: wait;
+}
+.tkhs-nut-gg svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.g2-hop .tkhs-nut-gg {
+  border-radius: 999px;
+  min-height: 46px;
+}
+
+.tkhs-nut-gg-cong {
+  margin-top: 2px;
+  border-radius: 18px;
+  min-height: 50px;
+  border-color: rgba(255, 255, 255, .92);
+  box-shadow: 0 5px 0 rgba(12, 34, 80, .26), 0 8px 18px rgba(12, 34, 80, .18);
+}
+
+.tkhs-xoay {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(30, 41, 59, .2);
+  border-top-color: #1668e3;
+  animation: tkhsXoay .75s linear infinite;
+  flex: none;
+}
+@keyframes tkhsXoay {
+  to { transform: rotate(360deg); }
+}
+
+/* Hàng nút Cập nhật thông tin & Đổi passcode trong hộp thoại tối màu (#htTaiKhoan) */
+.tkhs-hang-nut {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.hop-thoai .ht .tkhs-hang-nut .nut-phu {
+  margin-top: 0;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .14);
+  border: 1.5px solid rgba(165, 216, 255, .42);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.hop-thoai .ht .tkhs-hang-nut .nut-phu:hover {
+  background: rgba(255, 255, 255, .24);
+  border-color: rgba(255, 255, 255, .75);
+}
+
+/* Lớp phủ modal dùng chung của TaiKhoanHS */
+.tkhs-lop {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 28, 78, .64);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  overflow-y: auto;
+}
+.tkhs-lop[hidden] {
+  display: none !important;
+}
+
+.tkhs-khung {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 24px 22px 20px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 24px 64px rgba(2, 16, 64, .42);
+  animation: tkhsLen .22s cubic-bezier(.22, 1, .36, 1);
+  box-sizing: border-box;
+}
+@keyframes tkhsLen {
+  from { transform: translateY(14px) scale(.97); opacity: 0; }
+}
+
+.tkhs-dong {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: #eff6ff;
+  color: #3b5998;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.tkhs-dong:hover {
+  background: #dbeafe;
+}
+
+.tkhs-bieu {
+  font-size: 40px;
+  line-height: 1;
+  text-align: center;
+}
+
+.tkhs-khung h3 {
+  margin: 6px 0 4px;
+  text-align: center;
+  font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0b2a7a;
+  line-height: 1.25;
+}
+
+.tkhs-mota {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #526380;
+}
+
+.tkhs-the-sdt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #f1f7ff;
+  border: 1px solid #d4e6fd;
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 10px;
+}
+.tkhs-the-sdt b {
+  color: #0b2a7a;
+  font-size: 14px;
+}
+
+.tkhs-truong {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+.tkhs-truong .tkhs-sao {
+  color: #dc2626;
+  margin-left: 2px;
+}
+.tkhs-truong small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.tkhs-boc-input {
+  position: relative;
+  margin-top: 5px;
+}
+
+.tkhs-khung input[type=text],
+.tkhs-khung input[type=email],
+.tkhs-khung input[type=password] {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 5px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1.8px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  outline: 0;
+  box-sizing: border-box;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.tkhs-boc-input input {
+  margin-top: 0;
+  padding-right: 44px;
+}
+.tkhs-khung input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
+}
+.tkhs-khung input:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.tkhs-mat {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #64748b;
+  font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.tkhs-mat:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Danh sách kiểm tra quy tắc passcode mới */
+.tkhs-qt {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  gap: 5px;
+}
+.tkhs-qt-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+  line-height: 1.35;
+}
+.tkhs-qt-item i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tkhs-qt-item.dat {
+  color: #15803d;
+}
+.tkhs-qt-item.dat i {
+  background: #dcfce7;
+  color: #15803d;
+}
+.tkhs-qt-item.sai {
+  color: #b91c1c;
+}
+.tkhs-qt-item.sai i {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.tkhs-loi {
+  min-height: 20px;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #dc2626;
+  text-align: center;
+}
+.tkhs-loi.tot {
+  color: #15803d;
+}
+
+.tkhs-nut-hang {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tkhs-nut-chinh,
+.tkhs-nut-huy {
+  height: 46px;
+  border-radius: 999px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  transition: transform .15s, opacity .15s, background .15s;
+}
+.tkhs-nut-chinh {
+  flex: 1;
+  background: linear-gradient(180deg, #2f8bff, #1257d6);
+  color: #ffffff;
+  box-shadow: 0 3px 0 #0d47a8;
+}
+.tkhs-nut-chinh:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.tkhs-nut-chinh:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.tkhs-nut-huy {
+  padding: 0 18px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+.tkhs-nut-huy:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+/* Danh sách chọn học sinh khi 1 email phụ huynh có nhiều bé */
+.tkhs-ds-be {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.tkhs-chon-be {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.8px solid #d4e3f8;
+  background: #f8fbff;
+  color: #0f172a;
+  text-align: left;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, background .15s, box-shadow .15s;
+}
+.tkhs-chon-be:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, .14);
+  transform: translateY(-1px);
+}
+.tkhs-chon-be:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.tkhs-be-avt {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dbeafe;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex: none;
+}
+.tkhs-be-tt {
+  flex: 1;
+  min-width: 0;
+}
+.tkhs-be-tt b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0b2a7a;
+  line-height: 1.25;
+}
+.tkhs-be-tt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.35;
+}
+.tkhs-be-han {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  white-space: nowrap;
+}
+.tkhs-be-han.het {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.tkhs-bao {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  z-index: 100060;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #0b2a7a;
+  color: #ffffff;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(2, 16, 64, .35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s, transform .22s;
+  text-align: center;
+}
+.tkhs-bao.hien {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 480px) {
+  .tkhs-khung {
+    padding: 20px 16px 16px;
+    border-radius: 20px;
+  }
+  .tkhs-hang-nut {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Luồng vào học dùng chung (tai-khoan-hs.js mục 4, 13/12/2026) ----------
+   Hộp (.tkdn-*): đăng nhập, đăng ký cho con, bảng tài khoản, mời đăng ký khi hết lượt thử, hết hạn.
+   Nút tài khoản góc phải đầu trang (.tkn-*) và thẻ mời trong trang (.tkn-moi).
+   Theo đúng mẫu trang chủ Góc Học Tập; đặt lại các thuộc tính dễ bị CSS của từng trang ghi đè. */
+.tkdn-hop{position:fixed;inset:0;z-index:100040;display:grid;place-items:center;padding:16px;background:rgba(8,30,90,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow:auto;overscroll-behavior:contain;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.4;text-align:left;letter-spacing:normal;text-transform:none;color:#22366b}
+.tkdn-hop *,.tkdn-hop *::before,.tkdn-hop *::after{box-sizing:border-box}
+.tkdn-khung{position:relative;width:min(400px,100%);margin:auto;padding:24px 22px 18px;border-radius:24px;background:#fff;box-shadow:0 24px 60px rgba(0,20,80,.4);color:#22366b;animation:tkdnLen .22s ease-out}
+.tkdn-khung.rung{animation:tkdnRung .32s ease}
+.tkdn-hop .tkdn-dong{position:absolute;right:12px;top:12px;width:34px;height:34px;min-height:0;margin:0;padding:0;border-radius:50%;border:0;background:#eef4fd;color:#4b6aa8;font:400 15px/34px system-ui,sans-serif;text-align:center;cursor:pointer;box-shadow:none;text-shadow:none}
+.tkdn-hop .tkdn-dong:hover{background:#dbe8fb}
+.tkdn-bieu{font-size:44px;text-align:center;line-height:1}
+.tkdn-hop .tkdn-khung h3{margin:6px 0 2px;padding:0;border:0;text-align:center;font:800 24px/1.25 'Baloo 2',sans-serif;color:#0b2a7a;text-shadow:none;letter-spacing:normal;text-transform:none;background:none}
+.tkdn-hop .tkdn-mo-ta{margin:0 0 12px;padding:0;text-align:center;font-size:13.5px;line-height:1.5;color:#5a6b8f;font-weight:400}
+.tkdn-hop .tkdn-mo-ta b{color:#0b2a7a;font-weight:700}
+.tkdn-hop .tkdn-o,.tkdn-hop .tkdn-gt-nhan{display:block;margin:10px 0 0;padding:0;font-size:13px;font-weight:600;line-height:1.4;color:#33477a;text-align:left;text-shadow:none}
+.tkdn-sao-do{color:#e11d48;font-weight:700;margin-left:2px}
+.tkdn-hop .tkdn-o input{display:block;width:100%;max-width:none;margin:5px 0 0;height:46px;min-height:0;padding:0 14px;border-radius:14px;border:2px solid #cfe0f6;background:#f6faff;font:600 16px 'Be Vietnam Pro',sans-serif;color:#0b2a7a;outline:0;box-shadow:none;-webkit-appearance:none;appearance:none;text-align:left;letter-spacing:normal;text-transform:none}
+.tkdn-hop .tkdn-o input:focus{border-color:#2f8bff;background:#fff}
+.tkdn-hop .tkdn-o input::placeholder{color:#94a3b8;font-weight:500;opacity:1}
+.tkdn-hop .tkdn-nho{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:0;font-size:13px;font-weight:500;line-height:1.4;color:#33477a;cursor:pointer;text-shadow:none}
+.tkdn-hop .tkdn-nho input{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:#2f8bff}
+.tkdn-gioi{display:flex;gap:8px;margin-top:6px}
+.tkdn-hop .tkdn-gioi button{flex:1;height:42px;min-height:0;margin:0;padding:0 8px;border-radius:12px;border:2px solid #cfe0f6;background:#f6faff;font:600 14.5px 'Be Vietnam Pro',sans-serif;color:#33477a;cursor:pointer;box-shadow:none;text-shadow:none}
+.tkdn-hop .tkdn-gioi button.chon{border-color:#2f8bff;background:#e6f1ff;color:#0b2a7a}
+.tkdn-hop .tkdn-loi{min-height:18px;margin:8px 0 4px;padding:0;font-size:13px;line-height:1.4;color:#d92d20;text-align:center;font-weight:500}
+.tkdn-hop .tkdn-loi.tot{color:#128a5a}
+.tkdn-hop .tkdn-nut-chinh{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;min-height:0;margin:0;padding:0 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#2f8bff,#1257d6);color:#fff;font:700 18px 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0d47a8;text-shadow:none;letter-spacing:normal;text-transform:none;text-decoration:none}
+.tkdn-hop .tkdn-nut-chinh:hover:not(:disabled){filter:brightness(1.05)}
+.tkdn-hop .tkdn-nut-chinh:disabled{opacity:.6;cursor:wait}
+.tkdn-hop .tkdn-nut-chinh svg{width:16px;height:16px}
+.tkdn-hop .tkdn-nut-vang{background:linear-gradient(180deg,#ffd43b,#f5b400);color:#4a3200;box-shadow:0 3px 0 #c98f00;font-size:17px;margin:0 0 10px}
+.tkdn-hop .tkdn-nut-phu{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:38px;min-height:0;margin:8px 0 0;padding:0;border:0;border-radius:0;background:none;color:#1668e3;font:600 14px 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:none;text-shadow:none;letter-spacing:normal;text-transform:none}
+.tkdn-hop .tkdn-nut-phu svg{width:14px;height:14px}
+.tkdn-hop .tkdn-nut-phu.tkdn-bo-qua{color:#5a6b8f;margin-top:0}
+.tkdn-hop .tkdn-nut-phu.tkdn-thoat{color:#dc2626;margin-top:4px}
+.tkdn-hai{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.tkdn-hop .tkdn-nut-vien{min-height:40px;margin:0;padding:7px 8px;border-radius:12px;border:1.5px solid #bfd7f7;background:#eaf3ff;color:#1257d6;font:700 13px/1.25 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:none;text-shadow:none}
+.tkdn-hop .tkdn-nut-vien:hover{background:#dbeafe;border-color:#93c5fd}
+.tkdn-o2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.tkdn-o2 div{display:flex;flex-direction:column;gap:2px;padding:9px 8px;border-radius:14px;background:#f1f7ff;font-size:12px;color:#5a6b8f;text-align:center}
+.tkdn-o2 b{font:800 16px 'Baloo 2',sans-serif;color:#0b2a7a}
+.tkdn-o2 b.tkdn-do{color:#dc2626}
+.tkdn-o2 b.tkdn-cam{color:#c2410c}
+.tkdn-tien-do{margin:0 0 10px;padding:8px 12px;border-radius:14px;background:#f0fdf4;border:1.5px solid #bbf7d0;font-size:13px;line-height:1.45;color:#166534;text-align:center}
+.tkdn-tien-do b{color:#14532d}
+.tkdn-hop .tkdn-ghi{margin:8px 0 0;font-size:12px;line-height:1.45;color:#5a6b8f;text-align:center}
+.tkdn-hop .tkhs-hoac{color:#64748b}
+.tkdn-hop .tkhs-nut-gg{border-radius:999px;min-height:46px;margin:0}
+.tkdn-hop .tkdn-mien-phi{margin:10px 0 0;padding:0;text-align:center}
+.tkdn-hop .tkdn-mien-phi span{display:inline-block;padding:4px 14px;border-radius:999px;background:#fff1f2;border:1px solid #fecaca;color:#dc2626;font-weight:800;font-size:14px;line-height:1.4}
+.tkdn-hop button:focus-visible,.tkdn-hop a:focus-visible,.tkdn-hop .tkdn-nho input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.tkdn-xoay{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:tkdnXoay .7s linear infinite}
+.tkdn-chao{position:relative;text-align:center;padding:6px 0 4px;overflow:hidden}
+.tkdn-chao-vong{display:block;width:84px;height:84px;margin:4px auto 8px;border-radius:50%;background:radial-gradient(circle,#e8fff1,#c8f5da);animation:tkdnBung .45s cubic-bezier(.34,1.56,.64,1)}
+.tkdn-chao-vong svg{display:block;width:100%;height:100%;fill:none;stroke:#16a34a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tkdn-chao-vong circle{stroke:#4ade80;stroke-dasharray:145;stroke-dashoffset:145;animation:tkdnVe .5s .1s ease-out forwards}
+.tkdn-chao-vong path{stroke-dasharray:40;stroke-dashoffset:40;animation:tkdnVe .35s .45s ease-out forwards}
+.tkdn-hop .tkdn-chao h3{animation:tkdnLen .35s .2s both}
+.tkdn-chao-sao{position:absolute;color:#fbbf24;font-style:normal;font-size:20px;opacity:0;animation:tkdnSao 1.2s .3s ease-out forwards}
+.tkdn-chao-sao.s1{left:18%;top:18%}
+.tkdn-chao-sao.s2{right:16%;top:10%;font-size:26px;animation-delay:.45s}
+.tkdn-chao-sao.s3{right:24%;top:48%;font-size:16px;animation-delay:.6s}
+
+/* Nút tài khoản ở góc phải đầu trang. Có !important vì nút nằm trong đầu trang của từng trang, nơi CSS của trang
+   hay đặt lại mọi nút (nền, viền, đệm); nhờ vậy nút trông như nhau ở mọi môn. Lề ngoài (margin) để trang tự đặt. */
+.tkn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:none!important;width:auto!important;height:40px!important;min-height:0!important;min-width:0!important;max-width:100%!important;padding:0 12px 0 5px!important;border-radius:999px!important;border:2px solid #cfe0f6!important;background:#fff!important;color:#0b2a7a!important;font:700 14px/1 'Be Vietnam Pro',system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;text-decoration:none!important;text-shadow:none!important;white-space:nowrap!important;cursor:pointer;box-shadow:0 2px 8px rgba(10,45,100,.12)!important;transition:transform .15s,box-shadow .15s,filter .15s;-webkit-tap-highlight-color:transparent;vertical-align:middle;box-sizing:border-box!important;position:relative;overflow:hidden}
+.tkn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(10,45,100,.18)!important}
+.tkn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.tkn>*{flex:none}
+.tkn .tkn-av{display:grid!important;place-items:center;width:30px;height:30px;margin:0;padding:0;border-radius:50%;background:linear-gradient(135deg,#ffe58a,#ffb21e);font-size:18px;line-height:1}
+.tkn .tkn-ten{display:inline-block;flex:0 1 auto;min-width:0;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.tkn .tkn-ngay{display:inline-flex;align-items:center;height:22px;margin:0;padding:0 8px;border-radius:999px;background:#e6f6ec;color:#128a5a;font-size:11.5px;font-weight:800}
+.tkn .tkn-ngay--sap{background:#fff4e0;color:#c2410c}
+.tkn .tkn-ngay--het{background:#dc2626;color:#fff}
+.tkn .tkn-ngay--mang{background:#eef2f7;color:#475569;padding:0 6px}
+.tkn .tkn-mui{display:grid;place-items:center;width:14px;height:14px;color:#5a6b8f}
+.tkn .tkn-mui svg{width:14px;height:14px}
+.tkn .tkn-xoay{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid #cfe0f6;border-top-color:#2f8bff;animation:tkdnXoay .7s linear infinite}
+.tkn.tkn--khach{padding:0 16px!important;border:0!important;background:linear-gradient(180deg,#2f8bff,#1257d6)!important;color:#fff!important;box-shadow:0 3px 0 #0d47a8!important}
+.tkn.tkn--khach:hover{filter:brightness(1.06);box-shadow:0 3px 0 #0d47a8,0 8px 18px rgba(18,87,214,.3)!important}
+.tkn .tkn-dn{display:inline-flex;align-items:center;gap:6px}
+.tkn .tkn-khoa{font-size:15px}
+.tkn.tkn--co-thu{padding:0 14px 0 4px!important;gap:8px!important}
+.tkn .tkn-thu{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:999px;background:#fff7d6;color:#8a5a00;font-size:12px;font-weight:800}
+.tkn.tkn--het{border-color:#fecaca!important;background:#fff5f5!important}
+.tkn.tkn--toi{box-shadow:0 0 0 2px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.25)!important}
+.tkn.tkn--toi.tkn--vao,.tkn.tkn--toi.tkn--dang{border-color:transparent!important}
+/* Màn vừa và nhỏ: nhãn học thử và số ngày còn lại chỉ hiện trên màn rộng (bảng tài khoản luôn ghi đủ);
+   sắp hết hạn (≤ 7 ngày) hay đã hết hạn thì luôn hiện */
+@media (max-width:1099px){
+  .tkn .tkn-thu{display:none}
+  .tkn.tkn--co-thu{padding:0 16px!important}
+  .tkn .tkn-ngay:not(.tkn-ngay--sap):not(.tkn-ngay--het):not(.tkn-ngay--mang){display:none}
+}
+@media (max-width:560px){
+  .tkn{height:36px!important;font-size:13px!important;gap:5px!important;padding:0 9px 0 3px!important}
+  .tkn .tkn-av{width:28px;height:28px;font-size:17px}
+  .tkn .tkn-ten{max-width:76px}
+  .tkn .tkn-ngay{height:20px;padding:0 6px;font-size:10.5px}
+  .tkn.tkn--khach,.tkn.tkn--co-thu{padding:0 12px!important}
+}
+@media (max-width:370px){
+  .tkn .tkn-khoa{display:none}
+  .tkn .tkn-ten{max-width:60px}
+  .tkn.tkn--khach,.tkn.tkn--co-thu{padding:0 11px!important}
+}
+
+/* Thẻ mời trong trang cho khách đang học thử */
+.tkn-moi{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#fff8e1,#fffdf5);border:1.5px solid #f6d77a;box-shadow:0 4px 14px rgba(180,120,0,.08);font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#22366b;text-align:left}
+.tkn-moi-dau{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tkn-moi-dau b{font:800 17px/1.2 'Baloo 2',sans-serif;color:#0b2a7a}
+.tkn-moi-nhan{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#fff1c2;border:1px solid #f6d77a;color:#8a5a00;font-size:12px;font-weight:800}
+.tkn-moi p{margin:6px 0 10px;font-size:13.5px;line-height:1.5;color:#5a6b8f}
+.tkn-moi p b{color:#0b2a7a}
+.tkn-moi-nut{display:flex;flex-wrap:wrap;gap:8px}
+.tkn-moi-nut button{flex:1 1 140px;height:42px;min-height:0;margin:0;padding:0 14px;border-radius:999px;font:700 14.5px 'Be Vietnam Pro',sans-serif;cursor:pointer;text-shadow:none;letter-spacing:normal;text-transform:none}
+.tkn-moi-dk{border:0;background:linear-gradient(180deg,#2f8bff,#1257d6);color:#fff;box-shadow:0 3px 0 #0d47a8}
+.tkn-moi-dn{border:2px solid #cfe0f6;background:#fff;color:#1668e3;box-shadow:none}
+.tkn-moi-nut button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.tkn-moi-nut .tkn-moi-goi{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border-radius:999px;background:linear-gradient(180deg,#ffd43b,#f5b400);color:#4a3200;box-shadow:0 3px 0 #c98f00;font:800 15px 'Be Vietnam Pro',sans-serif;text-decoration:none}
+.tkn-moi-nut .tkn-moi-goi:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.tkn-moi--het{background:linear-gradient(135deg,#fff3ef,#fffaf8);border-color:#f7c3b5}
+.tkn-moi--het .tkn-moi-dau b{color:#b42318}
+.tv-fpane .tkn-moi,.tv-stage>.tkn-moi{margin:12px 0}
+@media (min-width:700px){
+  .tkn-moi .tkn-moi-nut>*{flex:0 1 240px}
+  .tkn-moi .tkn-moi-nut>.tkn-moi-goi{flex-basis:320px}
+}
+
+/* Vị trí nút trên từng trang (đầu trang của trang đó) */
+.tv-top-in>.tkn{margin-left:10px}
+@media (max-width:760px){.tv-top.mdt .tv-top-in>.tkn{margin-left:auto}}
+
+@keyframes tkdnLen{from{transform:translateY(14px) scale(.97);opacity:0}}
+@keyframes tkdnRung{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes tkdnXoay{to{transform:rotate(360deg)}}
+@keyframes tkdnVe{to{stroke-dashoffset:0}}
+@keyframes tkdnBung{from{transform:scale(.3);opacity:0}}
+@keyframes tkdnSao{0%{opacity:0;transform:scale(.3) rotate(-30deg)}40%{opacity:1;transform:scale(1.2)}100%{opacity:.85;transform:scale(1) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.tkdn-khung,.tkdn-xoay,.tkn-xoay,.tkdn-chao-vong,.tkdn-chao-vong *,.tkdn-hop .tkdn-chao h3,.tkdn-chao-sao{animation:none!important;stroke-dashoffset:0!important;opacity:1}.tkn{transition:none}}
